@@ -65,6 +65,13 @@ details{color:var(--muted);font-size:14px}
 summary{cursor:pointer;color:var(--fg);font-family:var(--display);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--panel-2);padding:12px;overflow-x:auto;border:2px solid var(--line);color:var(--fg)}
 @media (prefers-reduced-motion:reduce){button.px:active{transform:none}}
+.sel{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+select{font:inherit;font-size:14px;color:var(--fg);background:var(--panel-2);border:2px solid var(--line);padding:6px 8px}
+.gifprog{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.gifprog progress{flex:1 1 140px;min-width:0;accent-color:var(--accent)}
+.acts{display:flex;gap:6px;flex:none}
+.dl{font-family:var(--display);font-size:11px;color:var(--fg);background:var(--panel-2);border:2px solid var(--line);padding:5px 8px;text-decoration:none}
+.dl:hover{border-color:var(--muted)}
 /* Embed mode: just the diorama and a slim control bar (?embed=1&scene=… on the blog, #embed-<scene> here) */
 .ebar{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -120,6 +127,14 @@ body.embed{background:#242739}
         <label><input type="checkbox" id="optMark" checked> Blog credit</label>
       </div></div>
       <div class="row"><button class="px primary" id="snap" type="button">Take snapshot</button></div>
+      <div><span class="label">Animated GIF</span>
+        <div class="row">
+          <label class="sel" for="gifRange">Length <select id="gifRange"><option value="beat">This beat</option><option value="scene" selected>Whole scene</option></select></label>
+          <label class="sel" for="gifSize">Width <select id="gifSize"><option value="1">560 px</option><option value="2" selected>1120 px</option><option value="3">1680 px</option></select></label>
+          <button class="px" id="gifBtn" type="button">Make GIF</button>
+        </div>
+        <div class="gifprog" id="gifProg" hidden><progress id="gifBar" max="1" value="0"></progress><span id="gifMsg" aria-live="polite"></span></div>
+      </div>
     </section>
     <section class="card" aria-label="Beats">
       <div><span class="label" id="beatsTitle">Beats</span><ol class="beats" id="beats"></ol></div>
@@ -127,7 +142,7 @@ body.embed{background:#242739}
   </div>
 
   <section class="tray" aria-label="Snapshots">
-    <div class="tray-head"><h2>Snapshots</h2><p class="hint">Right-click an image and choose “Save image as”, or copy it straight into your editor.</p></div>
+    <div class="tray-head"><h2>Snapshots</h2><p class="hint">Right-click an image or GIF and choose “Save image as”, or copy a snapshot straight into your editor.</p></div>
     <div class="shots" id="shots"><div class="empty" id="noShots">Pause on a moment and press Take snapshot. Images are 1680 × 1116.</div></div>
     <details>
       <summary>Add your own scene</summary>
@@ -196,9 +211,10 @@ const SCENES = [
 ];
 
 /* ================= CANVAS + PROJECTION ================= */
-const LW=560, LH=372, S=3, OX=240, OY=106, T=16;
+const LW=560, LH=372, OX=240, OY=106, T=16;
+let S=3; // hi-res scale; GIF export changes it temporarily
 const cv=document.getElementById('cv'); cv.width=LW*S; cv.height=LH*S;
-const ctx=cv.getContext('2d');
+let ctx=cv.getContext('2d');
 const lo=document.createElement('canvas'); lo.width=LW; lo.height=LH; const lctx=lo.getContext('2d');
 const st=document.createElement('canvas'); st.width=LW; st.height=LH; const sctx=st.getContext('2d');
 let G=lctx, staticDirty=true;
@@ -594,12 +610,13 @@ function render(t,b,p){
   for(const c of Object.values(chars)) if(!c.hidden) add(c.x+c.y, ()=>drawChar(c,t));
   D.sort((a,b2)=>a.k-b2.k); for(const d of D) d.fn(t);
   overlayLow(t,b);
-  ctx.imageSmoothingEnabled=false; ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(lo,0,0,LW*S,LH*S);
+  ctx.imageSmoothingEnabled=false; ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height); ctx.drawImage(lo,0,0,LW*S,LH*S);
   overlayHi(t,b,p);
 }
 const $=id=>document.getElementById(id);
 const scrub=$('scrub'), playBtn=$('play');
 function frame(now){
+  if(exporting){ last=now; requestAnimationFrame(frame); return; }
   const dt=Math.min(100,now-last); last=now;
   if(playing){ elapsed+=dt; const b=scene.beats[beatIdx];
     if(elapsed>=b.dur){ if(beatIdx<scene.beats.length-1) goTo(beatIdx+1); else if(scene.loop) goTo(0); else { elapsed=b.dur; playing=false; syncPlay(); } } }
@@ -651,16 +668,83 @@ scrub.addEventListener('input',()=>{ playing=false; syncPlay(); elapsed=scrub.va
   const el=$(id); opts[k]=el.checked; el.addEventListener('change',()=>{ opts[k]=el.checked; if(k==='network') staticDirty=true; }); });
 
 function dataUrlToBlob(u){ const [h,b64]=u.split(','); const bin=atob(b64); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:h.slice(5).split(';')[0]}); }
-$('snap').addEventListener('click',()=>{
-  const url=cv.toDataURL('image/png'), b=scene.beats[beatIdx];
+// Downloads only work when the page is opened on its own (e.g. on the blog), not inside the artifact viewer.
+const TOP=(()=>{ try{ return window.self===window.top; }catch(e){ return false; } })();
+function addShot(url,label,alt,kind){
   $('noShots')?.remove();
   const fig=document.createElement('figure'); fig.className='shot';
-  const img=new Image(); img.src=url; img.alt=`${scene.title}, ${b.clock}: ${b.caption}`;
-  const cap=document.createElement('figcaption'); const lab=document.createElement('span'); lab.textContent=`${scene.title} · ${b.clock}`;
-  const copy=document.createElement('button'); copy.className='px'; copy.type='button'; copy.textContent='Copy';
-  copy.addEventListener('click',()=>{ try{ navigator.clipboard.write([new ClipboardItem({'image/png':dataUrlToBlob(url)})]).then(()=>{ copy.textContent='Copied'; },()=>{ copy.textContent='Right-click to save'; }); }catch(e){ copy.textContent='Right-click to save'; } });
-  cap.append(lab,copy); fig.append(img,cap); $('shots').prepend(fig);
+  const img=new Image(); img.src=url; img.alt=alt;
+  const cap=document.createElement('figcaption'); const lab=document.createElement('span'); lab.textContent=label;
+  const acts=document.createElement('span'); acts.className='acts';
+  if(kind==='png'){ const copy=document.createElement('button'); copy.className='px'; copy.type='button'; copy.textContent='Copy';
+    copy.addEventListener('click',()=>{ try{ navigator.clipboard.write([new ClipboardItem({'image/png':dataUrlToBlob(url)})]).then(()=>{ copy.textContent='Copied'; },()=>{ copy.textContent='Right-click to save'; }); }catch(e){ copy.textContent='Right-click to save'; } });
+    acts.append(copy); }
+  if(TOP){ const a=document.createElement('a'); a.className='dl'; a.href=url; a.download=`doe-corp-hq-${scene.id}-${Date.now()}.${kind}`; a.textContent='Download'; acts.append(a); }
+  cap.append(lab,acts); fig.append(img,cap); $('shots').prepend(fig);
+}
+$('snap').addEventListener('click',()=>{
+  if(exporting) return;
+  const url=cv.toDataURL('image/png'), b=scene.beats[beatIdx];
+  addShot(url,`${scene.title} · ${b.clock}`,`${scene.title}, ${b.clock}: ${b.caption}`,'png');
 });
+
+/* ---- GIF export: renders frames offline at 10 fps with one shared palette;
+        unchanged pixels become transparent so only the moving bits are stored ---- */
+let exporting=false, cancelExport=false, gifLib=null;
+const GIF_LIB='https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js';
+const tick=()=>new Promise(r=>setTimeout(r,0));
+async function makeGif(){
+  const btn=$('gifBtn'), msg=$('gifMsg'), bar=$('gifBar');
+  if(exporting){ cancelExport=true; return; }
+  $('gifProg').hidden=false; bar.value=0; msg.textContent='Loading the GIF encoder…';
+  try{ gifLib=gifLib||await import(GIF_LIB); }catch(e){ msg.textContent="Couldn't load the GIF encoder. Check your connection and try again."; return; }
+  const {GIFEncoder,quantize,applyPalette}=gifLib;
+  const scale=+$('gifSize').value, whole=$('gifRange').value==='scene';
+  const saved={beat:beatIdx,elapsed,S,ctx}, STEP=100;
+  const beats=whole?scene.beats.map((_,i)=>i):[saved.beat];
+  const off=document.createElement('canvas'); off.width=LW*scale; off.height=LH*scale;
+  const octx=off.getContext('2d',{willReadFrequently:true});
+  exporting=true; cancelExport=false; playing=false; syncPlay(); btn.textContent='Cancel';
+  S=scale; ctx=octx;
+  const shoot=(i,el,T)=>{ const b=scene.beats[i]; elapsed=el; updatePaths(); render(T,b,Math.min(1,el/b.dur)); return octx.getImageData(0,0,off.width,off.height).data; };
+  let result=null;
+  try{
+    // 1. one palette for the whole GIF, sampled from the middle of each beat
+    msg.textContent='Choosing colours…'; await tick();
+    const parts=[]; let total=0;
+    for(const i of beats){ goTo(i); const d=shoot(i,scene.beats[i].dur*.6,0); const sub=new Uint8Array(Math.ceil(d.length/12)*4); for(let p=0,q=0;p<d.length;p+=12,q+=4){ sub[q]=d[p]; sub[q+1]=d[p+1]; sub[q+2]=d[p+2]; sub[q+3]=255; } parts.push(sub); total+=sub.length; }
+    const sample=new Uint8Array(total); let o=0; for(const s of parts){ sample.set(s,o); o+=s.length; }
+    const pal=quantize(sample,255); while(pal.length<255) pal.push([0,0,0]);
+    const fullPal=pal.concat([[255,0,255]]); // index 255 = "unchanged since last frame"
+    // 2. frames
+    const N=beats.reduce((n,i)=>n+Math.ceil(scene.beats[i].dur/STEP),0);
+    const gif=GIFEncoder(); let prev=null, n=0, T=0;
+    outer: for(const i of beats){
+      goTo(i); const dur=scene.beats[i].dur;
+      for(let el=0;el<dur;el+=STEP){
+        if(cancelExport) break outer;
+        const idx=applyPalette(shoot(i,el,T),pal); T+=STEP;
+        let out=idx;
+        if(prev){ out=new Uint8Array(idx.length); for(let k=0;k<idx.length;k++) out[k]=idx[k]===prev[k]?255:idx[k]; }
+        const lastFrame=n===N-1;
+        gif.writeFrame(out,off.width,off.height,n===0?{palette:fullPal,delay:lastFrame?1800:STEP,dispose:1}:{delay:lastFrame?1800:STEP,transparent:true,transparentIndex:255,dispose:1});
+        prev=idx; n++;
+        if(n%3===0){ bar.value=n/N; msg.textContent=`Frame ${n} of ${N}`; await tick(); }
+      }
+    }
+    if(!cancelExport){ gif.finish(); result=new Blob([gif.bytesView()],{type:'image/gif'}); }
+  }catch(e){ msg.textContent='Something went wrong making the GIF: '+e.message; }
+  finally{
+    S=saved.S; ctx=saved.ctx; exporting=false; goTo(saved.beat); elapsed=saved.elapsed; syncPlay(); btn.textContent='Make GIF'; last=performance.now();
+  }
+  if(cancelExport){ msg.textContent='Cancelled.'; return; }
+  if(!result) return;
+  bar.value=1;
+  const mb=(result.size/1048576).toFixed(1), what=whole?'whole scene':`beat ${saved.beat+1} · ${scene.beats[saved.beat].clock}`;
+  msg.textContent=`Done: ${off.width} × ${off.height}, ${mb} MB.`;
+  addShot(URL.createObjectURL(result),`GIF · ${scene.title} · ${what} · ${mb} MB`,`Animated GIF of the ${scene.title} scene, ${what}`,'gif');
+}
+$('gifBtn').addEventListener('click',makeGif);
 
 pickScene(startId,startBeat);
 
