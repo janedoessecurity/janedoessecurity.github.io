@@ -1,0 +1,37 @@
+{% comment %}
+  Advent of Cyber progress, built from the `aoc_days: [..]` front matter of
+  published posts dated in that year. Usage in a post (inside Liquid tag braces):
+    include aoc-progress.html year="2026"
+{% endcomment %}
+{% if include.year %}{% assign aoc_year = include.year | append: "" %}{% else %}{% assign aoc_year = site.time | date: "%Y" %}{% endif %}
+{% assign aoc_done = "" | split: "" %}
+{% assign aoc_posts = "" | split: "" %}
+{% for p in site.posts reversed %}
+  {% assign p_year = p.date | date: "%Y" %}
+  {% if p.aoc_days and p_year == aoc_year %}
+    {% assign aoc_done = aoc_done | concat: p.aoc_days %}
+    {% assign aoc_posts = aoc_posts | push: p %}
+  {% endif %}
+{% endfor %}
+{% assign aoc_done = aoc_done | uniq %}
+{% assign aoc_count = aoc_done | size %}
+<div class="aoc-progress" style="background:#161B22;border:1px solid #30363D;border-radius:10px;padding:14px 16px;margin:1.5em 0">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+    <strong style="color:#00FF41;font-family:monospace">Advent of Cyber {{ aoc_year }}</strong>
+    <span style="color:#8B949E;font-size:0.9em">{{ aoc_count }}/24 days written up</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0 4px" role="img" aria-label="{{ aoc_count }} of 24 days written up">
+    {% for d in (1..24) %}
+      {% if aoc_done contains d %}
+        <div title="Day {{ d }}" style="aspect-ratio:1;border-radius:4px;background:#00FF41;color:#0D1117;font:700 11px/1 monospace;display:flex;align-items:center;justify-content:center">{{ d }}</div>
+      {% else %}
+        <div title="Day {{ d }}" style="aspect-ratio:1;border-radius:4px;border:1px solid #30363D;color:#6E7681;font:11px/1 monospace;display:flex;align-items:center;justify-content:center">{{ d }}</div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% if aoc_posts.size > 0 %}
+  <div style="font-size:0.9em;margin-top:8px;color:#8B949E">
+    {% for p in aoc_posts %}<a href="{{ p.url | relative_url }}" style="color:#A855F7">Week {{ forloop.index }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+  </div>
+  {% endif %}
+</div>
