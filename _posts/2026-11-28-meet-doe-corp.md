@@ -11,6 +11,10 @@ By Tuesday, I owned the company.
 
 Luckily, the company isn't real.
 
+{% include doe-corp-hq.html scene="mfa-fatigue" title="Animated pixel-art scene: an attacker outside Doe Corp sends Jim Doe repeated login prompts until he approves one, walks in as Jim, and gets caught by Security" %}
+
+*Jim's lunch break, as it happened. Press play, or step through it beat by beat.*
+
 Doe Corp is a fictional business I've built in my home lab, complete with staff, a login system and some questionable security habits. Over this series I'm going to attack it the way real attackers go after organisations today: not by smashing through firewalls, but by logging in. Stolen passwords, convincing phishing emails, login prompts approved at the wrong moment, a friendly phone call to the help desk. Then I'll switch sides, dig through the logs, work out how to catch each attack, and fix the hole it came through.
 
 Why "Doe"? Jane Doe is the classic placeholder for an anonymous person, the name you use when you don't know who someone really is. That felt right for a series about identity, where the whole game is convincing a system that you're someone you're not. So everyone who works here is a Doe. Including me.
