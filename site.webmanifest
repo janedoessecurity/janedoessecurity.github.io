@@ -4,7 +4,7 @@
   "description": "learning --verbose",
   "start_url": "/",
   "scope": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#100118",
   "theme_color": "#0D1117",
   "icons": [
