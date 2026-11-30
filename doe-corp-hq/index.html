@@ -86,9 +86,13 @@ body.embed{background:#242739}
 .eb.primary{background:var(--fg);color:#1b1a22;border-color:var(--fg);min-width:72px}
 .ecount{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
 .ephase{padding:2px 6px;color:#17161d}
+button.px.vbtn[aria-pressed="true"]{background:var(--defend);color:#14231b;border-color:var(--defend)}
+button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;border-color:var(--attack)}
+.efix{color:#14231b;background:var(--defend);border-color:var(--defend)}
 .elink{margin-left:auto;color:var(--accent);text-decoration:none;white-space:nowrap}
 .elink:hover{text-decoration:underline}
-@media (max-width:440px){.elink,.ephase{display:none}}
+@media (max-width:620px){.elink{display:none}}
+@media (max-width:440px){.ephase{display:none}}
 </style>
 
 <div class="wrap">
@@ -105,6 +109,7 @@ body.embed{background:#242739}
       <span class="ecount" id="eCount">1 / 1</span>
       <button class="eb" id="eNext" type="button" aria-label="Next beat">▶</button>
       <span class="ephase" id="ePhase"></span>
+      <button class="eb efix" id="eFix" type="button">Show the fix</button>
       <a class="elink" id="eLink" href="#" target="_top">Open Doe Corp HQ ↗</a>
     </div>
     <p class="sr" id="liveCap" aria-live="polite"></p>
@@ -113,6 +118,10 @@ body.embed{background:#242739}
   <div class="deck">
     <section class="card" aria-label="Controls">
       <div><span class="label">Scene</span><div class="row" id="scenes" role="tablist"></div></div>
+      <div id="variantRow"><span class="label">Version</span><div class="row">
+        <button class="px vbtn" id="vBefore" type="button" aria-pressed="true">Before the fix</button>
+        <button class="px vbtn" id="vAfter" type="button" aria-pressed="false">After the fix</button>
+      </div></div>
       <div><span class="label">Playback</span><div class="row">
         <button class="px" id="prev" type="button">◀ Prev</button>
         <button class="px primary" id="play" type="button">Pause</button>
@@ -192,7 +201,27 @@ const SCENES = [
       set:{alert:false, defended:true, logHot:false}, hide:['impostor'],
       say:[{who:'kay', text:'Type the number on screen.', at:.1}, {who:'jim', text:"Wait, that wasn't me?", at:.45}],
       card:{tone:'defend', title:'FIXED', lines:['Session ended, password reset', 'Number matching + push limits on']} }
-  ]},
+  ],
+  // "After the fix": the same attack with the defences already switched on
+  fixed:{ beats:[
+    { phase:'setup', clock:'MON 12:31', dur:4800, caption:"Same lunch, same stolen password. This time Doe Corp has number matching and a limit on push prompts.",
+      set:{lunch:true, defended:true}, say:[{who:'jim', text:'Lunch at last.', at:.2}] },
+    { phase:'attack', clock:'MON 12:32', dur:5200, caption:"The attacker signs in with Jim's password, just like before.",
+      flows:[{from:'van', to:'reception', color:'#ef6a5f'}], say:[{who:'attacker', text:'jim.doe / Summer2026!', at:.1}] },
+    { phase:'attack', clock:'MON 12:32', dur:6400, caption:"Now the login page shows a number that Jim has to type into his phone. He can't see it, so he can't approve by accident.",
+      flows:[{from:'reception', to:'van', color:'#f2b84b'}, {from:'reception', to:'jim', color:'#f2b84b'}], buzz:{who:'jim', from:1, to:1},
+      say:[{who:'attacker', text:'It says 47.', at:.05, until:.6}, {who:'kay', text:'Enter the number on your screen.', at:.15, until:.55}, {who:'jim', text:'What number? Deny.', at:.55}] },
+    { phase:'attack', clock:'MON 12:34', dur:6200, caption:"The attacker keeps trying. After three prompts in five minutes, Doe Corp stops sending them.",
+      set:{logHot:true}, flows:[{from:'van', to:'reception', color:'#ef6a5f'}, {from:'reception', to:'jim', color:'#f2b84b', blocked:true}],
+      buzz:{who:'jim', from:2, to:3},
+      say:[{who:'attacker', text:'Again.', at:0, until:.4}, {who:'kay', text:'No more prompts for jim.doe.', at:.45}, {who:'attacker', text:'Hmm.', at:.8}] },
+    { phase:'detect', clock:'MON 12:35', dur:5800, caption:"Security still gets an alert: the right password, three denied prompts and a new device. Someone has Jim's password.",
+      set:{alert:true}, say:[{who:'jane', text:"Someone has Jim's password.", at:.2}],
+      card:{tone:'attack', title:'ALERT · MFA DENIED', lines:['jim.doe: right password, 3 denials', 'push limit hit, new device']} },
+    { phase:'defend', clock:'MON 12:40', dur:6600, caption:"Nobody got in. Jim resets his password and the attacker's address is blocked.",
+      set:{alert:false, logHot:false}, say:[{who:'jim', text:'Glad I said no.', at:.15}, {who:'attacker', text:'Nothing. Next target.', at:.5}],
+      card:{tone:'defend', title:'ATTACK FAILED', lines:['No sign-in, password reset', 'Attacker IP blocked']} }
+  ]}},
   { id:'building-tour', title:'Building tour', short:'BUILDING TOUR', loop:true, beats:[
     { phase:'tour', clock:'MON 09:00', dur:4800, caption:"Welcome to Doe Corp: one building, five networks and a lot of people called Doe." },
     { phase:'tour', clock:'MON 09:02', dur:5400, caption:"Staff sign in at reception. Kay on the front desk is Keycloak, the login system.",
@@ -646,20 +675,46 @@ function buildBeats(){
     const cp=document.createElement('span'); cp.className='cap'; cp.textContent=b.caption;
     bt.append(ph,ck,cp); bt.addEventListener('click',()=>goTo(i,!playing)); li.append(bt); ol.append(li); });
 }
-function pickScene(id,beat=0){ scene=SCENES.find(s=>s.id===id)||SCENES[0]; buildBeats(); playing=!reduce&&!EMBED; goTo(Math.min(beat,scene.beats.length-1),!playing); syncPlay(); }
+// variant: 'before' plays the attack as it happened, 'after' replays it with the fixes on (scenes with a `fixed` block)
+let variant='before';
+function pickScene(id,beat=0){
+  const base=SCENES.find(s=>s.id===id)||SCENES[0]; if(!base.fixed) variant='before';
+  scene=variant==='after'?{...base,title:base.title+' (fixed)',short:base.short+' · FIXED',beats:base.fixed.beats}:base;
+  buildBeats(); syncVariant(base); playing=!reduce&&!EMBED; goTo(Math.min(beat,scene.beats.length-1),!playing); syncPlay();
+  if(qs.has('embed')) $('eLink').href=location.pathname+'#'+sceneHash();
+}
+const sceneHash=()=>scene.id+(variant==='after'?'-fixed':'');
+function parseHash(h){ if(h.startsWith('embed-')) h=h.slice(6); const fixed=h.endsWith('-fixed'); return {id:fixed?h.slice(0,-6):h, fixed}; }
+function syncVariant(base){
+  const has=!!base.fixed;
+  $('variantRow').hidden=!has; $('eFix').hidden=!has;
+  $('vBefore').setAttribute('aria-pressed',String(variant==='before')); $('vAfter').setAttribute('aria-pressed',String(variant==='after'));
+  $('eFix').textContent=variant==='after'?'Show the attack':'Show the fix';
+}
+function setVariant(v,keepPlaying){
+  variant=v; const wasPlaying=playing; pickScene(scene.id);
+  if(!EMBED&&location.hash.slice(1)!==sceneHash()) location.hash=sceneHash();
+  if(keepPlaying&&!playing&&!reduce){ playing=true; started=true; userPaused=false; syncPlay(); }
+}
 
 /* ---- page options: ?embed=1&scene=mfa-fatigue&beat=1&autoplay=0&labels=0&network=1&names=1&caption=0&credit=1, or #embed-<scene> ---- */
 const qs=new URLSearchParams(location.search), hid=location.hash.slice(1);
 const EMBED=(qs.has('embed')&&qs.get('embed')!=='0')||hid.startsWith('embed-');
-const startId=qs.get('scene')||(hid.startsWith('embed-')?hid.slice(6):hid);
+const hp=parseHash(hid);
+const startId=qs.get('scene')||hp.id;
+if((qs.has('fix')&&qs.get('fix')!=='0')||(!qs.get('scene')&&hp.fixed)) variant='after';
 const startBeat=Math.max(0,(parseInt(qs.get('beat'),10)||1)-1);
 const AUTOPLAY=qs.get('autoplay')!=='0'&&!reduce;
 let visible=true, drewOnce=false, userPaused=false, started=false, resumeOnShow=false;
-if(EMBED){ document.body.classList.add('embed'); $('optMark').checked=false; }
+if(EMBED){ document.body.classList.add('embed'); document.documentElement.style.overflow='hidden'; $('optMark').checked=false; }
 Object.entries({optLabels:'labels',optNetwork:'network',optCaption:'caption',optNames:'names',optMark:'credit'}).forEach(([id,k])=>{ if(qs.has(k)) $(id).checked=qs.get(k)!=='0'; });
 SCENES.forEach(s=>{ const bt=document.createElement('button'); bt.className='px'; bt.type='button'; bt.setAttribute('role','tab'); bt.dataset.id=s.id; bt.textContent=s.title;
-  bt.addEventListener('click',()=>{ if(location.hash.slice(1)!==s.id) location.hash=s.id; pickScene(s.id); }); $('scenes').append(bt); });
-window.addEventListener('hashchange',()=>{ let id=location.hash.slice(1); if(id.startsWith('embed-')) id=id.slice(6); if(id!==scene.id&&SCENES.some(s=>s.id===id)) pickScene(id); });
+  bt.addEventListener('click',()=>{ pickScene(s.id); if(location.hash.slice(1)!==sceneHash()) location.hash=sceneHash(); }); $('scenes').append(bt); });
+window.addEventListener('hashchange',()=>{ const h=parseHash(location.hash.slice(1)); if(!SCENES.some(s=>s.id===h.id)) return;
+  const v=h.fixed?'after':'before'; if(h.id!==scene.id||v!==variant){ variant=v; pickScene(h.id); } });
+$('vBefore').addEventListener('click',()=>setVariant('before',false));
+$('vAfter').addEventListener('click',()=>setVariant('after',false));
+$('eFix').addEventListener('click',()=>setVariant(variant==='after'?'before':'after',true));
 playBtn.addEventListener('click',()=>{ if(!playing&&!scene.loop&&beatIdx===scene.beats.length-1&&elapsed>=scene.beats[beatIdx].dur*.95) goTo(0); playing=!playing; syncPlay(); });
 $('prev').addEventListener('click',()=>goTo(Math.max(0,beatIdx-1),!playing));
 $('next').addEventListener('click',()=>goTo(Math.min(scene.beats.length-1,beatIdx+1),!playing));
@@ -753,7 +808,7 @@ $('ePlay').addEventListener('click',()=>{ started=true; playBtn.click(); userPau
 $('ePrev').addEventListener('click',()=>$('prev').click());
 $('eNext').addEventListener('click',()=>$('next').click());
 cv.addEventListener('click',()=>{ if(EMBED) $('ePlay').click(); });
-if(qs.has('embed')) $('eLink').href=location.pathname+'#'+scene.id; else $('eLink').hidden=true;
+if(!qs.has('embed')) $('eLink').hidden=true;
 if(EMBED&&'IntersectionObserver' in window){
   visible=false;
   new IntersectionObserver(es=>{ for(const e of es){ visible=e.isIntersecting;
