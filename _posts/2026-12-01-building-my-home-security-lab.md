@@ -8,29 +8,15 @@ tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
 
 I'm building a small company so that I can attack it.
 
-Doe Corp is a fictional business that lives in my home lab. It has staff, a login system, a couple of everyday apps and a security team (me). Over this series I'll attack it the way real attackers go after organisations now: by logging in rather than breaking in. Stolen passwords, phishing, login prompts approved at the wrong moment, a convincing call to the help desk. Then I'll switch sides, find what each attack left in the logs, write a detection for it and fix the weakness.
+Doe Corp is a fictional business that lives in my home lab, with its own network, staff, everyday apps, a login system and a security team (me). I'll attack it the way real attackers go after organisations, then switch sides: find what each attack left in the logs, write a detection for it and fix the weakness.
 
 This first post is the foundation: what I'm building, the kit and the decisions behind it.
 
 <!--more-->
 
-{% include doe-corp-hq.html scene="building-tour" title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
-
-*Doe Corp HQ. Each room is a network and each wall is a firewall rule.*
-
----
-
-## Why identity?
-
-Most breaches I read about don't start with a clever exploit. They start with someone's login: a reused password, an approved MFA prompt, a help desk reset for the wrong person. I can read about these attacks all day, but I understand them properly once I've built them, broken them and caught them myself.
-
-Why "Doe"? Jane Doe is the placeholder for someone whose identity you don't know, which suits a series about convincing systems you're someone you're not. So everyone at Doe Corp is a Doe.
-
----
-
-## The plan
-
 ![Doe Corp lab plan. A UniFi Gateway Lite, Switch Lite 8 PoE and U6+ access point connect five VLANs. Outside (VLAN 66) holds a Kali Linux VM that plays the internet. Doe Corp Servers (VLAN 20) holds Pi 1 running Keycloak plus an HR portal and staff wiki, with Pi 3 planned later for Active Directory. Security (VLAN 40) holds Pi 2 running Grafana and Loki plus a dashboard screen. Doe Corp Staff (VLAN 30) has a staff Wi-Fi network and test devices. Home (VLAN 1) holds my own devices and is the only place the lab is managed from. The UniFi controller runs on my laptop for now and moves to Pi 2 later. Firewall rules: Home can manage everything, Staff can reach Doe Corp apps, Outside can reach the login page only, Doe Corp can send logs to Security, nothing in the lab can reach Home, and Doe Corp can't touch the logs](/images/doe-corp-lab-v2.png)
+
+## The networks
 
 Five networks, each a VLAN:
 
@@ -44,6 +30,20 @@ Two rules matter more than the rest:
 
 1. **Nothing in the lab can reach my home network.** Whatever happens to Doe Corp stays in Doe Corp.
 2. **Doe Corp can send logs to Security but can't read or delete them.** If an attacker takes over Doe Corp, the evidence should survive. That's true in real companies too.
+
+The same lab, drawn as a building. Each room is a network and each wall is a firewall rule:
+
+{% include doe-corp-hq.html scene="building-tour" title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
+
+---
+
+## Why a company?
+
+Attacks happen to organisations: people with habits, systems that trust each other, and logs that someone has to read. A fictional company gives every attack a realistic target and every defence a reason to exist.
+
+I'm starting with identity: passwords, MFA and the login system, because that's where a lot of real breaches begin. Attackers increasingly log in rather than break in. The lab isn't limited to that, though. The same setup covers network attacks and segmentation testing, the company's web apps, hardening and detection engineering, and Active Directory once it joins.
+
+Why "Doe"? Jane Doe is the placeholder for someone whose identity you don't know. So everyone at Doe Corp is a Doe.
 
 ---
 
