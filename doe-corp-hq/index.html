@@ -228,7 +228,7 @@ const SCENES = [
     { phase:'tour', clock:'MON 09:02', dur:5400, caption:"Staff sign in at reception. Kay on the front desk is Keycloak, the login system.",
       flows:[{from:'joan', to:'reception', color:'#55c995'}, {from:'jenny', to:'reception', color:'#55c995'}, {from:'john', to:'reception', color:'#55c995'}],
       say:[{who:'kay', text:'Morning! Passkey, please.', at:.1}] },
-    { phase:'tour', clock:'MON 09:03', dur:5000, caption:"Every sign-in is logged and sent to Security through a one-way pipe.",
+    { phase:'tour', clock:'MON 09:03', dur:5000, caption:"Every sign-in is logged. Grafana Alloy sends the logs down a one-way pipe to Loki in Security, where alert rules watch for trouble.",
       pipeGlow:true, say:[{who:'jane', text:'Logs are coming in.', at:.3}] },
     { phase:'tour', clock:'MON 09:05', dur:5600, caption:"Doe Corp can drop logs into the evidence locker but can't open it, so an attacker can't wipe their tracks.",
       flows:[{from:[2,2.2,18], to:[11.5,5,10], color:'#ef6a5f', blocked:true}] },
@@ -565,12 +565,12 @@ const LABELS=[
   {at:[8.1,3.55],name:'Staff wiki',zone:'servers'},
   {at:[1.3,8.1],name:'Reception',sub:'the login page',zone:'servers'},
   {at:[6.4,8.75],name:'Staff office',sub:'Staff Wi-Fi · IT help desk',zone:'staff'},
-  {at:[11.25,.2],z:42,name:'Security',sub:'Pi 2 · Grafana',zone:'security'},
-  {at:[9.75,5.75],name:'Evidence locker',sub:'Loki logs',small:true,zone:'security'},
+  {at:[11.25,.2],z:42,name:'Security',sub:'Pi 2 · Grafana alerts',zone:'security'},
+  {at:[9.75,5.75],name:'Evidence locker',sub:'Loki · push only',small:true,zone:'security'},
   {at:[10.8,8.2],name:'Annex',sub:'Pi 3 · coming soon',zone:'servers'},
   {at:[8.8,12.3],name:'The street',sub:'Kali · plays the internet',zone:'outside'},
   {at:[16.4,4.9],name:'My home',sub:'off limits to the lab',zone:'home'},
-  {at:[6.1,.3],z:40,name:'One-way log pipe',small:true,zone:null}
+  {at:[6.1,.3],z:40,name:'One-way log pipe',sub:'Grafana Alloy → Loki',small:true,zone:null}
 ];
 function drawLabels(){
   for(const L of LABELS){
