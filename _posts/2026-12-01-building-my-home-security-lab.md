@@ -33,7 +33,7 @@ Two rules matter more than the rest:
 
 The same lab, drawn as a building. Each room is a network and each wall is a firewall rule:
 
-{% include doe-corp-hq.html scene="building-tour" title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
+{% include doe-corp-hq.html scene="building-tour" wide=true title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
 
 ---
 

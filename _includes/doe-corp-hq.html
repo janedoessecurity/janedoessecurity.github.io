@@ -5,10 +5,12 @@
   Options: scene (mfa-fatigue | building-tour), beat (1-based start beat),
   fix=true (start on the "after the fix" version, where the scene has one),
   autoplay=false, network=true (VLAN colours), labels=false, names=true,
-  caption=false, title="Accessible description of the scene".
+  caption=false, wide=true (break out of the text column like .diagram-wide), title="Accessible description of the scene".
 {%- endcomment -%}
 {%- assign dchq_scene = include.scene | default: "mfa-fatigue" -%}
 {%- capture dchq_q -%}embed=1&scene={{ dchq_scene }}{% if include.beat %}&beat={{ include.beat }}{% endif %}{% if include.autoplay == false %}&autoplay=0{% endif %}{% if include.network %}&network=1{% endif %}{% if include.labels == false %}&labels=0{% endif %}{% if include.names %}&names=1{% endif %}{% if include.caption == false %}&caption=0{% endif %}{% if include.fix %}&fix=1{% endif %}{%- endcapture -%}
-<div class="doe-corp-hq" style="position:relative;width:100%;padding-top:calc(66.43% + 44px);margin:1.5em 0;background:#242739">
-  <iframe src="{{ '/doe-corp-hq/' | relative_url }}?{{ dchq_q }}" title="{{ include.title | default: 'Doe Corp HQ: an animated scene from the identity lab' }}" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+<div class="doe-corp-hq{% if include.wide %} doe-corp-hq-wide{% endif %}" style="margin:1.5em 0">
+  <div style="position:relative;width:100%;padding-top:calc(66.43% + 44px);background:#242739">
+    <iframe src="{{ '/doe-corp-hq/' | relative_url }}?{{ dchq_q }}" title="{{ include.title | default: 'Doe Corp HQ: an animated scene from the identity lab' }}" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+  </div>
 </div>

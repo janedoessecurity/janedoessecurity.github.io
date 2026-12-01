@@ -118,6 +118,16 @@ img {
   border-radius: 10px;
 }
 
+// Doe Corp HQ embed, same breakout as the diagram
+.doe-corp-hq-wide {
+  width: min(1100px, calc(100vw - 48px));
+  margin-left: 50% !important;
+  transform: translateX(-50%);
+  border: 1px solid $border;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
 hr {
   border: none;
   border-top: 1px solid $border;
