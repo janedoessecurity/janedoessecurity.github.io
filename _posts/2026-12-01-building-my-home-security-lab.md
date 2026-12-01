@@ -14,7 +14,7 @@ This first post is the foundation: what I'm building, the kit and the decisions 
 
 <!--more-->
 
-[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a Kali Linux attacker VM on my laptop that plays the internet, for attacks like password spraying, phishing, MFA fatigue, token theft, OAuth abuse and help desk calls. Doe Corp Servers (VLAN 20): Pi 1 running Keycloak (login, MFA, passkeys) and the HR portal and staff wiki, with Pi 3 for Active Directory later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices, the only admin access to the lab, and the UniFi controller on my laptop, moving to Pi 2 later. Firewall rules: Home can manage everything, Staff can reach Doe Corp apps, Outside can reach the login page only, Doe Corp can send logs to Security, nothing in the lab can reach Home, and Doe Corp can't touch the logs.](/images/doe-corp-lab-v2.png){: .diagram-wide}](/images/doe-corp-lab-v2.png)
+[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a Kali Linux attacker VM on my laptop that plays the internet, for attacks mapped to MITRE ATT&CK: password spraying (T1110.003), phishing (T1566), MFA fatigue (T1621), cookie theft (T1539), OAuth abuse (T1528) and help desk impersonation (T1656). Doe Corp Servers (VLAN 20): Pi 1 running Keycloak (login, MFA, passkeys) and the HR portal and staff wiki, with Pi 3 for Active Directory later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices, the only admin access to the lab, and the UniFi controller on my laptop, moving to Pi 2 later. Firewall rules: Home can manage everything, Staff can reach Doe Corp apps, Outside can reach the login page only, Doe Corp can send logs to Security, nothing in the lab can reach Home, and Doe Corp can't touch the logs.](/images/doe-corp-lab-v2.png){: .diagram-wide}](/images/doe-corp-lab-v2.png)
 
 ## The networks
 
@@ -37,13 +37,30 @@ The same lab, drawn as a building. Each room is a network and each wall is a fir
 
 ---
 
-## Why a company?
+## Why I'm building it
 
-Attacks happen to organisations: people with habits, systems that trust each other, and logs that someone has to read. A fictional company gives every attack a realistic target and every defence a reason to exist.
+I want more depth in networking and security, and the way I learn best is to build something real and be responsible for every layer of it. Reading about VLANs and firewall rules is one thing. Designing the segmentation myself, writing the rules, then attacking my own design to find where it fails is another. Nothing here is hidden behind a managed service: the network, the servers, the login system and the logging are all mine to set up, break and fix.
 
-I'm starting with identity: passwords, MFA and the login system, because that's where a lot of real breaches begin. Attackers increasingly log in rather than break in. The lab isn't limited to that, though. The same setup covers network attacks and segmentation testing, the company's web apps, hardening and detection engineering, and Active Directory once it joins.
+Why a company rather than a pile of servers? Because attacks happen to organisations: people with habits, systems that trust each other, and logs that someone has to read. A fictional company gives every attack a realistic target and every defence a reason to exist.
 
 Why "Doe"? Jane Doe is the placeholder for someone whose identity you don't know. So everyone at Doe Corp is a Doe.
+
+---
+
+## What I'll test first
+
+I'm starting with identity: passwords, MFA and the login system, because that's where a lot of real breaches begin. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique, so the detections I write can be compared with how the rest of the industry describes the same behaviour.
+
+| Attack | ATT&CK technique | What it tests |
+|---|---|---|
+| Password spraying | [T1110.003](https://attack.mitre.org/techniques/T1110/003/) Password Spraying | Lockout policy, and spotting one password tried against many accounts |
+| Phishing | [T1566](https://attack.mitre.org/techniques/T1566/) Phishing | Whether staff report it, and what a successful phish looks like in the logs |
+| MFA fatigue | [T1621](https://attack.mitre.org/techniques/T1621/) Multi-Factor Authentication Request Generation | Push limits, number matching, and alerting on repeated prompts |
+| Session cookie theft | [T1539](https://attack.mitre.org/techniques/T1539/) Steal Web Session Cookie | Session lifetime, and spotting a session reused from a new device |
+| OAuth consent abuse | [T1528](https://attack.mitre.org/techniques/T1528/) Steal Application Access Token | Which apps users are allowed to grant access to |
+| Help desk impersonation | [T1656](https://attack.mitre.org/techniques/T1656/) Impersonation | How the help desk verifies someone before a reset |
+
+The lab isn't limited to identity. The same setup covers network attacks and segmentation testing, the company's web apps, hardening and detection engineering, and Active Directory once it joins.
 
 ---
 
