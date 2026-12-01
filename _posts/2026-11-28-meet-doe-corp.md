@@ -130,8 +130,6 @@ Here's the plan, roughly in order (subject to Doe Corp's staff making new and ex
 
 Doe Corp is open for business. Unfortunately, so is its attack surface.
 
-If there's an identity attack you'd like to see Doe Corp suffer, or a defence you'd like me to test, let me know on [LinkedIn](https://www.linkedin.com/in/jane-thompson-iom-infosec). I'd love to hear what you're building and learning too.
-
 See you in the next post, where we lock the doors before letting the attackers in.
 
 *Jane Doe, Security Lead, Doe Corp (and the human behind JaneDoesSecurity)*
