@@ -224,6 +224,7 @@ const SCENES = [
   ]}},
   { id:'building-tour', title:'Building tour', short:'BUILDING TOUR', loop:true, beats:[
     { phase:'tour', clock:'MON 09:00', dur:4800, caption:"Welcome to Doe Corp: one building, five networks and a lot of people called Doe." },
+    { phase:'tour', clock:'MON 09:01', dur:5000, caption:"Every wall is a rule on the UniFi Gateway Lite in the comms cupboard. It decides who can talk to whom." },
     { phase:'tour', clock:'MON 09:02', dur:5400, caption:"Staff sign in at reception. Kay on the front desk is Keycloak, the login system.",
       flows:[{from:'joan', to:'reception', color:'#55c995'}, {from:'jenny', to:'reception', color:'#55c995'}, {from:'john', to:'reception', color:'#55c995'}],
       say:[{who:'kay', text:'Morning! Passkey, please.', at:.1}] },
