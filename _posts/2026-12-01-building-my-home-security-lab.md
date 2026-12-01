@@ -22,7 +22,7 @@ Five networks, each a VLAN:
 
 - **Outside (66):** the attacker, a Kali Linux VM playing the internet. It can only reach what Doe Corp exposes publicly, which is the login page.
 - **Doe Corp Servers (20):** Keycloak, the login system, plus a fake HR portal and staff wiki that sign in through it.
-- **Security (40):** Grafana and Loki for logs and detection rules, and a small screen that reacts when a rule fires.
+- **Security (40):** where the evidence ends up. Grafana Alloy on Pi 1 ships Keycloak events and system logs to Loki on Pi 2, Grafana alert rules run the detections against them, and a small screen reacts when one fires.
 - **Doe Corp Staff (30):** the fictional employees' devices and their own Wi-Fi.
 - **Home (1):** my own devices, and the only place the lab is managed from.
 
