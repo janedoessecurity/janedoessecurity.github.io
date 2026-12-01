@@ -14,7 +14,7 @@ This first post is the foundation: what I'm building, the kit and the decisions 
 
 <!--more-->
 
-[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a Kali Linux attacker VM on my laptop that plays the internet, for attacks mapped to MITRE ATT&CK: password spraying (T1110.003), phishing (T1566), MFA fatigue (T1621), cookie theft (T1539), OAuth abuse (T1528) and help desk impersonation (T1656). Doe Corp Servers (VLAN 20): Pi 1 running Keycloak (login, MFA, passkeys) and the HR portal and staff wiki, with Pi 3 for Active Directory later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices, the only admin access to the lab, and the UniFi controller on my laptop, moving to Pi 2 later. Firewall rules: Home can manage everything, Staff can reach Doe Corp apps, Outside can reach the login page only, Doe Corp can send logs to Security, nothing in the lab can reach Home, and Doe Corp can't touch the logs.](/images/doe-corp-lab-v2.png){: .diagram-wide}](/images/doe-corp-lab-v2.png)
+[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a Kali Linux attacker VM on my laptop that plays the internet, for attacks mapped to MITRE ATT&CK: password spraying (T1110.003), phishing (T1566), MFA fatigue (T1621), cookie theft (T1539), OAuth abuse (T1528) and help desk impersonation (T1656). Doe Corp Servers (VLAN 20): Pi 1 running Keycloak (login, MFA, passkeys) and the HR portal and staff wiki, with Pi 3 for Active Directory later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices, the only admin access to the lab, and the UniFi controller on my laptop, moving to Pi 2 later. Firewall rules, default deny with only these allowed: Home can manage everything, Staff can reach Doe Corp apps, Outside can reach the login page only, Doe Corp can send logs to Security, nothing in the lab can reach Home, and Doe Corp can't touch the logs.](/images/doe-corp-lab-v2.png){: .diagram-wide}](/images/doe-corp-lab-v2.png)
 
 ## The networks
 
@@ -26,7 +26,7 @@ Five networks, each a VLAN:
 - **Doe Corp Staff (30):** the fictional employees' devices and their own Wi-Fi.
 - **Home (1):** my own devices, and the only place the lab is managed from.
 
-Two rules matter more than the rest:
+Traffic between the networks is **denied by default**. Nothing crosses from one VLAN to another unless I've written a rule to allow it, so every connection in the lab is one I've chosen. Of the rules on top of that, two matter more than the rest:
 
 1. **Nothing in the lab can reach my home network.** Whatever happens to Doe Corp stays in Doe Corp.
 2. **Doe Corp can send logs to Security but can't read or delete them.** If an attacker takes over Doe Corp, the evidence should survive. That's true in real companies too.
