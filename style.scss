@@ -107,6 +107,17 @@ img {
   border-radius: 6px;
 }
 
+// Wide diagrams: break out of the text column on large screens
+.entry .diagram-wide {
+  display: block;
+  max-width: none;
+  width: min(1100px, calc(100vw - 48px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid $border;
+  border-radius: 10px;
+}
+
 hr {
   border: none;
   border-top: 1px solid $border;
