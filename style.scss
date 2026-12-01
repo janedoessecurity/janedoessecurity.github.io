@@ -321,6 +321,21 @@ hr {
   border-bottom: 1px solid $border;
 }
 
+.section-heading-spaced {
+  margin-top: 36px;
+}
+
+.posts > .post-card-pinned {
+  border-color: $ctaPurple;
+}
+
+.pin-badge {
+  color: $ctaPurple;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
 .empty-state {
   color: $textMuted;
   font-size: 15px;
@@ -698,4 +713,3 @@ footer {
 // ————— Imports (bottom of cascade) —————
 
 @import "highlights";
-// svg-icons import removed — footer uses inline SVGs now

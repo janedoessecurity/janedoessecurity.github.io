@@ -35,7 +35,7 @@ $successSubtle: rgba(63, 185, 80, 0.15);
 // Gradient (accent bar)
 $gradient: linear-gradient(90deg, #58A6FF 0%, #8B7FBF 100%);
 
-// Legacy aliases — keep so _highlights.scss / _svg-icons.scss still compile
+// Legacy aliases — keep so _highlights.scss still compiles
 $blue:         $accent;
 $lightBlue:    $accentHover;
 $black:        $bg;

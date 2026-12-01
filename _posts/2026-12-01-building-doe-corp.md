@@ -1,19 +1,18 @@
 ---
 layout: post
-title: "Building Doe Corp: Setting Up My Identity Lab"
+title: "Building Doe Corp: My Identity Lab"
+date: 2026-12-01
+pinned: true
 tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
 ---
-
-<!--
-DRAFT. Things to fill in as you build are marked [TODO: ...].
-Before publishing: search for "TODO", add screenshots, and set a date in the filename when you move it to _posts/.
--->
 
 I'm building a small company so that I can attack it.
 
 Doe Corp is a fictional business that lives in my home lab. It has staff, a login system, a couple of everyday apps and a security team (me). Over this series I'll attack it the way real attackers go after organisations now: by logging in rather than breaking in. Stolen passwords, phishing, login prompts approved at the wrong moment, a convincing call to the help desk. Then I'll switch sides, find what each attack left in the logs, write a detection for it and fix the weakness.
 
-This first post is the foundation: what I'm building, the kit, the decisions behind it, and how the setup actually went.
+This first post is the foundation: what I'm building, the kit and the decisions behind it.
+
+<!--more-->
 
 {% include doe-corp-hq.html scene="building-tour" title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
 
@@ -59,8 +58,6 @@ Two rules matter more than the rest:
 | UniFi U6+ | Staff Wi-Fi | Deferred until the Staff phase |
 | Laptop | Kali VM (attacker) and, for now, the UniFi controller | |
 
-[TODO: Pi 1 RAM once checked (`free -h`), storage choice (microSD or SSD), cooler, and anything else you end up buying.]
-
 ---
 
 ## Decisions worth explaining
@@ -77,35 +74,9 @@ Two rules matter more than the rest:
 
 ---
 
-## Setting it up
+## Where it's at
 
-[TODO: write this section as you go. Note what you did, what you expected and what actually happened. The surprises are the most useful part for readers.]
-
-### 1. Gateway and controller
-
-[TODO: installing the UniFi Network Application on the laptop, adopting the Gateway Lite, firmware updates, first login. Screenshot of the controller once the gateway shows as online.]
-
-### 2. Creating the networks
-
-[TODO: the five VLANs (IDs, subnets, DHCP), and which switch ports carry which VLAN. A table of port → VLAN works well here.]
-
-### 3. Firewall rules
-
-[TODO: the rules that implement "nothing reaches Home", "Outside sees only the login page" and "logs go one way". Show the rules, then show a test proving each one, e.g. a ping or curl from Outside that fails.]
-
-### 4. Pi 1
-
-[TODO: OS install, first boot, SSH keys, updates, which VLAN it landed on. Keep the hardening for the next post.]
-
-### 5. First checks
-
-[TODO: what you tested to convince yourself the segmentation works, and anything that didn't work first time.]
-
----
-
-## What went wrong
-
-[TODO: honest list of what broke or confused you and how you fixed it. Even small things count, e.g. losing access to the controller after changing a VLAN.]
+The design is settled and the kit is ordered. The next post covers the build: getting the gateway and controller running, creating the five networks, writing the firewall rules and proving each one actually blocks what it should.
 
 ---
 
@@ -122,4 +93,4 @@ If you build your own lab and follow along, the same rule applies: only test sys
 
 ## Next up
 
-Locking the lab down before the attacks start: hardening Pi 1, and seeing what an attacker on the Outside network can see when they scan it.
+The build itself, then locking the lab down before the attacks start: hardening Pi 1, and seeing what an attacker on the Outside network can see when they scan it.
