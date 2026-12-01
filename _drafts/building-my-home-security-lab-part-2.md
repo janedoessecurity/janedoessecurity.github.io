@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Building Doe Corp, Part 2: The Build"
+title: "Building My Home Security Lab, Part 2: The Build"
 tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
 ---
 
@@ -9,7 +9,7 @@ DRAFT. Things to fill in as you build are marked [TODO: ...].
 Before publishing: search for "TODO", add screenshots, and set a date in the filename when you move it to _posts/.
 -->
 
-The [plan for Doe Corp](/building-doe-corp/) is set and the kit has arrived. This is how the build went.
+The [plan for my lab](/building-my-home-security-lab/) is set and the kit has arrived. This is how the build went.
 
 <!--more-->
 

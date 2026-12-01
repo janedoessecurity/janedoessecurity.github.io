@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Building Doe Corp: My Identity Lab"
+title: "Building My Home Security Lab"
 date: 2026-12-01
 pinned: true
 tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
