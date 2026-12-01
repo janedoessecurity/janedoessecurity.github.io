@@ -296,7 +296,8 @@ const STEELF=F('#7d8594','#a2a9b6'), PIPEF=F('#8e98a8','#b8c0cc'), VANF=F('#cfd1
 const HOUSEF=F('#e6c79a','#f3dcb6'), CHAIRF=F('#30323f','#454858'), GREENF=F('#4f8a45','#6aa65a');
 const TRUNKF=F('#6e4a30','#8a5e3d'), CONEF=F('#ee7a2c','#f6a15a'), CRATEF=F('#b98a52','#d4a56c');
 const BUSHF=F('#4a8540','#5f9e50'), FENCEF=F('#e9e2d2','#fbf7ee'), TYREF=F('#1f1f26','#33333d');
-const MANX=["ryyrrrrwwrrrr","wrrrrrrwrwwwr","wrrrrrrwrrryr","rwrrrrwrrrryr","rwrrrwwrrrrrr","rrwwwrrwrrrrr","rrrrrrrrwrrrr","rrrrrrrrrwrrr","rrrrrrrrwrrrr","rrrrryrwrrrrr","rrrrrrwrrrrrr"]; // Three Legs of Man
+const MANX=["rrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrr","rrrrrrrrrwrrrrrrr","rrrrrrrrrwwwwrrrr","rryyyrrrwwrwwwyrr","ryyyrrrrwwrrryyrr","rrwrrrrrwwrrryyrr","rrwwrrrrwwrrrrrrr","rrwwrrwwwwrrrrrrr","rrwwwwwwwwwrrrrrr","rrrwwrrrrrwwrrrrr","rrrrrrrrrrrwwrrrr","rrrrrrrrrrrwwrrrr","rrrrrrryrrwwrrrrr","rrrrrrryywwrrrrrr","rrrrrrrryyrrrrrrr","rrrrrrrrrrrrrrrrr"]; // Three Legs of Man, 17x17
+const FLAG=[17.4,6.6];
 const GRASS=['#6b9a55','#659350'], PAVE=['#aaa597','#a19c8e'], ROAD=['#4c505e','#484c59'];
 
 const ZONES={
@@ -467,15 +468,16 @@ function world(t){
   add(6.15+9.8, t=>{ box(6.1,9.75,0,.1,.1,30,GREYF); box(5.95,9.65,30,.35,.25,2,GREYF); pxW(6.1,9.8,29,'#ffe9a8'); });
   [3.2,4.4,7.3,9.6,11.8].forEach(bush);
 
-  // Manx flag in the back garden: proud to live on the Isle of Man
-  add(17.5-.3, t=>{
-    box(17.46,-.34,0,.08,.08,46,STEELF); pxW(17.5,-.3,47,'#f2b84b');
-    const p=P(17.5,-.3,46), L=Math.round(p[0])+1, T0=Math.round(p[1]);
-    for(let i=0;i<17;i++){
-      const dy=Math.round(Math.sin(t/380-i*.55)*.9*(i/16));
-      for(let j=0;j<13;j++){
-        const ch=(i>1&&i<15&&j>0&&j<12)?MANX[j-1][i-2]:'r';
-        G.fillStyle=ch==='w'?'#f5f0e6':ch==='y'?'#f2b84b':(j===12?'#a8101f':'#cf142b');
+  // Manx flag in the front garden: proud to live on the Isle of Man
+  add(FLAG[0]+FLAG[1], t=>{
+    const [fx,fy]=FLAG, FW=25, FH=19;
+    box(fx-.05,fy-.05,0,.1,.1,48,STEELF); pxW(fx,fy,49,'#f2b84b'); pxW(fx,fy,50,'#f2b84b');
+    const p=P(fx,fy,48), L=Math.round(p[0])+1, T0=Math.round(p[1]);
+    for(let i=0;i<FW;i++){
+      const dy=Math.round(Math.sin(t/380-i*.4)*1.2*(i/(FW-1)));
+      for(let j=0;j<FH;j++){
+        const ch=(i>3&&i<21&&j>0&&j<18)?MANX[j-1][i-4]:'r';
+        G.fillStyle=ch==='w'?'#f5f0e6':ch==='y'?'#f2b84b':(j===FH-1?'#a8101f':'#cf142b');
         G.fillRect(L+i,T0+j+dy,1,1);
       }
     }
@@ -569,7 +571,7 @@ const LABELS=[
   {at:[9.75,5.75],name:'Evidence locker',sub:'Loki · push only',small:true,zone:'security'},
   {at:[10.8,8.2],name:'Annex',sub:'Pi 3 · coming soon',zone:'servers'},
   {at:[8.8,12.3],name:'The street',sub:'Kali · plays the internet',zone:'outside'},
-  {at:[16.4,4.9],name:'My home',sub:'off limits to the lab',zone:'home'},
+  {at:[15.3,6.3],name:'My home',sub:'off limits to the lab',zone:'home'},
   {at:[6.1,.3],z:40,name:'One-way log pipe',sub:'Grafana Alloy → Loki',small:true,zone:null}
 ];
 function drawLabels(){
