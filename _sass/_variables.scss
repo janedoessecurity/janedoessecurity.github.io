@@ -12,8 +12,8 @@ $borderMuted:  #1E1A29;
 
 // Text hierarchy
 $text:          #ECE8F4;
-$textSecondary: #A9A2BA;
-$textMuted:     #736C85;
+$textSecondary: #B9B2C9;
+$textMuted:     #948DA6;
 
 // Accent: one purple, taken from the logo
 $accent:       #C88FFB;
@@ -21,6 +21,9 @@ $accentHover:  #DDB8FF;
 $accentDeep:   #8037FE;
 $accentSubtle: rgba(200, 143, 251, 0.10);
 $accentGlow:   rgba(200, 143, 251, 0.35);
+
+// Terminal green: soft mint, only for prompt symbols and the cursor
+$green:        #7EE0A1;
 
 // Status (used sparingly, e.g. allowed / denied)
 $success:       #7EE0A1;

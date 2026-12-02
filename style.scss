@@ -171,7 +171,7 @@ hr {
 }
 
 .cursor {
-  color: $accent;
+  color: $green;
   animation: blink 1.1s step-end infinite;
 }
 
@@ -240,7 +240,8 @@ hr {
 
     &::before {
       content: './';
-      color: $textMuted;
+      color: $green;
+      opacity: 0.7;
     }
 
     &:hover,
@@ -264,7 +265,7 @@ hr {
   color: $textMuted;
   margin: 0 0 10px;
 
-  .prompt-user { color: $accent; }
+  .prompt-user { color: $green; }
 }
 
 .intro-title {
@@ -274,7 +275,7 @@ hr {
   letter-spacing: -0.5px;
   margin: 0 0 14px;
 
-  .prompt-sign { color: $accent; }
+  .prompt-sign { color: $green; }
 
   @include mobile { font-size: 26px; }
 }
@@ -292,7 +293,7 @@ hr {
 
 .section-heading {
   font-family: $pixel;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -358,7 +359,7 @@ hr {
 .post-card .post-meta,
 .post-header .post-meta {
   font-family: $mono;
-  font-size: 12px;
+  font-size: 13px;
   color: $textMuted;
   margin-bottom: 8px;
   display: flex;
@@ -424,8 +425,8 @@ hr {
 
 .tag-pill {
   font-family: $mono;
-  font-size: 12px;
-  color: $textMuted;
+  font-size: 13px;
+  color: $textSecondary;
   text-transform: lowercase;
   text-decoration: none;
   line-height: 20px;
@@ -433,7 +434,7 @@ hr {
 
   &::before {
     content: '#';
-    color: $accentDeep;
+    color: $accent;
     margin-right: 1px;
   }
 
@@ -464,14 +465,14 @@ hr {
   content: '## ';
   font-family: $mono;
   font-weight: 400;
-  color: $accentDeep;
+  color: $accent;
 }
 
 .post .entry h3::before {
   content: '### ';
   font-family: $mono;
   font-weight: 400;
-  color: $accentDeep;
+  color: $accent;
 }
 
 .post .entry h2 { margin-top: 2em; }
@@ -501,7 +502,7 @@ hr {
 
 .post-back {
   font-family: $mono;
-  font-size: 12px;
+  font-size: 13px;
   color: $textMuted;
   display: inline-block;
   margin-bottom: 18px;
@@ -701,14 +702,14 @@ footer {
   gap: 16px;
   flex-wrap: wrap;
   font-family: $mono;
-  font-size: 12px;
+  font-size: 13px;
   color: $textMuted;
 }
 
 .footer-text {
   margin: 0;
 
-  .prompt-sign { color: $accent; }
+  .prompt-sign { color: $green; }
 }
 
 .footer-links {
