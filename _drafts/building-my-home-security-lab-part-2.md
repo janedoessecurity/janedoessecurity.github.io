@@ -13,7 +13,9 @@ The [plan for my lab](/building-my-home-security-lab/) is set and the kit has ar
 
 <!--more-->
 
-[TODO: Pi 1 RAM once checked (`free -h`), storage choice (microSD or SSD), cooler, and anything else you end up buying.]
+The final kit: Pi 1 is a new Raspberry Pi 5 8GB booting from a 64GB microSD card. Pi 2 boots from a 128GB SanDisk High Endurance card, because Loki writes all day and SSD prices are high right now. Both Pis sit in a DeskPi RackMate 2U mount, which has NVMe boards ready for SSDs later.
+
+[TODO: Pi 2's RAM once checked (`free -h`), and anything else you end up buying.]
 
 ---
 
