@@ -4,6 +4,11 @@ title: "Doe Corp: the lab"
 permalink: /lab/
 lede: Where the Doe Corp build is up to, how it's designed, and every post in order.
 updated: 2026-12-02
+# Upcoming posts, shown dimmed at the end of the build log. Remove one when its post is published.
+planned:
+  - The build
+  - "Lockdown: what the Outside network can see"
+  - "First attack: identity"
 ---
 
 Doe Corp is one ongoing project, not a set of separate tutorials: each post picks up where the last one left off.
@@ -19,7 +24,9 @@ Doe Corp is one ongoing project, not a set of separate tutorials: each post pick
     <li><span class="lab-step">lockdown</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">harden Pi 1, see what the Outside network can see when it scans it</span></li>
     <li><span class="lab-step">attacks</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">identity first: password spraying, phishing, MFA fatigue, cookie theft, OAuth consent abuse, help desk impersonation</span></li>
   </ul>
-  <p class="lab-updated">last updated {{ page.updated | date: "%d %b %Y" }}</p>
+  <p class="lab-progress" id="labProgress" hidden></p>
+  <p class="lab-updated" id="labUpdated" data-updated="{{ page.updated | date: '%Y-%m-%d' }}">last updated {{ page.updated | date: "%d %b %Y" }}</p>
+  <p class="lab-prompt" aria-hidden="true"><span class="prompt">$</span> <span class="cursor">▌</span></p>
 </div>
 
 Nothing is running yet. This page will change as each part is built.
@@ -32,13 +39,31 @@ Five networks, each a VLAN, with traffic between them **denied by default**:
 
 | VLAN | Network | Role |
 |---|---|---|
-| 66 | Outside | The attacker: a Kali Linux VM playing the internet. It only sees the login page. |
-| 20 | Doe Corp Servers | Keycloak (login, MFA, passkeys), plus an HR portal and staff wiki that sign in through it |
-| 40 | Security | Where the evidence ends up: Grafana and Loki, detection rules and a dashboard screen |
-| 30 | Doe Corp Staff | The fictional employees' devices and Wi-Fi |
-| 1 | Home | My own devices, and the only place the lab is managed from |
+| 66 | <span class="vlan vlan-outside">Outside</span> | The attacker: a Kali Linux VM playing the internet. It only sees the login page. |
+| 20 | <span class="vlan vlan-servers">Doe Corp Servers</span> | Keycloak (login, MFA, passkeys), plus an HR portal and staff wiki that sign in through it |
+| 40 | <span class="vlan vlan-security">Security</span> | Where the evidence ends up: Grafana and Loki, detection rules and a dashboard screen |
+| 30 | <span class="vlan vlan-staff">Doe Corp Staff</span> | The fictional employees' devices and Wi-Fi |
+| 1 | <span class="vlan vlan-home">Home</span> | My own devices, and the only place the lab is managed from |
 
-Two rules matter more than the rest: **nothing in the lab can reach my home network**, and **Doe Corp can send logs to Security but can't read or delete them**. The full firewall policy, with ports, is in [Building My Home Security Lab]({% post_url 2026-12-01-building-my-home-security-lab %}#the-networks).
+### Firewall policy
+
+<div class="fw-matrix-wrap">
+<table class="fw-matrix">
+  <caption>TCP ports allowed from one network (rows) to another (columns). <strong>admin</strong> means ports 22, 443, 8443 and 3000. Everything else is denied by default.</caption>
+  <thead>
+    <tr><th scope="col"><span class="fw-corner">from ↓ to →</span></th><th scope="col"><span class="vlan vlan-outside">Outside</span></th><th scope="col"><span class="vlan vlan-servers">Servers</span></th><th scope="col"><span class="vlan vlan-security">Security</span></th><th scope="col"><span class="vlan vlan-staff">Staff</span></th><th scope="col"><span class="vlan vlan-home">Home</span></th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row"><span class="vlan vlan-outside">Outside</span></th><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td><td class="fw-allow">8443</td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td></tr>
+    <tr><th scope="row"><span class="vlan vlan-servers">Servers</span></th><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td><td class="fw-allow">3100<br><small>push only</small></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td></tr>
+    <tr><th scope="row"><span class="vlan vlan-security">Security</span></th><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td></tr>
+    <tr><th scope="row"><span class="vlan vlan-staff">Staff</span></th><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-allow">443 · 8443</td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td></tr>
+    <tr><th scope="row"><span class="vlan vlan-home">Home</span></th><td class="fw-allow fw-admin">admin</td><td class="fw-allow fw-admin">admin</td><td class="fw-allow fw-admin">admin</td><td class="fw-allow fw-admin">admin</td><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+Staff and Outside can only reach Pi 1 inside Servers, and the push into Security can only reach Loki. Two rules matter more than the rest: **nothing in the lab can reach my home network**, and **Doe Corp can send logs to Security but can't read or delete them**. The reasoning behind each rule is in [Building My Home Security Lab]({% post_url 2026-12-01-building-my-home-security-lab %}#the-networks).
 
 The same lab, drawn as a building. Each room is a network and each wall is a firewall rule:
 
@@ -59,7 +84,25 @@ The planned kit and software. It joins in phases, so each step can be checked be
 
 ## Rules of engagement
 
-Every attack targets my own lab systems and fictional accounts. Phishing and social engineering only go to made-up staff and test mailboxes I control. The lab is kept apart from my home network and isn't exposed to the internet. Write-ups are aimed at defenders. [More on this]({% post_url 2026-12-01-building-my-home-security-lab %}#rules-of-engagement).
+<div class="scope-card">
+  <div class="scope-col scope-in">
+    <p class="scope-head">In scope</p>
+    <ul>
+      <li>Doe Corp lab systems</li>
+      <li>Fictional staff accounts</li>
+      <li>Test mailboxes I control</li>
+    </ul>
+  </div>
+  <div class="scope-col scope-out">
+    <p class="scope-head">Out of scope</p>
+    <ul>
+      <li>Real people</li>
+      <li>My home network</li>
+      <li>Anything on the internet</li>
+    </ul>
+  </div>
+  <p class="scope-note">Write-ups are aimed at defenders: no detail that would only help an attacker. <a href="{% post_url 2026-12-01-building-my-home-security-lab %}#rules-of-engagement">More on this</a>.</p>
+</div>
 
 ## Build log
 
@@ -72,6 +115,17 @@ Every attack targets my own lab systems and fictional accounts. Phishing and soc
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
   </li>
 {% endfor %}
+{% assign case_n = lab_posts.size %}
+{% for item in page.planned %}
+  {% assign case_n = case_n | plus: 1 %}
+  <li class="post-planned">
+    <span class="case-id">DC-{{ case_n | prepend: "00" | slice: -3, 3 }}</span>
+    <span class="planned-title">{{ item }}</span>
+    <span class="planned-state">pending</span>
+  </li>
+{% endfor %}
 </ol>
+
+{% include lab-eggs.html %}
 
 Next up: the build itself.

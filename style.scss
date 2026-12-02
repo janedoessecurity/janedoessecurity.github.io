@@ -864,10 +864,81 @@ a.attack-badge {
   .lab-state-next { color: $accent; }
   .lab-state-planned { color: $textMuted; }
 
-  .lab-updated {
+  .lab-progress {
     margin: 14px 0 0;
+    font-size: 13px;
+    color: $green;
+    white-space: nowrap;
+  }
+
+  .lab-updated {
+    margin: 6px 0 0;
     font-size: 12px;
     color: $textMuted;
+
+    &.is-stale { color: $accent; }
+  }
+
+  .lab-prompt {
+    margin: 10px 0 0;
+    color: $textMuted;
+
+    .prompt { color: $green; }
+  }
+}
+
+// Build log: planned posts, dimmed and not yet links
+.post-list li.post-planned {
+  color: $textMuted;
+
+  .planned-title { flex: 1; min-width: 0; }
+
+  .planned-state {
+    font-family: $mono;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+// Easter egg: type "nmap" on /lab/
+.lab-scan {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  width: min(520px, calc(100vw - 40px));
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  pre {
+    margin: 0;
+    border: 0;
+    padding: 16px 20px;
+    font-family: $mono;
+    font-size: 13px;
+    line-height: 1.6;
+    color: $textSecondary;
+    white-space: pre-wrap;
+  }
+
+  .scan-cmd  { color: $text; }
+  .scan-open { color: $green; }
+  .scan-note { color: $accent; }
+
+  .lab-scan-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: none;
+    border: 0;
+    color: $textMuted;
+    font: 18px/1 $mono;
+    padding: 4px 8px;
+    cursor: pointer;
+
+    &:hover { color: $text; }
   }
 }
 
@@ -905,6 +976,163 @@ a.attack-badge {
   font-family: $mono;
   font-size: 14px;
   margin-top: 32px;
+}
+
+// ————— Lab page: VLAN chips, firewall matrix, scope card —————
+
+// The lab's own network colours, matching the diagram. Only used for networks.
+$vlan-outside:  #EF5A4F;
+$vlan-servers:  #4F8FE6;
+$vlan-security: #A47CF0;
+$vlan-staff:    #3FC28F;
+$vlan-home:     #F2B84B;
+
+.vlan {
+  white-space: nowrap;
+  color: $text;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 8px;
+    vertical-align: 1px;
+    background: currentColor;
+  }
+}
+
+.vlan-outside::before  { background: $vlan-outside; }
+.vlan-servers::before  { background: $vlan-servers; }
+.vlan-security::before { background: $vlan-security; }
+.vlan-staff::before    { background: $vlan-staff; }
+.vlan-home::before     { background: $vlan-home; }
+
+.fw-matrix-wrap {
+  overflow-x: auto;
+  margin: 24px 0;
+}
+
+table.fw-matrix {
+  display: table;
+  margin: 0;
+  font-family: $mono;
+  font-size: 13px;
+  border: 1px solid $borderMuted;
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: $surface;
+
+  caption {
+    caption-side: bottom;
+    text-align: left;
+    padding-top: 10px;
+    font-family: $sans;
+    font-size: 13px;
+    color: $textMuted;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    text-align: center;
+    border-bottom: 1px solid $borderMuted;
+    min-width: 0;
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td { border-bottom: 0; }
+
+  thead th {
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: $text;
+    font-weight: 500;
+  }
+
+  tbody th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: $text;
+    border-right: 1px solid $borderMuted;
+  }
+
+  .fw-corner {
+    font-size: 11px;
+    color: $textMuted;
+    white-space: nowrap;
+  }
+
+  .fw-allow {
+    color: $green;
+    background: $greenSubtle;
+    font-weight: 500;
+
+    small { color: $textSecondary; font-weight: 400; font-size: 11px; }
+  }
+
+  .fw-deny { color: $textMuted; opacity: 0.7; }
+  .fw-same { color: $border; }
+}
+
+.scope-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 24px 0;
+  border: 1px solid $borderMuted;
+  border-radius: 8px;
+  overflow: hidden;
+
+  @include mobile { grid-template-columns: 1fr; }
+
+  .scope-col { padding: 18px 22px; }
+  .scope-out { border-left: 1px solid $borderMuted; @include mobile { border-left: 0; border-top: 1px solid $borderMuted; } }
+
+  .scope-head {
+    margin: 0 0 10px;
+    font-family: $pixel;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .scope-in .scope-head { color: $green; }
+  .scope-out .scope-head { color: $textSecondary; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  li {
+    margin: 4px 0;
+    font-size: 15px;
+    color: $text;
+    line-height: 1.6;
+
+    &::before {
+      font-family: $mono;
+      margin-right: 10px;
+    }
+  }
+
+  .scope-in li::before  { content: '✓'; color: $green; }
+  .scope-out li::before { content: '✗'; color: $textMuted; }
+
+  .scope-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 14px 22px;
+    border-top: 1px solid $borderMuted;
+    background: $surface;
+    font-size: 14px;
+    color: $textSecondary;
+  }
 }
 
 // ————— Tags page —————
@@ -1153,7 +1381,7 @@ footer.site-footer {
 
   .skip-link, .accent-bar, .wrapper-masthead, .wrapper-footer,
   .post-back, .post-tags-footer, .series-note, .doe-corp-hq,
-  .read-more, .cursor, .post-toc, .case-tlp { display: none !important; }
+  .read-more, .cursor, .post-toc, .case-tlp, .lab-scan, .lab-prompt { display: none !important; }
 
   .container { max-width: none; padding: 0; }
 
@@ -1190,6 +1418,7 @@ footer.site-footer {
   h2, h3 { page-break-after: avoid; }
 
   table { display: table; }
+  .vlan::before, .fw-allow { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   th, td { border-bottom: 1px solid #999 !important; }
 }
 

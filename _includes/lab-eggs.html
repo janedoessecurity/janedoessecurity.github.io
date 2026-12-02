@@ -1,0 +1,122 @@
+<script>
+// /lab/ extras: status progress bar, "updated N days ago" with a stale warning,
+// firewall rule hover text, a console note, and the `nmap` easter egg.
+(function () {
+  'use strict';
+
+  // ——— Progress bar from the status list: counts the "done" steps ———
+  var steps = document.querySelectorAll('.lab-status li');
+  var done = document.querySelectorAll('.lab-status .lab-state-done').length;
+  var prog = document.getElementById('labProgress');
+  if (prog && steps.length) {
+    var width = 10, filled = Math.round(done / steps.length * width);
+    prog.textContent = '[' + '█'.repeat(filled) + '░'.repeat(width - filled) + '] ' +
+      done + '/' + steps.length + ' done';
+    prog.hidden = false;
+  }
+
+  // ——— "updated N days ago", flagged stale after 30 days ———
+  var upd = document.getElementById('labUpdated');
+  if (upd && upd.dataset.updated) {
+    var days = Math.floor((Date.now() - Date.parse(upd.dataset.updated + 'T00:00:00Z')) / 864e5);
+    if (days >= 0) {
+      var when = days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
+      upd.title = upd.textContent;
+      if (days > 30) {
+        upd.classList.add('is-stale');
+        upd.textContent = '⚠ status stale: last updated ' + when;
+      } else {
+        upd.textContent = 'last updated ' + when;
+      }
+    }
+  }
+
+  // ——— Firewall matrix: each cell shows its rule on hover ———
+  var table = document.querySelector('.fw-matrix');
+  if (table) {
+    var cols = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+      return th.textContent.trim();
+    });
+    table.querySelectorAll('tbody tr').forEach(function (tr) {
+      var from = tr.querySelector('th').textContent.trim();
+      tr.querySelectorAll('td').forEach(function (td, i) {
+        var to = cols[i + 1];
+        if (td.classList.contains('fw-deny')) {
+          td.title = 'DROP  ' + from + ' → ' + to + '  (default deny)';
+        } else if (td.classList.contains('fw-admin')) {
+          td.title = 'ACCEPT tcp/22,443,8443,3000  ' + from + ' → ' + to;
+        } else if (td.classList.contains('fw-allow')) {
+          var ports = td.childNodes[0].textContent.trim().replace(/\s*·\s*/g, ',');
+          td.title = 'ACCEPT tcp/' + ports + '  ' + from + ' → ' + to;
+        }
+      });
+    });
+  }
+
+  // ——— A note for anyone with devtools open ———
+  if (window.console && console.log) {
+    console.log(
+      '%c$ doecorp status',
+      'color:#70E5A5;font-family:monospace;font-size:13px',
+      '\nConnection from VLAN 66 noted.' +
+      '\n(Not really: this site has no analytics and logs nothing.)' +
+      '\nTip: type nmap anywhere on this page.'
+    );
+  }
+
+  // ——— Easter egg: type "nmap" to see what the Outside network should see ———
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var typed = '', panel = null, timers = [];
+  var lines = [
+    ['cmd', '$ nmap -Pn doecorp.lab'],
+    ['', 'Starting Nmap from VLAN 66 (Outside)'],
+    ['', 'Nmap scan report for pi1.doecorp.lab'],
+    ['', 'Not shown: 999 filtered tcp ports (no-response)'],
+    ['', 'PORT     STATE SERVICE'],
+    ['open', '8443/tcp open  https-alt   (Keycloak login page)'],
+    ['', 'Nmap done: 1 IP address (1 host up)'],
+    ['note', '# default-deny: the login page is all Outside gets to see'],
+    ['note', '# (once it is built: nothing is running yet)']
+  ];
+
+  function close() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (panel) { panel.remove(); panel = null; }
+  }
+
+  function scan() {
+    close();
+    panel = document.createElement('div');
+    panel.className = 'lab-scan';
+    panel.setAttribute('role', 'status');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lab-scan-close';
+    btn.setAttribute('aria-label', 'Close scan');
+    btn.textContent = '×';
+    btn.addEventListener('click', close);
+    var out = document.createElement('pre');
+    panel.appendChild(btn);
+    panel.appendChild(out);
+    document.body.appendChild(panel);
+    lines.forEach(function (l, i) {
+      timers.push(setTimeout(function () {
+        var row = document.createElement('span');
+        if (l[0]) row.className = 'scan-' + l[0];
+        row.textContent = l[1] + '\n';
+        out.appendChild(row);
+      }, reduce ? 0 : i * 180 + (i > 0 ? 400 : 0)));   // short pause after the command
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel) { close(); return; }
+    var t = e.target;
+    if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1) return;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    typed = (typed + e.key.toLowerCase()).slice(-4);
+    if (typed === 'nmap') { typed = ''; scan(); }
+  });
+})();
+</script>
