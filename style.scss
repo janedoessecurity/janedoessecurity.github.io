@@ -428,6 +428,23 @@ button.cursor {
   color: $border;
 }
 
+// Doe Corp case number (DC-001): an identifier, so mono and bright
+.case-id {
+  font-family: $mono;
+  font-weight: 500;
+  color: $text;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+}
+
+a.case-id:hover { color: $green; }
+
+.post-list .case-id {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: $textMuted;
+}
+
 .meta-series {
   color: $green;
 
@@ -571,6 +588,25 @@ button.cursor {
 .entry .callout-terminal {
   border-left-color: $green;
   background: $greenSubtle;
+}
+
+// MITRE ATT&CK technique links (attack.mitre.org/techniques/...) show as badges
+.entry a[href*="attack.mitre.org/techniques/"] {
+  display: inline-block;
+  font-family: $mono;
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 0 7px;
+  border: 1px solid $border;
+  border-radius: 4px;
+  background: $accentSubtle;
+  color: $accent;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible { border-color: $accent; color: $accentHover; }
 }
 
 // Images, screenshots and diagrams
@@ -1025,6 +1061,7 @@ footer.site-footer {
   .post-header, .page-header { padding-top: 0; }
 
   .entry a { text-decoration: underline; }
+  .entry a[href*="attack.mitre.org/techniques/"] { border: 1px solid #000 !important; }
   .entry a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;

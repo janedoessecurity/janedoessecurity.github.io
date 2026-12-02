@@ -1,0 +1,8 @@
+{%- comment -%}
+  Doe Corp case number, e.g. DC-001, for posts with `case:` in their front matter.
+  Usage: {% include case-id.html post=page %} (links to the lab page)
+{%- endcomment -%}
+{%- if include.post.case -%}
+{%- assign case_num = include.post.case | prepend: "00" | slice: -3, 3 -%}
+<a href="{{ '/lab/' | relative_url }}" class="case-id" title="Doe Corp case {{ case_num }}: see the lab">DC-{{ case_num }}</a>
+{%- endif -%}

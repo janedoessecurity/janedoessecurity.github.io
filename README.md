@@ -13,3 +13,5 @@ Written by Jane, documenting the journey along the way.
 - Wide diagrams: add `{: .diagram-wide}` after the image.
 - Update `updated:` and the status lines in `lab.md` as the build moves on.
 - `.well-known/security.txt` expires on 2027-11-30: renew the `Expires:` date before then (keep it under a year ahead).
+- Doe Corp case numbers: add `case: 2` (and so on) to a Doe Corp post's front matter and it shows as `DC-002` on the post, its card and the lab build log.
+- ATT&CK techniques: link the ID to its page, e.g. `[T1621](https://attack.mitre.org/techniques/T1621/)`, and it shows as a badge automatically.

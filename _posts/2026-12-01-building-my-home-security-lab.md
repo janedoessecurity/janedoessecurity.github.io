@@ -3,6 +3,7 @@ layout: post
 title: "Building My Home Security Lab"
 date: 2026-12-01
 pinned: true
+case: 1
 description: "The plan for Doe Corp: five networks, a default-deny firewall policy, the kit and the decisions behind it, and the identity attacks I’ll test first."
 tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
 ---

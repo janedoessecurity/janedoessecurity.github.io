@@ -67,6 +67,7 @@ Every attack targets my own lab systems and fictional accounts. Phishing and soc
 <ol class="post-list">
 {% for post in lab_posts %}
   <li>
+    {% if post.case %}<span class="case-id">DC-{{ post.case | prepend: "00" | slice: -3, 3 }}</span>{% endif %}
     <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
   </li>
