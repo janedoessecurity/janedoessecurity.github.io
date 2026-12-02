@@ -93,8 +93,9 @@ The lab isn't limited to identity. The same setup covers network attacks and seg
 |---|---|---|
 | UniFi Gateway Lite | Router and firewall: VLANs, inter-VLAN rules, IDS/IPS | Sits behind my ISP router |
 | UniFi Switch Lite 8 PoE | One VLAN per port | PoE for the access point later |
-| Raspberry Pi 5 (Pi 1) | Keycloak and the company apps | Official 27W power supply |
-| Raspberry Pi 5 (Pi 2) | Grafana, Loki, and later the UniFi controller | Joins in phase two |
+| Raspberry Pi 5 8GB (Pi 1) | Keycloak and the company apps | 64GB microSD, official 27W power supply |
+| Raspberry Pi 5 (Pi 2) | Grafana, Loki, and later the UniFi controller | 128GB high-endurance microSD; joins in phase two |
+| DeskPi RackMate 2U mount | Holds up to four Pis in the 10-inch rack | Comes with NVMe boards for SSDs later |
 | UniFi U6+ | Staff Wi-Fi | Deferred until the Staff phase |
 | Laptop | Kali VM (attacker) and, for now, the UniFi controller | |
 
@@ -109,6 +110,8 @@ The lab isn't limited to identity. The same setup covers network attacks and seg
 **Behind the ISP router, not replacing it.** The gateway plugs into my existing router, so the rest of the household's internet isn't affected when I break something. It does mean double NAT, which is fine for a lab that isn't exposed to the internet.
 
 **Power supplies, not PoE.** The switch could power the Pis over the network cable with PoE HATs, but the official 27W supplies are simpler and cheaper than buying a HAT for every Pi. PoE is saved for the access point.
+
+**A high-endurance card for Pi 2, not an SSD (yet).** Loki writes logs all day, and constant small writes wear out ordinary SD cards. An SSD is the proper fix, but SSD prices are high right now, so Pi 2 starts on a high-endurance card made for dashcams and CCTV, which write all day too. The rack mount has NVMe boards ready for when it moves to an SSD. Its config lives in git, so if the card dies it's a rebuild, not lost work.
 
 **One Pi first.** Phase one runs on a single Pi. More Pis join as the setup proves itself, which also means each move is a chance to check the firewall rules still do what I think they do.
 

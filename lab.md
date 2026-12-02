@@ -19,7 +19,7 @@ Doe Corp is one ongoing project, not a set of separate tutorials: each post pick
   <p class="lab-status-cmd">doecorp status</p>
   <ul>
     <li><span class="lab-step">design</span><span class="lab-state lab-state-done">done</span><span class="lab-detail">networks, firewall policy and kit chosen</span></li>
-    <li><span class="lab-step">kit</span><span class="lab-state lab-state-progress">ordered</span><span class="lab-detail">gateway, switch and power supplies</span></li>
+    <li><span class="lab-step">kit</span><span class="lab-state lab-state-progress">ordered</span><span class="lab-detail">gateway, switch, Pis, rack mount, storage and power supplies</span></li>
     <li><span class="lab-step">build</span><span class="lab-state lab-state-next">next</span><span class="lab-detail">gateway and controller, the five networks, firewall rules, proving each one blocks what it should</span></li>
     <li><span class="lab-step">lockdown</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">harden Pi 1, see what the Outside network can see when it scans it</span></li>
     <li><span class="lab-step">attacks</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">identity first: password spraying, phishing, MFA fatigue, cookie theft, OAuth consent abuse, help desk impersonation</span></li>
@@ -76,9 +76,10 @@ The planned kit and software. It joins in phases, so each step can be checked be
 | Phase | Kit | Job |
 |---|---|---|
 | One | UniFi Gateway Lite, UniFi Switch Lite 8 PoE | VLANs, inter-VLAN firewall rules, IDS/IPS |
-| One | Raspberry Pi 5 (Pi 1) | Keycloak and the Doe Corp apps |
+| One | Raspberry Pi 5 8GB (Pi 1), 64GB microSD | Keycloak and the Doe Corp apps |
+| One | DeskPi RackMate 2U mount | Holds the Pis in the 10-inch rack, with NVMe boards for later |
 | One | Laptop | Kali Linux VM (the attacker) and, for now, the UniFi controller |
-| Two | Raspberry Pi 5 (Pi 2) | Grafana, Loki and the detection rules; later the UniFi controller |
+| Two | Raspberry Pi 5 (Pi 2), 128GB high-endurance microSD | Grafana, Loki and the detection rules; later the UniFi controller |
 | Later | UniFi U6+ | Staff Wi-Fi |
 | Later | Pi 3 | Active Directory |
 
