@@ -293,6 +293,13 @@ button.cursor {
   @include mobile { padding: 56px 0 8px; }
 }
 
+.intro-login {
+  font-family: $mono;
+  font-size: 13px;
+  color: $textMuted;
+  margin: 0 0 6px;
+}
+
 .intro-prompt {
   font-family: $mono;
   font-size: 14px;
@@ -966,7 +973,9 @@ footer.site-footer {
 .footer-text {
   margin: 0;
 
+  p { margin: 0; line-height: 1.9; }
   .prompt-sign { color: $green; }
+  .footer-out { color: $textSecondary; margin-left: 6px; }
 }
 
 .footer-links {
@@ -977,6 +986,63 @@ footer.site-footer {
     color: $textMuted;
     &:hover { color: $accent; }
   }
+}
+
+/*****************/
+/* PRINT         */
+/*****************/
+
+// Printed or saved as PDF: plain black on white, no site chrome, and a
+// Traffic Light Protocol label. TLP:CLEAR = free to share with anyone.
+@media print {
+  *, *::before, *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body { font-size: 11pt; }
+
+  .skip-link, .accent-bar, .wrapper-masthead, .wrapper-footer,
+  .post-back, .post-tags-footer, .series-note, .doe-corp-hq,
+  .read-more, .cursor { display: none !important; }
+
+  .container { max-width: none; padding: 0; }
+
+  .post::before,
+  .page::before {
+    content: "TLP:CLEAR  \00B7  janedoessecurity.com  \00B7  printed from jane@doecorp";
+    display: block;
+    font-family: $mono;
+    font-size: 8.5pt;
+    letter-spacing: 0.5px;
+    border: 1px solid #000;
+    padding: 4px 8px;
+    margin-bottom: 18pt;
+  }
+
+  .post-header, .page-header { padding-top: 0; }
+
+  .entry a { text-decoration: underline; }
+  .entry a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  .entry .diagram-wide {
+    width: 100%;
+    margin-left: 0;
+    transform: none;
+  }
+
+  pre, .highlight, table, img, blockquote, .callout, .lab-status { page-break-inside: avoid; }
+  pre, pre code { white-space: pre-wrap; }
+  h2, h3 { page-break-after: avoid; }
+
+  table { display: table; }
+  th, td { border-bottom: 1px solid #999 !important; }
 }
 
 /*****************/

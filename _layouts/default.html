@@ -5,6 +5,8 @@
   Reading the source? Good instinct.
   This is a static site: no analytics, no cookies, no ads.
   Built with Jekyll, hosted on GitHub Pages.
+
+  SWYgeW91IGRlY29kZWQgdGhpcywgeW91J2QgZml0IHJpZ2h0IGluIGF0IERvZSBDb3JwLg==
 -->
 <html lang="en-GB">
   <head>
@@ -41,7 +43,11 @@
     <div class="wrapper-footer">
       <div class="container">
         <footer class="site-footer">
-          <p class="footer-text"><span class="prompt-sign" aria-hidden="true">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.name }}"</p>
+          {% assign first_post = site.posts.last %}
+          <div class="footer-text">
+            {% if first_post %}<p><span class="prompt-sign" aria-hidden="true">$</span> uptime <span class="footer-out" id="uptime" data-since="{{ first_post.date | date: '%Y-%m-%d' }}" data-posts="{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}">up since {{ first_post.date | date: '%d %b %Y' }}, {{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}</span></p>{% endif %}
+            <p><span class="prompt-sign" aria-hidden="true">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.name }}"</p>
+          </div>
           <nav class="footer-links" aria-label="Elsewhere">
             {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">github</a>{% endif %}
             {% if site.footer-links.linkedin %}<a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">linkedin</a>{% endif %}
@@ -51,5 +57,15 @@
       </div>
     </div>
 
+    <script>
+      // Footer uptime: days since the first post, counted in the browser
+      (function () {
+        var el = document.getElementById('uptime');
+        if (!el) return;
+        var days = Math.floor((Date.now() - Date.parse(el.dataset.since + 'T00:00:00Z')) / 864e5);
+        if (days < 0) return;
+        el.textContent = 'up ' + days + ' day' + (days === 1 ? '' : 's') + ', ' + el.dataset.posts;
+      })();
+    </script>
   </body>
 </html>
