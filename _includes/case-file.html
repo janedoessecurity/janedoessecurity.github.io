@@ -1,0 +1,34 @@
+{%- comment -%}
+  Case-file summary under a post title. Shown when the post sets any of:
+  case: 3            -> DC-003
+  phase: Attack      -> free text, e.g. Design, Build, Attack, Detect, Defend
+  attack: [T1621]    -> ATT&CK technique IDs, shown as badges
+  stack: [Keycloak]  -> tools and kit involved
+  tlp: CLEAR         -> optional, defaults to CLEAR
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- if p.case or p.phase or p.attack or p.stack -%}
+<div class="case-file">
+<dl aria-label="Case summary">
+  {%- if p.case %}
+  {%- assign case_num = p.case | prepend: "00" | slice: -3, 3 %}
+  <div class="case-row"><dt>Case</dt><dd><a href="{{ '/lab/' | relative_url }}" class="case-id" title="Doe Corp case {{ case_num }}: see the lab">DC-{{ case_num }}</a></dd></div>
+  {%- endif %}
+  {%- if p.phase %}
+  <div class="case-row"><dt>Phase</dt><dd>{{ p.phase }}</dd></div>
+  {%- endif %}
+  {%- if p.attack %}
+  <div class="case-row"><dt>ATT&amp;CK</dt><dd class="case-badges">
+    {%- for t in p.attack -%}
+    {%- assign t_path = t | replace: ".", "/" -%}
+    <a class="attack-badge" href="https://attack.mitre.org/techniques/{{ t_path }}/">{{ t }}</a>
+    {%- endfor -%}
+  </dd></div>
+  {%- endif %}
+  {%- if p.stack %}
+  <div class="case-row"><dt>Stack</dt><dd>{{ p.stack | join: " · " }}</dd></div>
+  {%- endif %}
+</dl>
+  <p class="case-tlp" title="Traffic Light Protocol: free to share">TLP:{{ p.tlp | default: "CLEAR" }}</p>
+</div>
+{%- endif -%}

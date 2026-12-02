@@ -591,7 +591,8 @@ a.case-id:hover { color: $green; }
 }
 
 // MITRE ATT&CK technique links (attack.mitre.org/techniques/...) show as badges
-.entry a[href*="attack.mitre.org/techniques/"] {
+.entry a[href*="attack.mitre.org/techniques/"],
+a.attack-badge {
   display: inline-block;
   font-family: $mono;
   font-size: 0.8em;
@@ -607,6 +608,25 @@ a.case-id:hover { color: $green; }
 
   &:hover,
   &:focus-visible { border-color: $accent; color: $accentHover; }
+}
+
+// Attack -> Detect -> Defend section labels.
+// Put {: .phase-attack}, {: .phase-detect} or {: .phase-defend} on the line after a heading.
+.entry {
+  .phase-attack::before,
+  .phase-detect::before,
+  .phase-defend::before {
+    display: block;
+    font-family: $pixel;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+
+  .phase-attack::before { content: 'Attack'; color: $accent; }
+  .phase-detect::before { content: 'Detect'; color: $textSecondary; }
+  .phase-defend::before { content: 'Defend'; color: $green; }
 }
 
 // Images, screenshots and diagrams
@@ -647,6 +667,97 @@ a.case-id:hover { color: $green; }
   border: 1px solid $border;
   border-radius: 10px;
   overflow: hidden;
+}
+
+// Case-file summary under the post title
+.case-file {
+  position: relative;
+  margin: -12px 0 28px;
+  padding: 18px 22px;
+  background: $surface;
+  border: 1px solid $borderMuted;
+  border-radius: 8px;
+  font-size: 15px;
+
+  dl { margin: 0; }
+
+  .case-row {
+    display: grid;
+    grid-template-columns: 9ch 1fr;
+    gap: 16px;
+    padding: 5px 0;
+    align-items: baseline;
+  }
+
+  dt {
+    font-family: $mono;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: $textMuted;
+  }
+
+  dd { margin: 0; color: $textSecondary; }
+
+  .case-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .case-id { font-size: 14px; }
+
+  .case-tlp {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    margin: 0;
+    font-family: $mono;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    line-height: 1;
+    padding: 4px 7px;
+    border: 1px solid $border;
+    border-radius: 3px;
+    color: $text;
+
+    @include mobile { position: static; display: inline-block; margin-top: 10px; }
+  }
+}
+
+// Contents panel: ls sections/
+.post-toc {
+  margin: 0 0 40px;
+  padding: 16px 22px;
+  border: 1px solid $borderMuted;
+  border-radius: 8px;
+  font-family: $mono;
+  font-size: 13px;
+
+  .post-toc-cmd {
+    margin: 0 0 8px;
+    color: $textMuted;
+    line-height: 1.6;
+
+    &::before { content: '$ '; color: $green; }
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  li { margin: 0; line-height: 1.8; }
+
+  a {
+    color: $accent;
+
+    &:hover { color: $green; }
+  }
 }
 
 // Doe Corp series note at the end of lab posts
@@ -1042,7 +1153,7 @@ footer.site-footer {
 
   .skip-link, .accent-bar, .wrapper-masthead, .wrapper-footer,
   .post-back, .post-tags-footer, .series-note, .doe-corp-hq,
-  .read-more, .cursor { display: none !important; }
+  .read-more, .cursor, .post-toc, .case-tlp { display: none !important; }
 
   .container { max-width: none; padding: 0; }
 

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Contents panel built from the post's h2 headings. Shown when a post has
+  three or more; set `toc: false` in front matter to hide it.
+{%- endcomment -%}
+{%- unless page.toc == false -%}
+{%- assign toc_parts = include.html | split: '<h2' -%}
+{%- if toc_parts.size > 3 -%}
+<nav class="post-toc" aria-label="Contents">
+  <p class="post-toc-cmd" aria-hidden="true">ls sections/</p>
+  <ol>
+  {%- for part in toc_parts offset: 1 -%}
+    {%- assign toc_head = part | split: '>' | first -%}
+    {%- if toc_head contains 'id="' -%}
+    {%- assign toc_id = toc_head | split: 'id="' | last | split: '"' | first -%}
+    {%- assign toc_title = part | split: '</h2>' | first | remove_first: toc_head | remove_first: '>' | strip_html | strip -%}
+    <li><a href="#{{ toc_id }}" title="{{ toc_title }}">{{ toc_id }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+  </ol>
+</nav>
+{%- endif -%}
+{%- endunless -%}

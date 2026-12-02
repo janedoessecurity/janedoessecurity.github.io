@@ -14,7 +14,6 @@ layout: default
     <h1>{{ page.title }}</h1>
 
     <div class="post-meta">
-      {% if page.case %}{% include case-id.html post=page %}<span class="meta-sep" aria-hidden="true">&middot;</span>{% endif %}
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
       <span class="meta-sep" aria-hidden="true">&middot;</span>
       <span>{{ read_time }} min read</span>
@@ -32,6 +31,9 @@ layout: default
     </div>
     {% endif %}
   </header>
+
+  {% include case-file.html post=page %}
+  {% include post-toc.html html=content %}
 
   <div class="entry">
     {{ content }}
