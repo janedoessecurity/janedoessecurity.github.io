@@ -50,6 +50,10 @@ Two of these rules need more than a port number, because one port serves things 
 - **Loki takes new logs and answers queries on the same port, 3100.** A firewall rule can't make it write-only, so a small reverse proxy in front of Loki will accept the push endpoint and refuse everything else.
 - **Keycloak's admin console shares port 8443 with the login page.** The same approach applies: only Home should reach the admin paths.
 
+The same lab, drawn as a building. Each room is a network and each wall is a firewall rule:
+
+{% include doe-corp-hq.html scene="building-tour" wide=true autoplay=false title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
+
 ---
 
 ## Why I'm building it

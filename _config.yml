@@ -5,6 +5,10 @@ tagline: Building. Breaking. Defending.
 url: https://janedoessecurity.com
 avatar: /images/logo.png
 
+# Link preview image (1200x630). A page can override it with `image:` in its front matter.
+preview_image: /images/og-doe-corp-lab.png
+preview_image_alt: "Doe Corp lab diagram: a UniFi gateway and switch feeding five VLANs (Outside, Doe Corp Servers, Security, Doe Corp Staff and Home)"
+
 # Post settings
 excerpt_separator: <!--more-->
 permalink: /:title/
