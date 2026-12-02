@@ -9,9 +9,9 @@ tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
 
 I'm building a small company so that I can attack it.
 
-Doe Corp is a fictional business that lives in my home lab, with its own network, staff, everyday apps, a login system and a security team (me). I'll attack it the way real attackers go after organisations, then switch sides: find what each attack left in the logs, write a detection for it and fix the weakness.
+Doe Corp lives in my home lab: five networks, a login system, a few everyday apps and a security team of one (me). After each attack I'll switch sides to find the evidence, write a detection and fix the weakness.
 
-This first post is the foundation: what I'm building, the kit and the decisions behind it.
+Before any of that, it needs a design. This post is it: the networks, a default-deny firewall policy, the kit, and the decisions behind them.
 
 <!--more-->
 
