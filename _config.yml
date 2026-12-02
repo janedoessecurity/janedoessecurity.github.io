@@ -1,6 +1,7 @@
 # Site settings
 name: JaneDoesSecurity
 description: learning --verbose
+intro: "Attack and defence, hands on. I’m building a fictional company called Doe Corp in my home lab so I can attack it, find the evidence in the logs, and fix what let me in."
 url: https://janedoessecurity.com
 avatar: /images/logo.png
 
@@ -8,6 +9,10 @@ avatar: /images/logo.png
 excerpt_separator: <!--more-->
 permalink: /:title/
 
-# Footer links
+# Footer links (uncomment to show)
 footer-links:
   # github: janedoessecurity
+  # linkedin: your-profile
+
+plugins:
+  - jekyll-feed

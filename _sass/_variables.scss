@@ -3,37 +3,31 @@
 // VARIABLES — Dark editorial theme
 //
 
-// Background layers
-$bg:           #0D1117;
-$surface:      #161B22;
-$surfaceHover: #1C2129;
-$border:       #30363D;
-$borderMuted:  #21262D;
+// Background layers (near-black with a purple tint, from the logo)
+$bg:           #0C0A12;
+$surface:      #13101C;
+$surfaceHover: #1A1626;
+$border:       #2A2438;
+$borderMuted:  #1E1A29;
 
 // Text hierarchy
-$text:          #E6EDF3;
-$textSecondary: #8B949E;
-$textMuted:     #6E7681;
+$text:          #ECE8F4;
+$textSecondary: #A9A2BA;
+$textMuted:     #736C85;
 
-// Accent
-$accent:       #58A6FF;
-$accentHover:  #79B8FF;
-$accentSubtle: rgba(88, 166, 255, 0.10);
+// Accent: one purple, taken from the logo
+$accent:       #C88FFB;
+$accentHover:  #DDB8FF;
+$accentDeep:   #8037FE;
+$accentSubtle: rgba(200, 143, 251, 0.10);
+$accentGlow:   rgba(200, 143, 251, 0.35);
 
-// Cyber purple (CTA button)
-$ctaPurple:      #A855F7;
-$ctaPurpleHover: #C084FC;
-
-// Cyber green (terminal prompt)
-$cyberGreen:       #00FF41;
-$cyberGreenSubtle: rgba(0, 255, 65, 0.10);
-
-// Status
-$success:       #3FB950;
-$successSubtle: rgba(63, 185, 80, 0.15);
+// Status (used sparingly, e.g. allowed / denied)
+$success:       #7EE0A1;
+$danger:        #FF7B8A;
 
 // Gradient (accent bar)
-$gradient: linear-gradient(90deg, #58A6FF 0%, #8B7FBF 100%);
+$gradient: linear-gradient(90deg, $accentDeep 0%, $accent 100%);
 
 // Legacy aliases — keep so _highlights.scss still compiles
 $blue:         $accent;
@@ -53,9 +47,10 @@ $navyMid:      $border;
 // Font stacks
 $sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
        "Helvetica Neue", Arial, sans-serif;
-$mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+$mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 $helvetica:    $sans;
 $helveticaNeue: $sans;
+$pixel: 'Silkscreen', $mono;   // retro accent only: site name + section labels
 
 // Breakpoints
 @mixin mobile {

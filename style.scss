@@ -7,6 +7,7 @@
 
 @import "reset";
 @import "variables";
+@import "highlights";   // first, so the dark theme below wins
 
 /**************/
 /* BASE RULES */
@@ -85,6 +86,16 @@ a {
   }
 }
 
+// Links in post text get a quiet underline so they read as links
+.entry a {
+  text-decoration: underline;
+  text-decoration-color: rgba(200, 143, 251, 0.35);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+
+  &:hover { text-decoration-color: $accentHover; }
+}
+
 // ————— Lists —————
 
 ul, ol {
@@ -97,10 +108,12 @@ ol { list-style-type: decimal; }
 ol ul, ul ol, ul ul, ol ol { margin: 0; }
 ul ul, ol ul { list-style-type: circle; }
 
+li::marker { color: $textMuted; }
+
 // ————— Inline elements —————
 
 em, i { font-style: italic; }
-strong, b { font-weight: 600; }
+strong, b { font-weight: 600; color: $text; }
 
 img {
   max-width: 100%;
@@ -130,8 +143,8 @@ img {
 
 hr {
   border: none;
-  border-top: 1px solid $border;
-  margin: 2em 0;
+  border-top: 1px dashed $border;
+  margin: 2.5em 0;
 }
 
 // ————— Selection —————
@@ -151,6 +164,17 @@ hr {
 .clearfix::after { content: " "; display: table; }
 .clearfix::after { clear: both; }
 
+// ————— Blinking terminal cursor —————
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.cursor {
+  color: $accent;
+  animation: blink 1.1s step-end infinite;
+}
+
 
 /*********************/
 /* LAYOUT / SECTIONS */
@@ -159,7 +183,7 @@ hr {
 // ————— Accent bar —————
 
 .accent-bar {
-  height: 3px;
+  height: 2px;
   background: $gradient;
 }
 
@@ -167,194 +191,128 @@ hr {
 
 .wrapper-masthead {
   background: $bg;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid $borderMuted;
 }
 
 .masthead {
-  padding: 16px 0;
+  padding: 18px 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-
-  @include mobile {
-    flex-direction: column;
-    text-align: center;
-    padding: 20px 0;
-  }
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.site-avatar {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $text;
+
+  &:hover { color: $text; }
 
   img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid $border;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
   }
-}
-
-.site-info {
-  flex-grow: 1;
-  min-width: 0;
 }
 
 .site-name {
-  margin: 0;
-  font-family: $sans;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.3px;
-  line-height: 1.2;
+  font-family: $pixel;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: $text;
+  text-shadow: 0 0 14px $accentGlow;
+  line-height: 1;
+
+  @include mobile { font-size: 12px; }
+}
+
+.site-nav {
+  display: flex;
+  gap: 22px;
+  font-family: $mono;
+  font-size: 13px;
 
   a {
-    color: $text;
-    &:hover { color: $accent; }
+    color: $textSecondary;
+
+    &::before {
+      content: './';
+      color: $textMuted;
+    }
+
+    &:hover,
+    &.active { color: $accent; }
   }
+
+  @include mobile { gap: 14px; font-size: 12px; }
 }
 
-.site-description {
-  margin: 0;
-  color: $textMuted;
-  font-size: 13px;
+// ————— Homepage intro —————
+
+.intro {
+  padding: 56px 0 8px;
+
+  @include mobile { padding: 40px 0 0; }
 }
 
-// ————— Hero —————
-
-.wrapper-hero {
-  background: $surface;
-  border-bottom: 1px solid $border;
-}
-
-.hero {
-  padding: 56px 0;
-  text-align: center;
-  max-width: 560px;
-  margin: 0 auto;
-
-  @include mobile {
-    padding: 40px 0;
-  }
-}
-
-.hero-label {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: $textMuted;
-  margin: 0 0 16px;
-}
-
-.hero h1 {
-  font-size: 36px;
-  margin: 0 0 16px;
-  color: $text;
-  letter-spacing: -0.8px;
-  font-weight: 700;
-
-  @include mobile { font-size: 28px; }
-}
-
-.hero-terminal {
+.intro-prompt {
   font-family: $mono;
-  letter-spacing: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.hero-command {
-  &::before {
-    content: '$ ';
-    color: $cyberGreen;
-  }
-
-  &::after {
-    content: '_';
-    color: $cyberGreen;
-    animation: blink 1s step-end infinite;
-  }
-}
-
-.hero-output {
-  color: $text;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-.hero-tagline {
-  font-size: 16px;
-  color: $textSecondary;
-  margin: 0 0 28px;
-  line-height: 1.65;
-
-  @include mobile { font-size: 15px; }
-}
-
-.hero-cta {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-// ————— Buttons —————
-
-.btn {
-  display: inline-block;
-  padding: 10px 22px;
-  border-radius: 6px;
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  transition: background 0.15s ease, color 0.15s ease,
-              border-color 0.15s ease;
-  text-decoration: none;
-  border: 1px solid transparent;
+  color: $textMuted;
+  margin: 0 0 10px;
+
+  .prompt-user { color: $accent; }
 }
 
-.btn-primary {
-  background: $ctaPurple;
-  color: $bg;
-  border-color: $ctaPurple;
+.intro-title {
+  font-family: $mono;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin: 0 0 14px;
 
-  &:hover {
-    background: $ctaPurpleHover;
-    border-color: $ctaPurpleHover;
-    color: $bg;
-  }
+  .prompt-sign { color: $accent; }
+
+  @include mobile { font-size: 26px; }
+}
+
+.intro-text {
+  font-size: 17px;
+  color: $textSecondary;
+  max-width: 560px;
+  margin: 0;
+
+  @include mobile { font-size: 16px; }
 }
 
 // ————— Section heading —————
 
 .section-heading {
-  font-size: 12px;
+  font-family: $pixel;
+  font-size: 11px;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: $cyberGreen;
-  font-weight: 600;
-  margin: 0 0 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid $border;
+  color: $accent;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  // Thin rule running out to the right, like the diagram's section headers
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $border;
+  }
 }
 
 .section-heading-spaced {
-  margin-top: 36px;
-}
-
-.posts > .post-card-pinned {
-  border-color: $ctaPurple;
-}
-
-.pin-badge {
-  color: $ctaPurple;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  margin-top: 44px;
 }
 
 .empty-state {
@@ -366,19 +324,20 @@ hr {
 // ————— Post cards (homepage) —————
 
 .posts {
-  padding-top: 32px;
+  padding-top: 40px;
 }
 
 .posts > .post-card {
+  position: relative;
   background: $surface;
-  padding: 24px;
+  padding: 22px 24px;
   margin-bottom: 12px;
-  border: 1px solid $border;
+  border: 1px solid $borderMuted;
   border-radius: 8px;
   transition: border-color 0.15s ease, background 0.15s ease;
 
   &:hover {
-    border-color: $ctaPurple;
+    border-color: $border;
     background: $surfaceHover;
   }
 
@@ -387,16 +346,24 @@ hr {
   }
 }
 
+.posts > .post-card-pinned {
+  border-color: $border;
+  box-shadow: inset 3px 0 0 $accent;
+}
+
+.pin-badge {
+  color: $accent;
+}
+
 .post-card .post-meta,
 .post-header .post-meta {
   font-family: $mono;
   font-size: 12px;
   color: $textMuted;
-  letter-spacing: 0.3px;
   margin-bottom: 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -412,7 +379,7 @@ hr {
 
   a {
     color: $text;
-    &:hover { color: $ctaPurple; }
+    &:hover { color: $accent; }
   }
 
   @include mobile { font-size: 18px; }
@@ -422,7 +389,7 @@ hr {
   color: $textSecondary;
   font-size: 15px;
   line-height: 1.6;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 
   p { margin: 0; }
 }
@@ -438,43 +405,39 @@ hr {
 .read-more {
   font-family: $mono;
   font-size: 13px;
-  font-weight: 500;
   color: $accent;
   white-space: nowrap;
 
   &:hover { color: $accentHover; }
 }
 
-// ————— Tag pills —————
+// ————— Tags: quiet hashtags, not pills —————
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px 14px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .tag-pill {
-  display: inline-block;
-  background: $cyberGreenSubtle;
-  color: $cyberGreen;
   font-family: $mono;
   font-size: 12px;
-  font-weight: 500;
-  padding: 2px 10px;
-  border-radius: 4px;
+  color: $textMuted;
   text-transform: lowercase;
-  letter-spacing: 0.2px;
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
   line-height: 20px;
+  transition: color 0.15s ease;
 
-  &:hover {
-    background: $cyberGreen;
-    color: $bg;
+  &::before {
+    content: '#';
+    color: $accentDeep;
+    margin-right: 1px;
   }
+
+  &:hover { color: $accent; }
 }
 
 // ————— Single post —————
@@ -482,13 +445,13 @@ hr {
 .post {
   blockquote {
     margin: 1.5em 0;
-    border-left: 3px solid $accent;
+    border-left: 2px solid $accent;
     padding: 0.4em 1.2em;
     color: $textSecondary;
-    font-size: 17px;
-    font-style: italic;
-    background: $surface;
+    background: $accentSubtle;
     border-radius: 0 6px 6px 0;
+
+    p { margin: 8px 0; }
   }
 
   .comments {
@@ -496,24 +459,54 @@ hr {
   }
 }
 
+// Section headings inside posts get a small markdown-style marker
+.post .entry h2::before {
+  content: '## ';
+  font-family: $mono;
+  font-weight: 400;
+  color: $accentDeep;
+}
+
+.post .entry h3::before {
+  content: '### ';
+  font-family: $mono;
+  font-weight: 400;
+  color: $accentDeep;
+}
+
+.post .entry h2 { margin-top: 2em; }
+
 // ————— Post header —————
 
 .post-header {
+  padding-top: 48px;
   margin-bottom: 36px;
   padding-bottom: 24px;
   border-bottom: 1px solid $border;
 
-  h1 {
-    margin: 0 0 10px;
-    font-size: 30px;
-    letter-spacing: -0.5px;
+  @include mobile { padding-top: 32px; }
 
-    @include mobile { font-size: 24px; }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    letter-spacing: -0.6px;
+
+    @include mobile { font-size: 25px; }
   }
 
   .post-meta {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
+}
+
+.post-back {
+  font-family: $mono;
+  font-size: 12px;
+  color: $textMuted;
+  display: inline-block;
+  margin-bottom: 18px;
+
+  &:hover { color: $accent; }
 }
 
 // ————— Post tags footer —————
@@ -534,9 +527,12 @@ hr {
 }
 
 .page-header {
+  padding-top: 48px;
   margin-bottom: 32px;
   padding-bottom: 20px;
   border-bottom: 1px solid $border;
+
+  @include mobile { padding-top: 32px; }
 
   h1 {
     margin: 0;
@@ -555,10 +551,16 @@ hr {
 .tag-section h2 {
   text-transform: lowercase;
   font-family: $mono;
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 500;
   border-bottom: 1px solid $border;
   padding-bottom: 8px;
-  color: $accent;
+  color: $text;
+
+  &::before {
+    content: '#';
+    color: $accent;
+  }
 }
 
 .tag-section ul {
@@ -580,6 +582,7 @@ hr {
     font-weight: 500;
     flex: 1;
     min-width: 0;
+    text-decoration: none;
   }
 
   .tag-date {
@@ -594,12 +597,11 @@ hr {
 
 code {
   font-family: $mono;
-  font-size: 14px;
-  background: $surface;
+  font-size: 0.875em;
+  background: $accentSubtle;
   padding: 2px 6px;
   border-radius: 4px;
-  color: $text;
-  border: 1px solid $borderMuted;
+  color: $accentHover;
 }
 
 pre {
@@ -623,6 +625,8 @@ pre {
 // Dark syntax theme (overrides _highlights.scss)
 .highlight {
   background: $surface;
+  padding: 0;
+  box-shadow: none;
   border: 1px solid $border;
   border-radius: 8px;
   margin: 20px 0;
@@ -637,18 +641,18 @@ pre {
   code { color: $text; }
 
   .c, .c1, .cm, .cs { color: $textMuted; font-style: italic; }
-  .k, .kd, .kn, .kp, .kr, .kt, .kc { color: #FF7B72; }
-  .s, .s1, .s2, .sb, .sc, .sd, .sh, .sx, .sr { color: #A5D6FF; }
-  .nb, .nc, .nd, .ni, .nn, .no, .bp { color: #FFA657; }
-  .nf, .nx { color: #D2A8FF; }
-  .mi, .mf, .mh, .mo, .il { color: #79C0FF; }
-  .o, .p { color: $text; }
-  .na { color: #79C0FF; }
-  .nt { color: #7EE787; }
-  .nv, .vi, .gp { color: #FFA657; }
+  .k, .kd, .kn, .kp, .kr, .kt, .kc { color: #FF8FB8; }
+  .s, .s1, .s2, .sb, .sc, .sd, .sh, .sx, .sr { color: #A8E6C1; }
+  .nb, .nc, .nd, .ni, .nn, .no, .bp { color: #FFC98A; }
+  .nf, .nx { color: $accent; }
+  .mi, .mf, .mh, .mo, .il { color: #9FC4FF; }
+  .o, .p { color: $textSecondary; }
+  .na { color: #9FC4FF; }
+  .nt { color: $accent; }
+  .nv, .vi, .gp { color: #FFC98A; }
   .ge { font-style: italic; }
   .gs { font-weight: 700; }
-  .err { color: #F85149; }
+  .err { color: $danger; }
 }
 
 // ————— Tables —————
@@ -660,56 +664,61 @@ table {
 
   th, td {
     padding: 10px 14px;
-    border: 1px solid $border;
+    border-bottom: 1px solid $borderMuted;
     text-align: left;
     font-size: 15px;
   }
 
   th {
-    background: $surface;
-    font-weight: 600;
-    color: $text;
+    font-family: $mono;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: $accent;
+    border-bottom: 1px solid $border;
   }
 
   td {
     color: $textSecondary;
   }
+
+  tbody tr:hover td { background: $surface; }
 }
 
 // ————— Footer —————
 
 .wrapper-footer {
-  margin-top: 64px;
-  border-top: 1px solid $border;
-  background: $surface;
+  margin-top: 80px;
+  border-top: 1px solid $borderMuted;
 }
 
 footer {
-  padding: 32px 0;
-  text-align: center;
+  padding: 28px 0 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: $mono;
+  font-size: 12px;
+  color: $textMuted;
+}
+
+.footer-text {
+  margin: 0;
+
+  .prompt-sign { color: $accent; }
 }
 
 .footer-links {
   display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-bottom: 12px;
-}
+  gap: 18px;
 
-.footer-icon {
-  color: $textMuted;
-  transition: color 0.15s ease;
-  display: flex;
-  align-items: center;
-  padding: 4px;
-
-  &:hover { color: $accent; }
-}
-
-.footer-text {
-  color: $textMuted;
-  font-size: 13px;
-  margin: 0;
+  a {
+    color: $textMuted;
+    &:hover { color: $accent; }
+  }
 }
 
 // ————— Accessibility —————
@@ -730,7 +739,3 @@ footer {
     scroll-behavior: auto !important;
   }
 }
-
-// ————— Imports (bottom of cascade) —————
-
-@import "highlights";

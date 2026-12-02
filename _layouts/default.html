@@ -12,35 +12,27 @@
     <!-- Header -->
     <div class="wrapper-masthead">
       <div class="container">
-        <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar">
-            <img src="{{ site.avatar }}" alt="{{ site.name }}" width="40" height="40" />
+        <header class="masthead">
+          <a href="{{ site.baseurl }}/" class="site-brand" aria-label="{{ site.name }} home">
+            <img src="{{ '/images/favicon.svg' | relative_url }}" alt="" width="28" height="28" />
+            <span class="site-name">{{ site.name }}</span>
           </a>
-
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            <p class="site-description">{{ site.description }}</p>
-          </div>
-
+          <nav class="site-nav" aria-label="Main">
+            <a href="{{ site.baseurl }}/#posts"{% if page.url == "/" %} class="active"{% endif %}>posts</a>
+            <a href="{{ site.baseurl }}/tags/"{% if page.url == "/tags/" %} class="active"{% endif %}>tags</a>
+          </nav>
         </header>
       </div>
     </div>
 
-    <!-- Hero (homepage only) -->
+    <!-- Intro (homepage only) -->
     {% if page.url == "/" %}
-    <div class="wrapper-hero">
-      <div class="container">
-        <div class="hero">
-          <p class="hero-label">Security &middot; Learning</p>
-          <h1 class="hero-terminal">
-            <span class="hero-command">whoami</span>
-            <span class="hero-output">jane</span>
-          </h1>
-          <div class="hero-cta">
-            <a href="#posts" class="btn btn-primary">Read the blog</a>
-          </div>
-        </div>
-      </div>
+    <div class="container">
+      <section class="intro">
+        <p class="intro-prompt"><span class="prompt-user">jane@doecorp</span>:~$ whoami</p>
+        <h1 class="intro-title"><span class="prompt-sign">&gt;</span> jane<span class="cursor" aria-hidden="true">_</span></h1>
+        <p class="intro-text">{{ site.intro }}</p>
+      </section>
     </div>
     {% endif %}
 
@@ -53,14 +45,12 @@
     <div class="wrapper-footer">
       <div class="container">
         <footer>
+          <p class="footer-text"><span class="prompt-sign">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.name }}"</p>
           <div class="footer-links">
-            {% if site.footer-links.github %}
-            <a href="https://github.com/{{ site.footer-links.github }}" aria-label="GitHub" class="footer-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            {% endif %}
+            {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">github</a>{% endif %}
+            {% if site.footer-links.linkedin %}<a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">linkedin</a>{% endif %}
+            <a href="{{ '/feed.xml' | relative_url }}">rss</a>
           </div>
-          <p class="footer-text">&copy; {{ site.time | date: '%Y' }} {{ site.name }}</p>
         </footer>
       </div>
     </div>
