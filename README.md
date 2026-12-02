@@ -12,3 +12,4 @@ Written by Jane, documenting the journey along the way.
 - Callouts: put `{: .callout}` on the line straight after a paragraph or blockquote. Add `.callout-terminal` for a green, status-style note.
 - Wide diagrams: add `{: .diagram-wide}` after the image.
 - Update `updated:` and the status lines in `lab.md` as the build moves on.
+- `.well-known/security.txt` expires on 2027-11-30: renew the `Expires:` date before then (keep it under a year ahead).

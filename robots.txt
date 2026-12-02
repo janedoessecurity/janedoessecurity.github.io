@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /robots.txt
+---
+# janedoessecurity.com
+# Everything here is public. Crawl away.
+
+User-agent: *
+Disallow: /admin/   # Doe Corp's admin paths are only reachable from VLAN 1. You're on VLAN 66.

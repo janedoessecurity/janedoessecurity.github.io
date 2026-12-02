@@ -9,6 +9,10 @@ avatar: /images/logo.png
 preview_image: /images/og-doe-corp-lab.png
 preview_image_alt: "Doe Corp lab diagram: a UniFi gateway and switch feeding five VLANs (Outside, Doe Corp Servers, Security, Doe Corp Staff and Home)"
 
+# Jekyll skips dot-folders by default; publish security.txt
+include:
+  - .well-known
+
 # Post settings
 excerpt_separator: <!--more-->
 permalink: /:title/

@@ -6,8 +6,8 @@ layout: default
 
 <section class="intro" aria-labelledby="intro-title">
   <p class="intro-prompt" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ whoami</p>
-  <h1 class="intro-title" id="intro-title"><span class="prompt-sign" aria-hidden="true">&gt;</span> jane<span class="cursor" aria-hidden="true">_</span></h1>
-  <p class="intro-tagline">{{ site.tagline }}</p>
+  <h1 class="intro-title" id="intro-title"><span class="prompt-sign" aria-hidden="true">&gt;</span> jane<button type="button" class="cursor sudo" id="sudo" aria-label="Run sudo">_</button></h1>
+  <p class="intro-tagline" id="tagline" aria-live="polite">{{ site.tagline }}</p>
   <div class="intro-text">
     <p>I&rsquo;m building a hands-on security lab around Doe Corp, a fictional company with its own infrastructure, users and applications.</p>
     <p>I started this project to deepen my technical expertise, broaden my understanding of security, and challenge myself with practical scenarios and technologies beyond my day-to-day work.</p>
@@ -42,3 +42,21 @@ layout: default
   </section>
   {% endif %}
 </div>
+
+<script>
+  // Easter egg: try to sudo
+  (function () {
+    var btn = document.getElementById('sudo'), line = document.getElementById('tagline');
+    if (!btn || !line) return;
+    var original = line.textContent, timer;
+    btn.addEventListener('click', function () {
+      clearTimeout(timer);
+      line.textContent = '[sudo] jane is not in the sudoers file. This incident will be reported.';
+      line.classList.add('is-sudo');
+      timer = setTimeout(function () {
+        line.textContent = original;
+        line.classList.remove('is-sudo');
+      }, 6000);
+    });
+  })();
+</script>
