@@ -2,13 +2,11 @@
 layout: page
 title: "Doe Corp: the lab"
 permalink: /lab/
-lede: A fictional company I'm building in my home lab, so I can attack it, find the evidence and fix what let me in.
+lede: Where the Doe Corp build is up to, how it's designed, and every post in order.
 updated: 2026-12-02
 ---
 
-Doe Corp has its own network, staff, everyday apps, a login system and a security team (me). I attack it the way real attackers go after organisations, then switch sides: find what each attack left in the logs, write a detection for it and fix the weakness.
-
-It's one ongoing project, not a set of separate tutorials. Each post picks up where the last one left off, and this page keeps track of where the build is up to.
+Doe Corp is one ongoing project, not a set of separate tutorials: each post picks up where the last one left off.
 
 ## Where it's at
 
@@ -16,10 +14,10 @@ It's one ongoing project, not a set of separate tutorials. Each post picks up wh
   <p class="lab-status-cmd">doecorp status</p>
   <ul>
     <li><span class="lab-step">design</span><span class="lab-state lab-state-done">done</span><span class="lab-detail">networks, firewall policy and kit chosen</span></li>
-    <li><span class="lab-step">kit</span><span class="lab-state lab-state-done">ordered</span><span class="lab-detail">gateway, switch and power supplies</span></li>
+    <li><span class="lab-step">kit</span><span class="lab-state lab-state-progress">ordered</span><span class="lab-detail">gateway, switch and power supplies</span></li>
     <li><span class="lab-step">build</span><span class="lab-state lab-state-next">next</span><span class="lab-detail">gateway and controller, the five networks, firewall rules, proving each one blocks what it should</span></li>
-    <li><span class="lab-step">lockdown</span><span class="lab-state">planned</span><span class="lab-detail">harden Pi 1, see what the Outside network can see when it scans it</span></li>
-    <li><span class="lab-step">attacks</span><span class="lab-state">planned</span><span class="lab-detail">identity first: password spraying, phishing, MFA fatigue, cookie theft, OAuth consent abuse, help desk impersonation</span></li>
+    <li><span class="lab-step">lockdown</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">harden Pi 1, see what the Outside network can see when it scans it</span></li>
+    <li><span class="lab-step">attacks</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">identity first: password spraying, phishing, MFA fatigue, cookie theft, OAuth consent abuse, help desk impersonation</span></li>
   </ul>
   <p class="lab-updated">last updated {{ page.updated | date: "%d %b %Y" }}</p>
 </div>

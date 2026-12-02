@@ -317,6 +317,11 @@ hr {
 
     @include mobile { font-size: 16px; }
   }
+  p.intro-link {
+    font-family: $mono;
+    font-size: 14px;
+    margin-top: 4px;
+  }
 }
 
 // ————— Section heading (pixel label with a rule) —————
@@ -441,50 +446,6 @@ hr {
   white-space: nowrap;
 
   &:hover { color: $accentHover; }
-}
-
-// ————— Explore (homepage) —————
-
-.explore {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  @include mobile { grid-template-columns: 1fr; }
-
-  li { margin: 0; }
-
-  a {
-    display: block;
-    height: 100%;
-    padding: 22px 24px;
-    border: 1px solid $borderMuted;
-    border-radius: 8px;
-    color: $textSecondary;
-    transition: border-color 0.15s ease;
-
-    &:hover,
-    &:focus-visible { border-color: $border; color: $textSecondary; }
-  }
-
-  .explore-path {
-    display: block;
-    font-family: $mono;
-    font-size: 15px;
-    color: $accent;
-    margin-bottom: 6px;
-
-    &::before { content: './'; color: $green; opacity: 0.75; }
-  }
-
-  .explore-text {
-    display: block;
-    font-size: 15px;
-    line-height: 1.6;
-  }
 }
 
 // ————— Tags: quiet hashtags —————
@@ -746,10 +707,13 @@ hr {
     }
   }
 
+  // done = green, in progress = plain text, next = purple, planned = muted
   .lab-step { color: $text; }
   .lab-state { color: $textMuted; }
   .lab-state-done { color: $green; }
+  .lab-state-progress { color: $text; }
   .lab-state-next { color: $accent; }
+  .lab-state-planned { color: $textMuted; }
 
   .lab-updated {
     margin: 14px 0 0;

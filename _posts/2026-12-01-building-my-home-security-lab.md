@@ -3,7 +3,7 @@ layout: post
 title: "Building My Home Security Lab"
 date: 2026-12-01
 pinned: true
-description: "I’m building a fictional business environment called Doe Corp to develop practical offensive and defensive security skills. With its own network, users, services and applications, it gives me a realistic environment to test security controls, investigate activity and learn through hands-on experimentation."
+description: "The plan for Doe Corp: five networks, a default-deny firewall policy, the kit and the decisions behind it, and the identity attacks I’ll test first."
 tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
 ---
 
