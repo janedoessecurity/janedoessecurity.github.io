@@ -257,12 +257,17 @@ hr {
       opacity: 0.75;
     }
 
+    // The menu is terminal commands, so the whole command lights up green
     &:hover,
-    &[aria-current="page"] { color: $accent; }
+    &[aria-current="page"] {
+      color: $green;
+
+      &::before { opacity: 1; }
+    }
 
     &[aria-current="page"] {
       text-decoration: underline;
-      text-decoration-color: $accent2;
+      text-decoration-color: $green;
       text-underline-offset: 6px;
     }
   }
