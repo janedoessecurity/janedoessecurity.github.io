@@ -40,6 +40,10 @@ Five networks, each a VLAN, with traffic between them **denied by default**:
 
 Two rules matter more than the rest: **nothing in the lab can reach my home network**, and **Doe Corp can send logs to Security but can't read or delete them**. The full firewall policy, with ports, is in [Building My Home Security Lab]({% post_url 2026-12-01-building-my-home-security-lab %}#the-networks).
 
+The same lab, drawn as a building. Each room is a network and each wall is a firewall rule:
+
+{% include doe-corp-hq.html scene="building-tour" wide=true autoplay=false title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
+
 ## The stack
 
 The planned kit and software. It joins in phases, so each step can be checked before the next one is added.
