@@ -508,8 +508,6 @@ hr {
   display: inline-block;
   margin-bottom: 18px;
 
-  &::before { content: '$ '; color: $green; }
-
   &:hover { color: $accent; }
 }
 
@@ -523,30 +521,10 @@ hr {
   p, li { line-height: 1.8; }
 }
 
-// Heading hierarchy with quiet markdown markers
+// Heading spacing in posts
 .post .entry {
-  h2 {
-    margin-top: 2.4em;
-
-    &::before {
-      content: '## ';
-      font-family: $mono;
-      font-weight: 400;
-      color: $accent2;
-    }
-  }
-
-  h3 {
-    margin-top: 2em;
-
-    &::before {
-      content: '### ';
-      font-family: $mono;
-      font-weight: 400;
-      font-size: 0.9em;
-      color: $accent2;
-    }
-  }
+  h2 { margin-top: 2.4em; }
+  h3 { margin-top: 2em; }
 }
 
 // Blockquotes and callouts.
