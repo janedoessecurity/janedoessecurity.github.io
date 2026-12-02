@@ -3,23 +3,58 @@ layout: default
 ---
 {% assign pinned_posts = site.posts | where: "pinned", true %}
 {% assign latest_posts = site.posts | where_exp: "p", "p.pinned != true" %}
-<section class="posts" id="posts">
+
+<section class="intro" aria-labelledby="intro-title">
+  <p class="intro-prompt" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ whoami</p>
+  <h1 class="intro-title" id="intro-title"><span class="prompt-sign" aria-hidden="true">&gt;</span> jane<span class="cursor" aria-hidden="true">_</span></h1>
+  <p class="intro-tagline">{{ site.tagline }}</p>
+  <div class="intro-text">
+    <p>I&rsquo;m building a hands-on security lab around a fictional company called Doe Corp. It gives me an environment to explore real-world attack scenarios, investigate the evidence they leave behind, and put defensive controls to the test.</p>
+    <p>Everything here documents what I build, what I break, what I learn, and how I improve it.</p>
+  </div>
+</section>
+
+<div class="posts" id="posts">
   {% if site.posts.size == 0 %}
-    <h2 class="section-heading">Latest Posts</h2>
+  <section class="home-section">
+    <h2 class="section-heading">Latest posts</h2>
     <p class="empty-state">Nothing here yet &mdash; check back soon.</p>
+  </section>
   {% endif %}
 
   {% if pinned_posts.size > 0 %}
-    <h2 class="section-heading">Start Here</h2>
+  <section class="home-section" aria-labelledby="start-here">
+    <h2 class="section-heading" id="start-here">Start here</h2>
     {% for post in pinned_posts %}
       {% include post-card.html post=post pinned=true %}
     {% endfor %}
+  </section>
   {% endif %}
 
+  <section class="home-section" aria-labelledby="explore">
+    <h2 class="section-heading" id="explore">Explore</h2>
+    <ul class="explore">
+      <li>
+        <a href="{{ '/lab/' | relative_url }}">
+          <span class="explore-path">lab</span>
+          <span class="explore-text">Doe Corp: what it is, how it&rsquo;s designed, and how far the build has got.</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ '/tags/' | relative_url }}">
+          <span class="explore-path">tags</span>
+          <span class="explore-text">Every post, grouped by topic.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
   {% if latest_posts.size > 0 %}
-    <h2 class="section-heading{% if pinned_posts.size > 0 %} section-heading-spaced{% endif %}">Latest Posts</h2>
-    {% for post in latest_posts %}
+  <section class="home-section" aria-labelledby="latest">
+    <h2 class="section-heading" id="latest">Latest posts</h2>
+    {% for post in latest_posts limit: 10 %}
       {% include post-card.html post=post %}
     {% endfor %}
+  </section>
   {% endif %}
-</section>
+</div>

@@ -1,56 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }}</title>
     {% include meta.html %}
   </head>
 
   <body>
-    <!-- Accent bar -->
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="accent-bar" aria-hidden="true"></div>
 
     <!-- Header -->
     <div class="wrapper-masthead">
       <div class="container">
         <header class="masthead">
-          <a href="{{ site.baseurl }}/" class="site-brand" aria-label="{{ site.name }} home">
-            <img src="{{ '/images/favicon.svg' | relative_url }}" alt="" width="28" height="28" />
-            <span class="site-name">{{ site.name }}</span>
+          <a href="{{ site.baseurl }}/" class="site-brand" aria-label="{{ site.name }}, home">
+            <img src="{{ '/images/favicon.svg' | relative_url }}" alt="" width="36" height="36" />
+            <span class="site-name" aria-hidden="true">{{ site.name }}</span>
           </a>
           <nav class="site-nav" aria-label="Main">
-            <a href="{{ site.baseurl }}/#posts"{% if page.url == "/" %} class="active"{% endif %}>posts</a>
-            <a href="{{ site.baseurl }}/tags/"{% if page.url == "/tags/" %} class="active"{% endif %}>tags</a>
+            <a href="{{ '/' | relative_url }}#posts"{% if page.url == "/" %} aria-current="page"{% endif %}>posts</a>
+            <a href="{{ '/lab/' | relative_url }}"{% if page.url == "/lab/" %} aria-current="page"{% endif %}>lab</a>
+            <a href="{{ '/tags/' | relative_url }}"{% if page.url == "/tags/" %} aria-current="page"{% endif %}>tags</a>
           </nav>
         </header>
       </div>
     </div>
 
-    <!-- Intro (homepage only) -->
-    {% if page.url == "/" %}
-    <div class="container">
-      <section class="intro">
-        <p class="intro-prompt"><span class="prompt-user">jane@doecorp</span>:~$ whoami</p>
-        <h1 class="intro-title"><span class="prompt-sign">&gt;</span> jane<span class="cursor" aria-hidden="true">_</span></h1>
-        <p class="intro-text">{{ site.intro }}</p>
-      </section>
-    </div>
-    {% endif %}
-
-    <!-- Main content -->
-    <main id="main" class="container" role="main">
+    <main id="main" class="container" tabindex="-1">
       {{ content }}
     </main>
 
     <!-- Footer -->
     <div class="wrapper-footer">
       <div class="container">
-        <footer>
-          <p class="footer-text"><span class="prompt-sign">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.name }}"</p>
-          <div class="footer-links">
+        <footer class="site-footer">
+          <p class="footer-text"><span class="prompt-sign" aria-hidden="true">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.name }}"</p>
+          <nav class="footer-links" aria-label="Elsewhere">
             {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">github</a>{% endif %}
             {% if site.footer-links.linkedin %}<a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">linkedin</a>{% endif %}
             <a href="{{ '/feed.xml' | relative_url }}">rss</a>
-          </div>
+          </nav>
         </footer>
       </div>
     </div>

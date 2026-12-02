@@ -2,7 +2,10 @@
 ---
 
 //
-// IMPORTS
+// JaneDoesSecurity: a minimal purple/green terminal journal.
+// Purple = brand, links, accents. Green = terminal prompts, commands, status.
+// Sans for reading, mono for anything technical, Silkscreen (pixel) only
+// for the site name and section labels.
 //
 
 @import "reset";
@@ -31,6 +34,36 @@ body {
   max-width: 760px;
   padding: 0 28px;
   width: 100%;
+
+  @include mobile { padding: 0 20px; }
+}
+
+// Visually hidden but read by screen readers
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 10;
+  background: $surface;
+  border: 1px solid $accent;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: $mono;
+  font-size: 13px;
+
+  &:focus { top: 12px; }
 }
 
 // ————— Typography —————
@@ -45,22 +78,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: 28px;
-  letter-spacing: -0.4px;
+  font-size: 30px;
+  letter-spacing: -0.5px;
 
   a { color: inherit; }
 
-  @include mobile { font-size: 24px; }
+  @include mobile { font-size: 25px; }
 }
 
 h2 {
-  font-size: 22px;
+  font-size: 23px;
   letter-spacing: -0.3px;
 
   @include mobile { font-size: 20px; }
 }
 
-h3 { font-size: 18px; }
+h3 { font-size: 18px; letter-spacing: -0.1px; }
 
 h4 {
   font-size: 16px;
@@ -86,10 +119,10 @@ a {
   }
 }
 
-// Links in post text get a quiet underline so they read as links
+// Links in running text are underlined, so they don't rely on colour alone
 .entry a {
   text-decoration: underline;
-  text-decoration-color: rgba(200, 143, 251, 0.35);
+  text-decoration-color: rgba(190, 131, 255, 0.4);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 
@@ -99,7 +132,7 @@ a {
 // ————— Lists —————
 
 ul, ol {
-  margin: 16px 0;
+  margin: 20px 0;
   padding-left: 28px;
 }
 
@@ -108,7 +141,8 @@ ol { list-style-type: decimal; }
 ol ul, ul ol, ul ul, ol ol { margin: 0; }
 ul ul, ol ul { list-style-type: circle; }
 
-li::marker { color: $textMuted; }
+li { margin: 6px 0; }
+li::marker { color: $accent2; }
 
 // ————— Inline elements —————
 
@@ -120,40 +154,15 @@ img {
   border-radius: 6px;
 }
 
-// Wide diagrams: break out of the text column on large screens
-.entry .diagram-wide {
-  display: block;
-  max-width: none;
-  width: min(1100px, calc(100vw - 48px));
-  margin-left: 50%;
-  transform: translateX(-50%);
-  border: 1px solid $border;
-  border-radius: 10px;
-}
-
-// Doe Corp HQ embed, same breakout as the diagram
-.doe-corp-hq-wide {
-  width: min(1100px, calc(100vw - 48px));
-  margin-left: 50% !important;
-  transform: translateX(-50%);
-  border: 1px solid $border;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
 hr {
   border: none;
   border-top: 1px dashed $border;
-  margin: 2.5em 0;
+  margin: 3em 0;
 }
 
 // ————— Selection —————
 
 ::selection {
-  color: $bg;
-  background: $accent;
-}
-::-moz-selection {
   color: $bg;
   background: $accent;
 }
@@ -164,7 +173,7 @@ hr {
 .clearfix::after { content: " "; display: table; }
 .clearfix::after { clear: both; }
 
-// ————— Blinking terminal cursor —————
+// ————— Blinking terminal cursor (the only animation) —————
 
 @keyframes blink {
   50% { opacity: 0; }
@@ -180,11 +189,10 @@ hr {
 /* LAYOUT / SECTIONS */
 /*********************/
 
-// ————— Accent bar —————
-
 .accent-bar {
   height: 2px;
-  background: $gradient;
+  background: $accent;
+  opacity: 0.8;
 }
 
 // ————— Masthead —————
@@ -196,14 +204,13 @@ hr {
 
 .masthead {
   padding: 30px 0;
-  flex-wrap: wrap;
-
-  @include mobile { padding: 22px 0; }
-
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
+
+  @include mobile { padding: 22px 0; row-gap: 12px; }
 }
 
 .site-brand {
@@ -229,7 +236,6 @@ hr {
   letter-spacing: 1px;
   text-transform: uppercase;
   color: $text;
-  text-shadow: 0 0 6px rgba(200, 143, 251, 0.18);
   line-height: 1;
 
   @include mobile { font-size: 15px; letter-spacing: 0.5px; }
@@ -243,24 +249,31 @@ hr {
 
   a {
     color: $textSecondary;
+    padding: 4px 0;
 
     &::before {
       content: './';
       color: $green;
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     &:hover,
-    &.active { color: $accent; }
+    &[aria-current="page"] { color: $accent; }
+
+    &[aria-current="page"] {
+      text-decoration: underline;
+      text-decoration-color: $accent2;
+      text-underline-offset: 6px;
+    }
   }
 
-  @include mobile { gap: 14px; font-size: 12px; }
+  @include mobile { gap: 16px; font-size: 13px; }
 }
 
 // ————— Homepage intro —————
 
 .intro {
-  padding: 88px 0 16px;
+  padding: 88px 0 24px;
 
   @include mobile { padding: 56px 0 8px; }
 }
@@ -276,26 +289,37 @@ hr {
 
 .intro-title {
   font-family: $mono;
-  font-size: 34px;
+  font-size: 36px;
   font-weight: 600;
   letter-spacing: -0.5px;
-  margin: 0 0 20px;
+  margin: 0 0 6px;
 
   .prompt-sign { color: $green; }
 
-  @include mobile { font-size: 26px; }
+  @include mobile { font-size: 28px; }
+}
+
+.intro-tagline {
+  font-family: $mono;
+  font-size: 15px;
+  color: $accent;
+  margin: 0 0 28px;
+  letter-spacing: 0.2px;
 }
 
 .intro-text {
-  font-size: 17px;
-  color: $textSecondary;
-  max-width: 560px;
-  margin: 0;
+  max-width: 600px;
 
-  @include mobile { font-size: 16px; }
+  p {
+    font-size: 17px;
+    color: $textSecondary;
+    margin: 0 0 16px;
+
+    @include mobile { font-size: 16px; }
+  }
 }
 
-// ————— Section heading —————
+// ————— Section heading (pixel label with a rule) —————
 
 .section-heading {
   font-family: $pixel;
@@ -309,17 +333,18 @@ hr {
   align-items: center;
   gap: 14px;
 
-  // Thin rule running out to the right, like the diagram's section headers
   &::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: $border;
+    background: $borderMuted;
   }
 }
 
-.section-heading-spaced {
-  margin-top: 64px;
+.home-section {
+  margin-top: 72px;
+
+  @include mobile { margin-top: 56px; }
 }
 
 .empty-state {
@@ -331,29 +356,25 @@ hr {
 // ————— Post cards (homepage) —————
 
 .posts {
-  padding-top: 64px;
+  padding-top: 0;
 }
 
-.posts > .post-card {
+.post-card {
   position: relative;
   background: $surface;
   padding: 30px 32px;
   margin-bottom: 20px;
   border: 1px solid $borderMuted;
   border-radius: 8px;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease;
 
-  &:hover {
-    border-color: $border;
-    background: $surfaceHover;
-  }
+  &:hover,
+  &:focus-within { border-color: $border; }
 
-  @include mobile {
-    padding: 24px 20px;
-  }
+  @include mobile { padding: 24px 20px; }
 }
 
-.posts > .post-card-pinned {
+.post-card-pinned {
   border-color: $border;
   box-shadow: inset 3px 0 0 $accent;
 }
@@ -378,8 +399,14 @@ hr {
   color: $border;
 }
 
-.post-card h2 {
-  font-size: 20px;
+.meta-series {
+  color: $green;
+
+  &:hover { color: $accent; }
+}
+
+.post-card h3 {
+  font-size: 21px;
   margin: 4px 0 12px;
   letter-spacing: -0.3px;
   line-height: 1.35;
@@ -389,16 +416,14 @@ hr {
     &:hover { color: $accent; }
   }
 
-  @include mobile { font-size: 18px; }
+  @include mobile { font-size: 19px; }
 }
 
-.post-card .entry {
+.post-card-summary {
   color: $textSecondary;
-  font-size: 15px;
-  line-height: 1.65;
-  margin-bottom: 20px;
-
-  p { margin: 0; }
+  font-size: 15.5px;
+  line-height: 1.7;
+  margin: 0 0 20px;
 }
 
 .post-card-footer {
@@ -406,7 +431,7 @@ hr {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px 16px;
 }
 
 .read-more {
@@ -418,7 +443,51 @@ hr {
   &:hover { color: $accentHover; }
 }
 
-// ————— Tags: quiet hashtags, not pills —————
+// ————— Explore (homepage) —————
+
+.explore {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  @include mobile { grid-template-columns: 1fr; }
+
+  li { margin: 0; }
+
+  a {
+    display: block;
+    height: 100%;
+    padding: 22px 24px;
+    border: 1px solid $borderMuted;
+    border-radius: 8px;
+    color: $textSecondary;
+    transition: border-color 0.15s ease;
+
+    &:hover,
+    &:focus-visible { border-color: $border; color: $textSecondary; }
+  }
+
+  .explore-path {
+    display: block;
+    font-family: $mono;
+    font-size: 15px;
+    color: $accent;
+    margin-bottom: 6px;
+
+    &::before { content: './'; color: $green; opacity: 0.75; }
+  }
+
+  .explore-text {
+    display: block;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+// ————— Tags: quiet hashtags —————
 
 .tags {
   display: flex;
@@ -435,75 +504,40 @@ hr {
   color: $textSecondary;
   text-transform: lowercase;
   text-decoration: none;
-  line-height: 20px;
+  line-height: 22px;
   transition: color 0.15s ease;
 
   &::before {
     content: '#';
-    color: $accent;
+    color: $accent2;
     margin-right: 1px;
   }
 
   &:hover { color: $accent; }
 }
 
-// ————— Single post —————
-
-.post {
-  blockquote {
-    margin: 1.5em 0;
-    border-left: 2px solid $accent;
-    padding: 0.4em 1.2em;
-    color: $textSecondary;
-    background: $accentSubtle;
-    border-radius: 0 6px 6px 0;
-
-    p { margin: 8px 0; }
-  }
-
-  .comments {
-    margin-top: 10px;
-  }
-}
-
-// Section headings inside posts get a small markdown-style marker
-.post .entry h2::before {
-  content: '## ';
-  font-family: $mono;
-  font-weight: 400;
-  color: $accent;
-}
-
-.post .entry h3::before {
-  content: '### ';
-  font-family: $mono;
-  font-weight: 400;
-  color: $accent;
-}
-
-.post .entry h2 { margin-top: 2.4em; }
-
-// ————— Post header —————
+/*****************/
+/* ARTICLES      */
+/*****************/
 
 .post-header {
   padding-top: 72px;
   margin-bottom: 48px;
   padding-bottom: 32px;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid $borderMuted;
 
   @include mobile { padding-top: 44px; }
 
   h1 {
     margin: 0 0 16px;
-    font-size: 32px;
-    letter-spacing: -0.6px;
+    font-size: 34px;
+    letter-spacing: -0.7px;
+    line-height: 1.2;
 
-    @include mobile { font-size: 25px; }
+    @include mobile { font-size: 27px; }
   }
 
-  .post-meta {
-    margin-bottom: 12px;
-  }
+  .post-meta { margin-bottom: 12px; }
 }
 
 .post-back {
@@ -513,39 +547,214 @@ hr {
   display: inline-block;
   margin-bottom: 18px;
 
+  &::before { content: '$ '; color: $green; }
+
   &:hover { color: $accent; }
 }
 
-// ————— Post tags footer —————
+// Reading text: slightly larger for long technical posts
+.post .entry,
+.page .entry {
+  font-size: 17px;
 
-.post-tags-footer {
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid $border;
+  @include mobile { font-size: 16px; }
+
+  p, li { line-height: 1.8; }
 }
 
-// ————— Page layout —————
+// Heading hierarchy with quiet markdown markers
+.post .entry {
+  h2 {
+    margin-top: 2.4em;
 
-.page {
-  .entry {
-    h2 { margin-top: 2em; }
-    h3 { margin-top: 1.6em; }
+    &::before {
+      content: '## ';
+      font-family: $mono;
+      font-weight: 400;
+      color: $accent2;
+    }
+  }
+
+  h3 {
+    margin-top: 2em;
+
+    &::before {
+      content: '### ';
+      font-family: $mono;
+      font-weight: 400;
+      font-size: 0.9em;
+      color: $accent2;
+    }
   }
 }
 
+// Blockquotes and callouts.
+// Callout: put {: .callout} on the line after a paragraph or blockquote.
+// Add .callout-terminal for a green, status-style note.
+.entry blockquote,
+.entry .callout {
+  margin: 1.8em 0;
+  border-left: 2px solid $accent;
+  padding: 14px 20px;
+  color: $textSecondary;
+  background: $accentSubtle;
+  border-radius: 0 6px 6px 0;
+
+  p { margin: 8px 0; }
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}
+
+.entry .callout-terminal {
+  border-left-color: $green;
+  background: $greenSubtle;
+}
+
+// Images, screenshots and diagrams
+.entry img {
+  border: 1px solid $borderMuted;
+}
+
+.entry figure {
+  margin: 2em 0;
+
+  img { display: block; margin: 0 auto; }
+}
+
+.entry figcaption {
+  margin-top: 10px;
+  font-family: $mono;
+  font-size: 13px;
+  color: $textMuted;
+  text-align: center;
+}
+
+// Wide diagrams: break out of the text column on large screens
+.entry .diagram-wide {
+  display: block;
+  max-width: none;
+  width: min(1100px, calc(100vw - 48px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid $border;
+  border-radius: 10px;
+}
+
+// Doe Corp HQ embed, same breakout as the diagram
+.doe-corp-hq-wide {
+  width: min(1100px, calc(100vw - 48px));
+  margin-left: 50% !important;
+  transform: translateX(-50%);
+  border: 1px solid $border;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+// Doe Corp series note at the end of lab posts
+.series-note {
+  margin-top: 56px;
+  padding: 20px 24px;
+  border: 1px solid $borderMuted;
+  border-radius: 8px;
+  font-size: 15px;
+  color: $textSecondary;
+
+  p { margin: 0; line-height: 1.7; }
+
+  .series-label {
+    display: block;
+    font-family: $mono;
+    font-size: 13px;
+    color: $green;
+    margin-bottom: 6px;
+  }
+}
+
+.post-tags-footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid $borderMuted;
+}
+
+// ————— Pages —————
+
 .page-header {
   padding-top: 72px;
-  margin-bottom: 32px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid $border;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid $borderMuted;
 
-  @include mobile { padding-top: 32px; }
+  @include mobile { padding-top: 44px; }
 
   h1 {
     margin: 0;
-    font-size: 28px;
+    font-size: 32px;
 
-    @include mobile { font-size: 24px; }
+    @include mobile { font-size: 26px; }
+  }
+}
+
+.page-lede {
+  margin: 12px 0 0;
+  font-size: 17px;
+  color: $textSecondary;
+}
+
+.page .entry {
+  h2 { margin-top: 2.2em; }
+  h3 { margin-top: 1.6em; }
+}
+
+// ————— Lab page: status readout —————
+
+.lab-status {
+  font-family: $mono;
+  font-size: 14px;
+  background: $surface;
+  border: 1px solid $borderMuted;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  overflow-x: auto;
+
+  .lab-status-cmd {
+    color: $textMuted;
+    margin: 0 0 12px;
+
+    &::before { content: '$ '; color: $green; }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 9ch 10ch 1fr;
+    gap: 12px;
+    margin: 0;
+    padding: 5px 0;
+    line-height: 1.6;
+    color: $textSecondary;
+
+    @include mobile {
+      grid-template-columns: 9ch 1fr;
+
+      .lab-detail { grid-column: 1 / -1; padding-left: 2ch; }
+    }
+  }
+
+  .lab-step { color: $text; }
+  .lab-state { color: $textMuted; }
+  .lab-state-done { color: $green; }
+  .lab-state-next { color: $accent; }
+
+  .lab-updated {
+    margin: 14px 0 0;
+    font-size: 12px;
+    color: $textMuted;
   }
 }
 
@@ -560,7 +769,7 @@ hr {
   font-family: $mono;
   font-size: 16px;
   font-weight: 500;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid $borderMuted;
   padding-bottom: 8px;
   color: $text;
 
@@ -575,8 +784,10 @@ hr {
   padding-left: 0;
 }
 
-.tag-section li {
+.tag-section li,
+.post-list li {
   padding: 10px 0;
+  margin: 0;
   border-bottom: 1px solid $borderMuted;
   display: flex;
   justify-content: space-between;
@@ -592,7 +803,7 @@ hr {
     text-decoration: none;
   }
 
-  .tag-date {
+  time {
     font-family: $mono;
     color: $textMuted;
     font-size: 13px;
@@ -600,11 +811,18 @@ hr {
   }
 }
 
-// ————— Code & syntax highlighting —————
+.post-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+/*****************/
+/* CODE          */
+/*****************/
 
 code {
   font-family: $mono;
-  font-size: 0.875em;
+  font-size: 0.86em;
   background: $accentSubtle;
   padding: 2px 6px;
   border-radius: 4px;
@@ -613,11 +831,11 @@ code {
 
 pre {
   background: $surface;
-  border: 1px solid $border;
+  border: 1px solid $borderMuted;
   border-radius: 8px;
   padding: 20px 24px;
   overflow-x: auto;
-  margin: 20px 0;
+  margin: 24px 0;
 
   code {
     background: none;
@@ -625,18 +843,18 @@ pre {
     border: none;
     color: $text;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 }
 
 // Dark syntax theme (overrides _highlights.scss)
 .highlight {
   background: $surface;
+  border: 1px solid $borderMuted;
+  border-radius: 8px;
+  margin: 24px 0;
   padding: 0;
   box-shadow: none;
-  border: 1px solid $border;
-  border-radius: 8px;
-  margin: 20px 0;
   overflow-x: auto;
 
   pre {
@@ -648,32 +866,63 @@ pre {
   code { color: $text; }
 
   .c, .c1, .cm, .cs { color: $textMuted; font-style: italic; }
-  .k, .kd, .kn, .kp, .kr, .kt, .kc { color: #FF8FB8; }
-  .s, .s1, .s2, .sb, .sc, .sd, .sh, .sx, .sr { color: #A8E6C1; }
-  .nb, .nc, .nd, .ni, .nn, .no, .bp { color: #FFC98A; }
-  .nf, .nx { color: $accent; }
-  .mi, .mf, .mh, .mo, .il { color: #9FC4FF; }
+  .k, .kd, .kn, .kp, .kr, .kt, .kc { color: $accent; }
+  .s, .s1, .s2, .sb, .sc, .sd, .sh, .sx, .sr { color: $green; }
+  .nb, .nc, .nd, .ni, .nn, .no, .bp { color: #E8C48C; }
+  .nf, .nx { color: $accentHover; }
+  .mi, .mf, .mh, .mo, .il { color: #E8C48C; }
   .o, .p { color: $textSecondary; }
-  .na { color: #9FC4FF; }
+  .na { color: $accent2; }
   .nt { color: $accent; }
-  .nv, .vi, .gp { color: #FFC98A; }
+  .nv, .vi { color: #E8C48C; }
+  .gp { color: $green; user-select: none; }   // shell prompt
+  .go { color: $textSecondary; }             // shell output
   .ge { font-style: italic; }
   .gs { font-weight: 700; }
-  .err { color: $danger; }
+  .err { color: $danger; background: none; }
 }
 
-// ————— Tables —————
+// Terminal blocks: ```console, ```shell or ```bash get a small label
+.language-console,
+.language-shell,
+.language-bash,
+.language-sh {
+  .highlight {
+    position: relative;
+    padding-top: 30px;
+
+    &::before {
+      content: 'terminal';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 6px 24px;
+      font-family: $mono;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: $textMuted;
+      border-bottom: 1px solid $borderMuted;
+    }
+  }
+}
+
+/*****************/
+/* TABLES        */
+/*****************/
 
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 20px 0;
+  margin: 28px 0;
+  font-size: 15px;
 
   th, td {
     padding: 10px 14px;
     border-bottom: 1px solid $borderMuted;
     text-align: left;
-    font-size: 15px;
+    vertical-align: top;
+    line-height: 1.6;
   }
 
   th {
@@ -686,21 +935,28 @@ table {
     border-bottom: 1px solid $border;
   }
 
-  td {
-    color: $textSecondary;
-  }
+  td { color: $textSecondary; }
 
-  tbody tr:hover td { background: $surface; }
+  // Wide tables scroll sideways on small screens instead of squashing
+  @include tablet {
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+
+    th, td { min-width: 110px; }
+  }
 }
 
-// ————— Footer —————
+/*****************/
+/* FOOTER        */
+/*****************/
 
 .wrapper-footer {
   margin-top: 112px;
   border-top: 1px solid $borderMuted;
 }
 
-footer {
+footer.site-footer {
   padding: 36px 0 48px;
   display: flex;
   justify-content: space-between;
@@ -728,15 +984,15 @@ footer {
   }
 }
 
-// ————— Accessibility —————
+/*****************/
+/* ACCESSIBILITY */
+/*****************/
 
 *:focus-visible {
   outline: 2px solid $accent;
-  outline-offset: 2px;
+  outline-offset: 3px;
   border-radius: 4px;
 }
-
-// ————— Reduced motion —————
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -745,4 +1001,6 @@ footer {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .cursor { animation: none; }
 }

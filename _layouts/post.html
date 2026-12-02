@@ -5,22 +5,28 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign read_time = words | divided_by: 200 %}
 {% if read_time == 0 %}{% assign read_time = 1 %}{% endif %}
+{% assign is_lab_post = false %}
+{% if page.tags contains "doe-corp" %}{% assign is_lab_post = true %}{% endif %}
 
 <article class="post">
   <header class="post-header">
-    <a href="{{ site.baseurl }}/" class="post-back">cd ..</a>
+    <a href="{{ '/' | relative_url }}" class="post-back" aria-label="Back to all posts">cd ..</a>
     <h1>{{ page.title }}</h1>
 
     <div class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
-      <span class="meta-sep">&middot;</span>
+      <span class="meta-sep" aria-hidden="true">&middot;</span>
       <span>{{ read_time }} min read</span>
+      {% if is_lab_post %}
+      <span class="meta-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ '/lab/' | relative_url }}" class="meta-series">doe-corp lab</a>
+      {% endif %}
     </div>
 
     {% if page.tags.size > 0 %}
     <div class="tags">
       {% for tag in page.tags %}
-        <a href="{{ site.baseurl }}/tags/#{{ tag }}" class="tag-pill">{{ tag }}</a>
+        <a href="{{ '/tags/' | relative_url }}#{{ tag }}" class="tag-pill">{{ tag }}</a>
       {% endfor %}
     </div>
     {% endif %}
@@ -30,11 +36,18 @@ layout: default
     {{ content }}
   </div>
 
+  {% if is_lab_post %}
+  <aside class="series-note" aria-label="About the Doe Corp lab">
+    <span class="series-label">$ cd ~/doecorp</span>
+    <p>This post is part of the Doe Corp lab, an ongoing build. The <a href="{{ '/lab/' | relative_url }}">lab page</a> has the architecture, where the build is up to, and every post in order.</p>
+  </aside>
+  {% endif %}
+
   {% if page.tags.size > 0 %}
   <footer class="post-tags-footer">
     <div class="tags">
       {% for tag in page.tags %}
-        <a href="{{ site.baseurl }}/tags/#{{ tag }}" class="tag-pill">{{ tag }}</a>
+        <a href="{{ '/tags/' | relative_url }}#{{ tag }}" class="tag-pill">{{ tag }}</a>
       {% endfor %}
     </div>
   </footer>

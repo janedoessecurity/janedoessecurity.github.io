@@ -4,7 +4,7 @@
     <meta name="theme-color" content="#0C0A12" />
 
     {% assign meta_title = page.title | default: site.name %}
-    {% assign meta_desc  = page.excerpt | default: site.description | strip_html | truncatewords: 30 %}
+    {% assign meta_desc  = page.description | default: page.lede | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncatewords: 40 %}
 
     <meta name="description" content="{{ meta_desc }}" />
     <meta name="author" content="{{ site.name }}" />
@@ -16,7 +16,7 @@
     <meta property="og:description" content="{{ meta_desc }}" />
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
     {% if site.avatar %}
-    <meta property="og:image" content="{{ site.avatar }}" />
+    <meta property="og:image" content="{{ site.avatar | absolute_url }}" />
     {% endif %}
 
     <!-- Twitter Card -->
@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="{{ meta_title }}" />
     <meta name="twitter:description" content="{{ meta_desc }}" />
     {% if site.avatar %}
-    <meta name="twitter:image" content="{{ site.avatar }}" />
+    <meta name="twitter:image" content="{{ site.avatar | absolute_url }}" />
     {% endif %}
 
     <!-- Fonts -->

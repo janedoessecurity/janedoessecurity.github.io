@@ -3,34 +3,33 @@
 // VARIABLES — Dark editorial theme
 //
 
-// Background layers (near-black with a purple tint, from the logo)
-$bg:           #0C0A12;
-$surface:      #13101C;
-$surfaceHover: #1A1626;
-$border:       #2A2438;
-$borderMuted:  #1E1A29;
+// Colour system: dark base, purple for brand and links, green for the
+// terminal (prompts, commands, status). Nothing else gets a colour.
 
-// Text hierarchy
-$text:          #ECE8F4;
-$textSecondary: #B9B2C9;
-$textMuted:     #948DA6;
+// Background layers
+$bg:           #0C0A12;   // page
+$surface:      #15111D;   // cards, code, tables
+$surfaceHover: #1B1625;
+$border:       #35233F;   // subtle borders
+$borderMuted:  #241A2C;   // dividers inside cards and lists
 
-// Accent: one purple, taken from the logo
-$accent:       #C88FFB;
-$accentHover:  #DDB8FF;
-$accentDeep:   #8037FE;
-$accentSubtle: rgba(200, 143, 251, 0.10);
-$accentGlow:   rgba(200, 143, 251, 0.35);
+// Text (all pass WCAG AA on $bg and $surface)
+$text:          #EAE3F4;  // primary
+$textSecondary: #A69AAF;  // descriptions, body of cards
+$textMuted:     #8F8399;  // dates and metadata (about 5:1)
 
-// Terminal green: soft mint, only for prompt symbols and the cursor
-$green:        #7EE0A1;
+// Purple: branding, links, important accents
+$accent:       #BE83FF;
+$accentHover:  #D4AEFF;
+$accent2:      #9B7BCB;   // secondary purple: markers, labels
+$accentSubtle: rgba(190, 131, 255, 0.08);
 
-// Status (used sparingly, e.g. allowed / denied)
-$success:       #7EE0A1;
-$danger:        #FF7B8A;
+// Green: terminal prompts, commands and status only
+$green:        #70E5A5;
+$greenSubtle:  rgba(112, 229, 165, 0.08);
 
-// Gradient (accent bar)
-$gradient: linear-gradient(90deg, $accentDeep 0%, $accent 100%);
+// Errors in code highlighting
+$danger:       #FF7B8A;
 
 // Legacy aliases — keep so _highlights.scss still compiles
 $blue:         $accent;
