@@ -127,5 +127,3 @@ The planned kit and software. It joins in phases, so each step can be checked be
 </ol>
 
 {% include lab-eggs.html %}
-
-Next up: the build itself.
