@@ -28,8 +28,8 @@ body {
 
 .container {
   margin: 0 auto;
-  max-width: 740px;
-  padding: 0 24px;
+  max-width: 760px;
+  padding: 0 28px;
   width: 100%;
 }
 
@@ -68,8 +68,8 @@ h4 {
 }
 
 p {
-  margin: 16px 0;
-  line-height: 1.75;
+  margin: 20px 0;
+  line-height: 1.8;
 }
 
 // ————— Links —————
@@ -195,7 +195,11 @@ hr {
 }
 
 .masthead {
-  padding: 18px 0;
+  padding: 30px 0;
+  flex-wrap: wrap;
+
+  @include mobile { padding: 22px 0; }
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -205,35 +209,37 @@ hr {
 .site-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   color: $text;
 
   &:hover { color: $text; }
 
   img {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+
+    @include mobile { width: 28px; height: 28px; }
   }
 }
 
 .site-name {
   font-family: $pixel;
-  font-size: 15px;
-  letter-spacing: 0.5px;
+  font-size: 22px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: $text;
-  text-shadow: 0 0 14px $accentGlow;
+  text-shadow: 0 0 6px rgba(200, 143, 251, 0.18);
   line-height: 1;
 
-  @include mobile { font-size: 12px; }
+  @include mobile { font-size: 15px; letter-spacing: 0.5px; }
 }
 
 .site-nav {
   display: flex;
   gap: 22px;
   font-family: $mono;
-  font-size: 13px;
+  font-size: 14px;
 
   a {
     color: $textSecondary;
@@ -254,9 +260,9 @@ hr {
 // ————— Homepage intro —————
 
 .intro {
-  padding: 56px 0 8px;
+  padding: 88px 0 16px;
 
-  @include mobile { padding: 40px 0 0; }
+  @include mobile { padding: 56px 0 8px; }
 }
 
 .intro-prompt {
@@ -273,7 +279,7 @@ hr {
   font-size: 34px;
   font-weight: 600;
   letter-spacing: -0.5px;
-  margin: 0 0 14px;
+  margin: 0 0 20px;
 
   .prompt-sign { color: $green; }
 
@@ -298,7 +304,7 @@ hr {
   text-transform: uppercase;
   letter-spacing: 1.5px;
   color: $accent;
-  margin: 0 0 16px;
+  margin: 0 0 24px;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -313,7 +319,7 @@ hr {
 }
 
 .section-heading-spaced {
-  margin-top: 44px;
+  margin-top: 64px;
 }
 
 .empty-state {
@@ -325,14 +331,14 @@ hr {
 // ————— Post cards (homepage) —————
 
 .posts {
-  padding-top: 40px;
+  padding-top: 64px;
 }
 
 .posts > .post-card {
   position: relative;
   background: $surface;
-  padding: 22px 24px;
-  margin-bottom: 12px;
+  padding: 30px 32px;
+  margin-bottom: 20px;
   border: 1px solid $borderMuted;
   border-radius: 8px;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -343,7 +349,7 @@ hr {
   }
 
   @include mobile {
-    padding: 20px 16px;
+    padding: 24px 20px;
   }
 }
 
@@ -374,7 +380,7 @@ hr {
 
 .post-card h2 {
   font-size: 20px;
-  margin: 0 0 8px;
+  margin: 4px 0 12px;
   letter-spacing: -0.3px;
   line-height: 1.35;
 
@@ -389,8 +395,8 @@ hr {
 .post-card .entry {
   color: $textSecondary;
   font-size: 15px;
-  line-height: 1.6;
-  margin-bottom: 14px;
+  line-height: 1.65;
+  margin-bottom: 20px;
 
   p { margin: 0; }
 }
@@ -475,20 +481,20 @@ hr {
   color: $accent;
 }
 
-.post .entry h2 { margin-top: 2em; }
+.post .entry h2 { margin-top: 2.4em; }
 
 // ————— Post header —————
 
 .post-header {
-  padding-top: 48px;
-  margin-bottom: 36px;
-  padding-bottom: 24px;
+  padding-top: 72px;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
   border-bottom: 1px solid $border;
 
-  @include mobile { padding-top: 32px; }
+  @include mobile { padding-top: 44px; }
 
   h1 {
-    margin: 0 0 12px;
+    margin: 0 0 16px;
     font-size: 32px;
     letter-spacing: -0.6px;
 
@@ -528,7 +534,7 @@ hr {
 }
 
 .page-header {
-  padding-top: 48px;
+  padding-top: 72px;
   margin-bottom: 32px;
   padding-bottom: 20px;
   border-bottom: 1px solid $border;
@@ -690,12 +696,12 @@ table {
 // ————— Footer —————
 
 .wrapper-footer {
-  margin-top: 80px;
+  margin-top: 112px;
   border-top: 1px solid $borderMuted;
 }
 
 footer {
-  padding: 28px 0 36px;
+  padding: 36px 0 48px;
   display: flex;
   justify-content: space-between;
   align-items: center;
