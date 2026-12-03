@@ -19,13 +19,13 @@ Before any of that, it needs a design. This post is it: the networks, a default-
 
 <!--more-->
 
-[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a Kali Linux attacker VM on my laptop that plays the internet, for attacks mapped to MITRE ATT&CK: password spraying (T1110.003), phishing (T1566), MFA fatigue (T1621), cookie theft (T1539), OAuth abuse (T1528) and help desk impersonation (T1656). Doe Corp Servers (VLAN 20): Pi 1 running Keycloak (login, MFA, passkeys) and the HR portal and staff wiki, with Pi 3 for Active Directory later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices, the only admin access to the lab, and the UniFi controller on my laptop, moving to Pi 2 later. Detection pipeline: Keycloak events and Pi system logs are shipped by Grafana Alloy on Pi 1 to Loki on Pi 2 (TCP 3100, push only), where Grafana alert rules run the detections and drive the dashboard screen. Firewall rules, default deny with only these allowed: Home to all lab networks on TCP 22, 443, 8443 and 3000; Staff to the Doe Corp apps and login on TCP 443 and 8443; Outside to the login page only on TCP 8443; Doe Corp to Loki on TCP 3100, push only. Blocked: all traffic from the lab to Home, and all other traffic from Doe Corp to Security.](/images/doe-corp-lab-v2.png){: .diagram-wide}](/images/doe-corp-lab-v2.png)
+[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a spare laptop running Kali Linux that plays the internet, for attacks mapped to MITRE ATT&CK: password spraying (T1110.003), phishing (T1566), MFA fatigue (T1621), cookie theft (T1539), OAuth abuse (T1528) and help desk impersonation (T1656). Doe Corp Servers (VLAN 20): Pi 1 running Keycloak (login, MFA, passkeys) and the HR portal and staff wiki, with Active Directory on another spare laptop later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices, the only admin access to the lab, and the UniFi controller on my laptop, moving to Pi 2 later. Detection pipeline: Keycloak events and Pi system logs are shipped by Grafana Alloy on Pi 1 to Loki on Pi 2 (TCP 3100, push only), where Grafana alert rules run the detections and drive the dashboard screen. Firewall rules, default deny with only these allowed: Home to all lab networks on TCP 22, 443, 8443 and 3000; Staff to the Doe Corp apps and login on TCP 443 and 8443; Outside to the login page only on TCP 8443; Doe Corp to Loki on TCP 3100, push only. Blocked: all traffic from the lab to Home, and all other traffic from Doe Corp to Security.](/images/doe-corp-lab-v2.png){: .diagram-wide}](/images/doe-corp-lab-v2.png)
 
 ## The networks
 
 Five networks, each a VLAN:
 
-- **Outside (66):** the attacker, a Kali Linux VM playing the internet. It can only reach what Doe Corp exposes publicly, which is the login page.
+- **Outside (66):** the attacker, a Kali Linux laptop playing the internet. It can only reach what Doe Corp exposes publicly, which is the login page.
 - **Doe Corp Servers (20):** Keycloak, the login system, plus a fake HR portal and staff wiki that sign in through it.
 - **Security (40):** where the evidence ends up. Grafana Alloy on Pi 1 ships Keycloak events and system logs to Loki on Pi 2, Grafana alert rules run the detections against them, and a small screen reacts when one fires.
 - **Doe Corp Staff (30):** the fictional employees' devices and their own Wi-Fi.
@@ -97,7 +97,9 @@ The lab isn't limited to identity. The same setup covers network attacks and seg
 | Raspberry Pi 5 (Pi 2) | Grafana, Loki, and later the UniFi controller | 128GB high-endurance microSD; joins in phase two |
 | DeskPi RackMate 2U mount | Holds up to four Pis in the 10-inch rack | Comes with NVMe boards for SSDs later |
 | UniFi U6+ | Staff Wi-Fi | Deferred until the Staff phase |
-| Laptop | Kali VM (attacker) and, for now, the UniFi controller | |
+| Spare laptop | Kali Linux (attacker) | Reused, nothing to buy |
+| Second spare laptop | Windows Server with Active Directory | Reused; joins later |
+| My laptop | The UniFi controller, for now | |
 
 ---
 

@@ -3,7 +3,7 @@ layout: page
 title: "Doe Corp: the lab"
 permalink: /lab/
 lede: Where the Doe Corp build is up to, how it's designed, and every post in order.
-updated: 2026-12-02
+updated: 2026-12-03
 # Upcoming posts, shown dimmed at the end of the build log. Remove one when its post is published.
 planned:
   - The build
@@ -33,13 +33,13 @@ Nothing is running yet. This page will change as each part is built.
 
 ## Architecture
 
-[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a Kali Linux attacker VM on my laptop that plays the internet. Doe Corp Servers (VLAN 20): Pi 1 running Keycloak and the HR portal and staff wiki, with Pi 3 for Active Directory later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices and the only admin access to the lab. Logs flow one way from Pi 1 to Loki on Pi 2. Traffic between networks is denied by default.](/images/doe-corp-lab-v2.png){: .diagram-wide}](/images/doe-corp-lab-v2.png)
+[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a spare laptop running Kali Linux that plays the internet. Doe Corp Servers (VLAN 20): Pi 1 running Keycloak and the HR portal and staff wiki, with Active Directory on another spare laptop later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices and the only admin access to the lab. Logs flow one way from Pi 1 to Loki on Pi 2. Traffic between networks is denied by default.](/images/doe-corp-lab-v2.png){: .diagram-wide}](/images/doe-corp-lab-v2.png)
 
 Five networks, each a VLAN, with traffic between them **denied by default**:
 
 | VLAN | Network | Role |
 |---|---|---|
-| 66 | <span class="vlan vlan-outside">Outside</span> | The attacker: a Kali Linux VM playing the internet. It only sees the login page. |
+| 66 | <span class="vlan vlan-outside">Outside</span> | The attacker: a Kali Linux laptop playing the internet. It only sees the login page. |
 | 20 | <span class="vlan vlan-servers">Doe Corp Servers</span> | Keycloak (login, MFA, passkeys), plus an HR portal and staff wiki that sign in through it |
 | 40 | <span class="vlan vlan-security">Security</span> | Where the evidence ends up: Grafana and Loki, detection rules and a dashboard screen |
 | 30 | <span class="vlan vlan-staff">Doe Corp Staff</span> | The fictional employees' devices and Wi-Fi |
@@ -78,10 +78,11 @@ The planned kit and software. It joins in phases, so each step can be checked be
 | One | UniFi Gateway Lite, UniFi Switch Lite 8 PoE | VLANs, inter-VLAN firewall rules, IDS/IPS |
 | One | Raspberry Pi 5 8GB (Pi 1), 64GB microSD | Keycloak and the Doe Corp apps |
 | One | DeskPi RackMate 2U mount | Holds the Pis in the 10-inch rack, with NVMe boards for later |
-| One | Laptop | Kali Linux VM (the attacker) and, for now, the UniFi controller |
+| One | Spare laptop | Kali Linux (the attacker) |
+| One | My laptop | The UniFi controller, for now |
 | Two | Raspberry Pi 5 (Pi 2), 128GB high-endurance microSD | Grafana, Loki and the detection rules; later the UniFi controller |
 | Later | UniFi U6+ | Staff Wi-Fi |
-| Later | Pi 3 | Active Directory |
+| Later | Second spare laptop | Windows Server with Active Directory |
 
 ## Rules of engagement
 

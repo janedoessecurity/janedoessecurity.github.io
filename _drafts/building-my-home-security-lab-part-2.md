@@ -57,7 +57,7 @@ Each network gets a subnet that matches its VLAN number, so an IP address tells 
 
 [TODO: confirm the subnets you actually used, and screenshot the Networks page in the controller.]
 
-<!-- PLAN: one possible port layout. The Kali VM is the open question: it needs to sit on VLAN 66 while the laptop itself is on Home. Options: a USB Ethernet adapter plugged into a VLAN 66 port and given only to the VM, or a tagged port with the VM's network on VLAN 66. The USB adapter is simpler and harder to get wrong. Write up whichever you choose and why. -->
+<!-- PLAN: one possible port layout. Kali runs on its own spare laptop, plugged into a VLAN 66 port, so the attacker is a separate machine from the laptop on Home. Check the spare laptops have Ethernet ports, and turn off Wi-Fi on them so they can't join the home network. -->
 
 Which switch port carries which network:
 
@@ -66,12 +66,13 @@ Which switch port carries which network:
 | 1 | Gateway (uplink) | All, tagged |
 | 2 | Pi 1 | 20 Servers |
 | 3 | Pi 2 (phase two) | 40 Security |
-| 4 | Laptop: Kali VM | 66 Outside |
-| 5 | Laptop: me | 1 Home |
-| 6–7 | Spare | |
+| 4 | Spare laptop: Kali | 66 Outside |
+| 5 | My laptop | 1 Home |
+| 6 | Spare laptop: Active Directory (later) | 20 Servers |
+| 7 | Spare | |
 | 8 | U6+ access point (later) | 30 Staff and 1 Home, tagged |
 
-[TODO: the real port layout, and how you got the Kali VM onto VLAN 66.]
+[TODO: the real port layout, and which spare laptop became Kali.]
 
 ### 3. Firewall rules
 
@@ -93,7 +94,7 @@ A firewall rule is only as good as the test that proves it. For each rule I ran 
 | <span class="vlan vlan-outside">Outside</span> | Pi 1, port 22 | `nc -zv -w 3 10.20.0.x 22` | Blocked | [TODO] |
 | <span class="vlan vlan-outside">Outside</span> | Home, my laptop | `ping -c 3 10.1.0.x` | Blocked | [TODO] |
 | <span class="vlan vlan-servers">Servers</span> | Home, my laptop | `ping -c 3 10.1.0.x` from Pi 1 | Blocked | [TODO] |
-| <span class="vlan vlan-servers">Servers</span> | Outside, the Kali VM | `ping -c 3 10.66.0.x` from Pi 1 | Blocked | [TODO] |
+| <span class="vlan vlan-servers">Servers</span> | Outside, the Kali laptop | `ping -c 3 10.66.0.x` from Pi 1 | Blocked | [TODO] |
 | <span class="vlan vlan-home">Home</span> | Pi 1, port 22 | `ssh` from my laptop | Connects | [TODO] |
 | <span class="vlan vlan-home">Home</span> | Gateway admin page | Browser | Connects | [TODO] |
 | <span class="vlan vlan-outside">Outside</span> | Gateway admin page | `curl -k https://10.66.0.1` | Blocked | [TODO] |
