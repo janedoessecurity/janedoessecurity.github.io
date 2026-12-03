@@ -83,6 +83,7 @@ The planned kit and software. It joins in phases, so each step can be checked be
 | Two | Raspberry Pi 5 (Pi 2), 128GB high-endurance microSD | Grafana, Loki and the detection rules; later the UniFi controller |
 | Later | UniFi U6+ | Staff Wi-Fi |
 | Later | Second spare laptop | Windows Server with Active Directory |
+| Later | Cloudflare Zero Trust | A small SASE setup: zero trust access to the staff wiki, plus web filtering for staff devices |
 
 ## Rules of engagement
 
