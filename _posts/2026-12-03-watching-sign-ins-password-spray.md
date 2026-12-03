@@ -66,6 +66,8 @@ When this moves onto the real segmented lab, that spray rule becomes a proper al
 
 A log file would have told me all of this. It just wouldn't have made me *look*.
 
+![The Doe Corp lab on a desk: a 10-inch rack with the wide screen at the top running the pixel-art office mid-alert, a purple LED strip down the middle, and the Raspberry Pi with its fan at the bottom, cables trailing out.](/images/doe-corp-screen-desk.jpg)
+*One Pi, one odd little screen, and a receptionist who notices.*
 
 ---
 
