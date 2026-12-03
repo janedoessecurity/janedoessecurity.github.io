@@ -84,6 +84,7 @@ The planned kit and software. It joins in phases, so each step can be checked be
 | Later | UniFi U6+ | Staff Wi-Fi |
 | Later | Second spare laptop | Windows Server with Active Directory |
 | Later | Cloudflare Zero Trust | A small SASE setup: zero trust access to the staff wiki, plus web filtering for staff devices |
+| Later | AI help desk | A chatbot that can reset staff passwords in Keycloak, to attack with prompt injection and then defend |
 
 ## Rules of engagement
 
