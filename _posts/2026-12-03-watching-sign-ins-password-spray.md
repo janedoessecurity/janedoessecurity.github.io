@@ -5,6 +5,8 @@ date: 2026-12-03
 phase: Detect
 stack: [Raspberry Pi, Keycloak]
 description: "While the networking kit is in transit, I put Keycloak on a single Raspberry Pi and built a screen that reacts to real sign-ins — then used it to show why catching a password spray needs a different rule from catching a brute-force."
+image: /images/og-watching-sign-ins-password-spray.png
+image_alt: "Catching a Password Spray. I was counting the wrong thing."
 tags: [doe-corp, homelab, identity, detection, keycloak]
 ---
 

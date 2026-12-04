@@ -5,6 +5,8 @@ date: 2026-12-03
 phase: Defend
 stack: [Raspberry Pi, Keycloak]
 description: "I turned on account lockout in the lab and watched it kill a password-guessing attack outright — then watched a spray walk straight past it. A short post on why lockout is necessary but not sufficient, and the trap it quietly sets for you."
+image: /images/og-what-account-lockout-stops.png
+image_alt: "What Account Lockout Really Stops. It kills the guessing. The spray walks straight past it."
 tags: [doe-corp, homelab, identity, defence, keycloak]
 ---
 
