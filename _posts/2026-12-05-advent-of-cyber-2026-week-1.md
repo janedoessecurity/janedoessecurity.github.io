@@ -10,15 +10,14 @@ image_alt: "Advent of Cyber 2026 t-shirt next to the Doe Corp lab rack"
 # keep aoc_days to the days this post really covers - the Pi counts them
 ---
 
-It's beginning to look a lot like Christmas, which in the cybersecurity world means it's time for another Advent of Cyber over on TryHackMe.
 
-This year's Home Alone-inspired adventure follows Elf McSkidy, with a festive dose of suspicious accounts, questionable passwords and some rather unwelcome visitors.
+It's beginning to look a lot like Christmas, which in the cybersecurity world means it's time for another Advent of Cyber (AoC) on TryHackMe.
 
-I've decided to document my progress through a series of weekly blog posts, reflecting on the topics covered and how they translate into real-world cybersecurity.
+This year's AoC is Home Alone inspired, with a festive dose of suspicious activity, so expect a few festive and Home Alone puns included (Kevin!) in the posts.
 
-Some of the material covers familiar territory, but I think there's value in revisiting the fundamentals. After all, attackers are still having considerable success exploiting them.
+I've decided to document my progress through a series of weekly blog posts, reflecting on the topics covered. Some of the material covers familiar territory, as AoC is beginner friendly, but I think there's value in revisiting the fundamentals. (after all attackers are still having success exploiting them.)
 
-I've also recently started building my own [cybersecurity home lab](/lab/), which will feature throughout my blog, and a few of this week's topics are things I've already tried out there.
+I've also recently started building my own [cybersecurity home lab](/lab/), which will feature throughout my blog, and a few of this week's topics are things I've been experimenting with.
 
 <!--more-->
 
@@ -27,18 +26,19 @@ I've also recently started building my own [cybersecurity home lab](/lab/), whic
 
 ## Day 1 – User Accounts: Making a List and Checking It Twice
 
-The first day involved investigating suspicious user accounts within an Active Directory environment following a security incident involving the Bandits.
+Kevin! Who Provisioned That Account?
+{: .movie-line}
+
+The first day involved investigating suspicious user accounts within an Active Directory (AD) environment following a security incident involving the Bandits.
 
 When investigating a potentially rogue account, there are several questions worth asking:
 
 - **When was the account created?** An account created in the middle of the night, coinciding with a known security incident, is certainly worth investigating.
-- **What privileges does it have?** Administrative privileges in the wrong hands can turn a relatively contained incident into something far more unpleasant.
-- **Who does the account belong to?** Can its existence be reconciled against an authoritative source, such as an employee directory or HR system?
+- **What privileges does it have?** Admin privileges in the wrong hands can turn a relatively contained incident into something far more unpleasant.
+- **Who does the account belong to?** Can its existence be reconciled against an authoritative source, such as an employee directory?
 - **What activity is associated with it?** Have there been unusual authentication attempts, privilege changes or unexpected account modifications?
 
-Essentially, Santa isn't the only one who should be checking the list.
-
-Windows Security Event Logs can provide useful evidence during an identity investigation:
+Father Christmas isn't the only one who should be checking the list. Windows Security Event Logs can provide useful evidence during an identity investigation, for example:
 
 | Event ID | Description |
 |---|---|
@@ -48,25 +48,26 @@ Windows Security Event Logs can provide useful evidence during an identity inves
 | 4625 | Failed logon |
 | 4740 | User account locked out |
 
-A 4720 followed shortly by a 4728 or 4732 for the same account is the classic "new account, straight into an admin group" pattern.
+A 4720 followed shortly by a 4728 or 4732 for the same account is a potential classic "new account, straight into an admin group" pattern.
 
-Failed authentication attempts and account lockouts, however, are commonplace in enterprise environments. A failed logon doesn't automatically mean you've discovered an attacker. Sometimes it's just someone returning from annual leave who has forgotten their password.
+Failed authentication attempts and account lockouts, however, are commonplace in enterprise environments. A failed logon doesn't automatically mean you've discovered an attacker. Sometimes it's just someone returning from leave who has forgotten their password.
 
 ### Beyond the room
 
 This exercise relates closely to identity threat detection and response (ITDR), privileged access management and identity lifecycle management.
 
-Whether investigating traditional Active Directory or a cloud identity provider such as Okta or Microsoft Entra ID, the underlying investigative principles remain similar.
+Regardless of investigating traditional AD or a cloud identity provider such as Okta or Microsoft Entra ID, the underlying investigative principles remain similar.
 
-Context is everything. Correlating identity activity with other sources of evidence helps distinguish genuinely suspicious behaviour from the noise of everyday activity.
+Context is everything and so correlating identity activity with other sources of evidence helps distinguish genuinely suspicious behaviour from the noise of everyday activity.
 
-Lockouts deserve a mention of their own. They're a useful signal and a useful defence, but they don't stop everything. I turned lockout on in my lab and wrote up [what account lockout really stops](/what-account-lockout-stops/), and what walks straight past it.
-
-It also reinforces the importance of least privilege. Not every elf needs administrative access to the workshop.
+Lockouts deserve a mention of their own as they're a useful signal and a useful defence, but they don't stop everything. I turned lockout on in my lab and wrote up [what account lockout really stops](/what-account-lockout-stops/), and what walks straight past it. It also reinforces the importance of least privilege - not every elf needs administrative access to the workshop.
 
 ## Day 2 – Password Security: All I Want for Christmas Is MFA
 
-Day two explored password security, particularly how attackers exploit predictable password choices, publicly available information and credential reuse.
+Buzz, your password. Woof.
+{: .movie-line}
+
+Day two explored password security, particularly how attackers exploit predictable password choices, publicly available information, and credential reuse.
 
 One of the practical exercises involved conducting OSINT on fictional users to identify information that could influence their password choices.
 
@@ -76,15 +77,15 @@ Adding an exclamation mark isn't necessarily going to save the day either.
 
 Some key takeaways:
 
-- Use a password manager to generate and store long, unique passwords.
+- Use a password manager (like 1Password) to generate and store long, unique passwords.
 - Where a memorable password is required, consider using three random words.
 - Prioritise length and unpredictability over predictable complexity patterns.
 - Avoid incorporating publicly available personal information into passwords.
-- Enable MFA, ideally using phishing-resistant authentication methods.
+- Enable MFA, ideally using phishing resistant authentication methods. (blog post on this coming soon)
 
 ### Beyond the room
 
-Attackers don't necessarily need to crack passwords from scratch. Previously exposed credentials and commonly used passwords provide a valuable starting point.
+Attackers don't necessarily need to crack passwords from scratch as previously exposed credentials and commonly used passwords provide a valuable starting point.
 
 Two relevant attack techniques are:
 
@@ -97,11 +98,16 @@ Protecting against credential-based attacks goes beyond educating people. It als
 
 Spraying is one I've seen up close in my lab. A detection that counts failures per account misses it completely, because each account only sees one or two wrong guesses. I wrote about [catching a password spray](/watching-sign-ins-password-spray/) by looking across accounts instead.
 
-I'm keen to see the continued shift towards passwordless authentication. The fewer passwords humans are responsible for inventing, the better.
+I'm particularly interested in the shift towards passwordless authentication. Having attended CYBERUK in Glasgow earlier this year, it was encouraging to see the NCSC announce its recommendation to adopt passkeys wherever supported.
+
+Rather than expecting humans to become better at creating passwords, perhaps the better solution is to give them fewer passwords to create in the first place.
 
 ## Day 3 – Gone Phishing: Don't Take the Festive Bait
 
-Phishing is one of my favourite topics because it sits at the intersection of technology, psychology and human behaviour.
+In Home Alone 2, Kevin's ability to check into the Plaza Hotel is an example of social engineering. A convincing story, an assumed identity, and insufficient verification.
+{: .movie-line}
+
+Phishing is one of my favourite topics because it sits at the intersection of technology, psychology, and human behaviour.
 
 The room explored a number of common techniques:
 
@@ -119,23 +125,26 @@ The festive period provides plenty of opportunities for this. Delivery notificat
 
 ### Beyond the room
 
-I've come to believe phishing shouldn't be treated purely as an awareness problem.
+Phishing shouldn't be treated purely as a security awareness problem.
 
-Awareness is important, but it should form part of a layered defence alongside email security controls, domain protection, phishing-resistant authentication, easy ways to report a suspicious message and effective incident response.
+Whilst awareness plays an important role, it should form part of a layered defence alongside email security controls, domain protection, phishing-resistant authentication, accessible reporting mechanisms and effective incident response.
 
-I also believe phishing simulations should be educational opportunities rather than exercises designed to catch people out.
+I also believe phishing simulations should be educational opportunities rather than exercises designed to catch people out. I'm particularly fond of Google's proposed phishing fire drill approach, where an email openly identifies itself as a phishing exercise, helping employees recognise the technique and practise reporting it. I like the idea of combining this with a subsequent simulation to reinforce the learning.
 
-The objective should be to build security confidence and resilience, not to compile a corporate naughty list.
+The objective should be to build security confidence, trust and resilience, not to compile a corporate naughty list. We want employees to see Security as an ally, not the Wet Bandits.
 
-MFA fatigue is on my list for the lab, too. One of Doe Corp's fictional staff is going to get a lot of push notifications.
+MFA fatigue is on my home lab project list. One unfortunate fictional employee at Doe Corp is in for a rather busy afternoon of push notifications.
 
 ## Day 4 – Linux Command Line: There's No Place Like /home
+
+Home Alone 2: Lost in the File System.
+{: .movie-line}
 
 Day four involved navigating a Linux environment using fundamental command-line utilities: moving around with `cd` and `pwd`, finding hidden files with `ls -a`, reading and searching files with `cat` and `grep`, and managing them with `cp`, `mv`, `mkdir` and `chmod`.
 
 Nothing groundbreaking for anyone with existing Linux experience, admittedly, but still an enjoyable little exercise.
 
-No elaborate festive booby traps here, just a terminal and some good old-fashioned Linux fundamentals.
+No elaborate festive booby traps here, just a terminal and some good old-fashioned fun Linux fundamentals.
 
 ### Beyond the room
 
@@ -151,9 +160,12 @@ tail -f keycloak.log | grep LOGIN_ERROR
 
 Everything on the lab's sign-in screen started out as a one-liner like that.
 
-With my growing collection of Raspberry Pis, there will be plenty of opportunities to put these skills into practice outside of TryHackMe. Although at this rate, building the home lab may become a hobby in its own right.
+With my ever growing collection of Raspberry Pis, there will be plenty of opportunities to put these skills into practice outside of TryHackMe. Although at this rate, building the home lab may become a hobby in its own right.
 
 ## Day 5 – OSINT: He Sees You When You're Posting
+
+If social media existed in 1990, the Home Alone Wet Bandits might have saved themselves a lot of reconnaissance.
+{: .movie-line}
 
 The final room of my first week focused on open-source intelligence (OSINT) and the amount of information that can be unintentionally disclosed through publicly available content.
 
@@ -185,7 +197,7 @@ I practise this on my own blog. The photo at the top of this post started life o
 
 ## Week 1 – Final Thoughts
 
-An overarching theme from the first week has been the relationship between identity, human behaviour and security fundamentals.
+An overarching theme from the first week has been the relationship between identity, human behaviour, and security fundamentals.
 
 The topics might initially appear quite different, but they're closely connected:
 
@@ -195,15 +207,26 @@ The topics might initially appear quite different, but they're closely connected
 
 Understanding these relationships is important when designing effective security controls.
 
-As someone interested in identity security, threat detection and the human element of cybersecurity, I've enjoyed revisiting these concepts from both an attacker and defender perspective.
+As someone interested in identity security, threat detection, and the human element of cybersecurity, I've enjoyed revisiting these concepts from both an attacker and defender perspective.
 
-Not every learning exercise needs to introduce a new technology or an advanced attack technique. Sometimes, reinforcing the fundamentals is just as worthwhile.
+Not every learning exercise needs to introduce a new technology or a sophisticated attack technique. There is just as much value in revisiting the fundamentals, regardless of where you are in your cybersecurity career.
 
-And whilst Kevin McCallister might favour an elaborate collection of household booby traps, I'll probably stick with defence in depth.
+The NCSC's Annual Review 2026, published on 3 November, reinforces this point:
 
-Five rooms down. The Christmas tree is still standing, and there's plenty more festive cyber chaos to come.
+> "Most successful attacks continue to exploit familiar weaknesses."
 
-Until next week!
+Interestingly, the review identifies that 88% of incidents involving large organisations came from four initial access vectors:
+
+- Exploitation of public-facing applications.
+- Phishing.
+- Misuse of valid accounts.
+- Exploitation of external remote services.
+
+Whilst much of the industry's attention is understandably focused on AI and increasingly sophisticated attack techniques, many of the underlying weaknesses exploited by threat actors remain remarkably familiar.
+
+Knowing how to identify suspicious accounts, recognise social engineering techniques and understand how credentials can be compromised might not sound particularly groundbreaking, but these skills remain highly relevant to modern cyber defence.
+
+In Home Alone, Kevin McCallister demonstrated the value of layered security, although perhaps with some rather unusual compensating controls.
 
 ---
 

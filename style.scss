@@ -990,6 +990,20 @@ a.case-id:hover { color: $green; }
   background: $greenSubtle;
 }
 
+// Small terminal-style aside, e.g. a pun under a heading.
+// Put {: .movie-line} on the line after a paragraph.
+.entry p.movie-line {
+  font-family: $mono;
+  font-size: 13px;
+  line-height: 1.6;
+  color: $textMuted;
+  margin: -0.4em 0 1.6em;
+  padding-left: 1.4em;
+  text-indent: -1.4em;
+
+  &::before { content: '> '; color: $green; white-space: pre; }
+}
+
 // MITRE ATT&CK technique links (attack.mitre.org/techniques/...) show as badges
 .entry a[href*="attack.mitre.org/techniques/"],
 a.attack-badge {
