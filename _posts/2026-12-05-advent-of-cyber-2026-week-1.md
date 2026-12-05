@@ -23,6 +23,7 @@ I've also recently started building my own [cybersecurity home lab](/lab/), whic
 <!--more-->
 
 ![Me in my TryHackMe Advent of Cyber 2026 t-shirt, cropped at the neck, next to the Doe Corp lab rack: the wide screen showing the pixel-art office, a patch panel, the switch and the gateway, with purple LEDs down the side.](/images/advent-of-cyber-2026-lab.jpg)
+*Metadata stripped, barcode cropped, face out of shot. The only address I'm sharing is 127.0.0.1.*
 
 ## Day 1 – User Accounts: Making a List and Checking It Twice
 
