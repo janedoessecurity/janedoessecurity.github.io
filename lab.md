@@ -3,7 +3,7 @@ layout: page
 title: "Doe Corp: the lab"
 permalink: /lab/
 lede: Where the Doe Corp build is up to, how it's designed, and every post in order.
-updated: 2026-12-03
+updated: 2026-12-05
 # Upcoming posts, shown dimmed at the end of the build log. Remove one when its post is published.
 planned:
   - The build
@@ -19,8 +19,8 @@ Doe Corp is one ongoing project, not a set of separate tutorials: each post pick
   <p class="lab-status-cmd">doecorp status</p>
   <ul>
     <li><span class="lab-step">design</span><span class="lab-state lab-state-done">done</span><span class="lab-detail">networks, firewall policy and kit chosen</span></li>
-    <li><span class="lab-step">kit</span><span class="lab-state lab-state-progress">ordered</span><span class="lab-detail">gateway, switch, Pis, rack mount, storage and power supplies</span></li>
-    <li><span class="lab-step">build</span><span class="lab-state lab-state-next">next</span><span class="lab-detail">gateway and controller, the five networks, firewall rules, proving each one blocks what it should</span></li>
+    <li><span class="lab-step">kit</span><span class="lab-state lab-state-progress">arriving</span><span class="lab-detail">gateway, switch and the high-endurance SD card are here; the second Pi, rack mount and power supplies are on the way</span></li>
+    <li><span class="lab-step">build</span><span class="lab-state lab-state-next">started</span><span class="lab-detail">gateway and controller, the five networks, firewall rules, proving each one blocks what it should</span></li>
     <li><span class="lab-step">lockdown</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">harden Pi 1, see what the Outside network can see when it scans it</span></li>
     <li><span class="lab-step">attacks</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">identity first: password spraying, phishing, MFA fatigue, cookie theft, OAuth consent abuse, help desk impersonation</span></li>
   </ul>
@@ -29,7 +29,7 @@ Doe Corp is one ongoing project, not a set of separate tutorials: each post pick
   <p class="lab-prompt" aria-hidden="true"><span class="prompt">$</span> <span class="cursor">▌</span></p>
 </div>
 
-Nothing is running yet. This page will change as each part is built.
+The gateway and switch are in and the build has started. Until the networks are up, Keycloak runs on a single Pi for the early experiments. This page will change as each part is built.
 
 ## Architecture
 
