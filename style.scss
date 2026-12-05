@@ -1004,6 +1004,17 @@ a.case-id:hover { color: $green; }
   &::before { content: '> '; color: $green; white-space: pre; }
 }
 
+// ATT&CK techniques for a section: put {: .attack-line} after the paragraph.
+.entry p.attack-line {
+  font-family: $mono;
+  font-size: 12.5px;
+  line-height: 2;
+  color: $textMuted;
+  margin: -0.8em 0 1.6em;
+
+  a[href*="attack.mitre.org/techniques/"] { margin-right: 2px; }
+}
+
 // Straight under a heading, sit tight against it
 .entry :is(h2, h3) + p.movie-line { margin-top: -0.4em; }
 

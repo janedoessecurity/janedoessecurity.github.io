@@ -29,6 +29,9 @@ I've also recently started building my own [cybersecurity home lab](/lab/), whic
 Kevin! Who Provisioned That Account?
 {: .movie-line}
 
+ATT&CK: [T1136](https://attack.mitre.org/techniques/T1136/) Create Account · [T1098.007](https://attack.mitre.org/techniques/T1098/007/) Additional Local or Domain Groups · [T1078](https://attack.mitre.org/techniques/T1078/) Valid Accounts
+{: .attack-line}
+
 The first day involved investigating suspicious user accounts within an Active Directory (AD) environment following a security incident involving the Bandits.
 
 When investigating a potentially rogue account, there are several questions worth asking:
@@ -66,6 +69,9 @@ Lockouts deserve a mention of their own as they're a useful signal and a useful 
 
 Buzz, your password. Woof.
 {: .movie-line}
+
+ATT&CK: [T1110.001](https://attack.mitre.org/techniques/T1110/001/) Password Guessing · [T1110.003](https://attack.mitre.org/techniques/T1110/003/) Password Spraying · [T1110.004](https://attack.mitre.org/techniques/T1110/004/) Credential Stuffing
+{: .attack-line}
 
 Day two explored password security, particularly how attackers exploit predictable password choices, publicly available information, and credential reuse.
 
@@ -107,6 +113,9 @@ Rather than expecting humans to become better at creating passwords, perhaps the
 In Home Alone 2, Kevin's ability to check into the Plaza Hotel is an example of social engineering. A convincing story, an assumed identity, and insufficient verification.
 {: .movie-line}
 
+ATT&CK: [T1566](https://attack.mitre.org/techniques/T1566/) Phishing · [T1583.001](https://attack.mitre.org/techniques/T1583/001/) Domains · [T1036.007](https://attack.mitre.org/techniques/T1036/007/) Double File Extension · [T1621](https://attack.mitre.org/techniques/T1621/) MFA Request Generation
+{: .attack-line}
+
 Phishing is one of my favourite topics because it sits at the intersection of technology, psychology, and human behaviour.
 
 The room explored a number of common techniques:
@@ -140,6 +149,9 @@ MFA fatigue is on my home lab project list. One unfortunate fictional employee a
 Home Alone 2: Lost in the File System.
 {: .movie-line}
 
+ATT&CK: [T1564.001](https://attack.mitre.org/techniques/T1564/001/) Hidden Files and Directories
+{: .attack-line}
+
 Day four involved navigating a Linux environment using fundamental command-line utilities: moving around with `cd` and `pwd`, finding hidden files with `ls -a`, reading and searching files with `cat` and `grep`, and managing them with `cp`, `mv`, `mkdir` and `chmod`.
 
 Nothing groundbreaking for anyone with existing Linux experience, admittedly, but still an enjoyable little exercise.
@@ -166,6 +178,9 @@ With my ever growing collection of Raspberry Pis, there will be plenty of opport
 
 If social media existed in 1990, the Home Alone Wet Bandits might have saved themselves a lot of reconnaissance.
 {: .movie-line}
+
+ATT&CK: [T1593.001](https://attack.mitre.org/techniques/T1593/001/) Social Media · [T1589](https://attack.mitre.org/techniques/T1589/) Gather Victim Identity Information · [T1591](https://attack.mitre.org/techniques/T1591/) Gather Victim Org Information
+{: .attack-line}
 
 The final room of my first week focused on open-source intelligence (OSINT) and the amount of information that can be unintentionally disclosed through publicly available content.
 
