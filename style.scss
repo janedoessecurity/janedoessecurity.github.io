@@ -427,6 +427,12 @@ button.cursor {
   .prompt-user { color: $green; }
 }
 
+.intro-cmd {
+  margin: -16px 0 18px;   // sits between the tagline and the intro text it 'prints'
+
+  .type-caret { color: $green; animation: blink 1.1s step-end infinite; }
+}
+
 .intro-title {
   font-family: $mono;
   font-size: 36px;
