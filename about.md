@@ -31,4 +31,6 @@ I'm Jane, a security engineer. This blog is where I learn out loud: I build thin
 
 Questions, corrections or ideas for the lab are all welcome: [ping@janedoessecurity.com](mailto:ping@janedoessecurity.com).
 
+I usually reply faster than a SYN-ACK. Usually.
+
 Found a security problem with this site itself? Please report it privately using the details in [security.txt](/.well-known/security.txt).
