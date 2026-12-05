@@ -20,7 +20,7 @@ permalink: /:title/
 # Footer links (uncomment to show)
 footer-links:
   email: ping@janedoessecurity.com
-  # github: janedoessecurity
+  github: janedoessecurity
   # linkedin: your-profile
 
 plugins:
