@@ -28,6 +28,10 @@
 :root:not([data-theme="dark"]) .show-dark,
 :root[data-theme="dark"] .show-light { display: none !important; }
 
+// ...and the link around such an image, so the hidden one isn't an empty tab stop
+:root:not([data-theme="dark"]) a:has(> .show-dark),
+:root[data-theme="dark"] a:has(> .show-light) { display: none !important; }
+
 /**************/
 /* BASE RULES */
 /**************/
