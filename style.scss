@@ -997,12 +997,15 @@ a.case-id:hover { color: $green; }
   font-size: 13px;
   line-height: 1.6;
   color: $textMuted;
-  margin: -0.4em 0 1.6em;
+  margin: 1.6em 0;
   padding-left: 1.4em;
   text-indent: -1.4em;
 
   &::before { content: '> '; color: $green; white-space: pre; }
 }
+
+// Straight under a heading, sit tight against it
+.entry :is(h2, h3) + p.movie-line { margin-top: -0.4em; }
 
 // MITRE ATT&CK technique links (attack.mitre.org/techniques/...) show as badges
 .entry a[href*="attack.mitre.org/techniques/"],

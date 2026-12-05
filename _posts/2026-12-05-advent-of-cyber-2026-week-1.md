@@ -227,6 +227,7 @@ Whilst much of the industry's attention is understandably focused on AI and incr
 Knowing how to identify suspicious accounts, recognise social engineering techniques and understand how credentials can be compromised might not sound particularly groundbreaking, but these skills remain highly relevant to modern cyber defence.
 
 In Home Alone, Kevin McCallister demonstrated the value of layered security, although perhaps with some rather unusual compensating controls.
+{: .movie-line}
 
 ---
 
