@@ -45,6 +45,7 @@ layout: default
     {% for post in latest_posts limit: 10 %}
       {% include post-card.html post=post %}
     {% endfor %}
+    <p class="posts-more"><a href="{{ '/posts/' | relative_url }}" class="read-more">Search all posts &rarr;</a></p>
   </section>
   {% endif %}
 </div>

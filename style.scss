@@ -579,6 +579,235 @@ a.case-id:hover { color: $green; }
   &:hover { color: $accent; }
 }
 
+// ————— Homepage: link to the full archive —————
+
+.posts-more {
+  margin: 8px 0 0;
+  padding-left: 28px;
+
+  @include mobile { padding-left: 18px; }
+}
+
+/*****************/
+/* POSTS ARCHIVE */
+/*****************/
+
+.archive { padding-top: 64px; @include mobile { padding-top: 40px; } }
+
+.archive-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.archive-title {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  .grep-term { color: $accent; }
+  .prompt-sign { margin-right: 0; }
+}
+
+.archive-count {
+  margin: 0;
+  font-family: $mono;
+  font-size: 13px;
+  color: $textMuted;
+  white-space: nowrap;
+}
+
+.archive-tools { margin-bottom: 36px; }
+
+.archive-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 0 14px;
+  transition: border-color 0.15s ease;
+
+  &:focus-within { border-color: $accent; }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: $text;
+    font-family: $mono;
+    font-size: 15px;
+    padding: 12px 0;
+
+    &::placeholder { color: $textMuted; }
+    &:focus { outline: none; }
+  }
+}
+
+.archive-search-prompt {
+  font-family: $mono;
+  font-weight: 700;
+  color: $green;
+}
+
+.archive-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.archive-tag {
+  font-family: $mono;
+  font-size: 12.5px;
+  line-height: 1;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid $border;
+  background: $surface;
+  color: $textSecondary;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+
+  &::before { content: '#'; color: $accent2; }
+
+  &:hover { color: $accent; border-color: $accent; }
+  &:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
+
+  &[aria-pressed="true"] {
+    background: $accent;
+    border-color: $accent;
+    color: $bg;
+
+    &::before { color: $bg; }
+  }
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+
+  @include mobile { grid-template-columns: 1fr; }
+}
+
+.archive-card {
+  display: flex;
+  flex-direction: column;
+  background: $surface;
+  border: 1px solid $borderMuted;
+  border-radius: 8px;
+  overflow: hidden;
+  color: $text;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+
+  &[hidden] { display: none; }
+
+  &:hover,
+  &:focus-visible {
+    color: $text;
+    border-color: $border;
+    transform: translateY(-3px);
+
+    .archive-card-title { color: $accent; }
+  }
+
+  &:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover, &:focus-visible { transform: none; }
+  }
+}
+
+.archive-card-media {
+  aspect-ratio: 1200 / 630;
+  border-bottom: 1px solid $borderMuted;
+  background: $bg;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.archive-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+
+.archive-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: $mono;
+  font-size: 12.5px;
+  color: $textMuted;
+
+  .case-id { font-size: 12.5px; }
+}
+
+.archive-card-title {
+  font-family: $mono;
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+  margin: 0 0 10px;
+  transition: color 0.15s ease;
+}
+
+.archive-card-desc {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: $textSecondary;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.archive-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: auto 0 0;   // pinned to the bottom of the card
+
+  .tag-pill { font-size: 12.5px; }
+}
+
+.archive-empty {
+  font-family: $mono;
+  font-size: 14px;
+  color: $textMuted;
+  padding: 24px 0;
+
+  .prompt-sign { color: $green; }
+}
+
+.archive-reset {
+  font: inherit;
+  color: $accent;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 8px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover { color: $accentHover; }
+}
+
 /*****************/
 /* ARTICLES      */
 /*****************/

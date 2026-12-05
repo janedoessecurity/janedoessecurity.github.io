@@ -1,0 +1,118 @@
+---
+layout: default
+title: Posts
+permalink: /posts/
+wide: true
+description: "Every post on JaneDoesSecurity, searchable and filterable by tag."
+---
+{%- comment -%}
+  All posts as a searchable card grid. Search and tag filtering run in the
+  browser only: nothing is sent anywhere. Without JavaScript every post shows.
+{%- endcomment -%}
+{% assign sorted_tags = site.tags | sort %}
+
+<section class="archive" aria-labelledby="archive-title">
+  <div class="archive-head">
+    <h1 class="section-heading archive-title" id="archive-title">
+      <span class="sr-only">All posts</span>
+      <span aria-hidden="true"><span class="prompt-sign">$</span> grep -ri "<span class="grep-term" id="grep-term">*</span>" ~/posts</span>
+    </h1>
+    <p class="archive-count" aria-live="polite"><span id="post-count">{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}</span></p>
+  </div>
+
+  <div class="archive-tools" id="archive-tools" hidden>
+    <label class="archive-search">
+      <span class="archive-search-prompt" aria-hidden="true">/</span>
+      <span class="sr-only">Search posts</span>
+      <input type="search" id="archive-search" placeholder="search posts…" autocomplete="off" spellcheck="false" />
+    </label>
+    <div class="archive-tags" role="group" aria-label="Filter by tag">
+      {% for tag in sorted_tags %}
+      <button type="button" class="archive-tag" data-tag="{{ tag[0] }}" aria-pressed="false">{{ tag[0] }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="archive-grid" id="archive-grid">
+    {% for post in site.posts %}
+    {% assign words = post.content | number_of_words %}
+    {% assign read_time = words | divided_by: 200 %}
+    {% if read_time == 0 %}{% assign read_time = 1 %}{% endif %}
+    {% capture search_text %}{{ post.title }} {{ post.description }} {{ post.tags | join: ' ' }}{% endcapture %}
+    <a class="archive-card" href="{{ post.url | relative_url }}"
+       data-tags="{{ post.tags | join: ' ' }}"
+       data-text="{{ search_text | strip | downcase | escape }}">
+      {% if post.image %}
+      <div class="archive-card-media">
+        <img src="{{ post.image | relative_url }}" alt="" loading="lazy" width="1200" height="630" />
+      </div>
+      {% endif %}
+      <div class="archive-card-body">
+        <p class="archive-card-meta">
+          {% if post.case %}{% assign case_num = post.case | prepend: "00" | slice: -3, 3 %}<span class="case-id">DC-{{ case_num }}</span><span class="meta-sep" aria-hidden="true">&middot;</span>{% endif %}
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span>{{ read_time }} min read</span>
+        </p>
+        <h2 class="archive-card-title">{{ post.title }}</h2>
+        {% if post.description %}<p class="archive-card-desc">{{ post.description }}</p>{% endif %}
+        {% if post.tags.size > 0 %}
+        <p class="archive-card-tags">{% for tag in post.tags %}<span class="tag-pill">{{ tag }}</span>{% endfor %}</p>
+        {% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <p class="archive-empty" id="archive-empty" hidden><span class="prompt-sign" aria-hidden="true">$</span> grep: no matches. <button type="button" class="archive-reset" id="archive-reset">clear search</button></p>
+</section>
+
+<script>
+  // Search + tag filter, all in the browser
+  (function () {
+    var tools = document.getElementById('archive-tools');
+    var input = document.getElementById('archive-search');
+    var cards = [].slice.call(document.querySelectorAll('.archive-card'));
+    var buttons = [].slice.call(document.querySelectorAll('.archive-tag'));
+    var term = document.getElementById('grep-term');
+    var count = document.getElementById('post-count');
+    var empty = document.getElementById('archive-empty');
+    var active = null;
+    if (!tools || !input) return;
+    tools.hidden = false;
+
+    function apply() {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var okText = !q || card.dataset.text.indexOf(q) !== -1;
+        var okTag = !active || (' ' + card.dataset.tags + ' ').indexOf(' ' + active + ' ') !== -1;
+        card.hidden = !(okText && okTag);
+        if (!card.hidden) shown++;
+      });
+      term.textContent = q || (active ? '#' + active : '*');
+      count.textContent = shown + (shown === 1 ? ' post' : ' posts');
+      empty.hidden = shown !== 0;
+    }
+
+    input.addEventListener('input', apply);
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        active = active === btn.dataset.tag ? null : btn.dataset.tag;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tag === active)); });
+        apply();
+      });
+    });
+    document.getElementById('archive-reset').addEventListener('click', function () {
+      input.value = ''; active = null;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      apply(); input.focus();
+    });
+    // "/" jumps to the search box, like a terminal pager
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+        e.preventDefault(); input.focus();
+      }
+    });
+  })();
+</script>

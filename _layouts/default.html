@@ -27,7 +27,7 @@
             <span class="site-name" aria-hidden="true">{{ site.name }}</span>
           </a>
           <nav class="site-nav" aria-label="Main">
-            <a href="{{ '/' | relative_url }}#posts"{% if page.url == "/" %} aria-current="page"{% endif %}>posts</a>
+            <a href="{{ '/posts/' | relative_url }}"{% if page.url == "/posts/" %} aria-current="page"{% endif %}>posts</a>
             <a href="{{ '/lab/' | relative_url }}"{% if page.url == "/lab/" %} aria-current="page"{% endif %}>lab</a>
             <a href="{{ '/tags/' | relative_url }}"{% if page.url == "/tags/" %} aria-current="page"{% endif %}>tags</a>
           </nav>
@@ -35,7 +35,7 @@
       </div>
     </div>
 
-    <main id="main" class="container{% if page.url == "/" %} container-wide{% endif %}" tabindex="-1">
+    <main id="main" class="container{% if page.url == "/" or page.wide %} container-wide{% endif %}" tabindex="-1">
       {{ content }}
     </main>
 
