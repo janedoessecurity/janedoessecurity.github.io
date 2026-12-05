@@ -242,7 +242,8 @@ button.cursor {
   img {
     width: 36px;
     height: 36px;
-    border-radius: 7px;
+    border-radius: 4px;          // matches the avatar tile's corners
+    image-rendering: pixelated;  // keep the pixel art crisp
 
     @include mobile { width: 28px; height: 28px; }
   }
