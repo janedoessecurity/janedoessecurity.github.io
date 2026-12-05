@@ -238,3 +238,4 @@ In Home Alone, Kevin McCallister demonstrated the value of layered security, alt
 - [TryHackMe](https://tryhackme.com/)
 - [Microsoft – Windows Security Events to Monitor](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor)
 - [NCSC – Three Random Words](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words)
+- [NCSC – Annual Review 2026](https://www.ncsc.gov.uk/collection/annual-review-2026)
