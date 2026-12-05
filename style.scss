@@ -657,34 +657,45 @@ a.case-id:hover { color: $green; }
 .archive-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 4px;
+  margin: 14px 0 0 -10px;   // line the text up with the search box
+
+  // Phones: one row that scrolls sideways instead of wrapping
+  @include mobile {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: -20px;
+    padding-right: 20px;
+    &::-webkit-scrollbar { display: none; }
+  }
 }
 
+// Same look as the nav: plain text, small green highlight when hovered/active
 .archive-tag {
+  flex: 0 0 auto;
   font-family: $mono;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1;
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid $border;
-  background: $surface;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
   color: $textSecondary;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease;
 
   &::before { content: '#'; color: $accent2; }
 
-  &:hover { color: $accent; border-color: $accent; }
-  &:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
-
+  &:hover,
   &[aria-pressed="true"] {
-    background: $accent;
-    border-color: $accent;
-    color: $bg;
+    color: $green;
+    background: $greenSubtle;
 
-    &::before { color: $bg; }
+    &::before { color: $green; }
   }
+
+  &:focus-visible { outline: 2px solid $green; outline-offset: 1px; }
 }
 
 .archive-grid {
@@ -733,8 +744,14 @@ a.case-id:hover { color: $green; }
     width: 100%;
     height: 100%;
     object-fit: cover;
+    // Dimmed in the grid so the bright covers don't shout; full colour on hover
+    filter: brightness(0.72);
+    transition: filter 0.2s ease;
   }
 }
+
+.archive-card:hover .archive-card-media img,
+.archive-card:focus-visible .archive-card-media img { filter: none; }
 
 .archive-card-body {
   display: flex;
@@ -757,8 +774,8 @@ a.case-id:hover { color: $green; }
 }
 
 .archive-card-title {
-  font-family: $mono;
-  font-size: 17px;
+  font-family: $sans;      // matches the homepage post cards
+  font-size: 18px;
   line-height: 1.35;
   letter-spacing: -0.3px;
   margin: 0 0 10px;
@@ -766,7 +783,7 @@ a.case-id:hover { color: $green; }
 }
 
 .archive-card-desc {
-  margin: 0 0 14px;
+  margin: 0;
   font-size: 14.5px;
   line-height: 1.65;
   color: $textSecondary;
@@ -774,15 +791,6 @@ a.case-id:hover { color: $green; }
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.archive-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-  margin: auto 0 0;   // pinned to the bottom of the card
-
-  .tag-pill { font-size: 12.5px; }
 }
 
 .archive-empty {
