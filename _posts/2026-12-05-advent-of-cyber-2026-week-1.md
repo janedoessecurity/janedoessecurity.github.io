@@ -15,7 +15,7 @@ It's beginning to look a lot like Christmas, which in the cybersecurity world me
 
 This year's AoC is Home Alone inspired, with a festive dose of suspicious activity, so expect a few festive and Home Alone puns included (Kevin!) in the posts.
 
-I've decided to document my progress through a series of weekly blog posts, reflecting on the topics covered. Some of the material covers familiar territory, as AoC is beginner friendly, but I think there's value in revisiting the fundamentals. (after all attackers are still having success exploiting them.)
+I've decided to document my progress through a series of weekly blog posts, reflecting on the topics covered. Some of the material covers familiar territory, as AoC is beginner friendly, but I think there's value in revisiting the fundamentals. (After all, attackers are still having success exploiting them.)
 
 I've also recently started building my own [cybersecurity home lab](/lab/), which will feature throughout my blog, and a few of this week's topics are things I've been experimenting with.
 
@@ -56,7 +56,7 @@ Failed authentication attempts and account lockouts, however, are commonplace in
 
 This exercise relates closely to identity threat detection and response (ITDR), privileged access management and identity lifecycle management.
 
-Regardless of investigating traditional AD or a cloud identity provider such as Okta or Microsoft Entra ID, the underlying investigative principles remain similar.
+Whether investigating traditional AD or a cloud identity provider such as Okta or Microsoft Entra ID, the underlying investigative principles remain similar.
 
 Context is everything and so correlating identity activity with other sources of evidence helps distinguish genuinely suspicious behaviour from the noise of everyday activity.
 
