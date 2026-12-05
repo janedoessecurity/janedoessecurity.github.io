@@ -88,6 +88,19 @@ The planned kit and software. It joins in phases, so each step can be checked be
 | Later | Cloudflare Zero Trust | A small SASE setup: zero trust access to the staff wiki, plus web filtering for staff devices |
 | Later | AI help desk | A chatbot that can reset staff passwords in Keycloak, to attack with prompt injection and then defend |
 
+## Planned attacks
+
+Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique.
+
+| Attack | ATT&CK technique | Status |
+|---|---|---|
+| Password spraying | [T1110.003](https://attack.mitre.org/techniques/T1110/003/) Password Spraying | Tried early on the single Pi: [caught]({% post_url 2026-12-03-watching-sign-ins-password-spray %}), then [lockout]({% post_url 2026-12-03-what-account-lockout-stops %}). To repeat from Outside once the networks are up |
+| Phishing | [T1566](https://attack.mitre.org/techniques/T1566/) Phishing | Planned |
+| MFA fatigue | [T1621](https://attack.mitre.org/techniques/T1621/) Multi-Factor Authentication Request Generation | Planned |
+| Session cookie theft | [T1539](https://attack.mitre.org/techniques/T1539/) Steal Web Session Cookie | Planned |
+| OAuth consent abuse | [T1528](https://attack.mitre.org/techniques/T1528/) Steal Application Access Token | Planned |
+| Help desk impersonation | [T1656](https://attack.mitre.org/techniques/T1656/) Impersonation | Planned |
+
 ## Rules of engagement
 
 <div class="scope-card">
