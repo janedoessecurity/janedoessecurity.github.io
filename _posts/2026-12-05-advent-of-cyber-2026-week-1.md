@@ -5,6 +5,7 @@ date: 2026-12-05
 description: "Week one of TryHackMe's Advent of Cyber: rogue accounts, guessable passwords, phishing, the Linux command line and OSINT, and how each one connects to real-world security and my own home lab."
 tags: [advent-of-cyber, tryhackme, identity, phishing, osint]
 aoc_days: [1, 2, 3, 4, 5]
+attack: [T1136, T1098.007, T1078, T1110.001, T1110.003, T1110.004, T1566, T1583.001, T1036.007, T1621, T1564.001, T1593.001, T1589, T1591]
 image: /images/advent-of-cyber-2026-lab.jpg
 image_alt: "Advent of Cyber 2026 t-shirt next to the Doe Corp lab rack"
 # keep aoc_days to the days this post really covers - the Pi counts them
