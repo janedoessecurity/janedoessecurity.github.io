@@ -1614,6 +1614,8 @@ pre {
   padding: 20px 24px;
   overflow-x: auto;
   margin: 24px 0;
+  font-size: 14px;      // set here too, or the article's 17px sets the line height
+  line-height: 1.65;
 
   code {
     background: none;
@@ -1625,8 +1627,9 @@ pre {
   }
 }
 
-// Dark syntax theme (overrides _highlights.scss)
-.highlight {
+// Syntax theme (overrides _highlights.scss). Jekyll puts .highlight on both the
+// wrapper div and the pre inside it, so target the div only.
+div.highlight {
   background: $surface;
   border: 1px solid $borderMuted;
   border-radius: 8px;
@@ -1635,10 +1638,15 @@ pre {
   box-shadow: none;
   overflow-x: auto;
 
+  // The inner pre also has .highlight, so undo the old file's grey box on it
   pre {
     margin: 0;
     border: none;
     border-radius: 0;
+    background: none;
+    box-shadow: none;
+    padding: 18px 22px;
+    overflow: visible;
   }
 
   code { color: $text; }
@@ -1658,6 +1666,17 @@ pre {
   .ge { font-style: italic; }
   .gs { font-weight: 700; }
   .err { color: $danger; background: none; }
+
+  // Everything else the old _highlights.scss coloured, mapped to theme colours
+  // so nothing is left with a fixed colour that only works on dark
+  .n, .l, .g, .x, .w, .nl, .py, .gt { color: inherit; }   // plain names and text
+  .m, .ld, .vc, .vg { color: var(--code-warm); }           // numbers, dates, variables
+  .ow { color: $accent; }                                  // and, or, not, in
+  .se, .si { color: $accentHover; }                        // escapes, interpolation
+  .ss { color: $green; }                                   // symbols
+  .ne, .gr, .gd { color: $danger; }                        // exceptions, errors, deleted lines
+  .gi { color: $green; }                                   // inserted lines
+  .gh, .gu { color: $accent; font-weight: 700; }           // diff headers
 }
 
 // Terminal blocks: ```console, ```shell or ```bash get a small label
@@ -1665,7 +1684,7 @@ pre {
 .language-shell,
 .language-bash,
 .language-sh {
-  .highlight {
+  > div.highlight {
     position: relative;
     padding-top: 30px;
 
