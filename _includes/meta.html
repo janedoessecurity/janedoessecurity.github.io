@@ -1,23 +1,25 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0C0A12" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#FAF8FC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#F7F5FA" id="theme-color" />
     <script>
       // Theme: runs before the page draws, so there's no flash of the wrong one.
-      // The choice (light / dark / system) is kept in this browser only.
+      // Light by default; a visitor can pick dark or "match my device".
+      // The choice is kept in this browser only.
       (function () {
-        var root = document.documentElement, choice = 'system';
-        try { choice = localStorage.getItem('theme') || 'system'; } catch (e) {}
-        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+        var root = document.documentElement, choice = 'light';
+        try { choice = localStorage.getItem('theme') || 'light'; } catch (e) {}
+        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
         function apply() {
-          var mode = choice === 'light' || choice === 'dark' ? choice : (mq && mq.matches ? 'light' : 'dark');
+          var mode = choice === 'system' ? (mq && mq.matches ? 'dark' : 'light') : (choice === 'dark' ? 'dark' : 'light');
           root.setAttribute('data-theme', mode);
-          root.setAttribute('data-theme-choice', choice);
+          root.setAttribute('data-theme-choice', choice === 'dark' || choice === 'system' ? choice : 'light');
+          var meta = document.getElementById('theme-color');
+          if (meta) meta.setAttribute('content', mode === 'dark' ? '#0C0A12' : '#F7F5FA');
         }
         window.setTheme = function (c) {
           choice = c;
-          try { c === 'system' ? localStorage.removeItem('theme') : localStorage.setItem('theme', c); } catch (e) {}
+          try { c === 'light' ? localStorage.removeItem('theme') : localStorage.setItem('theme', c); } catch (e) {}
           apply();
         };
         if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (choice === 'system') apply(); });

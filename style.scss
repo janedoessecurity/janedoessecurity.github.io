@@ -16,17 +16,17 @@
 /* THEMES */
 /**********/
 
-// Dark by default. The script in the page head sets data-theme to "light" or
-// "dark" (from the visitor's choice, or their device setting). Without
-// JavaScript, the device setting still applies through the media query.
+// Light by default. The script in the page head sets data-theme to "dark" when
+// the visitor picks dark, or picks "match my device" on a dark device.
+// Without JavaScript the page is light.
 :root,
-:root[data-theme="dark"] { @include theme-dark; }
-
 :root[data-theme="light"] { @include theme-light; }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) { @include theme-light; }
-}
+:root[data-theme="dark"] { @include theme-dark; }
+
+// Images with a light and a dark version: show the one that matches the theme
+:root:not([data-theme="dark"]) .show-dark,
+:root[data-theme="dark"] .show-light { display: none !important; }
 
 /**************/
 /* BASE RULES */
@@ -513,6 +513,7 @@ button.cursor {
   &:focus-within {
     background: $surface;
     border-color: $border;
+    box-shadow: var(--card-shadow);
     transform: translateY(-2px);
   }
 
@@ -534,8 +535,12 @@ button.cursor {
 .post-card-pinned {
   background: $surface;
   border-color: $borderMuted;
-  box-shadow: inset 3px 0 0 $accent;
+  box-shadow: inset 3px 0 0 $accent, var(--card-shadow);
 }
+
+// Keep the purple stripe when the hover shadow kicks in
+.post-card-pinned:hover,
+.post-card-pinned:focus-within { box-shadow: inset 3px 0 0 $accent, var(--card-shadow); }
 
 .post-card-summary { max-width: 72ch; }
 
@@ -692,6 +697,7 @@ a.case-id:hover { color: $green; }
 .archive-tools { margin-bottom: 36px; }
 
 .archive-search {
+  box-shadow: var(--card-shadow);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -777,6 +783,7 @@ a.case-id:hover { color: $green; }
 }
 
 .archive-card {
+  box-shadow: var(--card-shadow);
   display: flex;
   flex-direction: column;
   background: $surface;
@@ -1059,6 +1066,7 @@ a.attack-badge {
 
 // Case-file summary under the post title
 .case-file {
+  box-shadow: var(--card-shadow);
   position: relative;
   margin: -12px 0 28px;
   padding: 18px 22px;
@@ -1206,6 +1214,7 @@ a.attack-badge {
 // ————— Lab page: status readout —————
 
 .lab-status {
+  box-shadow: var(--card-shadow);
   font-family: $mono;
   font-size: 14px;
   background: $surface;

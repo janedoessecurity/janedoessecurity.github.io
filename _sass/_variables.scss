@@ -58,16 +58,17 @@ $danger:       var(--danger);
   --header-bg: rgba(12, 10, 18, 0.86);
   --shadow-strong: rgba(0, 0, 0, 0.5);
   --cover-filter: brightness(0.72);   // dims bright post covers on the dark page
+  --card-shadow: 0 0 #0000;           // dark cards stand out by colour, no shadow
 }
 
 // Light: same purple/green identity, deepened so it reads on a pale background
 @mixin theme-light {
   color-scheme: light;
-  --bg: #FAF8FC;
-  --surface: #F1EDF6;
-  --surface-hover: #E9E3F1;
-  --border: #D6CCE3;
-  --border-muted: #E4DDEC;
+  --bg: #F7F5FA;
+  --surface: #FFFFFF;                  // white cards on a soft page, lifted by a shadow
+  --surface-hover: #F3EFF8;
+  --border: #D9D0E5;
+  --border-muted: #E6E0EE;
   --text: #1D1626;
   --text-secondary: #4B4057;
   --text-muted: #675B73;
@@ -80,9 +81,10 @@ $danger:       var(--danger);
   --green-subtle: rgba(18, 120, 74, 0.09);
   --danger: #C42B3C;
   --code-warm: #8F5F0C;
-  --header-bg: rgba(250, 248, 252, 0.86);
+  --header-bg: rgba(247, 245, 250, 0.86);
   --shadow-strong: rgba(29, 22, 38, 0.18);
   --cover-filter: saturate(0.9);
+  --card-shadow: 0 1px 2px rgba(29, 22, 38, 0.04), 0 6px 18px -8px rgba(29, 22, 38, 0.12);
 }
 
 // Legacy aliases — keep so _highlights.scss still compiles
