@@ -70,7 +70,7 @@
     <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}" />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 
     <!-- RSS -->
     <link rel="alternate" type="application/rss+xml"
