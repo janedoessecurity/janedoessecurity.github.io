@@ -242,8 +242,7 @@ button.cursor {
   img {
     width: 36px;
     height: 36px;
-    border-radius: 4px;          // matches the avatar tile's corners
-    image-rendering: pixelated;  // keep the pixel art crisp
+    border-radius: 7px;
 
     @include mobile { width: 28px; height: 28px; }
   }
@@ -299,8 +298,40 @@ button.cursor {
 
 .intro {
   padding: 88px 0 24px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 
   @include mobile { padding: 56px 0 8px; }
+}
+
+.intro-main { min-width: 0; }
+
+// Pixel avatar, right of the intro (above it on small screens)
+.intro-portrait {
+  margin: 0;
+  justify-self: center;
+  width: 100%;
+  max-width: 280px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  @include tablet {
+    order: -1;
+    justify-self: start;
+    max-width: 140px;
+  }
 }
 
 .intro-login {

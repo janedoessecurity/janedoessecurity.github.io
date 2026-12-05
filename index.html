@@ -5,6 +5,7 @@ layout: default
 {% assign latest_posts = site.posts | where_exp: "p", "p.pinned != true" %}
 
 <section class="intro" aria-labelledby="intro-title">
+  <div class="intro-main">
   {% if site.posts.size > 0 %}<p class="intro-login">Last login: {{ site.posts.first.date | date: "%a %b %-d %Y" }} on tty1</p>{% endif %}
   <p class="intro-prompt" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ whoami</p>
   <h1 class="intro-title" id="intro-title"><span class="prompt-sign" aria-hidden="true">&gt;</span> jane<button type="button" class="cursor sudo" id="sudo" aria-label="Run sudo">_</button></h1>
@@ -15,6 +16,10 @@ layout: default
     <p>Here, I document what I build, what I break, what I learn, and how I improve it.</p>
     <p class="intro-link"><a href="{{ '/lab/' | relative_url }}">Follow the build &rarr;</a></p>
   </div>
+  </div>
+  <figure class="intro-portrait">
+    <img src="{{ '/images/avatar.svg' | relative_url }}" alt="Pixel-art portrait of Jane" width="280" height="280" />
+  </figure>
 </section>
 
 <div class="posts" id="posts">
