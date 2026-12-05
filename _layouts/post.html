@@ -11,6 +11,7 @@ layout: default
 <article class="post">
   <header class="post-header">
     <a href="{{ '/' | relative_url }}" class="post-back" aria-label="Back to all posts">cd ..</a>
+    <p class="post-cmd" aria-hidden="true"><span class="prompt-sign">$</span> cat ~/posts/{{ page.slug }}.md</p>
     <h1>{{ page.title }}</h1>
 
     <div class="post-meta">

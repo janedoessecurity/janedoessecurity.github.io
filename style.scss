@@ -31,12 +31,15 @@ body {
 
 .container {
   margin: 0 auto;
-  max-width: 760px;
+  max-width: 860px;     // reading width
   padding: 0 28px;
   width: 100%;
 
   @include mobile { padding: 0 20px; }
 }
+
+// Header, footer and homepage get more room
+.container-wide { max-width: 1120px; }
 
 // Visually hidden but read by screen readers
 .sr-only {
@@ -208,19 +211,24 @@ button.cursor {
 // ————— Masthead —————
 
 .wrapper-masthead {
-  background: $bg;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(12, 10, 18, 0.86);   // $bg, slightly see-through
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  backdrop-filter: saturate(140%) blur(8px);
   border-bottom: 1px solid $borderMuted;
 }
 
 .masthead {
-  padding: 30px 0;
+  padding: 16px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
 
-  @include mobile { padding: 22px 0; row-gap: 12px; }
+  @include mobile { padding: 14px 0; row-gap: 10px; }
 }
 
 .site-brand {
@@ -253,13 +261,15 @@ button.cursor {
 
 .site-nav {
   display: flex;
-  gap: 22px;
+  gap: 6px;
   font-family: $mono;
   font-size: 14px;
 
   a {
     color: $textSecondary;
-    padding: 4px 0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: color 0.15s ease, background 0.15s ease;
 
     &::before {
       content: './';
@@ -271,18 +281,17 @@ button.cursor {
     &:hover,
     &[aria-current="page"] {
       color: $green;
+      background: $greenSubtle;
 
       &::before { opacity: 1; }
     }
-
-    &[aria-current="page"] {
-      text-decoration: underline;
-      text-decoration-color: $green;
-      text-underline-offset: 6px;
-    }
   }
 
-  @include mobile { gap: 16px; font-size: 13px; }
+  @include mobile {
+    gap: 2px;
+    font-size: 13px;
+    a { padding: 4px 8px; }
+  }
 }
 
 // ————— Homepage intro —————
@@ -351,12 +360,13 @@ button.cursor {
 // ————— Section heading (pixel label with a rule) —————
 
 .section-heading {
-  font-family: $pixel;
-  font-size: 13px;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: $accent;
+  font-family: $mono;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: $text;
+
+  .prompt-sign { color: $green; margin-right: -6px; }
   margin: 0 0 24px;
   display: flex;
   align-items: center;
@@ -390,23 +400,40 @@ button.cursor {
 
 .post-card {
   position: relative;
-  background: $surface;
-  padding: 30px 32px;
-  margin-bottom: 20px;
-  border: 1px solid $borderMuted;
-  border-radius: 8px;
-  transition: border-color 0.15s ease;
+  padding: 26px 28px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 
   &:hover,
-  &:focus-within { border-color: $border; }
+  &:focus-within {
+    background: $surface;
+    border-color: $border;
+    transform: translateY(-2px);
+  }
 
-  @include mobile { padding: 24px 20px; }
+  h3 a:hover { color: $accent; }
+  &:hover h3 a { color: $accent; }
+
+  @include mobile { padding: 22px 18px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover, &:focus-within { transform: none; }
+  }
 }
+
+// Dashed line between posts; it disappears behind the hover box
+.post-card + .post-card { border-top: 1px dashed $border; border-radius: 0; }
+.post-card + .post-card:hover,
+.post-card + .post-card:focus-within { border-top-style: solid; border-radius: 6px; }
 
 .post-card-pinned {
-  border-color: $border;
+  background: $surface;
+  border-color: $borderMuted;
   box-shadow: inset 3px 0 0 $accent;
 }
+
+.post-card-summary { max-width: 72ch; }
 
 .pin-badge {
   color: $accent;
@@ -531,15 +558,29 @@ a.case-id:hover { color: $green; }
   @include mobile { padding-top: 44px; }
 
   h1 {
-    margin: 0 0 16px;
-    font-size: 34px;
-    letter-spacing: -0.7px;
-    line-height: 1.2;
+    margin: 0 0 20px;
+    font-family: $mono;
+    font-size: 32px;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 2px solid $accent;
 
-    @include mobile { font-size: 27px; }
+    @include mobile { font-size: 25px; }
   }
 
   .post-meta { margin-bottom: 12px; }
+}
+
+.post-cmd {
+  font-family: $mono;
+  font-size: 13px;
+  color: $textMuted;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+
+  .prompt-sign { color: $green; }
 }
 
 .post-back {
@@ -564,8 +605,14 @@ a.case-id:hover { color: $green; }
 
 // Heading spacing in posts
 .post .entry {
-  h2 { margin-top: 2.4em; }
-  h3 { margin-top: 2em; }
+  h2, h3, h4 { font-family: $mono; letter-spacing: -0.4px; }
+  h2 { margin-top: 2.4em; font-size: 22px; }
+  h3 { margin-top: 2em; font-size: 17px; }
+
+  // Markdown-style marker before section headings
+  h2::before { content: '## '; color: $textMuted; font-weight: 400; }
+
+  @include mobile { h2 { font-size: 19px; } }
 }
 
 // Blockquotes and callouts.

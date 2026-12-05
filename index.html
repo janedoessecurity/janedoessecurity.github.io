@@ -20,14 +20,14 @@ layout: default
 <div class="posts" id="posts">
   {% if site.posts.size == 0 %}
   <section class="home-section">
-    <h2 class="section-heading">Latest posts</h2>
+    <h2 class="section-heading"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --recent</h2>
     <p class="empty-state">Nothing here yet &mdash; check back soon.</p>
   </section>
   {% endif %}
 
   {% if pinned_posts.size > 0 %}
   <section class="home-section" aria-labelledby="start-here">
-    <h2 class="section-heading" id="start-here">Start here</h2>
+    <h2 class="section-heading" id="start-here"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --pinned</h2>
     {% for post in pinned_posts %}
       {% include post-card.html post=post pinned=true %}
     {% endfor %}
@@ -36,7 +36,7 @@ layout: default
 
   {% if latest_posts.size > 0 %}
   <section class="home-section" aria-labelledby="latest">
-    <h2 class="section-heading" id="latest">Latest posts</h2>
+    <h2 class="section-heading" id="latest"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --recent</h2>
     {% for post in latest_posts limit: 10 %}
       {% include post-card.html post=post %}
     {% endfor %}
