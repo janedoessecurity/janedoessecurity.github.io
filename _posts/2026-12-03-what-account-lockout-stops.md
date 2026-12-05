@@ -20,7 +20,7 @@ The defence is the oldest one there is: **account lockout**. Guess wrong too man
 
 I pointed the attack at a single account and let it guess. Five wrong passwords for `john.doe`, and on the fifth the door shut.
 
-![The lab screen showing a green panel titled "DEFENDED · ACCOUNT LOCKED" for john.doe, reading "too many failures — blocked even with the right password", with the receptionist noting the account is locked.](/images/doe-corp-locked.png)
+![The lab screen showing a green panel titled "DEFENDED · ACCOUNT LOCKED" for john.doe, reading "too many failures — blocked even with the right password", with the receptionist noting the account is locked.](/images/doe-corp-locked.png){: width="1280" height="400"}
 *Five wrong guesses and `john.doe` locks. After that the account refuses everyone — including the correct password. The guessing attack isn't slowed down; it's over.*
 
 
@@ -34,7 +34,7 @@ Here's the catch, and it's the same shape as last time. Lockout counts failures 
 
 Not one account locked. Every counter sat at a single failure, nowhere near five. What tripped instead was the *other* rule — the cross-account one from last time, which flags several distinct accounts failing together. By the fourth, Security lit up.
 
-![The same lab screen during a spray, with a red "ALERT · PASSWORD SPRAY" panel reading four accounts hit and four failures in five minutes, "few tries each, so per-account limits miss it", and the analyst saying "A spray — many accounts, few tries each."](/images/doe-corp-spray-vs-lockout.png)
+![The same lab screen during a spray, with a red "ALERT · PASSWORD SPRAY" panel reading four accounts hit and four failures in five minutes, "few tries each, so per-account limits miss it", and the analyst saying "A spray — many accounts, few tries each."](/images/doe-corp-spray-vs-lockout.png){: width="1280" height="400" loading="lazy"}
 *The same spray, now with lockout switched on. Four accounts failing trips the cross-account rule — but every per-account counter is sitting at one, nowhere near the five-strike lock. Detection caught it; the lock never fired.*
 
 

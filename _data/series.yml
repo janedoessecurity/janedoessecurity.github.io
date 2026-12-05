@@ -1,0 +1,6 @@
+# Post series. A post joins one with `series: <key>` and `series_part: <n>` in its front matter.
+# Parts without a published post show dimmed, so the box fills in as the series goes.
+aoc-2026:
+  title: Advent of Cyber 2026
+  part_label: Week
+  parts: 4

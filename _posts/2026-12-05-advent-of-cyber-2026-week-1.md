@@ -4,6 +4,8 @@ title: "Advent of Cyber 2026, Week 1"
 date: 2026-12-05
 description: "Week one of TryHackMe's Advent of Cyber: rogue accounts, guessable passwords, phishing, the Linux command line and OSINT, and how each one connects to real-world security and my own home lab."
 tags: [advent-of-cyber, tryhackme, identity, phishing, osint]
+series: aoc-2026
+series_part: 1
 aoc_days: [1, 2, 3, 4, 5]
 attack: [T1136, T1098.007, T1078, T1110.001, T1110.003, T1110.004, T1566, T1583.001, T1036.007, T1621, T1564.001, T1593.001, T1589, T1591]
 image: /images/advent-of-cyber-2026-lab.jpg
@@ -22,7 +24,7 @@ I've also recently started building my own [cybersecurity home lab](/lab/), whic
 
 <!--more-->
 
-![Me in my TryHackMe Advent of Cyber 2026 t-shirt, cropped at the neck, next to the Doe Corp lab rack: the wide screen showing the pixel-art office, a patch panel, the switch and the gateway, with purple LEDs down the side.](/images/advent-of-cyber-2026-lab.jpg)
+![Me in my TryHackMe Advent of Cyber 2026 t-shirt, cropped at the neck, next to the Doe Corp lab rack: the wide screen showing the pixel-art office, a patch panel, the switch and the gateway, with purple LEDs down the side.](/images/advent-of-cyber-2026-lab.jpg){: width="1600" height="1061"}
 *Before posting, I ran my own Day 5 checks on this photo. The t-shirt was the only thing that failed: it's telling everyone I'm 127.0.0.1 alone.*
 
 ## Day 1 – User Accounts: Making a List and Checking It Twice

@@ -24,3 +24,11 @@ footer-links:
 
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
+
+# Keep the embedded HQ page out of the sitemap (the noindex pages set sitemap: false themselves)
+defaults:
+  - scope:
+      path: "doe-corp-hq"
+    values:
+      sitemap: false

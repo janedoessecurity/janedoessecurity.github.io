@@ -1,0 +1,23 @@
+{%- comment -%}
+  Links between the posts of a series (see _data/series.yml).
+  Shown when a post sets `series:` and `series_part:`.
+{%- endcomment -%}
+{%- assign s = site.data.series[include.post.series] -%}
+{%- if s -%}
+{%- assign parts = site.posts | where: "series", include.post.series -%}
+<nav class="series-nav" aria-label="{{ s.title }}: all parts">
+  <span class="series-nav-title">{{ s.title }}</span>
+  <ol>
+    {%- for i in (1..s.parts) -%}
+    {%- assign hit = parts | where: "series_part", i | first -%}
+    {%- if hit and hit.url == include.post.url %}
+    <li><span class="series-nav-current" aria-current="page">{{ s.part_label }} {{ i }}</span></li>
+    {%- elsif hit %}
+    <li><a href="{{ hit.url | relative_url }}">{{ s.part_label }} {{ i }}</a></li>
+    {%- else %}
+    <li><span class="series-nav-pending" title="Not written yet">{{ s.part_label }} {{ i }}</span></li>
+    {%- endif -%}
+    {%- endfor %}
+  </ol>
+</nav>
+{%- endif -%}

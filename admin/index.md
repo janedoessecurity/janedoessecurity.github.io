@@ -3,6 +3,7 @@ layout: default
 title: Forbidden
 permalink: /admin/
 noindex: true
+sitemap: false
 ---
 
 <section class="blocked" aria-labelledby="blocked-title">

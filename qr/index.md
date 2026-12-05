@@ -3,6 +3,7 @@ layout: default
 title: You scanned it
 permalink: /qr/
 noindex: true
+sitemap: false
 ---
 
 <section class="blocked" aria-labelledby="blocked-title">

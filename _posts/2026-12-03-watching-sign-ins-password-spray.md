@@ -18,7 +18,7 @@ Then I did the thing I actually wanted to do, which was make the logins *visible
 
 A plain log file tells you everything and shows you nothing. So I gave the lab a front desk. The [pixel-art visualiser](/lab/) I'd been using to explain the design now reads Keycloak's event log and reacts to it live, on a little screen next to the Pi. The receptionist — Kay, who *is* Keycloak — greets each member of staff by name when they sign in, and calls out the ones who get their password wrong.
 
-![The lab screen: the pixel-art Doe Corp office, the receptionist at the front desk with a speech bubble reading "Morning, Jim!", and the side panel showing a live sign-in event for Jim Doe.](/images/doe-corp-signin-morning.png)
+![The lab screen: the pixel-art Doe Corp office, the receptionist at the front desk with a speech bubble reading "Morning, Jim!", and the side panel showing a live sign-in event for Jim Doe.](/images/doe-corp-signin-morning.png){: width="1280" height="400"}
 *A normal sign-in. Kay — the receptionist, who is really Keycloak — greets each member of staff by name as they arrive.*
 
 
@@ -28,7 +28,7 @@ It is, I'll admit, mostly for fun. But building it turned into a genuinely usefu
 
 The first alert I wrote was the obvious one: **too many failed sign-ins for one account**. Five wrong passwords for `jim.doe` in five minutes, and Security lights up. That catches someone sitting there guessing at a single account — a brute-force — which is exactly what you'd expect to catch.
 
-![The lab screen with a red alert panel titled "ALERT · FAILED SIGN-INS" naming a single account, joan.doe, with five failures in five minutes, and the security analyst reacting.](/images/doe-corp-alert-bruteforce.png)
+![The lab screen with a red alert panel titled "ALERT · FAILED SIGN-INS" naming a single account, joan.doe, with five failures in five minutes, and the security analyst reacting.](/images/doe-corp-alert-bruteforce.png){: width="1280" height="400" loading="lazy"}
 *The first rule: five wrong passwords for one account trips a brute-force alert. Useful — but it's watching one door at a time.*
 
 
@@ -40,7 +40,7 @@ A **password spray** turns brute-force on its side. Instead of many guesses agai
 
 Here's the problem with my rule, drawn out on the screen. I ran a spray across all six Does — a single wrong password each.
 
-![The lab screen during a spray: the attacker's van parked on the street and the receptionist saying "That's not John's password", while the Security side of the panel stays quiet with no alert.](/images/doe-corp-spray-silent.png)
+![The lab screen during a spray: the attacker's van parked on the street and the receptionist saying "That's not John's password", while the Security side of the panel stays quiet with no alert.](/images/doe-corp-spray-silent.png){: width="1280" height="400" loading="lazy"}
 *A spray in progress — one wrong password against every member of staff. The van's outside and Kay clocks each miss, but no single account has failed enough to trip the alert. Security sees nothing.*
 
 
@@ -54,7 +54,7 @@ The fix isn't a bigger number — it's a different question. The brute-force rul
 
 So I added a second alert that watches the whole login page instead of each account on its own: **several distinct accounts seeing failures inside the same short window**. Same attack as before, one wrong password each — but now:
 
-![The same spray, now with a red alert panel titled "ALERT · PASSWORD SPRAY" reading six accounts hit and the total failures in five minutes, and the analyst saying "A spray — many accounts, few tries each."](/images/doe-corp-spray-alert.png)
+![The same spray, now with a red alert panel titled "ALERT · PASSWORD SPRAY" reading six accounts hit and the total failures in five minutes, and the analyst saying "A spray — many accounts, few tries each."](/images/doe-corp-spray-alert.png){: width="1280" height="400" loading="lazy"}
 *The same attack, with the second rule watching. Counting distinct accounts instead of tries-per-account turns an invisible spray into an obvious one.*
 
 
@@ -68,7 +68,7 @@ When this moves onto the real segmented lab, that spray rule becomes a proper al
 
 A log file would have told me all of this. It just wouldn't have made me *look*.
 
-![The Doe Corp lab on a desk: a 10-inch rack with the wide screen at the top running the pixel-art office mid-alert, a purple LED strip down the middle, and the Raspberry Pi with its fan at the bottom, cables trailing out.](/images/doe-corp-screen-desk.jpg)
+![The Doe Corp lab on a desk: a 10-inch rack with the wide screen at the top running the pixel-art office mid-alert, a purple LED strip down the middle, and the Raspberry Pi with its fan at the bottom, cables trailing out.](/images/doe-corp-screen-desk.jpg){: width="1600" height="1205" loading="lazy"}
 *One Pi, one odd little screen, and a receptionist who notices.*
 
 ---
