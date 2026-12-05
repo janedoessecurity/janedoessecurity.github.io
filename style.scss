@@ -12,6 +12,22 @@
 @import "variables";
 @import "highlights";   // first, so the dark theme below wins
 
+/**********/
+/* THEMES */
+/**********/
+
+// Dark by default. The script in the page head sets data-theme to "light" or
+// "dark" (from the visitor's choice, or their device setting). Without
+// JavaScript, the device setting still applies through the media query.
+:root,
+:root[data-theme="dark"] { @include theme-dark; }
+
+:root[data-theme="light"] { @include theme-light; }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { @include theme-light; }
+}
+
 /**************/
 /* BASE RULES */
 /**************/
@@ -125,7 +141,7 @@ a {
 // Links in running text are underlined, so they don't rely on colour alone
 .entry a {
   text-decoration: underline;
-  text-decoration-color: rgba(190, 131, 255, 0.4);
+  text-decoration-color: var(--accent-underline);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 
@@ -214,7 +230,7 @@ button.cursor {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(12, 10, 18, 0.86);   // $bg, slightly see-through
+  background: var(--header-bg);   // $bg, slightly see-through
   -webkit-backdrop-filter: saturate(140%) blur(8px);
   backdrop-filter: saturate(140%) blur(8px);
   border-bottom: 1px solid $borderMuted;
@@ -292,6 +308,60 @@ button.cursor {
     font-size: 13px;
     a { padding: 4px 8px; }
   }
+}
+
+// ————— Theme switch (light / dark / match device) —————
+
+.theme-switch {
+  display: inline-flex;
+  border: 1px solid $border;
+  border-radius: 5px;
+  padding: 2px;
+  gap: 2px;
+
+  &[hidden] { display: none; }
+
+  button {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: $textMuted;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+
+    &:hover { color: $green; }
+    &:focus-visible { outline: 2px solid $green; outline-offset: 1px; }
+
+    &[aria-pressed="true"] {
+      color: $green;
+      background: $greenSubtle;
+    }
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    .fill { fill: currentColor; stroke: none; }
+  }
+}
+
+// Brand left; nav and theme switch right
+.masthead .site-nav { margin-left: auto; }
+
+@include mobile {
+  .masthead .site-nav { margin-left: 0; }
+  .theme-switch { margin-left: auto; }
 }
 
 // ————— Homepage intro —————
@@ -744,8 +814,8 @@ a.case-id:hover { color: $green; }
     width: 100%;
     height: 100%;
     object-fit: cover;
-    // Dimmed in the grid so the bright covers don't shout; full colour on hover
-    filter: brightness(0.72);
+    // Toned down in the grid so the bright covers don't shout; full colour on hover
+    filter: var(--cover-filter);
     transition: filter 0.2s ease;
   }
 }
@@ -1228,7 +1298,7 @@ a.attack-badge {
   background: $surface;
   border: 1px solid $border;
   border-radius: 8px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 40px var(--shadow-strong);
 
   pre {
     margin: 0;
@@ -1563,13 +1633,13 @@ pre {
   .c, .c1, .cm, .cs { color: $textMuted; font-style: italic; }
   .k, .kd, .kn, .kp, .kr, .kt, .kc { color: $accent; }
   .s, .s1, .s2, .sb, .sc, .sd, .sh, .sx, .sr { color: $green; }
-  .nb, .nc, .nd, .ni, .nn, .no, .bp { color: #E8C48C; }
+  .nb, .nc, .nd, .ni, .nn, .no, .bp { color: var(--code-warm); }
   .nf, .nx { color: $accentHover; }
-  .mi, .mf, .mh, .mo, .il { color: #E8C48C; }
+  .mi, .mf, .mh, .mo, .il { color: var(--code-warm); }
   .o, .p { color: $textSecondary; }
   .na { color: $accent2; }
   .nt { color: $accent; }
-  .nv, .vi { color: #E8C48C; }
+  .nv, .vi { color: var(--code-warm); }
   .gp { color: $green; user-select: none; }   // shell prompt
   .go { color: $textSecondary; }             // shell output
   .ge { font-style: italic; }

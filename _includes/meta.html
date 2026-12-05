@@ -1,7 +1,29 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0C0A12" />
+    <meta name="theme-color" content="#0C0A12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAF8FC" media="(prefers-color-scheme: light)" />
+    <script>
+      // Theme: runs before the page draws, so there's no flash of the wrong one.
+      // The choice (light / dark / system) is kept in this browser only.
+      (function () {
+        var root = document.documentElement, choice = 'system';
+        try { choice = localStorage.getItem('theme') || 'system'; } catch (e) {}
+        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+        function apply() {
+          var mode = choice === 'light' || choice === 'dark' ? choice : (mq && mq.matches ? 'light' : 'dark');
+          root.setAttribute('data-theme', mode);
+          root.setAttribute('data-theme-choice', choice);
+        }
+        window.setTheme = function (c) {
+          choice = c;
+          try { c === 'system' ? localStorage.removeItem('theme') : localStorage.setItem('theme', c); } catch (e) {}
+          apply();
+        };
+        if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (choice === 'system') apply(); });
+        apply();
+      })();
+    </script>
 
     {% assign meta_title = page.title | default: site.name %}
     {% assign meta_desc  = page.description | default: page.lede | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncatewords: 40 %}

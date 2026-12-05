@@ -6,30 +6,84 @@
 // Colour system: dark base, purple for brand and links, green for the
 // terminal (prompts, commands, status). Nothing else gets a colour.
 
-// Background layers
-$bg:           #0C0A12;   // page
-$surface:      #15111D;   // cards, code, tables
-$surfaceHover: #1B1625;
-$border:       #35233F;   // subtle borders
-$borderMuted:  #241A2C;   // dividers inside cards and lists
+// Colours are CSS custom properties so the theme can switch in the browser.
+// The actual values for dark and light live in the theme mixins below.
 
-// Text (all pass WCAG AA on $bg and $surface)
-$text:          #EAE3F4;  // primary
-$textSecondary: #A69AAF;  // descriptions, body of cards
-$textMuted:     #8F8399;  // dates and metadata (about 5:1)
+// Background layers
+$bg:           var(--bg);            // page
+$surface:      var(--surface);       // cards, code, tables
+$surfaceHover: var(--surface-hover);
+$border:       var(--border);        // subtle borders
+$borderMuted:  var(--border-muted);  // dividers inside cards and lists
+
+// Text (all pass WCAG AA on $bg and $surface, in both themes)
+$text:          var(--text);            // primary
+$textSecondary: var(--text-secondary);  // descriptions, body of cards
+$textMuted:     var(--text-muted);      // dates and metadata
 
 // Purple: branding, links, important accents
-$accent:       #BE83FF;
-$accentHover:  #D4AEFF;
-$accent2:      #9B7BCB;   // secondary purple: markers, labels
-$accentSubtle: rgba(190, 131, 255, 0.08);
+$accent:       var(--accent);
+$accentHover:  var(--accent-hover);
+$accent2:      var(--accent-2);      // secondary purple: markers, labels
+$accentSubtle: var(--accent-subtle);
 
 // Green: terminal prompts, commands and status only
-$green:        #70E5A5;
-$greenSubtle:  rgba(112, 229, 165, 0.08);
+$green:        var(--green);
+$greenSubtle:  var(--green-subtle);
 
 // Errors in code highlighting
-$danger:       #FF7B8A;
+$danger:       var(--danger);
+
+// ————— Theme palettes —————
+
+@mixin theme-dark {
+  color-scheme: dark;
+  --bg: #0C0A12;
+  --surface: #15111D;
+  --surface-hover: #1B1625;
+  --border: #35233F;
+  --border-muted: #241A2C;
+  --text: #EAE3F4;
+  --text-secondary: #A69AAF;
+  --text-muted: #8F8399;
+  --accent: #BE83FF;
+  --accent-hover: #D4AEFF;
+  --accent-2: #9B7BCB;
+  --accent-subtle: rgba(190, 131, 255, 0.08);
+  --accent-underline: rgba(190, 131, 255, 0.4);
+  --green: #70E5A5;
+  --green-subtle: rgba(112, 229, 165, 0.08);
+  --danger: #FF7B8A;
+  --code-warm: #E8C48C;
+  --header-bg: rgba(12, 10, 18, 0.86);
+  --shadow-strong: rgba(0, 0, 0, 0.5);
+  --cover-filter: brightness(0.72);   // dims bright post covers on the dark page
+}
+
+// Light: same purple/green identity, deepened so it reads on a pale background
+@mixin theme-light {
+  color-scheme: light;
+  --bg: #FAF8FC;
+  --surface: #F1EDF6;
+  --surface-hover: #E9E3F1;
+  --border: #D6CCE3;
+  --border-muted: #E4DDEC;
+  --text: #1D1626;
+  --text-secondary: #4B4057;
+  --text-muted: #675B73;
+  --accent: #7536C4;
+  --accent-hover: #5A25A0;
+  --accent-2: #8A62BD;
+  --accent-subtle: rgba(117, 54, 196, 0.07);
+  --accent-underline: rgba(117, 54, 196, 0.35);
+  --green: #12784A;
+  --green-subtle: rgba(18, 120, 74, 0.09);
+  --danger: #C42B3C;
+  --code-warm: #8F5F0C;
+  --header-bg: rgba(250, 248, 252, 0.86);
+  --shadow-strong: rgba(29, 22, 38, 0.18);
+  --cover-filter: saturate(0.9);
+}
 
 // Legacy aliases — keep so _highlights.scss still compiles
 $blue:         $accent;
