@@ -6,10 +6,10 @@
   attack: [T1621]    -> ATT&CK technique IDs, shown as badges. Mitigation IDs
                         (M1032) work too and link to the mitigation page.
   stack: [Keycloak]  -> tools and kit involved
-  tlp: CLEAR         -> optional, defaults to CLEAR
+  result: "..."      -> one line: what the post found or built
 {%- endcomment -%}
 {%- assign p = include.post -%}
-{%- if p.case or p.phase or p.attack or p.stack -%}
+{%- if p.case or p.phase or p.attack or p.stack or p.result -%}
 <div class="case-file">
 <dl aria-label="Case summary">
   {%- if p.case %}
@@ -33,10 +33,12 @@
     {%- endfor -%}
   </dd></div>
   {%- endif %}
+  {%- if p.result %}
+  <div class="case-row case-result"><dt>Result</dt><dd>{{ p.result }}</dd></div>
+  {%- endif %}
   {%- if p.stack %}
   <div class="case-row"><dt>Stack</dt><dd>{{ p.stack | join: " · " }}</dd></div>
   {%- endif %}
 </dl>
-  <p class="case-tlp" title="Traffic Light Protocol: free to share">TLP:{{ p.tlp | default: "CLEAR" }}</p>
 </div>
 {%- endif -%}

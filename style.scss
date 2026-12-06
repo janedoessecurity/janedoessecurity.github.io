@@ -438,6 +438,16 @@ button.cursor {
   @include mobile { font-size: 28px; }
 }
 
+.intro-role {
+  font-family: $sans;
+  font-size: 18px;
+  line-height: 1.4;
+  color: $text;
+  margin: 6px 0 8px;
+
+  @include mobile { font-size: 16px; }
+}
+
 .intro-tagline {
   font-family: $mono;
   font-size: 15px;
@@ -1152,22 +1162,6 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   .case-id { font-size: 14px; }
 
-  .case-tlp {
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    margin: 0;
-    font-family: $mono;
-    font-size: 11px;
-    letter-spacing: 0.6px;
-    line-height: 1;
-    padding: 4px 7px;
-    border: 1px solid $border;
-    border-radius: 3px;
-    color: $text;
-
-    @include mobile { position: static; display: inline-block; margin-top: 10px; }
-  }
 }
 
 // Contents panel: ls sections/
@@ -2022,7 +2016,7 @@ footer.site-footer {
 
   .skip-link, .accent-bar, .wrapper-masthead, .wrapper-footer,
   .post-back, .post-tags-footer, .series-note, .doe-corp-hq,
-  .read-more, .cursor, .post-toc, .case-tlp, .lab-scan, .lab-prompt { display: none !important; }
+  .read-more, .cursor, .post-toc, .lab-scan, .lab-prompt { display: none !important; }
 
   .container { max-width: none; padding: 0; }
 
@@ -2114,3 +2108,6 @@ footer.site-footer {
   font-weight: 700;
 }
 .phase-sep { color: $textMuted; opacity: 0.6; }
+
+// Case file: the one-line result reads as normal text, not a label
+.case-file .case-result dd { color: $text; font-weight: 600; }

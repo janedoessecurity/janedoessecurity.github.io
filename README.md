@@ -15,7 +15,7 @@ Written by Jane, documenting the journey along the way.
 - `.well-known/security.txt` expires on 2027-11-30: renew the `Expires:` date before then (keep it under a year ahead).
 - Doe Corp case numbers: add `case: 2` (and so on) to a Doe Corp post's front matter and it shows as `DC-002` on the post, its card and the lab build log.
 - ATT&CK techniques: link the ID to its page, e.g. `[T1621](https://attack.mitre.org/techniques/T1621/)`, and it shows as a badge automatically.
-- Case-file panel: add any of `phase:`, `attack: [T1621, T1110.003]`, `stack: [Keycloak, Loki]` (and `case:`) to a post's front matter; the panel under the title builds itself. `tlp:` defaults to CLEAR.
+- Case-file panel: add any of `phase:`, `attack: [T1621, T1110.003]`, `stack: [Keycloak, Loki]`, `result: "one line: what the post found"` (and `case:`) to a post's front matter; the panel under the title builds itself. Lab posts should always have a `result:`.
 - Build / Attack / Detect / Defend labels: put `{: .phase-build}`, `{: .phase-attack}`, `{: .phase-detect}` or `{: .phase-defend}` on the line straight after a heading.
 - Contents panel: appears automatically on posts with three or more `##` sections; `toc: false` hides it.
 - Images: add `{: width="1600" height="1061" loading="lazy"}` after a post image (its real size), so the space is held while it loads. Leave `loading="lazy"` off the first image in a post.

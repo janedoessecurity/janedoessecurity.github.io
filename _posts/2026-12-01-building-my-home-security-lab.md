@@ -6,6 +6,7 @@ date: 2026-12-01
 pinned: true
 case: 1
 phase: Build
+result: "Five networks, a default-deny firewall policy and the kit, all chosen before anything was plugged in."
 attack: [T1110.003, T1566, T1621, T1539, T1528, T1656]
 stack: [UniFi, Raspberry Pi, Keycloak, Grafana, Loki]
 description: "The plan for Doe Corp: five networks, a default-deny firewall policy, the kit and the decisions behind it, and the identity attacks I’ll test first."

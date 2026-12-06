@@ -1,7 +1,7 @@
 {
   "name": "JaneDoesSecurity",
   "short_name": "JaneDoesSec",
-  "description": "learning --verbose",
+  "description": "Security engineer building, attacking and defending a homelab company, written up as I go.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
