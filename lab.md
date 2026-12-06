@@ -67,6 +67,7 @@ Five networks, each a VLAN, with traffic between them **denied by default**:
 Staff and Outside can only reach Pi 1 inside Servers, and the push into Security can only reach Loki. Two rules matter more than the rest: **nothing in the lab can reach my home network**, and **Doe Corp can send logs to Security but can't read or delete them**. The reasoning behind each rule is in [Building My Home Security Lab]({% post_url 2026-12-01-building-my-home-security-lab %}#the-networks).
 
 The same lab, drawn as a building. Each room is a network and each wall is a firewall rule:
+{: #doe-corp-hq}
 
 {% include doe-corp-hq.html scene="building-tour" wide=true autoplay=false title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
 
