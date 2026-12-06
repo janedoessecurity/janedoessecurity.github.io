@@ -1,0 +1,51 @@
+# Volumes: one floppy per topic, matching the labelled disks beside the rack.
+# A post joins one with `volume: "NN"` in its front matter.
+# A volume only shows on the site once it has a post (no empty shelves).
+# hash = the real sha256 of "VOL.NN NAME", shortened. Check with:
+#   echo -n "VOL.01 IDENTITY" | sha256sum
+# Renaming a volume changes its hash: recompute it (and reprint the label).
+- num: "01"
+  name: IDENTITY
+  sub: Keycloak, SSO, MFA
+  tag: identity
+  hash: "sha256:8548…9902"
+- num: "02"
+  name: NETWORK
+  sub: VLANs and segmentation
+  tag: network-segmentation
+  hash: "sha256:9dd6…3ad6"
+- num: "03"
+  name: DETECTION
+  sub: Grafana, Loki, alerts
+  tag: detection
+  hash: "sha256:266c…64f0"
+- num: "04"
+  name: MALWARE
+  sub: Samples and analysis
+  tag: malware
+  hash: "sha256:a1ee…ce0e"
+- num: "05"
+  name: RED TEAM
+  sub: Attacking the lab
+  tag: red-team
+  hash: "sha256:aacc…993c"
+- num: "06"
+  name: ACTIVE DIRECTORY
+  sub: Windows Server and AD attacks
+  tag: active-directory
+  hash: "sha256:844b…94ee"
+- num: "07"
+  name: CLOUD
+  sub: Zero trust and cloud security
+  tag: cloud
+  hash: "sha256:ea57…d6ab"
+- num: "08"
+  name: AI SECURITY
+  sub: Attacking and defending AI
+  tag: ai-security
+  hash: "sha256:bef8…f550"
+- num: "09"
+  name: TRAINING
+  sub: Advent of Cyber, CTFs
+  tag: advent-of-cyber
+  hash: "sha256:5d99…b133"

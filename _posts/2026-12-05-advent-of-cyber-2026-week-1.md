@@ -3,6 +3,7 @@ layout: post
 title: "Advent of Cyber 2026, Week 1"
 date: 2026-12-05
 description: "Week one of TryHackMe's Advent of Cyber: rogue accounts, guessable passwords, phishing, the Linux command line and OSINT, and how each one connects to real-world security and my own home lab."
+volume: "09"
 tags: [advent-of-cyber, tryhackme, identity, phishing, osint]
 series: aoc-2026
 series_part: 1

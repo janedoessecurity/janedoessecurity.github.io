@@ -10,6 +10,7 @@ stack: [UniFi, Raspberry Pi, Keycloak, Grafana, Loki]
 description: "The plan for Doe Corp: five networks, a default-deny firewall policy, the kit and the decisions behind it, and the identity attacks I’ll test first."
 image: /images/og-building-my-home-security-lab.png
 image_alt: "Building My Home Security Lab. I’m building a small company so that I can attack it."
+volume: "02"
 tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
 ---
 

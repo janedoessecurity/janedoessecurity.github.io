@@ -1,0 +1,6 @@
+{%- comment -%} Sets `volumes_in_use`: the volumes that have at least one post, in volume order. {%- endcomment -%}
+{%- assign volumes_in_use = "" | split: "" -%}
+{%- for v in site.data.volumes -%}
+  {%- assign vposts = site.posts | where: "volume", v.num -%}
+  {%- if vposts.size > 0 -%}{%- assign volumes_in_use = volumes_in_use | push: v -%}{%- endif -%}
+{%- endfor -%}

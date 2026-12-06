@@ -1,0 +1,5 @@
+{%- comment -%} Inline volume label for a post: VOL.03 DETECTION. Pass post=… {%- endcomment -%}
+{%- if include.post.volume -%}
+{%- assign vol = site.data.volumes | where: "num", include.post.volume | first -%}
+{%- if vol -%}<a class="volume-label" href="{{ '/tags/' | relative_url }}#{{ vol.tag }}">VOL.{{ vol.num }} {{ vol.name }}</a>{%- endif -%}
+{%- endif -%}

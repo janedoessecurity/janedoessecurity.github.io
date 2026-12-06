@@ -1821,36 +1821,181 @@ table {
 
 .wrapper-footer {
   margin-top: 112px;
-  border-top: 1px solid $borderMuted;
+  background: var(--footer-bg);
+  color: #FFFFFF;
 }
 
+// Text on the purple: white, with a soft lilac and a light green that both pass AA on it
 footer.site-footer {
-  padding: 36px 0 48px;
+  padding: 80px 0 36px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 56px;
   font-family: $mono;
   font-size: 13px;
-  color: $textMuted;
+  color: #F3ECFC;
+
+  @include mobile { padding: 56px 0 32px; gap: 40px; }
+
+  a { color: #FFFFFF; }
+  a:hover { color: #FFFFFF; text-decoration: underline; }
+  .prompt-sign { color: #A8F5CB; }
 }
+
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+}
+
+.footer-signoff {
+  flex: 999 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-big {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #FFFFFF;
+
+  @include mobile { font-size: 25px; }
+}
+
+.footer-tagline {
+  margin: 0;
+  font-family: $sans;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 460px;
+}
+
+.footer-col {
+  flex: 1 1 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.footer-col-head {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: #E8DDFF;
+}
+
+.footer-col-gap { margin-top: 16px; }
 
 .footer-text {
   margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
 
   p { margin: 0; line-height: 1.9; }
-  .prompt-sign { color: $green; }
-  .footer-out { color: $textSecondary; margin-left: 6px; }
+  .footer-out { color: #FFFFFF; margin-left: 6px; }
 }
 
-.footer-links {
-  display: flex;
-  gap: 18px;
+/*****************/
+/* VOLUMES       */
+/*****************/
 
-  a {
-    color: $textMuted;
-    &:hover { color: $accent; }
+// The floppy (see _includes/floppy.html): theme colours, padlock as the write-protect tab
+.floppy { flex: none; display: block; }
+.floppy-body { fill: $accent; }
+.floppy-shutter { fill: #C9C4D6; }
+.floppy-slot { fill: #5B5568; }
+.floppy-label { fill: #FFFFFF; }
+.floppy-stripe { fill: $green; }
+.floppy-lock { stroke: #70E5A5; }
+.floppy-lock-body { fill: #70E5A5; }
+.floppy-ink { fill: #1D1626; }
+.floppy-line { stroke: #1D1626; }
+.floppy-mascot .floppy-body { fill: #1D1626; }
+.floppy-mascot .floppy-stripe { fill: #70E5A5; }
+
+.volume-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.volume-tile,
+.volume-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: $text;
+}
+
+.volume-tile {
+  padding: 16px;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 6px;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.15s ease;
+
+  &:hover, &:focus-visible { border-color: $accent; color: $text; }
+  &:hover .volume-name { color: $accent; }
+}
+
+.volume-badge {
+  width: fit-content;
+  margin-bottom: 18px;
+
+  &:hover { color: $text; }
+  &:hover .volume-name { color: $accent; }
+}
+
+.volume-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: $mono;
+  min-width: 0;
+}
+
+.volume-num { font-size: 12px; color: $accent; }
+.volume-name { font-size: 15px; font-weight: 600; }
+.volume-sub { font-family: $sans; font-size: 14px; color: $textMuted; }
+.volume-hash { font-size: 12px; color: $textMuted; }
+
+// Inline label in post meta
+.volume-label {
+  font-family: $mono;
+  color: $accent;
+  position: relative;
+  z-index: 1;
+
+  &:hover { color: $accentHover; }
+}
+
+// Lab note: a tip told by the floppy
+.lab-note {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 28px 0;
+  padding: 18px 20px;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 6px;
+  box-shadow: var(--card-shadow);
+
+  p { margin: 0; }
+  .lab-note-label {
+    font-family: $mono;
+    font-size: 13px;
+    font-weight: 600;
+    color: $green;
+    margin-bottom: 4px;
   }
 }
 

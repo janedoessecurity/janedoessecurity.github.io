@@ -1,0 +1,11 @@
+{%- comment -%}
+  A tip or gotcha from the lab, told by the floppy. In a post:
+  {% include lab-note.html text="Snapshot the Pi before you touch the firewall." %}
+{%- endcomment -%}
+<aside class="lab-note">
+  {% include floppy.html size=36 face="smile" %}
+  <div>
+    <p class="lab-note-label"><span class="prompt-sign" aria-hidden="true">$</span> lab-note</p>
+    <p>{{ include.text }}</p>
+  </div>
+</aside>

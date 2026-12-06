@@ -24,6 +24,26 @@ layout: default
   </figure>
 </section>
 
+{% include volumes-in-use.html %}
+{% if volumes_in_use.size > 0 %}
+<section class="home-section volumes" aria-labelledby="volumes-heading">
+  <h2 class="section-heading" id="volumes-heading"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/volumes</h2>
+  <div class="volume-grid">
+    {% for v in volumes_in_use %}
+    {% assign vposts = site.posts | where: "volume", v.num %}
+    <a class="volume-tile" href="{{ '/tags/' | relative_url }}#{{ v.tag }}">
+      {% include floppy.html size=44 %}
+      <span class="volume-text">
+        <span class="volume-num">VOL.{{ v.num }}</span>
+        <span class="volume-name">{{ v.name }}</span>
+        <span class="volume-sub">{{ v.sub }} · {{ vposts.size }} post{% if vposts.size != 1 %}s{% endif %}</span>
+        <span class="volume-hash">{{ v.hash }}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 <div class="posts" id="posts">
   {% if site.posts.size == 0 %}
   <section class="home-section">
