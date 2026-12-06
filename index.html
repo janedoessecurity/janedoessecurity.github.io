@@ -8,8 +8,7 @@ layout: default
   <div class="intro-main">
   <p class="intro-prompt" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ whoami</p>
   <h1 class="intro-title" id="intro-title"><span class="prompt-sign" aria-hidden="true">&gt;</span> jane<button type="button" class="cursor sudo" id="sudo" aria-label="Run sudo">_</button></h1>
-  <p class="intro-role">{{ site.role }}</p>
-  <p class="intro-tagline" id="tagline" aria-live="polite">{{ site.tagline }}</p>
+  <p class="intro-role" id="tagline" aria-live="polite">{{ site.role }}</p>
   <p class="intro-prompt intro-cmd" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ <span id="typed">{{ site.intro_command }}</span><span class="type-caret" id="typeCaret" hidden>&#9612;</span></p>
   <div class="intro-text">
     <p>I&rsquo;m building a hands-on security lab around Doe Corp, a fictional company with its own infrastructure, users and applications.</p>

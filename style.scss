@@ -442,21 +442,14 @@ button.cursor {
   font-family: $sans;
   font-size: 18px;
   line-height: 1.4;
-  color: $text;
-  margin: 6px 0 8px;
+  color: $accent;
+  margin: 6px 0 28px;
 
   @include mobile { font-size: 16px; }
+
+  &.is-sudo { color: $textSecondary; }   // the sudo easter egg borrows this line
 }
 
-.intro-tagline {
-  font-family: $mono;
-  font-size: 15px;
-  color: $accent;
-  margin: 0 0 28px;
-  letter-spacing: 0.2px;
-
-  &.is-sudo { color: $textSecondary; }
-}
 
 .intro-text {
   max-width: 600px;
