@@ -372,18 +372,18 @@ button.cursor {
 // ————— Homepage intro —————
 
 .intro {
-  padding: 88px 0 24px;
+  padding: 56px 0 24px;
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 40px;
-  align-items: center;
+  align-items: start;
 
   @include tablet {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  @include mobile { padding: 56px 0 8px; }
+  @include mobile { padding: 36px 0 8px; }
 }
 
 .intro-main { min-width: 0; }
@@ -394,6 +394,7 @@ button.cursor {
   justify-self: center;
   width: 100%;
   max-width: 280px;
+  margin-top: 30px;   // level with the name, not the middle of the column
 
   img {
     display: block;
@@ -408,6 +409,7 @@ button.cursor {
     order: -1;
     justify-self: start;
     max-width: 140px;
+    margin-top: 0;
   }
 }
 
@@ -456,24 +458,50 @@ button.cursor {
   font-family: $mono;
   font-size: 14px;
   color: $textMuted;
+  line-height: 1.5;   // stays tight when it wraps on phones
   margin: 0 0 40px;   // .intro-cmd pulls itself up 16px
 }
 
 
 .intro-text {
-  max-width: 600px;
+  max-width: 580px;
 
   p {
     font-size: 17px;
+    line-height: 1.65;
     color: $textSecondary;
-    margin: 0 0 16px;
+    margin: 0 0 12px;
 
     @include mobile { font-size: 16px; }
   }
+
+  // The one call to action: a terminal-style link that inverts on hover,
+  // like a selected line in a 90s menu
   p.intro-link {
+    margin: 22px 0 0;
     font-family: $mono;
-    font-size: 14px;
-    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1;
+
+    a {
+      display: inline-block;
+      padding: 9px 12px;
+      margin-left: -12px;     // text lines up with the paragraphs above
+      font-weight: 600;
+      color: $accent;
+      border-radius: 4px;
+      transition: none;
+
+      &::before { content: '> '; color: $green; }
+
+      &:hover,
+      &:focus-visible {
+        background: $accent;
+        color: $bg;
+
+        &::before { color: $bg; }
+      }
+    }
   }
 }
 
