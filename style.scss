@@ -1900,6 +1900,7 @@ footer.site-footer {
 
   p { margin: 0; line-height: 1.9; }
   .footer-out { color: #FFFFFF; margin-left: 6px; }
+  .footer-verified { display: inline-flex; align-items: center; gap: 8px; }
 }
 
 /*****************/
@@ -1916,7 +1917,10 @@ footer.site-footer {
 .floppy-lock { stroke: #70E5A5; }
 .floppy-lock-body { fill: #70E5A5; }
 .floppy-ink { fill: #1D1626; }
-.floppy-line { stroke: #1D1626; }
+// Glyphs sit on the white label, so they keep the deep green in both themes
+.floppy-glyph { stroke: #12784A; }
+.floppy-glyph-fill { fill: #12784A; }
+.floppy-tick { stroke: #FFFFFF; }
 .floppy-mascot .floppy-body { fill: #1D1626; }
 .floppy-mascot .floppy-stripe { fill: #70E5A5; }
 

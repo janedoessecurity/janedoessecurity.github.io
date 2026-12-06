@@ -63,7 +63,7 @@
           {% include volumes-in-use.html %}
           <div class="footer-main">
             <div class="footer-signoff">
-              {% include floppy.html size=96 face="wink" class="floppy-mascot" %}
+              {% include floppy.html size=96 face="prompt" class="floppy-mascot" %}
               <p class="footer-big">Saved to disk.<br>See you next week.</p>
               <p class="footer-tagline">{{ site.tagline }} A new post from the Doe Corp lab every week.</p>
             </div>
@@ -87,7 +87,7 @@
           </div>
           <div class="footer-text">
             {% if first_post %}<p><span class="prompt-sign" aria-hidden="true">$</span> uptime <span class="footer-out" id="uptime" data-since="{{ first_post.date | date: '%Y-%m-%d' }}" data-posts="{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}">up since {{ first_post.date | date: '%d %b %Y' }}, {{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}</span></p>{% endif %}
-            <p><span class="prompt-sign" aria-hidden="true">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.name }}" <span class="footer-out">&middot; all volumes write-protected</span></p>
+            <p class="footer-verified">{% include floppy.html size=28 face="tick" %}<span><span class="prompt-sign" aria-hidden="true">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.name }}" <span class="footer-out">&middot; all volumes write-protected</span></span></p>
           </div>
         </footer>
       </div>

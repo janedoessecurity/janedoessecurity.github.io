@@ -1,12 +1,13 @@
 {%- comment -%}
   The floppy: a disk with a padlock where the write-protect tab sits.
   size  = pixels (default 44)
-  face  = "smile", "wink" or nothing (a plain labelled disk)
+  face  = "prompt" (>_ : the mascot), "tick" (verified: for write-protected
+          moments) or nothing (a plain labelled disk)
   class = extra class on the svg
   Colours come from CSS (.floppy-*) so it follows the theme.
 {%- endcomment -%}
 {%- assign fsize = include.size | default: 44 -%}
 <svg class="floppy {{ include.class }}" width="{{ fsize }}" height="{{ fsize }}" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="floppy-body" x="4" y="4" width="112" height="112" rx="10"/><rect class="floppy-shutter" x="30" y="4" width="56" height="34"/>{% if include.face %}<rect class="floppy-slot" x="66" y="10" width="10" height="22"/>{% endif %}<path class="floppy-lock" d="M11 22V17a6 6 0 0 1 12 0v5" fill="none" stroke-width="3.5"/><rect class="floppy-lock-body" x="7" y="21" width="20" height="15" rx="2.5"/><circle class="floppy-ink" cx="17" cy="28" r="2.4"/><rect class="floppy-label" x="16" y="52" width="88" height="58" rx="4"/><rect class="floppy-stripe" x="16" y="52" width="88" height="{% if include.face %}7{% else %}10{% endif %}"/>
-{%- if include.face == "wink" -%}<path class="floppy-line" d="M38 80 Q44 74 50 80" fill="none" stroke-width="4" stroke-linecap="round"/><circle class="floppy-ink" cx="76" cy="78" r="5.5"/><path class="floppy-line" d="M49 93 Q60 102 71 93" fill="none" stroke-width="4" stroke-linecap="round"/>
-{%- elsif include.face == "smile" -%}<circle class="floppy-ink" cx="44" cy="78" r="5.5"/><circle class="floppy-ink" cx="76" cy="78" r="5.5"/><path class="floppy-line" d="M49 93 Q60 102 71 93" fill="none" stroke-width="4" stroke-linecap="round"/>
+{%- if include.face == "prompt" -%}<path class="floppy-glyph" d="M34 70 L47 81 L34 92" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect class="floppy-glyph-fill" x="54" y="88" width="24" height="6" rx="1"/>
+{%- elsif include.face == "tick" -%}<circle class="floppy-glyph-fill" cx="60" cy="81" r="17"/><path class="floppy-tick" d="M51 81 L57.5 87.5 L69.5 75" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 {%- endif -%}</svg>
