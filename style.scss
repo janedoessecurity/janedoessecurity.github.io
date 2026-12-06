@@ -1059,8 +1059,9 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 .card-attack-more { color: $textMuted; }
 
 // Attack -> Detect -> Defend section labels.
-// Put {: .phase-attack}, {: .phase-detect} or {: .phase-defend} on the line after a heading.
+// Put {: .phase-build}, {: .phase-attack}, {: .phase-detect} or {: .phase-defend} on the line after a heading.
 .entry {
+  .phase-build::before,
   .phase-attack::before,
   .phase-detect::before,
   .phase-defend::before {
@@ -1072,6 +1073,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
     margin-bottom: 8px;
   }
 
+  .phase-build::before { content: 'Build'; color: $textMuted; }
   .phase-attack::before { content: 'Attack'; color: $accent; }
   .phase-detect::before { content: 'Detect'; color: $textSecondary; }
   .phase-defend::before { content: 'Defend'; color: $green; }
@@ -2096,3 +2098,34 @@ footer.site-footer {
 
   .cursor { animation: none; }
 }
+
+// Wordmark: the pun. Jane *Does* Security, and everyone at Doe Corp is a Doe.
+.site-name-does { color: $green; }
+
+// Post subtitle: the hook line, same as on the link preview card
+.post-subtitle {
+  margin: 10px 0 0;
+  font-size: 19px;
+  line-height: 1.45;
+  color: $textSecondary;
+
+  @include mobile { font-size: 17px; }
+}
+
+// Case-file phase strip: build › attack › detect › defend, current one lit
+.phase-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-family: $mono;
+  font-size: 13px;
+}
+.phase-step { color: $textMuted; padding: 1px 7px; border-radius: 4px; }
+.phase-step.phase-on {
+  color: $green;
+  background: $greenSubtle;
+  box-shadow: inset 0 0 0 1px $green;
+  font-weight: 700;
+}
+.phase-sep { color: $textMuted; opacity: 0.6; }

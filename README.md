@@ -16,9 +16,16 @@ Written by Jane, documenting the journey along the way.
 - Doe Corp case numbers: add `case: 2` (and so on) to a Doe Corp post's front matter and it shows as `DC-002` on the post, its card and the lab build log.
 - ATT&CK techniques: link the ID to its page, e.g. `[T1621](https://attack.mitre.org/techniques/T1621/)`, and it shows as a badge automatically.
 - Case-file panel: add any of `phase:`, `attack: [T1621, T1110.003]`, `stack: [Keycloak, Loki]` (and `case:`) to a post's front matter; the panel under the title builds itself. `tlp:` defaults to CLEAR.
-- Attack / Detect / Defend labels: put `{: .phase-attack}`, `{: .phase-detect}` or `{: .phase-defend}` on the line straight after a heading.
+- Build / Attack / Detect / Defend labels: put `{: .phase-build}`, `{: .phase-attack}`, `{: .phase-detect}` or `{: .phase-defend}` on the line straight after a heading.
 - Contents panel: appears automatically on posts with three or more `##` sections; `toc: false` hides it.
 - Images: add `{: width="1600" height="1061" loading="lazy"}` after a post image (its real size), so the space is held while it loads. Leave `loading="lazy"` off the first image in a post.
 - Series: add `series: aoc-2026` and `series_part: 2` to a post's front matter and it gets the series links under the title. Series and their number of parts live in `_data/series.yml`.
 - Small terminal-style asides (e.g. a pun under a heading): `{: .movie-line}` after the paragraph. A section's ATT&CK techniques: `{: .attack-line}`.
 - Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.
+
+## Brand
+
+- Logo: the floppy with `j_` on its label (`images/favicon.svg` dark, `images/logo-light.svg` light; app icons and `logo.png` are rendered from them).
+- Phases: Build › Attack › Detect › Defend. Posts set `phase:` to one of these; the tagline matches.
+- Titles say what the post is about; the hook goes in `subtitle:` (shown under the title and on the card).
+- Link preview cards: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase`, then copy to `images/og-<slug>.png` and set `image:`.

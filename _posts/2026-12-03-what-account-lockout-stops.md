@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "Locking the Doors: What Account Lockout Really Stops"
+title: "What Account Lockout Really Stops"
+subtitle: "It kills the guessing. The spray walks straight past it."
 date: 2026-12-03
 phase: Defend
 attack: [T1110.001, T1110.003, M1036, M1032]

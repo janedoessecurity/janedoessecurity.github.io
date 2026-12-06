@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "A Receptionist for the Lab: Catching a Password Spray"
+title: "Catching a Password Spray"
+subtitle: "I was counting the wrong thing."
 date: 2026-12-03
 phase: Detect
 attack: [T1110.003, T1110.001]

@@ -1,10 +1,11 @@
 ---
 layout: post
 title: "Building My Home Security Lab"
+subtitle: "I’m building a small company so that I can attack it."
 date: 2026-12-01
 pinned: true
 case: 1
-phase: Design
+phase: Build
 attack: [T1110.003, T1566, T1621, T1539, T1528, T1656]
 stack: [UniFi, Raspberry Pi, Keycloak, Grafana, Loki]
 description: "The plan for Doe Corp: five networks, a default-deny firewall policy, the kit and the decisions behind it, and the identity attacks I’ll test first."

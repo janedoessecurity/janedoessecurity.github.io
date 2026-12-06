@@ -1,7 +1,8 @@
 {%- comment -%}
   Case-file summary under a post title. Shown when the post sets any of:
   case: 3            -> DC-003
-  phase: Attack      -> free text, e.g. Design, Build, Attack, Detect, Defend
+  phase: Attack      -> Build, Attack, Detect or Defend: shown as the
+                        build › attack › detect › defend strip, this one lit
   attack: [T1621]    -> ATT&CK technique IDs, shown as badges. Mitigation IDs
                         (M1032) work too and link to the mitigation page.
   stack: [Keycloak]  -> tools and kit involved
@@ -16,7 +17,14 @@
   <div class="case-row"><dt>Case</dt><dd><a href="{{ '/lab/' | relative_url }}" class="case-id" title="Doe Corp case {{ case_num }}: see the lab">DC-{{ case_num }}</a></dd></div>
   {%- endif %}
   {%- if p.phase %}
-  <div class="case-row"><dt>Phase</dt><dd>{{ p.phase }}</dd></div>
+  <div class="case-row"><dt>Phase</dt><dd class="phase-steps">
+    {%- assign phase_now = p.phase | downcase -%}
+    {%- assign phase_list = "build,attack,detect,defend" | split: "," -%}
+    {%- for ph in phase_list -%}
+    {%- unless forloop.first %}<span class="phase-sep" aria-hidden="true">›</span>{% endunless -%}
+    <span class="phase-step{% if ph == phase_now %} phase-on{% endif %}"{% if ph == phase_now %} aria-current="step"{% endif %}>{{ ph }}</span>
+    {%- endfor -%}
+  </dd></div>
   {%- endif %}
   {%- if p.attack %}
   <div class="case-row"><dt>ATT&amp;CK</dt><dd class="case-badges">

@@ -12,7 +12,7 @@ $ cat ~/focus.txt
 identity · detection · the human side of security
 ```
 
-I'm Jane, a security engineer. This blog is where I learn out loud: I build things, break them, work out how I'd have caught it, and then fix them, writing it all up as I go.
+I'm Jane, a security engineer. Everyone at Doe Corp is a Doe; I'm just the one doing the security. This blog is where I learn out loud: I build things, break them, work out how I'd have caught it, and then fix them, writing it all up as I go.
 
 ## What I write about
 
