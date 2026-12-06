@@ -63,3 +63,7 @@ $ ssh-keygen -lf github_key.pub
 ```
 
 That's the signing key registered on my GitHub account. It should be the same key as the signature above, with fingerprint `SHA256:VcUfX4UJhNszlMdbf5Z2I12JRytRiD740HnqeywdDnI`. If the two ever disagree, trust neither and [tell me](mailto:{{ site.footer-links.email }}).
+
+## Signed commits too
+
+The same key signs every commit to this site's source, so GitHub shows them as **Verified**. Anything committed before 6 December 2026 predates the key and isn't signed.
