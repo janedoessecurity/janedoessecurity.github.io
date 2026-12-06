@@ -423,8 +423,7 @@ button.cursor {
 
 .intro-hq-cap {
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-end;
   margin-top: 6px;
   padding: 4px 6px;
   font-family: $mono;
