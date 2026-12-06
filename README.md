@@ -28,4 +28,4 @@ Written by Jane, documenting the journey along the way.
 - Logo: the floppy with `j_` on its label (`images/favicon.svg` dark, `images/logo-light.svg` light; app icons and `logo.png` are rendered from them).
 - Phases: Build › Attack › Detect › Defend. Posts set `phase:` to one of these; the tagline matches.
 - Titles say what the post is about; the hook goes in `subtitle:` (shown under the title and on the card).
-- Link preview cards: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase`, then copy to `images/og-<slug>.png` and set `image:`.
+- Link preview cards: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase` (AoC: `N/4` instead of the phase, for the week strip), then copy to `images/og-<slug>.png` and set `image:`.
