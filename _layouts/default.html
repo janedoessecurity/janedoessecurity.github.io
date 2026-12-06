@@ -59,35 +59,32 @@
     <div class="wrapper-footer">
       <div class="container container-wide">
         <footer class="site-footer">
-          {% assign first_post = site.posts.last %}
           {% include volumes-in-use.html %}
           <div class="footer-main">
             <div class="footer-signoff">
               {% include floppy.html size=96 face="prompt" class="floppy-mascot" %}
-              <p class="footer-big">Saved to disk.<br>See you next time.</p>
-              <p class="footer-tagline">{{ site.tagline }} Notes from the Doe Corp lab.</p>
+              <p class="footer-big">{{ site.tagline }}</p>
             </div>
             {% if volumes_in_use.size > 0 %}
             <nav class="footer-col" aria-label="Volumes">
-              <p class="footer-col-head">$ ls ~/volumes</p>
+              <p class="footer-col-head">Volumes</p>
               {% for v in volumes_in_use %}<a href="{{ '/tags/' | relative_url }}#{{ v.tag }}">{{ v.num }} {{ v.name | downcase }}</a>{% endfor %}
             </nav>
             {% endif %}
             <nav class="footer-col" aria-label="Site">
-              <p class="footer-col-head">$ ls ~/</p>
+              <p class="footer-col-head">Site</p>
               <a href="{{ '/posts/' | relative_url }}">posts</a>
               <a href="{{ '/lab/' | relative_url }}">lab</a>
               <a href="{{ '/tags/' | relative_url }}">tags</a>
               <a href="{{ '/about/' | relative_url }}">about</a>
-              <p class="footer-col-head footer-col-gap">$ ls ~/elsewhere</p>
-              {% if site.footer-links.email %}<a href="mailto:{{ site.footer-links.email }}">ping me</a>{% endif %}
+              <p class="footer-col-head footer-col-gap">Elsewhere</p>
+              {% if site.footer-links.email %}<a href="mailto:{{ site.footer-links.email }}">email</a>{% endif %}
               {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">github</a>{% endif %}
               {% if site.footer-links.linkedin %}<a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">linkedin</a>{% endif %}
             </nav>
           </div>
           <div class="footer-text">
-            {% if first_post %}<p><span class="prompt-sign" aria-hidden="true">$</span> uptime <span class="footer-out" id="uptime" data-since="{{ first_post.date | date: '%Y-%m-%d' }}" data-posts="{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}">up since {{ first_post.date | date: '%d %b %Y' }}, {{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}</span></p>{% endif %}
-            <p class="footer-verified">{% include floppy.html size=28 face="tick" %}<span><span class="prompt-sign" aria-hidden="true">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.name }}" <span class="footer-out">&middot; <a href="{{ '/verify/' | relative_url }}">all volumes write-protected</a></span></span></p>
+            <p class="footer-verified">{% include floppy.html size=28 face="tick" %}<span>&copy; {{ site.time | date: '%Y' }} {{ site.name }} &middot; <a href="{{ '/verify/' | relative_url }}">Verify this site</a></span></p>
           </div>
         </footer>
       </div>
@@ -112,14 +109,6 @@
     </script>
 
     <script>
-      // Footer uptime: days since the first post, counted in the browser
-      (function () {
-        var el = document.getElementById('uptime');
-        if (!el) return;
-        var days = Math.floor((Date.now() - Date.parse(el.dataset.since + 'T00:00:00Z')) / 864e5);
-        if (days < 0) return;
-        el.textContent = 'up ' + days + ' day' + (days === 1 ? '' : 's') + ', ' + el.dataset.posts;
-      })();
     </script>
   </body>
 </html>

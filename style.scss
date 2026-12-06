@@ -1881,13 +1881,6 @@ footer.site-footer {
   @include mobile { font-size: 25px; }
 }
 
-.footer-tagline {
-  margin: 0;
-  font-family: $sans;
-  font-size: 16px;
-  line-height: 1.6;
-  max-width: 460px;
-}
 
 .footer-col {
   flex: 1 1 170px;
@@ -1915,7 +1908,6 @@ footer.site-footer {
   gap: 8px 24px;
 
   p { margin: 0; line-height: 1.9; }
-  .footer-out { color: #FFFFFF; margin-left: 6px; }
   .footer-verified { display: inline-flex; align-items: center; gap: 8px; }
 }
 
