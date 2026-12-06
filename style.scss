@@ -414,9 +414,14 @@ button.cursor {
     width: 100%;
     height: auto;
     image-rendering: pixelated;
-    border: 2px solid $accent;
+    border: 2px solid var(--accent-underline);   // softer purple, same as the portrait
     border-radius: 8px;
   }
+
+  &:hover img,
+  &:focus-visible img { border-color: $accent; }
+
+  &:focus-visible { outline: 2px solid $accent; outline-offset: 4px; border-radius: 8px; }
 
   @include tablet { order: 2; max-width: 100%; }
 }
@@ -454,7 +459,7 @@ button.cursor {
     width: 100%;
     height: auto;
     image-rendering: pixelated;
-    border: 2px solid $accent;
+    border: 2px solid var(--accent-underline);   // softer purple, same as the building
     border-radius: 8px;
   }
 
