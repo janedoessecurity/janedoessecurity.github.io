@@ -439,15 +439,24 @@ button.cursor {
 }
 
 .intro-role {
-  font-family: $sans;
-  font-size: 18px;
-  line-height: 1.4;
+  font-family: $mono;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
   color: $accent;
-  margin: 6px 0 28px;
+  margin: 8px 0 4px;
 
-  @include mobile { font-size: 16px; }
+  @include mobile { font-size: 18px; }
 
-  &.is-sudo { color: $textSecondary; }   // the sudo easter egg borrows this line
+  // the sudo easter egg borrows this line
+  &.is-sudo { color: $textSecondary; font-size: 14px; font-weight: 400; }
+}
+
+.intro-focus {
+  font-family: $mono;
+  font-size: 14px;
+  color: $textMuted;
+  margin: 0 0 40px;   // .intro-cmd pulls itself up 16px
 }
 
 
@@ -1849,16 +1858,6 @@ footer.site-footer {
   display: flex;
   flex-direction: column;
   gap: 18px;
-}
-
-.footer-big {
-  margin: 0;
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: #FFFFFF;
-
-  @include mobile { font-size: 25px; }
 }
 
 
