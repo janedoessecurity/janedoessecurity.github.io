@@ -38,6 +38,28 @@ VOL.01-IDENTITY.txt: OK
 
 A volume shows on the homepage once it has a post; the rest are reserved.
 
-## What this does and doesn't prove
+## Check who made them
 
-A matching hash proves the label text hasn't changed since the checksum file was made. On its own it doesn't prove *who* made it: anyone who could change this site could change the checksum file too. That's why software releases sign their checksum files, and it's the next thing I'm adding here.
+A matching hash only proves the label text hasn't changed since the checksum file was made. It doesn't prove *who* made it: anyone who could change this site could change the checksum file too. So, like a software release, `SHA256SUMS` is signed, with an SSH key I use only for signing.
+
+```console
+$ curl -sO {{ site.url }}/volumes/SHA256SUMS.sig
+$ curl -sO {{ site.url }}/volumes/allowed_signers
+$ ssh-keygen -Y verify -f allowed_signers -I janedoessecurity -n file -s SHA256SUMS.sig < SHA256SUMS
+Good "file" signature for janedoessecurity with ED25519 key SHA256:VcUfX4UJhNszlMdbf5Z2I12JRytRiD740HnqeywdDnI
+```
+
+`ssh-keygen` comes with OpenSSH, so there's nothing to install.
+
+## Don't just trust this page
+
+The key in [`allowed_signers`]({{ '/volumes/allowed_signers' | relative_url }}) comes from this site, so on its own it has the same problem as the hashes. Check its fingerprint somewhere this site doesn't control:
+
+```console
+$ curl -s https://api.github.com/users/janedoessecurity/ssh_signing_keys \
+    | grep -o 'ssh-ed25519 [A-Za-z0-9+/=]*' > github_key.pub
+$ ssh-keygen -lf github_key.pub
+256 SHA256:VcUfX4UJhNszlMdbf5Z2I12JRytRiD740HnqeywdDnI no comment (ED25519)
+```
+
+That's the signing key registered on my GitHub account. It should be the same key as the signature above, with fingerprint `SHA256:VcUfX4UJhNszlMdbf5Z2I12JRytRiD740HnqeywdDnI`. If the two ever disagree, trust neither and [tell me](mailto:{{ site.footer-links.email }}).
