@@ -1044,6 +1044,20 @@ a.attack-badge {
   &:focus-visible { border-color: $accent; color: $accentHover; }
 }
 
+// Mitigations (M-codes) get a dashed outline so they read as defences, not attacks
+a.attack-badge.attack-mitigation { border-style: dashed; background: transparent; }
+
+// ATT&CK IDs on post cards: up to three, then +N
+.card-attack {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+  vertical-align: middle;
+}
+.card-attack-more { color: $textMuted; }
+
 // Attack -> Detect -> Defend section labels.
 // Put {: .phase-attack}, {: .phase-detect} or {: .phase-defend} on the line after a heading.
 .entry {

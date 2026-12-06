@@ -10,6 +10,10 @@
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
     <span class="meta-sep" aria-hidden="true">&middot;</span>
     <span>{{ read_time }} min read</span>
+    {%- if post.attack.size > 0 %}
+    <span class="meta-sep" aria-hidden="true">&middot;</span>
+    <span class="card-attack" aria-label="MITRE ATT&amp;CK">{% for t in post.attack limit: 3 %}{% include attack-badge.html id=t %}{% endfor %}{% if post.attack.size > 3 %}<span class="card-attack-more">+{{ post.attack.size | minus: 3 }}</span>{% endif %}</span>
+    {%- endif %}
   </div>
   <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
   <p class="post-card-summary">{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | strip | truncatewords: 40, "…" }}{% endif %}</p>

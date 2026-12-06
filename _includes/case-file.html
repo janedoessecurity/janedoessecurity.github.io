@@ -2,7 +2,8 @@
   Case-file summary under a post title. Shown when the post sets any of:
   case: 3            -> DC-003
   phase: Attack      -> free text, e.g. Design, Build, Attack, Detect, Defend
-  attack: [T1621]    -> ATT&CK technique IDs, shown as badges
+  attack: [T1621]    -> ATT&CK technique IDs, shown as badges. Mitigation IDs
+                        (M1032) work too and link to the mitigation page.
   stack: [Keycloak]  -> tools and kit involved
   tlp: CLEAR         -> optional, defaults to CLEAR
 {%- endcomment -%}
@@ -20,8 +21,7 @@
   {%- if p.attack %}
   <div class="case-row"><dt>ATT&amp;CK</dt><dd class="case-badges">
     {%- for t in p.attack -%}
-    {%- assign t_path = t | replace: ".", "/" -%}
-    <a class="attack-badge" href="https://attack.mitre.org/techniques/{{ t_path }}/">{{ t }}</a>
+    {%- include attack-badge.html id=t -%}
     {%- endfor -%}
   </dd></div>
   {%- endif %}

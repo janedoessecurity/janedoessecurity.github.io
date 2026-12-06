@@ -1,0 +1,10 @@
+{%- comment -%}
+  One MITRE ATT&CK badge. id = a technique (T1110.003) or a mitigation (M1032).
+{%- endcomment -%}
+{%- assign t_kind = include.id | slice: 0 -%}
+{%- if t_kind == "M" -%}
+<a class="attack-badge attack-mitigation" href="https://attack.mitre.org/mitigations/{{ include.id }}/" title="ATT&amp;CK mitigation {{ include.id }}">{{ include.id }}</a>
+{%- else -%}
+{%- assign t_path = include.id | replace: ".", "/" -%}
+<a class="attack-badge" href="https://attack.mitre.org/techniques/{{ t_path }}/" title="ATT&amp;CK technique {{ include.id }}">{{ include.id }}</a>
+{%- endif -%}
