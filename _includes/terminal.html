@@ -1,0 +1,37 @@
+<script>
+  // Terminal: the >_ button, or ` (or ~) anywhere that isn't a text box.
+  // The terminal itself is only downloaded the first time it's opened.
+  (function () {
+    var btn = document.getElementById('term-open'), loading = false;
+    if (!btn || !window.fetch || !window.Promise) return;
+    function toggle() {
+      if (window.jdsTerminal) return window.jdsTerminal.ready.then(window.jdsTerminal.toggle, failed);
+      if (loading) return;
+      loading = true;
+      var s = document.createElement('script');
+      s.src = '{{ "/terminal.js" | relative_url }}?v={{ site.time | date: "%s" }}';
+      s.setAttribute('data-base', '{{ "/" | relative_url }}');
+      s.setAttribute('data-version', '{{ site.time | date: "%s" }}');
+      s.onload = function () { window.jdsTerminal.ready.then(window.jdsTerminal.toggle, failed); };
+      s.onerror = failed;
+      document.body.appendChild(s);
+    }
+    function failed() {
+      // Offline or blocked: leave the page as it was and let the next press try again
+      var old = document.getElementById('term');
+      if (old) old.remove();
+      window.jdsTerminal = null;
+      loading = false;
+    }
+    btn.addEventListener('click', toggle);
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
+      if (e.key !== '`' && e.key !== '~' && !(e.key === 'Dead' && e.code === 'Backquote')) return;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault();
+      toggle();
+    });
+    btn.hidden = false;
+  })();
+</script>

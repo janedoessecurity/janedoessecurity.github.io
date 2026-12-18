@@ -2093,7 +2093,7 @@ footer.site-footer {
 
   .skip-link, .accent-bar, .wrapper-masthead, .wrapper-footer,
   .post-back, .post-tags-footer, .series-note, .doe-corp-hq,
-  .read-more, .cursor, .post-toc, .lab-scan, .lab-prompt { display: none !important; }
+  .read-more, .cursor, .post-toc, .lab-scan, .lab-prompt, .term { display: none !important; }
 
   .container { max-width: none; padding: 0; }
 
@@ -2243,4 +2243,133 @@ footer.site-footer {
     .dosi-needle { transition: none; }
   }
   @media print { display: none; }
+}
+
+// ————— Terminal (terminal.js): drops down from the top on ` or the >_ button —————
+
+.term-open {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid $borderMuted;
+  border-radius: 6px;
+  background: transparent;
+  color: $textMuted;
+  font: 600 13px/1 $mono;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &[hidden] { display: none; }
+  &:hover, &[aria-expanded="true"] { color: $green; }
+  &:focus-visible { outline: 2px solid $green; outline-offset: 1px; }
+}
+
+@include mobile {
+  // up beside the site name, so the nav row stays as it was
+  .term-open { order: 1; margin-left: auto; }
+  .masthead .site-nav { order: 2; }
+  .theme-switch { order: 3; }
+}
+
+.term {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;   // over the sticky header
+  display: flex;
+  flex-direction: column;
+  height: min(440px, 60vh);
+  height: min(440px, 60dvh);
+  background: $surface;
+  border-bottom: 2px solid $accent;
+  box-shadow: 0 12px 40px var(--shadow-strong);
+  font-family: $mono;
+  font-size: 14px;
+  line-height: 1.6;
+  color: $text;
+  animation: term-drop 0.18s ease-out;
+
+  &[hidden] { display: none; }
+
+  a { color: $accent; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: $accentHover; }
+}
+
+@keyframes term-drop { from { transform: translateY(-100%); } }
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 12px 4px 20px;
+  border-bottom: 1px solid $borderMuted;
+  font-size: 12px;
+  color: $textMuted;
+}
+
+.term-hint { margin-left: auto; }
+
+.term-close {
+  border: 0;
+  background: none;
+  color: $textMuted;
+  font: 20px/1 $mono;
+  padding: 6px 10px;
+  cursor: pointer;
+
+  &:hover { color: $text; }
+}
+
+.term-screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 20px 16px;
+}
+
+.term-row { white-space: pre-wrap; overflow-wrap: anywhere; }
+.term-cmd { margin-top: 6px; }
+.term-cols { padding-left: 19ch; text-indent: -19ch; }   // wrapped status lines stay in their column
+.term .prompt-user { color: $green; }
+.term-ok  { color: $green; }
+.term-dim { color: $textMuted; }
+.term-err { color: $danger; }
+
+.term-run {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: $green;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.term-line {
+  display: flex;
+  margin: 6px 0 0;
+}
+
+.term-ps1 { white-space: pre; }
+
+.term-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: $text;
+  font: inherit;
+  caret-color: $green;
+
+  &:focus, &:focus-visible { outline: none; }   // the caret and the open panel show where you are
+}
+
+@include mobile {
+  .term { font-size: 13px; }
+  .term-input { font-size: 16px; }   // any smaller and iPhones zoom the page in
+  .term-hint { display: none; }
+  .term-close { margin-left: auto; }
 }

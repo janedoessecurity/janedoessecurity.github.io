@@ -21,6 +21,7 @@ Written by Jane, documenting the journey along the way.
 - Images: add `{: width="1600" height="1061" loading="lazy"}` after a post image (its real size), so the space is held while it loads. Leave `loading="lazy"` off the first image in a post.
 - Series: add `series: aoc-2026` and `series_part: 2` to a post's front matter and it gets the series links under the title. Series and their number of parts live in `_data/series.yml`.
 - Small terminal-style asides (e.g. a pun under a heading): `{: .movie-line}` after the paragraph. A section's ATT&CK techniques: `{: .attack-line}`.
+- Terminal: the `>_` button, or the backtick key. Commands live in `terminal.js`; posts and volumes come from `terminal.json`, which builds itself, and `status` reads the lab page, so new posts and lab updates need nothing extra.
 - Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.
 
 ## Brand

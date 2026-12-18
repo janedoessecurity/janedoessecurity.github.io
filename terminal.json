@@ -1,0 +1,33 @@
+---
+layout: null
+permalink: /terminal.json
+sitemap: false
+---
+{% include volumes-in-use.html -%}
+{
+  "about": {{ site.description | jsonify }},
+  "role": {{ site.role | jsonify }},
+  "focus": {{ site.focus | jsonify }},
+  "email": {{ site.footer-links.email | jsonify }},
+  "github": {{ site.footer-links.github | jsonify }},
+  "posts": [
+    {%- for post in site.posts %}
+    {
+      "slug": {{ post.url | remove: "/" | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }},
+      "title": {{ post.title | jsonify }},
+      "subtitle": {{ post.subtitle | jsonify }},
+      "description": {{ post.description | jsonify }},
+      "result": {{ post.result | jsonify }},
+      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+      "volume": {{ post.volume | jsonify }},
+      "tags": {{ post.tags | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "volumes": [
+    {%- for v in volumes_in_use %}
+    { "num": {{ v.num | jsonify }}, "name": {{ v.name | jsonify }}, "sub": {{ v.sub | jsonify }}, "tag": {{ v.tag | jsonify }}, "hash": {{ v.hash | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
