@@ -31,6 +31,8 @@ Doe Corp is one ongoing project, not a set of separate tutorials: each post pick
 
 All the main kit for the first two phases has arrived, and the gateway is online, sitting behind my home router so the lab stays separate from everything else. Next come the controller and the five networks. Until they're up, Keycloak runs on a single Pi for the early experiments. This page will change as each part is built.
 
+{% include defrag.html %}
+
 ## Architecture
 
 [![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a spare laptop running Kali Linux that plays the internet. Doe Corp Servers (VLAN 20): Pi 1 running Keycloak and the HR portal and staff wiki, plus a Pi Zero 2 W canary running OpenCanary as a decoy, with Active Directory on another spare laptop later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices and the only admin access to the lab. Logs flow one way from Pi 1 to Loki on Pi 2. Traffic between networks is denied by default.](/images/doe-corp-lab-v2-light.png){: .diagram-wide .show-light width="2200" height="2048"}](/images/doe-corp-lab-v2-light.png)

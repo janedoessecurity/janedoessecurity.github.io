@@ -1,0 +1,107 @@
+{%- comment -%}
+  The Lab Defragmenter on /lab/. Every block is something real and counts itself:
+  posts (and `planned:` in lab.md), the status list, the planned attacks table, and _data/library.yml.
+  Planned things are pale and fill in when they're done. No dates or streaks, on purpose.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/defrag.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<div class="defrag" id="defrag" hidden>
+  <div class="defrag-title"><span>Lab Defragmenter</span><span class="defrag-ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="defrag-body">
+    <div class="defrag-map" id="defrag-map" role="img"></div>
+    <p class="defrag-say" id="defrag-say"></p>
+    <div class="defrag-bar" id="defrag-bar" aria-hidden="true"></div>
+    <div class="defrag-foot">
+      <ul class="defrag-key">
+        <li><i class="k-post"></i>post</li><li><i class="k-build"></i>build step</li><li><i class="k-attack"></i>attack tested</li><li><i class="k-book"></i>book tested</li><li><i class="k-now"></i>in progress</li><li><i class="k-todo"></i>planned</li>
+      </ul>
+      <button type="button" class="defrag-go" id="defrag-go">Defragment</button>
+    </div>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var items = [];
+  function add(kind, state, name, url) { items.push({ kind: kind, state: state, name: name, url: url }); }
+  {% for p in site.posts reversed %}add('post', 'done', {{ p.title | jsonify }}, {{ p.url | relative_url | jsonify }});
+  {% endfor %}{% for p in page.planned %}add('post', 'todo', {{ p | jsonify }});
+  {% endfor %}{% for b in site.data.library %}add('book', {% if b.status == 'tested' %}'done'{% elsif b.status == 'next' %}'now'{% else %}'todo'{% endif %}, {{ b.title | jsonify }}, {{ '/library/' | relative_url | jsonify }});
+  {% endfor %}
+  // The build steps and attacks are read from this page, so there's one place to update
+  document.querySelectorAll('.lab-status li').forEach(function (li) {
+    var s = li.querySelector('.lab-state'), c = s.className;
+    add('build', /-done/.test(c) ? 'done' : /-next/.test(c) ? 'now' : 'todo', li.querySelector('.lab-step').textContent);
+  });
+  document.querySelectorAll('table').forEach(function (t) {
+    var h = t.querySelectorAll('th');
+    if (h.length !== 3 || h[0].textContent.trim() !== 'Attack') return;
+    t.querySelectorAll('tbody tr').forEach(function (r) {
+      var c = r.children, link = c[2].querySelector('a');
+      add('attack', /^planned/i.test(c[2].textContent.trim()) ? 'todo' : 'done', c[0].textContent.trim(), link && link.getAttribute('href'));
+    });
+  });
+
+  var box = document.getElementById('defrag'), map = document.getElementById('defrag-map'), say = document.getElementById('defrag-say');
+  var bar = document.getElementById('defrag-bar'), go = document.getElementById('defrag-go');
+  var KIND = { post: 'post', build: 'build step', attack: 'attack', book: 'book' };
+  var STATE = { done: { post: 'published', build: 'done', attack: 'tested', book: 'tested' }, now: 'in progress', todo: 'planned' };
+  var done = items.filter(function (i) { return i.state === 'done'; }).length;
+  var rest = done + ' blocks written, ' + (items.length - done) + ' waiting. Point at one to see what it is.';
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)'), timer = null, tidy = false;
+
+  var blocks = items.map(function (it, n) {
+    var b = document.createElement(it.url ? 'a' : 'span');
+    if (it.url) { b.href = it.url; b.tabIndex = -1; }   // all of these are linked elsewhere on the page or site
+    b.className = 'defrag-block k-' + it.kind + ' is-' + it.state;
+    b.info = KIND[it.kind] + ': ' + it.name + ' (' + (it.state === 'done' ? STATE.done[it.kind] : it.kind === 'book' && it.state === 'now' ? 'up next' : STATE[it.state]) + ')';
+    b.title = b.info;
+    b.rank = { done: 0, now: 1, todo: 2 }[it.state] * 1000 + ['post', 'build', 'attack', 'book'].indexOf(it.kind) * 100 + n;
+    b.mess = Math.abs(Math.sin((n + 1) * 127.1) * 43758.5) % 1;   // the same muddle every time
+    return b;
+  });
+  function sorted(key) { return blocks.slice().sort(function (a, b) { return a[key] - b[key]; }); }
+  function lay(order) { order.forEach(function (b) { map.appendChild(b); }); }
+  function fill(share) {
+    bar.style.setProperty('--fill', Math.round(share * 100) + '%');
+  }
+  function finish() {
+    clearInterval(timer);
+    timer = null;
+    tidy = true;
+    map.querySelectorAll('.is-moving').forEach(function (b) { b.classList.remove('is-moving'); });
+    fill(1);
+    go.textContent = 'Make a mess';
+    say.textContent = 'Defragmentation complete. Doe Corp is no safer, but it is much tidier.';
+  }
+  function start() {
+    if (timer) return;
+    if (tidy) { tidy = false; lay(sorted('mess')); fill(0); go.textContent = 'Defragment'; say.textContent = rest; return; }
+    var want = sorted('rank'), at = 0;
+    if (still.matches) { lay(want); finish(); return; }
+    timer = setInterval(function () {
+      map.querySelectorAll('.is-moving').forEach(function (b) { b.classList.remove('is-moving'); });
+      while (at < want.length && map.children[at] === want[at]) at++;
+      if (at >= want.length) { finish(); return; }
+      var here = map.children[at], mover = want[at], gap = document.createElement('i');
+      map.replaceChild(gap, mover);
+      map.replaceChild(mover, here);
+      map.replaceChild(here, gap);
+      mover.classList.add('is-moving');
+      here.classList.add('is-moving');
+      say.textContent = 'Moving ' + mover.info;
+      fill(++at / want.length);
+    }, 90);
+  }
+  go.addEventListener('click', start);
+  map.addEventListener('pointerover', function (e) { if (!timer && e.target.info) say.textContent = e.target.info; });
+  map.addEventListener('pointerleave', function () { if (!timer) say.textContent = rest; });
+
+  map.setAttribute('aria-label', 'Lab progress: ' + ['post', 'build', 'attack', 'book'].map(function (k) {
+    var all = items.filter(function (i) { return i.kind === k; });
+    return all.filter(function (i) { return i.state === 'done'; }).length + ' of ' + all.length + ' ' + KIND[k] + 's';
+  }).join(', ') + ' done.');
+  lay(sorted('mess'));
+  say.textContent = rest;
+  box.hidden = false;
+});
+</script>

@@ -1579,6 +1579,7 @@ $vlan-home:     #F2B84B;
 .vlan-home::before     { background: $vlan-home; }
 
 .fw-matrix-wrap {
+  position: relative;   // keeps the cells' screen-reader text inside the scroll box
   overflow-x: auto;
   margin: 24px 0;
 }

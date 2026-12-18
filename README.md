@@ -23,6 +23,7 @@ Written by Jane, documenting the journey along the way.
 - Small terminal-style asides (e.g. a pun under a heading): `{: .movie-line}` after the paragraph. A section's ATT&CK techniques: `{: .attack-line}`.
 - Terminal: the `>_` button, or the backtick key. Commands live in `terminal.js`; posts and volumes come from `terminal.json`, which builds itself, and `status` reads the lab page, so new posts and lab updates need nothing extra.
 - Library: the books at `/library/` come from `_data/library.yml`. Move `status: next` to the book being tested; when its post is out, set `status: tested` and add `claim`, `test`, `verdict`, `stamp` and `post`. Real results only.
+- Lab Defragmenter (`/lab/`): counts itself from the posts, `planned:` and the status list in `lab.md`, the planned attacks table (any status not starting with "Planned" counts as tested) and `_data/library.yml`.
 - Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.
 
 ## Brand
