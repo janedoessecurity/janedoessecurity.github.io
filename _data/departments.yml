@@ -1,0 +1,61 @@
+# The rooms on the map at /departments/, in map order: the first four are the back row, the rest the front.
+# state: open     = has something real to link to, so give it `links`
+#        building = nothing to show yet, so give it `opens`: what would finish the room
+# To open a room: change its state, swap `opens` for `links`, then draw its furniture in departments.js (look for the room's id).
+- id: identity
+  name: Identity Clinic
+  field: IAM, authentication and access management
+  state: open
+  about: "Where accounts come when they can't prove who they are. The busiest room in the building."
+  links:
+    - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/, kind: post }
+    - { title: "Password guessing: the patient chart", url: "/ward/#chart-password-guessing", kind: chart }
+    - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/, kind: post }
+- id: quarantine
+  name: Quarantine Ward
+  field: Endpoint isolation and containment
+  state: building
+  about: "Solitary rooms for devices that have been somewhere they shouldn't."
+  opens: "a lab device cut off from the network on purpose, with proof that it worked."
+- id: diagnostics
+  name: Diagnostics
+  field: Threat detection and observability
+  state: open
+  about: "They read the logs so you don't have to. They would still like you to send some."
+  links:
+    - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/, kind: post }
+    - { title: "Password spraying: the patient chart", url: "/ward/#chart-password-spraying", kind: chart }
+- id: icu
+  name: Intensive Care Unit
+  field: Incident response
+  state: open
+  about: "Please don't lean on the red button."
+  links:
+    - { title: "Is Your Kill Switch Safe to Press?", url: /is-your-kill-switch-safe-to-press/, kind: post }
+    - { title: "Run the AZ-5 shutdown drill", url: "/lab/#doe-corp-hq", kind: simulation }
+- id: phish
+  name: Phish Reception
+  field: Email security
+  state: open
+  about: "All deliveries are inspected on arrival. The fish is staff."
+  links:
+    - { title: "Advent of Cyber, Day 3: Gone Phishing", url: "/advent-of-cyber-2026-week-1/#day-3--gone-phishing-dont-take-the-festive-bait", kind: training }
+    - { title: "Phishing: still in the waiting room", url: "/ward/#chart-phishing", kind: chart }
+- id: pathology
+  name: Pathology Lab
+  field: Malware analysis
+  state: building
+  about: "The microscope has arrived. Nobody is allowed to touch it yet."
+  opens: "a safe, isolated place to take a sample apart, and a write-up of the first one."
+- id: occupational
+  name: Occupational Health
+  field: Security awareness and human risk
+  state: building
+  about: "Will one day ask how you're sitting, and what you clicked."
+  opens: "an awareness experiment with the fictional staff."
+- id: discharge
+  name: Discharge Lounge
+  field: Employee offboarding
+  state: building
+  about: "For leavers. Their accounts are supposed to leave with them."
+  opens: "a Doe Corp leaver whose access is removed, then checked everywhere it might still work."
