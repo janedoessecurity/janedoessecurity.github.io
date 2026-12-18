@@ -13,6 +13,12 @@ planned:
 
 Doe Corp is one ongoing project, not a set of separate tutorials: each post picks up where the last one left off.
 
+<nav class="lab-doors" aria-label="Explore Doe Corp">
+  <a href="{{ '/departments/' | relative_url }}"><b>Departments</b> <span>the floor plan</span></a>
+  <a href="{{ '/evidence/' | relative_url }}"><b>Evidence Locker</b> <span>rules and logs</span></a>
+  <a href="{{ '/ward/' | relative_url }}"><b>Attack ward</b> <span>patient charts</span></a>
+</nav>
+
 ## Where it's at
 
 <div class="lab-status">

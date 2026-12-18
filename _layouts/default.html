@@ -72,6 +72,12 @@
               {% for v in volumes_in_use %}<a href="{{ '/tags/' | relative_url }}#{{ v.tag }}">{{ v.num }} {{ v.name | downcase }}</a>{% endfor %}
             </nav>
             {% endif %}
+            <nav class="footer-col" aria-label="Doe Corp">
+              <p class="footer-col-head">Doe Corp</p>
+              <a href="{{ '/departments/' | relative_url }}">departments</a>
+              <a href="{{ '/evidence/' | relative_url }}">evidence locker</a>
+              <a href="{{ '/ward/' | relative_url }}">attack ward</a>
+            </nav>
             <nav class="footer-col" aria-label="Site">
               <p class="footer-col-head">Site</p>
               <a href="{{ '/posts/' | relative_url }}">posts</a>

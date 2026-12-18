@@ -1385,6 +1385,32 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
 // ————— Lab page: status readout —————
 
+// Buttons to the rest of Doe Corp, at the top of the lab page
+.lab-doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 32px;
+
+  a {
+    padding: 12px 14px;
+    background: #D6D0E2;
+    color: #1D1626;
+    border: 2px solid;
+    border-color: #fff #5B5568 #5B5568 #fff;
+    outline: 1px solid #1D1626;
+    font: 14px/1.5 $mono;
+    text-decoration: none;
+
+    &:hover { background: #E6DAF5; color: #1D1626; }
+    &:active { border-color: #5B5568 #fff #fff #5B5568; }
+    &:focus-visible { outline: 3px solid #7536C4; outline-offset: 2px; }
+  }
+  b { display: block; font-size: 15px; color: #5B2A9D; }
+
+  @media (max-width: 560px) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+
 .lab-status {
   box-shadow: var(--card-shadow);
   font-family: $mono;
