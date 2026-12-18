@@ -8,6 +8,7 @@ description: "What the Chernobyl disaster can teach incident responders about em
 tags: [doe-corp, homelab, incident-response, identity, keycloak]
 date: 2026-12-18
 volume: "01"
+dosimeter: "36-roentgen"
 image: /images/og-is-your-kill-switch-safe-to-press.png
 image_alt: "The pixel-art Doe Corp office during an emergency shutdown drill, under a red banner reading: AZ-5 pressed, Doe Corp isolated."
 ---
@@ -140,7 +141,7 @@ The button is still on its way in the post, but the simulation is ready. Shutter
 
 For now, it's entirely cosmetic. No real services are affected.
 
-[View the Doe Corp emergency containment drill](/images/doe-corp-az5-drill.png)
+[View the Doe Corp emergency containment drill](/lab/#doe-corp-hq)
 
 ![The lab screen during a drill: a red banner reading "AZ-5 pressed, Doe Corp isolated", the pixel-art office lit red with striped shutters over the doorways, the receptionist asking "Who pressed that?!", and a side panel saying nothing real is cut off.](/images/doe-corp-az5-drill.png){: width="1280" height="400" loading="lazy"}
 *Kay would like a word with whoever pressed it.*

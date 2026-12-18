@@ -1,0 +1,41 @@
+{%- comment -%}
+  A dosimeter that climbs as you read, then sticks at 3.6: the most it can show.
+  Switched on by `dosimeter: "heading-id"` in a post's front matter; it reaches
+  its limit when that heading gets to the middle of the screen.
+  Decorative, so it is hidden from screen readers and can't be clicked.
+{%- endcomment -%}
+<div class="dosimeter" id="dosimeter" data-peg="{{ page.dosimeter }}" aria-hidden="true" hidden>
+  <svg viewBox="0 0 120 66" width="120" height="66">
+    <path class="dosi-scale" d="M15.5 42.1A50 50 0 0 1 104.5 42.1"/>
+    <path class="dosi-limit" d="M96.4 29.9A50 50 0 0 1 104.5 42.1"/>
+    <g class="dosi-needle" id="dosi-needle"><path d="M60 62V18"/><circle cx="60" cy="62" r="4"/></g>
+  </svg>
+  <p class="dosi-read"><span id="dosi-num">0.0</span> <small>R/h</small></p>
+  <p class="dosi-max">max reading</p>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('dosimeter'), entry = document.querySelector('.entry');
+    if (!box || !entry) return;
+    var needle = document.getElementById('dosi-needle'), num = document.getElementById('dosi-num');
+    var peg = document.getElementById(box.dataset.peg), queued = false;
+    function read() {
+      queued = false;
+      var mid = window.innerHeight / 2, top = entry.getBoundingClientRect().top, end = entry.getBoundingClientRect().bottom;
+      // start from where the text sits before any scrolling, so it opens at 0.0
+      var from = Math.max(mid, top + window.scrollY);
+      var limit = peg ? peg.getBoundingClientRect().top - top : (end - top) / 2;
+      var run = limit + (top + window.scrollY) - from;
+      var dose = Math.max(0, Math.min(3.6, 3.6 * (window.scrollY + mid - from) / run));
+      num.textContent = (Math.floor(dose * 10 + 0.001) / 10).toFixed(1);
+      needle.style.transform = 'rotate(' + (-63 + dose / 3.6 * 126) + 'deg)';
+      box.classList.toggle('dosi-pegged', dose >= 3.6);
+      box.classList.toggle('dosi-off', end < mid);   // out of the way once the post is finished
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(read); } }
+    box.hidden = false;
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    read();
+  })();
+</script>

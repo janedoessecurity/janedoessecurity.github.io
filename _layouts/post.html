@@ -51,6 +51,7 @@ layout: default
   <div class="entry">
     {{ content }}
   </div>
+  {% if page.dosimeter %}{% include dosimeter.html %}{% endif %}
 
   {% if is_lab_post %}
   <aside class="series-note" aria-label="About the Doe Corp lab">

@@ -93,6 +93,15 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
 .elink:hover{text-decoration:underline}
 @media (max-width:620px){.elink{display:none}}
 @media (max-width:440px){.ephase{display:none}}
+/* AZ-5 drill button (blog copy only) */
+.stage{overflow:hidden}
+#az5{position:relative;overflow:hidden;color:#fff;background:#b3261e;border-color:#f2c230;white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#az5:hover{border-color:#ffe08a}
+#az5 span{position:relative}
+#az5 i{position:absolute;inset:0;background:#5e0f0a;transform:scaleX(0);transform-origin:left}
+#az5.holding i{transform:none;transition:transform 2s linear}
+#az5.armed{color:#14231b;background:var(--defend);border-color:var(--defend)}
+.chip.scram{background:var(--attack)}
 </style>
 
 <div class="wrap">
@@ -818,7 +827,134 @@ if(EMBED&&'IntersectionObserver' in window){
     else if(visible&&resumeOnShow&&!userPaused){ resumeOnShow=false; playing=true; syncPlay(); }
     else if(!visible&&playing){ resumeOnShow=true; playing=false; syncPlay(); } } },{threshold:.5}).observe(cv);
 }
+/* ================= AZ-5 DRILL FOR THE BLOG =================
+   Hold the red button for two seconds. Nothing outside this animation changes.
+   build-embed.sh adds this to the blog's copy only, along with the drawing code from scram.js
+   (shutters, beacons, the wall button), so the two versions can't drift apart.
+   Shown on the page itself, and in embeds that pass ?drill=1. */
+const DRILL_HOLD=2000;
+const SCRAM={on:false, start:0, end:0, quiet:false};
+const inOffice=()=>true;
+PHASE.scram=['AZ-5','#ef6a5f'];
+/* how far down shutter i is: 0 = up and out of sight, 1 = shut. They fall fast and lift slowly. */
+function shut(i=0){
+  const now=Date.now();
+  if(SCRAM.on){ const u=Math.max(0,Math.min(1,(now-SCRAM.start-500-i*130)/520)); return u*u; }
+  if(!SCRAM.end) return 0;
+  const u=Math.max(0,Math.min(1,(now-SCRAM.end-600-i*110)/1700)); return 1-u*u*(3-2*u);
+}
+/* doorways: [wall direction, wall position, from, height] */
+const SHUTTERS=[['x',9,1,17],['y',3,6,14],['x',4,1,14],['x',4,5,14],['x',4,7.5,14],['y',7,1.5,14],['y',9,2,14],['y',9,7,14],['y',11.5,4.5,14]];
+const RODF=F('#8b93a3','#b3bac6');
+function shutters(){
+  SHUTTERS.forEach(([dir,w,a,h],i)=>{
+    const k=shut(i); if(k<=0) return;
+    const z=Math.round((1-k)*230), X=dir==='x';
+    add(w+a+.53, ()=>{
+      if(X) box(a,w-.09,z,1,.18,h,RODF); else box(w-.09,a,z,.18,1,h,RODF);
+      const face=(u0,u1,z0,z1,c)=>X?onL(w+.092,a+u0,a+u1,z+z0,z+z1,c):onR(w+.092,a+u0,a+u1,z+z0,z+z1,c);
+      face(0,1,0,2.5,'#26282f');                                                  // the graphite tip
+      for(let r=4.5;r<h-4;r+=2.5) face(0,1,r,r+.9,'#666e7d');                     // slats
+      for(let j=0;j<8;j++) face(j/8,(j+1)/8,h-3.2,h-.6,j%2?OUT:'#f2c230');        // hazard stripe
+    });
+  });
+}
+function windowShutters(){
+  const k=shut(1); if(k<=0) return;
+  const b=28-15*k;
+  onL(.152,4.5,5.9,b,28,'#7d8594'); onR(.152,6.6,8.4,b,28,'#7d8594');
+  for(let z=27;z>b;z-=2.5){ onL(.153,4.5,5.9,z-.9,z,'#5d6472'); onR(.153,6.6,8.4,z-.9,z,'#5d6472'); }
+}
+/* the button itself, on the server room wall */
+function az5Button(){
+  add(-99.35, ()=>{
+    const x=.152;
+    onR(x,2.1,3.2,12,25,'#c9cdd6'); onR(x+.001,2.16,3.14,22,24.3,'#30323f');
+    onR(x+.002,2.34,2.96,13.5,21,'#f2c230');
+    onR(x+.003,2.4,2.9,14.5,20,SCRAM.on?'#ff5a4a':'#b3261e'); if(!SCRAM.on) onR(x+.004,2.46,2.64,17.5,19,'#e2685f');
+  });
+}
+/* red light inside the building, and three turning beacons */
+const BEACONS=[[.2,3.4,33],[7.6,.2,33],[11.2,.2,33]];
+function redLight(t){
+  if(!SCRAM.on) return;
+  const still=reduce||SCRAM.quiet, up=Math.min(1,(Date.now()-SCRAM.start)/400);
+  G.save();
+  G.globalAlpha=up*(still?.13:.15+.09*Math.sin(t/270));   // well under one flash a second
+  fillPoly([P(0,9.07),P(0,9.07,36),P(0,0,36),P(13.07,0,36),P(13.07,0),P(13.07,9.07)],'#ff2a20');
+  BEACONS.forEach(([x,y,z],i)=>{
+    const [bx,by]=P(x,y,z), a=still?null:t/420+i*2.1;
+    if(a!=null){ G.globalAlpha=.2*up; for(const s of [0,Math.PI]){ const e=d=>[bx+Math.cos(a+s+d)*46,by+Math.sin(a+s+d)*20]; fillPoly([[bx,by],e(-.3),e(.3)],'#ffb0a0'); } }
+    G.globalAlpha=1; G.fillStyle=OUT; G.fillRect(Math.round(bx)-3,Math.round(by)-3,6,6);
+    G.fillStyle='#ff5a4a'; G.fillRect(Math.round(bx)-2,Math.round(by)-2,4,4); G.fillStyle='#ffb0a0'; G.fillRect(Math.round(bx)-1,Math.round(by)-2,2,1);
+  });
+  G.restore();
+}
+
+if(reduce){ shut=()=>SCRAM.on?1:0; SCRAM.quiet=true; }   // no falling shutters or turning lights
+
+const _world=world;
+world=function(t){ _world(t); if(!DRILL) return; az5Button(); if(shut(0)>0||shut(8)>0){ shutters(); add(-99.2,windowShutters); } };
+const _over=overlayLow;
+overlayLow=function(t,b){ _over(t,b); redLight(t); };
+const FROZEN=new Set(['jim','john','jack','joan','jenny']);
+const _person=drawChar;
+drawChar=function(c,t){ return _person(c,SCRAM.on&&FROZEN.has(c.id)?0:t); };
+const _poly=fillPoly;
+fillPoly=function(pts,c){ return _poly(pts,SCRAM.on&&c==='#86cfee'?'#ff5a4a':c); };   // desk screens go red
+
+const DRILL=!EMBED||(qs.has('drill')&&qs.get('drill')!=='0');
+const hhmm=()=>new Date().toTimeString().slice(0,5);
+function drillScene(){
+  const base={phase:'scram',clock:hhmm(),set:{alert:true,logHot:true},card:{tone:'attack',title:'DRILL',lines:['Nothing real is cut off.','Press Reset to open up again.']}};
+  return {id:'az5',title:'AZ-5 drill',short:'AZ-5 DRILL',loop:false,beats:[
+    {...base,dur:6500,caption:'AZ-5 pressed. Doe Corp is shutting itself in.',say:[{who:'kay',text:'Who pressed that?!',at:.35}]},
+    {...base,dur:7500,caption:'The front door is shut, so nobody outside can reach the login page.',
+      flows:[{from:'van',to:'reception',color:'#ef6a5f',blocked:true}],say:[{who:'attacker',text:'Oh.',at:.4}]},
+    {...base,dur:7500,caption:'Every session is ended, for staff as well as the attacker.',say:[{who:'jim',text:'I was in the middle of that.',at:.25}]},
+    {...base,dur:8500,caption:'Pi 1 stays on and keeps sending its logs, so the evidence is safe.',pipeGlow:true,say:[{who:'jane',text:'Never pull the plug.',at:.25}]}]};
+}
+function reopenScene(){
+  return {id:'az5-reset',title:'AZ-5 reset',short:'AZ-5 RESET',loop:false,beats:[{phase:'defend',clock:hhmm(),dur:6500,set:{defended:true},
+    caption:'Reset. Doe Corp is open again.',say:[{who:'kay',text:'Doors are opening.',at:.1,until:.5},{who:'jane',text:'Now we write it up.',at:.5}]}]};
+}
+let before=null;
+function drillPlay(sc){ scene=sc; buildBeats(); $('variantRow').hidden=$('eFix').hidden=true; goTo(0); playing=true; started=true; userPaused=false; syncPlay(); }
+function drillStart(){
+  if(SCRAM.on||exporting) return;
+  if(scene.id!=='az5-reset') before={id:scene.id,beat:beatIdx,playing};
+  Object.assign(SCRAM,{on:true,start:Date.now(),end:0}); drillPlay(drillScene()); syncDrill();
+}
+function drillReset(){ if(!SCRAM.on||exporting) return; Object.assign(SCRAM,{on:false,end:Date.now()}); drillPlay(reopenScene()); syncDrill(); }
+const _pick=pickScene;
+pickScene=function(id,beat){ Object.assign(SCRAM,{on:false,end:0}); _pick(id,beat); syncDrill(); };   // choosing another scene ends the drill
+const _render=render;
+render=function(t,b,p){
+  _render(t,b,p);
+  const hit=Date.now()-SCRAM.start-1000;   // the building shakes as the shutters land
+  cv.style.transform=SCRAM.on&&!reduce&&hit>0&&hit<900?`translateY(${(Math.sin(hit/28)*.9*(1-hit/900)).toFixed(2)}%)`:'';
+  if(scene.id==='az5-reset'&&p>=1&&!exporting){ const w=before; pickScene(w.id,w.beat); playing=w.playing; if(!playing) elapsed=scene.beats[beatIdx].dur*.96; syncPlay(); }
+};
+
+/* ---- the button: hold with a finger, mouse, Space or Enter ---- */
+const az=document.createElement('button'); az.type='button'; az.id='az5'; az.className=EMBED?'eb':'px'; az.hidden=!DRILL;
+az.innerHTML='<i></i><span></span>';
+if(EMBED) $('eFix').after(az); else { const d=document.createElement('div'); d.innerHTML='<span class="label">Emergency shutdown drill</span>'; d.append(az); $('variantRow').after(d); }
+let heldAt=0, holdTimer=0, skipClick=false;
+function syncDrill(){ az.classList.toggle('armed',SCRAM.on); az.lastChild.textContent=SCRAM.on?'Reset':'Hold AZ-5';
+  az.setAttribute('aria-label',SCRAM.on?'Reset the AZ-5 drill':'AZ-5 emergency shutdown drill. Hold for two seconds.'); }
+function holdStart(){ skipClick=false; if(SCRAM.on||heldAt) return; heldAt=Date.now(); az.classList.add('holding'); holdTimer=setTimeout(()=>{ holdEnd(); skipClick=true; drillStart(); },DRILL_HOLD); }
+function holdEnd(){ if(!heldAt) return; clearTimeout(holdTimer); skipClick=true; heldAt=0; az.classList.remove('holding'); }
+az.addEventListener('pointerdown',e=>{ if(e.button===0) holdStart(); });
+['pointerup','pointerleave','pointercancel','blur'].forEach(n=>az.addEventListener(n,holdEnd));
+az.addEventListener('contextmenu',e=>e.preventDefault());   // a long press on a phone
+az.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ if(!SCRAM.on||e.repeat) e.preventDefault(); if(!e.repeat) holdStart(); } });
+az.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter'){ if(skipClick||heldAt) e.preventDefault(); holdEnd(); } });
+az.addEventListener('click',()=>{ if(skipClick){ skipClick=false; return; } SCRAM.on?drillReset():drillStart(); });   // a click with no hold comes from a screen reader or voice control
+syncDrill();
+
 requestAnimationFrame(t=>{ last=t; frame(t); });
 })();
 </script>
+
 </html>
