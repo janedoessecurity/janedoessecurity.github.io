@@ -1,0 +1,25 @@
+{%- comment -%}
+  A chart for a made-up ailment with real advice, from `ailments` in _data/ward.yml: {% raw %}{% include ailment-chart.html id="phantom-account" %}{% endraw %}
+{%- endcomment -%}
+{%- assign al = site.data.ward.ailments | where: "id", include.id | first -%}
+{%- assign al_path = al.technique | replace: ".", "/" -%}
+<link rel="stylesheet" href="{{ '/ward.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<section class="chart" id="chart-{{ al.id }}" aria-label="Ailment: {{ al.name }}">
+<div class="chart-clip" aria-hidden="true"></div>
+<div class="chart-paper">
+<div class="chart-head">
+<div><p class="chart-name">{{ al.name }}</p>
+<p class="chart-sub">A made-up diagnosis for a real problem</p>
+<p class="chart-sub">Lets in: <a href="https://attack.mitre.org/techniques/{{ al_path }}/">{{ al.technique }}</a> {{ al.official }}</p></div>
+<p class="chart-stamp">Fictional</p>
+</div>
+<dl>
+<div><dt>Symptoms</dt><dd>{{ al.symptoms }}</dd></div>
+<div><dt>Cause</dt><dd>{{ al.cause }}</dd></div>
+<div><dt>Treatment</dt><dd><ul>
+{% for m in al.rx %}<li><a href="https://attack.mitre.org/mitigations/{{ m.id }}/">{{ m.id }}</a> {{ m.name }}<span>{{ m.note }}</span></li>
+{% endfor %}</ul></dd></div>
+<div><dt>Doctor's note</dt><dd><em>{{ al.aside }}</em></dd></div>
+</dl>
+</div>
+</section>

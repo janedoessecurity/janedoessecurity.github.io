@@ -25,6 +25,7 @@ Written by Jane, documenting the journey along the way.
 - Library: the books at `/library/` come from `_data/library.yml`. Move `status: next` to the book being tested; when its post is out, set `status: tested` and add `claim`, `test`, `verdict`, `stamp` and `post`. Real results only.
 - Lab Defragmenter (`/lab/`): counts itself from the posts, `planned:` and the status list in `lab.md`, the planned attacks table (any status not starting with "Planned" counts as tested) and `_data/library.yml`.
 - Security department map (`/departments/`): rooms live in `_data/departments.yml`, and the pixel art in `departments.js`. A room only opens when there's something real to link to.
+- Outpatients on `/ward/`: made-up ailments with real advice, under `ailments` in `_data/ward.yml`. Put one in a post with `{% include ailment-chart.html id="phantom-account" %}`.
 - Attack ward (`/ward/`): patients live in `_data/ward.yml` (real results only). Put a chart in a post with `{% include patient-chart.html id="password-spraying" %}`. Re-check the codes when ATT&CK gets a new version, and update `checked:`.
 - Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.
 

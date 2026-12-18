@@ -24,6 +24,18 @@ description: "Every attack in the Doe Corp lab as a patient chart: symptoms, dia
 {% for p in W.patients %}{% include patient-chart.html id=p.id %}
 {% endfor %}</div>
 
+<h2 class="ward-h" id="outpatients">Outpatients</h2>
+<p>Long-term conditions that let attacks in. The diagnoses are made up. The problems and the treatments are real, though I haven't tested these in the lab yet.</p>
+<div class="ward-room ward-waiting">
+  <div class="ward-sign" aria-hidden="true">Please take a ticket</div>
+  <div class="ward-beds" id="ail-beds">
+  {% for a in W.ailments %}<a class="bed bed-seat" href="#chart-{{ a.id }}" data-id="{{ a.id }}"><span class="bed-art" aria-hidden="true"></span><b>{{ a.name }}</b></a>
+  {% endfor %}</div>
+</div>
+<div id="ail-charts">
+{% for a in W.ailments %}{% include ailment-chart.html id=a.id %}
+{% endfor %}</div>
+
 <h2 class="ward-h">Departments</h2>
 <p>The 15 ATT&amp;CK tactics for enterprise networks, in order. Lights are on where a Doe Corp patient has been admitted.</p>
 <ol class="ward-doors">
@@ -46,6 +58,11 @@ description: "Every attack in the Doe Corp lab as a patient chart: symptoms, dia
     'consent-abuse': ['..wwwwwwww..', '..wggggggw..', '..wwwwwwww..', '..wEEwwEEw..', '..wEEwwEEw..', '..wwwwwwww..', '..wggggwww..', '..wwwwwwww..', '..wgggwaaw..', '..wwwwwaaw..', '..wwwwwwww..'],
     'impersonation': ['...hhhhhh...', '..hhhhhhhh..', '..hffffffh..', '..kkkffkkk..', '..kWEkkWEk..', '..kkkffkkk..', '..ffffffff..', '..fhhhhhhf..', '.hhhffffhhh.', '...ffffff...', '....ffff....']
   };
+  var OUTPATIENT = {
+    'password-reuse': ['...aaaaaa...', '..aaaaaaaa..', '.aaWEaaWEaa.', '.aaWEaaWEaa.', '.aaaaaaaaaa.', '.aaakkkkaaa.', '..aaaaaaaa..', '...aaaaaa...', '.....aa.....', '.....aa.....', '.....aaaa...', '.....aa.....', '.....aaaa...', '.....aa.....'],
+    'phantom-account': ['....gggg....', '..ggwwwwgg..', '.gwwwwwwwwg.', '.gwWEwwWEwg.', '.gwEEwwEEwg.', '.gwwwwwwwwg.', '.gwwwkkwwwg.', '.gwpwwwwpwg.', '.gwwpwwpwwg.', '.gwwwppwwwg.', '.gwwwssswwg.', '.gwwwsssWwg.', '.gwwwwwwwwg.', '.gg.ggg.ggg.'],
+    'privilege-swelling': ['.a..a..a..a.', '.aaaaaaaaaa.', '.hhhhhhhhhh.', 'hffffffffffh', 'ffffffffffff', 'fffWEffWEfff', 'fffWEffWEfff', 'ffffffffffff', 'ffrffffffrff', '.fffkkkkfff.', '..ffffffff..', '....pppp....', '...pppppp...', '...pppppp...']
+  };
   var STATE = {
     treated: ['#12A05C', '#70E5A5', 'M4 10h3v-1h1v-4h1v7h1v-3h1v1h5'],
     diagnosed: ['#E0A43A', '#FFD27A', 'M4 10h2v-2h1v3h2v-5h1v5h2v-2h1v1h3'],
@@ -67,14 +84,24 @@ description: "Every attack in the Doe Corp lab as a patient chart: symptoms, dia
     r(15, 36, 6, 7, '#A8744F'); r(16, 37, 4, 5, '#FFFFFF'); r(17, 38, 2, 1, '#9C94AE'); r(17, 40, 2, 1, '#9C94AE');    // chart on the bed
     return v;
   }
-  var beds = [].slice.call(document.querySelectorAll('.bed')), charts = document.getElementById('ward-charts');
+  function seat(id) {
+    var v = shape('svg', { viewBox: '0 0 36 46', 'shape-rendering': 'crispEdges' });
+    function r(x, y, w, h, c) { v.appendChild(shape('rect', { x: x, y: y, width: w, height: h, fill: c })); }
+    r(8, 15, 20, 18, '#8F55D6'); r(8, 15, 20, 2, '#B98AF0');                                  // chair
+    OUTPATIENT[id].forEach(function (row, y) { row.split('').forEach(function (ch, x) { if (C[ch]) r(12 + x, 18 + y, 1, 1, C[ch]); }); });
+    r(6, 32, 24, 4, '#B98AF0'); r(6, 35, 24, 3, '#6427B3'); r(5, 27, 3, 11, '#7536C4'); r(28, 27, 3, 11, '#7536C4');
+    r(8, 38, 2, 6, '#4A3040'); r(26, 38, 2, 6, '#4A3040');
+    return v;
+  }
+  function group(bedsId, chartsId, draw) {
+  var row = document.getElementById(bedsId), beds = [].slice.call(row.children), charts = document.getElementById(chartsId);
   function show(id) {
     if (!beds.some(function (b) { return b.dataset.id === id; })) id = beds[0].dataset.id;
     beds.forEach(function (b) { if (b.dataset.id === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     [].forEach.call(charts.children, function (c) { if (c.classList.contains('chart')) c.hidden = c.id !== 'chart-' + id; });
   }
-  beds.forEach(function (b) { b.querySelector('.bed-art').appendChild(bed(b.dataset.id, b.className.match(/bed-(treated|diagnosed|waiting)/)[1])); });
-  document.getElementById('ward-beds').addEventListener('click', function (e) {
+  beds.forEach(function (b) { b.querySelector('.bed-art').appendChild(draw(b)); });
+  row.addEventListener('click', function (e) {
     var b = e.target.closest('.bed');
     if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -85,5 +112,8 @@ description: "Every attack in the Doe Corp lab as a patient chart: symptoms, dia
   function fromHash() { show(location.hash.replace('#chart-', '')); }
   window.addEventListener('hashchange', fromHash);
   fromHash();
+  }
+  group('ward-beds', 'ward-charts', function (b) { return bed(b.dataset.id, b.className.match(/bed-(treated|diagnosed|waiting)/)[1]); });
+  group('ail-beds', 'ail-charts', function (b) { return seat(b.dataset.id); });
 })();
 </script>

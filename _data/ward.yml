@@ -94,3 +94,36 @@ patients:
     rx:
       - { id: M1017, name: User Training }
       - { id: M1019, name: Threat Intelligence Program }
+# Outpatients: made-up diagnoses for real security problems. The joke goes in the name and `aside`; everything else must be accurate.
+# Put one in a post with:  {% include ailment-chart.html id="phantom-account" %}
+ailments:
+  - id: password-reuse
+    name: Chronic Password Reuse
+    technique: T1110.004
+    official: "Brute Force: Credential Stuffing"
+    symptoms: "One password, used everywhere. After a breach at some other site, sign-ins start arriving with the right password from the wrong person."
+    cause: "Too many accounts to remember, and no password manager to do the remembering."
+    rx:
+      - { id: M1027, name: Password Policies, note: "Give people a password manager, and refuse passwords already known from breaches." }
+      - { id: M1032, name: Multi-factor Authentication, note: "A stolen password isn't enough on its own. Passkeys go further: there's no password to reuse." }
+    aside: "Adding an exclamation mark is not a course of treatment."
+  - id: phantom-account
+    name: Phantom Account Disorder
+    technique: T1078
+    official: Valid Accounts
+    symptoms: "An account is still active, but nobody can say whose it is. Its owner left, or it was made for a project that finished years ago."
+    cause: "Accounts get created when someone needs one. Nothing triggers their removal when the need ends."
+    rx:
+      - { id: M1018, name: User Account Management, note: "Tie every account to a named owner, disable it the day they leave, and regularly review the ones nobody uses." }
+      - { id: M1026, name: Privileged Account Management, note: "Include service accounts. They rarely hand in their notice." }
+    aside: "Do not disable it on a Friday to see who shouts."
+  - id: privilege-swelling
+    name: Privilege Swelling
+    technique: T1078
+    official: Valid Accounts
+    symptoms: "Access grows with every job change and never shrinks. Whoever steals this one account gets the lot."
+    cause: "New access is added for each role, and the old access is never taken away. Temporary admin rights turn out to be permanent."
+    rx:
+      - { id: M1018, name: User Account Management, note: "Remove old access when someone changes role, and have managers review what's left." }
+      - { id: M1026, name: Privileged Account Management, note: "Use a separate admin account, and grant admin rights only for as long as the task takes." }
+    aside: "The patient insists they might need it one day."
