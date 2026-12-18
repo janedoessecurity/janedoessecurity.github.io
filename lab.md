@@ -19,7 +19,7 @@ Doe Corp is one ongoing project, not a set of separate tutorials: each post pick
   <p class="lab-status-cmd">doecorp status</p>
   <ul>
     <li><span class="lab-step">design</span><span class="lab-state lab-state-done">done</span><span class="lab-detail">networks, firewall policy and kit chosen</span></li>
-    <li><span class="lab-step">kit</span><span class="lab-state lab-state-done">done</span><span class="lab-detail">gateway, switch, both Pis, rack mount and power supplies are here; a Pi Zero 2 W canary is on the way</span></li>
+    <li><span class="lab-step">kit</span><span class="lab-state lab-state-done">done</span><span class="lab-detail">gateway, switch, both Pis, rack mount and power supplies are here; a Pi Zero 2 W canary and an emergency shutdown button are on the way</span></li>
     <li><span class="lab-step">build</span><span class="lab-state lab-state-next">started</span><span class="lab-detail">gateway online behind my home router; next: the controller, the five networks, firewall rules, proving each one blocks what it should</span></li>
     <li><span class="lab-step">lockdown</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">harden Pi 1, see what the Outside network can see when it scans it</span></li>
     <li><span class="lab-step">attacks</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">identity first: password spraying, phishing, MFA fatigue, cookie theft, OAuth consent abuse, help desk impersonation</span></li>
@@ -29,7 +29,7 @@ Doe Corp is one ongoing project, not a set of separate tutorials: each post pick
   <p class="lab-prompt" aria-hidden="true"><span class="prompt">$</span> <span class="cursor">▌</span></p>
 </div>
 
-All the kit for the first two phases has arrived, and the gateway is online, sitting behind my home router so the lab stays separate from everything else. Next come the controller and the five networks. Until they're up, Keycloak runs on a single Pi for the early experiments. This page will change as each part is built.
+All the main kit for the first two phases has arrived, and the gateway is online, sitting behind my home router so the lab stays separate from everything else. Next come the controller and the five networks. Until they're up, Keycloak runs on a single Pi for the early experiments. This page will change as each part is built.
 
 ## Architecture
 
@@ -84,6 +84,7 @@ The planned kit and software. It joins in phases, so each step can be checked be
 | One | My laptop | The UniFi controller, for now |
 | Two | Raspberry Pi 5 (Pi 2), 128GB high-endurance microSD | Grafana, Loki and the detection rules; later the UniFi controller |
 | Two | Raspberry Pi Zero 2 W | A canary on the Servers network running OpenCanary: fake services no one has any reason to touch. If an attacker gets onto Pi 1 and starts looking around, connecting to it sends an alert to Loki |
+| Two | Replica Chernobyl AZ-5 button, 8BitDo Retro keyboard with two big programmable buttons | Doe Corp's emergency shutdown, on the front of the rack. The replica is for show and the keyboard's buttons do the work. It will start with a drill that only changes the rack screen; the plan is for it to end every Keycloak session and disable the account under attack, while Pi 1 stays on and keeps sending its logs |
 | Later | UniFi U6+ | Staff Wi-Fi |
 | Later | Second spare laptop | Windows Server with Active Directory |
 | Later | Raspberry Pi 5 (network sensor) | Zeek and Suricata watching a copy of the traffic between networks, with alerts sent to Loki |
