@@ -94,6 +94,61 @@ layout: default
     });
   })();
 
+  // Click a volume and its floppy goes into the drive before the page opens.
+  // Another click or key skips ahead, Escape ejects it, and reduced motion goes straight there.
+  (function () {
+    var grid = document.querySelector('.volume-grid'), drive = null, timers = [];
+    if (!grid || !grid.closest) return;
+    function eject() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      document.removeEventListener('keydown', key, true);
+      if (drive) { drive.remove(); drive = null; }
+    }
+    function el(cls, text) {
+      var n = document.createElement('div');
+      n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    }
+    var go = function () {};
+    function key(e) {
+      if (/^(Shift|Control|Alt|Meta)$/.test(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === 'Escape') eject(); else if (!e.repeat) go();
+    }
+    grid.addEventListener('click', function (e) {
+      var tile = e.target.closest('.volume-tile');
+      if (!tile || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      eject();
+      var num = tile.querySelector('.volume-num').textContent, name = tile.querySelector('.volume-name').textContent;
+      go = function () { timers.forEach(clearTimeout); window.location.href = tile.href; };
+      drive = el('drive');
+      drive.setAttribute('aria-hidden', 'true');
+      var box = el('drive-box'), front = el('drive-front'), bay = el('drive-bay'), disk = el('drive-disk');
+      var say = el('drive-say', 'insert ' + num);
+      front.appendChild(el('drive-light'));
+      front.appendChild(el('drive-slot'));
+      disk.appendChild(tile.querySelector('.floppy').cloneNode(true));
+      disk.appendChild(el('drive-label', num));
+      bay.appendChild(disk);
+      [front, bay, say].forEach(function (n) { box.appendChild(n); });
+      drive.appendChild(box);
+      drive.addEventListener('click', function () { go(); });
+      document.body.appendChild(drive);
+      document.addEventListener('keydown', key, true);
+      timers.push(setTimeout(function () {
+        drive.classList.add('is-reading');
+        say.textContent = 'reading ' + num + ' ' + name + '…';
+      }, 750));
+      timers.push(setTimeout(go, 1300));
+    });
+    window.addEventListener('pageshow', eject);   // coming back with the Back button
+  })();
+
   // Type the command once per visit; the intro below reads as its output.
   // The full text is already in the page, so nothing is lost without JS.
   (function () {

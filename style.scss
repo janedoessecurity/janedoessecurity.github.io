@@ -2060,6 +2060,75 @@ footer.site-footer {
   &:hover { color: $accentHover; }
 }
 
+// Floppy drive: a clicked volume slides in, shutter first, before its page opens (index.html)
+.drive {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: var(--header-bg);
+  cursor: pointer;
+}
+
+.drive-box { width: 240px; font-family: $mono; }
+
+.drive-front {
+  position: relative;
+  z-index: 1;
+  height: 64px;
+  background: #C9C4D6;
+  border: 3px solid #1D1626;
+  box-shadow: inset 4px 4px #EAE6F2, inset -4px -4px #A29BB5;
+}
+
+.drive-slot {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  bottom: 8px;
+  height: 10px;
+  background: #1D1626;
+}
+
+.drive-light {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 12px;
+  height: 8px;
+  background: #5B5568;
+}
+
+.drive-bay { height: 176px; overflow: hidden; }
+
+.drive-disk {
+  position: relative;
+  width: 136px;
+  margin: 0 auto;
+  animation: disk-in 0.55s 0.15s steps(14) both;
+
+  .floppy { width: 136px; height: 136px; }
+}
+
+.drive-label {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 82px;
+  text-align: center;
+  font: 700 20px/1 $mono;
+  color: #1D1626;
+}
+
+.drive-say { padding: 8px; text-align: center; font-size: 14px; color: $text; background: $bg; }
+
+.is-reading .drive-light { background: #12B866; animation: disk-read 0.16s steps(2) infinite; }
+.is-reading .drive-say { color: $green; }
+
+@keyframes disk-in { from { transform: translateY(34px); } to { transform: translateY(-138px); } }
+@keyframes disk-read { 50% { background: #70E5A5; } }
+
 // Lab note: a tip told by the floppy
 .lab-note {
   display: flex;
