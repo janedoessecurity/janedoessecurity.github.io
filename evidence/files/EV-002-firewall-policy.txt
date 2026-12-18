@@ -1,0 +1,26 @@
+# EV-002: Doe Corp firewall policy
+
+Status: **DESIGN**. This is the intended policy. It hasn't been tested yet, because the five networks aren't built.
+
+TCP ports allowed from one network (rows) to another (columns). The number in brackets is the VLAN. Anything not listed is denied.
+
+| From / to | Outside (66) | Servers (20) | Security (40) | Staff (30) | Home (1) |
+|---|---|---|---|---|---|
+| **Outside (66)** | same network | 8443 | denied | denied | denied |
+| **Servers (20)** | denied | same network | 3100 push only | denied | denied |
+| **Security (40)** | denied | denied | same network | denied | denied |
+| **Staff (30)** | denied | 443 · 8443 | denied | same network | denied |
+| **Home (1)** | admin | admin | admin | admin | same network |
+
+**admin** means ports 22, 443, 8443 and 3000.
+
+## Rules that matter most
+
+1. Nothing in the lab can reach the Home network.
+2. Doe Corp can send logs to Security, but can't read or delete them.
+3. Staff and Outside can only reach Pi 1 inside Servers.
+4. The push into Security can only reach Loki.
+
+## How it will be tested
+
+From each network, try every other network on allowed and denied ports, and record what gets through. The results will be a separate artifact.

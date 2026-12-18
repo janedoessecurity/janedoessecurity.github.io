@@ -1,0 +1,42 @@
+# The Evidence Locker at /evidence/. Files live in evidence/files/. This repo is public, so only add a file Jane has read and approved.
+# approved: true is needed before anything shows. label: LAB = really happened in the lab, DESIGN = planned and not tested yet, SAMPLE = made up to show the format
+# After adding or changing a file, run:  python3 _tools/check-evidence.py   (it also runs before every push, and prints the sha256 to use)
+- ref: EV-001
+  name: Sign-in attack rule
+  file: EV-001-sign-in-attack-rule.py
+  type: Detection rule
+  label: LAB
+  approved: true
+  collected: 2026-12-18
+  about: "A short Python script with two rules: one for guessing at a single account, one for a spray across many. Run it on EV-003 and it catches both attacks."
+  handling: "Rewritten from the rule on the lab's Raspberry Pi, with the same thresholds. This one also counts usernames that don't exist."
+  attack: [T1110.001, T1110.003]
+  posts:
+    - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+  sha256: fd8a64dcad4103cecf19c2972cda099902e7f4d4d18f500f560404a97367f58f
+- ref: EV-002
+  name: Firewall policy
+  file: EV-002-firewall-policy.txt
+  type: Configuration
+  label: DESIGN
+  approved: true
+  collected: 2026-12-18
+  about: "Which lab network may talk to which, and on what ports. The networks aren't built yet, so this is the plan the real thing will be tested against."
+  handling: "Taken from the table on the lab page. Nothing removed."
+  posts:
+    - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/ }
+  sha256: 0402440b377a5a2ea1534159864011d7e7699510998c1d7838c0c97d13af10d8
+- ref: EV-003
+  name: Sign-in log sample
+  file: EV-003-sign-in-log-sample.jsonl
+  type: Authentication log
+  label: LAB
+  approved: true
+  collected: 2026-12-03
+  about: "Real Keycloak events from two tests: guessing at one account until it locked, then a spray across six accounts with lockout switched on."
+  handling: "Addresses, clock times, IDs and host details removed. Times are seconds since each test began. The staff are fictional, and no event was added or left out."
+  attack: [T1110.001, T1110.003]
+  posts:
+    - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+    - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
+  sha256: 5893346336d59ddf0eff67a0c2c9b5c5160b133f73a9b9aac9c652fe512c194f

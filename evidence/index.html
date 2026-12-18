@@ -1,0 +1,65 @@
+---
+layout: default
+title: Evidence Locker
+permalink: /evidence/
+wide: true
+description: "Detection rules, sanitised logs and configuration from the Doe Corp lab, to read or download and test for yourself."
+---
+{% assign items = site.data.evidence | where: "approved", true %}
+<link rel="stylesheet" href="{{ '/evidence/evidence.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<article class="page ev">
+  <header class="page-header">
+    <h1>Evidence Locker</h1>
+    <p class="page-lede">The files behind the write-ups: detection rules, sanitised logs and configuration from the lab. Read them here, or download them and check my working.</p>
+  </header>
+
+<div class="ev-win">
+  <p class="ev-bar">Evidence Locker</p>
+  <div class="ev-list">
+  <table>
+    <thead><tr><th scope="col">Ref</th><th scope="col">Name</th><th scope="col" class="ev-wide">Type</th><th scope="col">Status</th><th scope="col" class="ev-wide">Collected</th></tr></thead>
+    <tbody>
+    {% for i in items %}<tr data-ref="{{ i.ref }}"><td>{{ i.ref }}</td><td><a href="#{{ i.ref }}">{{ i.name }}</a></td><td class="ev-wide">{{ i.type }}</td><td><b class="ev-tag ev-{{ i.label | downcase }}">{{ i.label }}</b></td><td class="ev-wide">{{ i.collected | date: "%d %b %Y" }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  </div>
+  <p class="ev-foot">{{ items.size }} items. <b>LAB</b> really happened in the lab. <b>DESIGN</b> is planned and not tested yet.</p>
+</div>
+
+<div id="ev-items">
+{% for i in items %}<section class="ev-win ev-item" id="{{ i.ref }}" aria-labelledby="{{ i.ref }}-h" data-file="{{ '/evidence/files/' | append: i.file | relative_url }}">
+  <h2 class="ev-bar" id="{{ i.ref }}-h">{{ i.ref }}: {{ i.name }}</h2>
+  <div class="ev-body">
+    <p>{{ i.about }}</p>
+    <dl>
+      <div><dt>Type</dt><dd>{{ i.type }} <b class="ev-tag ev-{{ i.label | downcase }}">{{ i.label }}</b></dd></div>
+      <div><dt>Collected</dt><dd>{{ i.collected | date: "%d %B %Y" }}</dd></div>
+      <div><dt>Handling</dt><dd>{{ i.handling }}</dd></div>
+      {% if i.attack %}<div><dt>ATT&amp;CK</dt><dd>{% for t in i.attack %}{% include attack-badge.html id=t %} {% endfor %}</dd></div>{% endif %}
+      <div><dt>Used in</dt><dd>{% for p in i.posts %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+      <div><dt>SHA-256</dt><dd class="ev-hash">{{ i.sha256 }}</dd></div>
+    </dl>
+    <p class="ev-do"><a class="ev-btn" href="{{ '/evidence/files/' | append: i.file | relative_url }}" download>Download</a> <span>{{ i.file }}</span></p>
+    <pre class="ev-view" tabindex="0" aria-label="Contents of {{ i.file }}" hidden></pre>
+  </div>
+</section>
+{% endfor %}</div>
+<p class="ev-note">Doe Corp and its staff are fictional. Everything here comes from my own lab, and I read each file before it's published.</p>
+</article>
+<script>
+// One item open at a time, with its file shown underneath. Without JavaScript every item is listed, with its download.
+(function () {
+  'use strict';
+  var items = [].slice.call(document.querySelectorAll('.ev-item')), rows = [].slice.call(document.querySelectorAll('.ev-list tbody tr'));
+  if (!items.length) return;
+  function show(move) {
+    var ref = location.hash.slice(1), it = items.filter(function (i) { return i.id === ref; })[0] || items[0], view = it.querySelector('.ev-view');
+    items.forEach(function (i) { i.hidden = i !== it; });
+    rows.forEach(function (r) { var a = r.querySelector('a'); r.classList.toggle('is-on', r.dataset.ref === it.id); if (r.dataset.ref === it.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (move && it.id === ref) it.scrollIntoView({ block: 'nearest' });
+    if (view.hidden) fetch(it.dataset.file).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { view.textContent = t; view.hidden = false; }).catch(function () {});
+  }
+  window.addEventListener('hashchange', function () { show(true); });
+  show(false);
+})();
+</script>

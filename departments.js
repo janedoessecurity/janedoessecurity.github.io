@@ -69,7 +69,7 @@
   var COLOURS = { white: WHITE, wood: WOOD, purple: PURPLE, steel: STEEL }, BLANKETS = { green: '#7fb89a', blue: '#8fb4dc' };
   var TILES = { lavender: ['#dccdf3', '#d2c0ee'], mint: ['#cbe8df', '#bfe0d6'], blue: ['#d3e4f3', '#c7dbed'], peach: ['#f5dfcb', '#efd5bd'], concrete: ['#c9c5cf', '#c0bbc7'] };
   var LOOKS = {   // hair style, hair, skin, top
-    'kay-twin': [LONG, '#5b3f8c', '#e9b98f', '#ffffff'], analyst: [LONG, '#2b2033', '#f0c6a0', '#a47cf0'], medic: [BODY, '#2a2230', '#8d5a3b', '#7fb89a'], receptionist: [BODY, '#c2873e', '#f3d0b0', '#4f7fd0'],
+    'kay-twin': [LONG, '#5b3f8c', '#e9b98f', '#ffffff'], analyst: [LONG, '#2b2033', '#f0c6a0', '#a47cf0'], archivist: [BODY, '#6b4a2e', '#f0c6a0', '#e0a43a'], medic: [BODY, '#2a2230', '#8d5a3b', '#7fb89a'], receptionist: [BODY, '#c2873e', '#f3d0b0', '#4f7fd0'],
     'builder-orange': [HAT, '#6b4a2e', '#c98d5f', '#ee7a2c'], 'builder-yellow': [HAT, '#2a2230', '#8d5a3b', '#f2b84b'], porter: [BODY, '#7a2f2a', '#a8744f', '#8f55d6']
   };
   var PATIENTS = {
@@ -116,6 +116,11 @@
     'microscope-bench': function (x, y) { add(x + 1.2, y + .4, function () { box(x, y, 0, 2.6, .8, 9, STEEL); box(x + .9, y + .1, 9, .7, .6, 5, WHITE); box(x + 1.1, y + .2, 14, .3, .3, 5, WHITE); }); },
     'stacked-chairs': function (x, y) { [0, 1, 2].forEach(function (i) { add(x + .4, y + .2 + i * .01, function () { box(x, y, i * 4, .8, .8, 2, F('#8f55d6')); box(x, y, i * 4 + 2, .8, .12, 6, F('#8f55d6')); }); }); },
     seats: function (x, y, o) { for (var i = 0; i < (o.count || 3); i++) (function (a) { add(a + .4, y + .3, function () { box(a, y + .1, 0, .8, .7, 5, F('#7fb89a')); box(a, y, 5, .8, .12, 8, F('#7fb89a')); }); })(x + i); },
+    'evidence-shelf': function (x, y) { add(x + .8, y + .3, function () {
+      box(x, y, 0, 1.7, .5, 24, STEEL);
+      for (var r = 0; r < 3; r++) { onL(y + .5, x + .06, x + 1.64, 2 + r * 7.5, 8 + r * 7.5, '#3a3d4b'); for (var i = 0; i < 3; i++) { var a = x + .12 + i * .51; onL(y + .5, a, a + .42, 2 + r * 7.5, 6.5 + r * 7.5, ['#d4a56c', '#b98af0', '#c9b48c'][(r + i) % 3]); onL(y + .51, a + .12, a + .3, 3.5 + r * 7.5, 5 + r * 7.5, '#fffefa'); } }
+    }); },
+    'filing-cabinet': function (x, y) { add(x + .3, y + .3, function () { box(x, y, 0, .6, .6, 17, F('#8f86a6', '#b9b0cc')); for (var i = 0; i < 3; i++) { onL(y + .6, x + .06, x + .54, 1.5 + i * 5, 5.5 + i * 5, '#a79ebd'); onL(y + .61, x + .2, x + .4, 3.5 + i * 5, 4.5 + i * 5, '#2c2e3b'); } }); },
     'leaving-box': function (x, y) { add(x + .4, y + .4, function () { box(x, y, 0, .8, .7, 6, CRATE); box(x + .15, y + .15, 6, .3, .3, 5, GREEN); onL(y + .35, x + .5, x + .7, 6, 9, '#fffefa'); }); }
   };
   function tape(r) { for (var i = 0; i < (r.w - 1) * 2; i++) { flat(r.x + .5 + i * .5, r.y + r.d - .6, .25, .16, 0, '#f2c14b'); flat(r.x + .75 + i * .5, r.y + r.d - .6, .25, .16, 0, '#2c2e3b'); } }
@@ -125,7 +130,7 @@
   pins.forEach(function (a) {
     var r = rooms.filter(function (o) { return o.id === a.dataset.id; })[0];
     var at = hallRow(r.y + r.d) ? P(r.x + r.w * .7, r.y + r.d + .4) : P(r.x + r.w / 2, r.y + r.d + .55);
-    a.style.left = at[0] / cv.width * 100 + '%'; a.style.top = at[1] / cv.height * 100 + '%';
+    a.style.left = 'max(' + at[0] / cv.width * 100 + '%, var(--pin))'; a.style.top = at[1] / cv.height * 100 + '%';
     r.pin = a;
   });
 

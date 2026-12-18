@@ -1,0 +1,14 @@
+{"run": "guessing", "seconds": 0, "type": "LOGIN_ERROR", "user": "john.doe", "error": "invalid_user_credentials"}
+{"run": "guessing", "seconds": 2, "type": "LOGIN_ERROR", "user": "john.doe", "error": "invalid_user_credentials"}
+{"run": "guessing", "seconds": 4, "type": "LOGIN_ERROR", "user": "john.doe", "error": "invalid_user_credentials"}
+{"run": "guessing", "seconds": 6, "type": "LOGIN_ERROR", "user": "john.doe", "error": "invalid_user_credentials"}
+{"run": "guessing", "seconds": 8, "type": "LOGIN_ERROR", "user": "john.doe", "error": "invalid_user_credentials"}
+{"run": "guessing", "seconds": 8, "type": "USER_DISABLED_BY_TEMPORARY_LOCKOUT", "user": "john.doe", "failures": 5}
+{"run": "guessing", "seconds": 10, "type": "LOGIN_ERROR", "user": "john.doe", "error": "user_temporarily_disabled"}
+{"run": "guessing", "seconds": 53, "type": "LOGIN_ERROR", "user": "john.doe", "error": "user_temporarily_disabled"}
+{"run": "spray", "seconds": 0, "type": "LOGIN_ERROR", "user": "jim.doe", "error": "invalid_user_credentials"}
+{"run": "spray", "seconds": 2, "type": "LOGIN_ERROR", "user": "john.doe", "error": "invalid_user_credentials"}
+{"run": "spray", "seconds": 3, "type": "LOGIN_ERROR", "user": "jack.doe", "error": "invalid_user_credentials"}
+{"run": "spray", "seconds": 5, "type": "LOGIN_ERROR", "user": "joan.doe", "error": "invalid_user_credentials"}
+{"run": "spray", "seconds": 6, "type": "LOGIN_ERROR", "user": "jenny.doe", "error": "invalid_user_credentials"}
+{"run": "spray", "seconds": 7, "type": "LOGIN_ERROR", "user": "jane.doe", "error": "invalid_user_credentials"}

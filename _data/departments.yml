@@ -136,3 +136,21 @@
     - { is: seats, at: [0.8, 0.7], count: 3 }
     - { is: leaving-box, at: [2, 2] }
     - { is: cone, at: [3.8, 2.6] }
+- id: evidence
+  name: Evidence Locker
+  field: Logs, detection rules and configuration
+  state: open
+  about: "Everything is labelled, dated and signed for, apart from the biscuits."
+  links:
+    - { title: "Open the Evidence Locker", url: /evidence/, kind: files }
+  floor: 0
+  at: [20, 0]
+  size: [5, 4]
+  tiles: lavender
+  furniture:
+    - { is: evidence-shelf, at: [0.4, 0.2] }
+    - { is: evidence-shelf, at: [2.3, 0.2] }
+    - { is: filing-cabinet, at: [4.2, 0.4] }
+    - { is: filing-cabinet, at: [4.2, 1.1] }
+    - { is: person, at: [2.3, 2], look: archivist, seated: true }
+    - { is: desk, at: [1.4, 2.3], w: 1.8, colour: wood }

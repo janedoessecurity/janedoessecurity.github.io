@@ -96,7 +96,7 @@ The planned kit and software. It joins in phases, so each step can be checked be
 
 ## Planned attacks
 
-Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique, and gets a bed and a chart in [the attack ward]({{ '/ward/' | relative_url }}).
+Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique, and gets a bed and a chart in [the attack ward]({{ '/ward/' | relative_url }}). The rules and logs behind them are in the [Evidence Locker]({{ '/evidence/' | relative_url }}).
 
 | Attack | ATT&CK technique | Status |
 |---|---|---|
