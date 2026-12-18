@@ -21,6 +21,7 @@ description: "A floor plan of Doe Corp's fictional security department. Each roo
     {% for r in rooms %}<a class="dept-pin is-{{ r.state }}" href="#dept-{{ r.id }}" data-id="{{ r.id }}"><i aria-hidden="true">{{ forloop.index }}</i><span>{{ r.name }}{% if r.state == "building" %}<em>, under construction</em>{% endif %}</span></a>
     {% endfor %}
   </nav>
+{% include kay.html page="departments" %}
 </div>
 <script src="{{ '/departments.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 

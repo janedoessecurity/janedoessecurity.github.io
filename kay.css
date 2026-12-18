@@ -1,0 +1,15 @@
+/* Kay's reception bar (_includes/kay.html) */
+.kay{display:flex;align-items:center;gap:12px;min-height:60px;margin:5px 0 0;padding:6px 8px;background:#D6D0E2;color:#1D1626;border:2px solid;border-color:#8B839C #fff #fff #8B839C}
+.kay[hidden],.kay [hidden]{display:none}
+.kay:focus{outline:0}
+.kay canvas{flex:none;width:40px;height:44px;background:#EDE7F6;border:1px solid #8B839C;image-rendering:pixelated}
+.kay.is-waiting button{visibility:hidden}
+div.kay p{display:grid;flex:1;min-width:0;margin:0;font:15px/1.45 'JetBrains Mono',monospace;line-height:1.45!important;color:#4B4057}
+.kay p span,.kay p i{grid-area:2/1;font-style:normal}
+.kay p i{visibility:hidden}
+.kay b{font-size:13px;color:#5B2A9D}
+div.kay.is-on p{color:#1D1626}
+.kay button{flex:none;min-width:52px;min-height:32px;padding:2px 12px;background:#D6D0E2;color:#1D1626;border:2px solid;border-color:#fff #5B5568 #5B5568 #fff;border-radius:0;font:600 14px/1.4 'JetBrains Mono',monospace;cursor:pointer}
+.kay button:active{border-color:#5B5568 #fff #fff #5B5568}
+.kay button:focus-visible{outline:3px solid #7536C4;outline-offset:2px}
+.doe-corp-hq+.kay,.doe-corp-hq+link+.kay{margin:-1em 0 1.5em}

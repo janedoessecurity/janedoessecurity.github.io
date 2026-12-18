@@ -1,0 +1,19 @@
+# Kay's reception announcements, on /departments/ and /lab/ only (never in posts).
+# At most one per visit, on about one visit in three. Add ?kay to the address to hear one straight away.
+# room + state: only while that room in departments.yml is in that state (open or building)
+# when: night (midnight to 6am) | friday (Friday from noon), by the reader's own clock. These are picked first.
+# page: departments | lab. Leave it out for both.
+- { text: "Security engineer required in the Quarantine Ward. Bring your own walls.", room: quarantine, state: building }
+- { text: "The Identity Clinic is experiencing an identity crisis.", room: identity, state: open }
+- { text: "An incident responder is experiencing an incident.", room: icu, state: open }
+- { text: "The Pathology Lab microscope is not a toy. It is also not plugged in.", room: pathology, state: building }
+- { text: "The Discharge Lounge is not open yet. Nobody may leave.", room: discharge, state: building }
+- { text: "Everyone who clicked the link: please see Occupational Health. There is no link.", room: occupational, state: building }
+- { text: "Diagnostics has found the problem. It was the dashboard.", room: diagnostics, state: open }
+- { text: "Please do not feed the fish attachments.", room: phish, state: open }
+- { text: "Could the owner of the abandoned service account please come to reception?" }
+- { text: "Please do not feed the threat actors." }
+- { text: "If you are holding the door for someone, please ask who they are." }
+- { text: "Visitors are reminded that the red button is not a doorbell.", page: lab }
+- { text: "The night shift is reminded that the logs can see you too.", when: night }
+- { text: "It is Friday afternoon. Please put the firewall down and step away.", when: friday }
