@@ -316,6 +316,13 @@ button.cursor {
     font-size: 13px;
     a { padding: 4px 8px; }
   }
+
+  // Five links have to fit a small phone
+  @media screen and (max-width: 400px) {
+    flex-wrap: wrap;
+    gap: 0;
+    a { padding: 4px 5px; }
+  }
 }
 
 // ————— Theme switch (light / dark / match device) —————

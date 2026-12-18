@@ -11,7 +11,7 @@
   var version = document.currentScript.getAttribute('data-version') || '';
   var HOME = '~';
   var DIRS = ['posts', 'volumes'];
-  var PAGES = { lab: 'lab/', posts: 'posts/', tags: 'tags/', about: 'about/', verify: 'verify/', home: '' };
+  var PAGES = { lab: 'lab/', posts: 'posts/', library: 'library/', tags: 'tags/', about: 'about/', verify: 'verify/', home: '' };
 
   var data = null, cwd = HOME, opener = null;
   var history = [], at = 0, draft = '';
@@ -315,7 +315,7 @@
     'az-5': function () { print('That button is on the lab page. It\'s only a drill.'); print(link('find the button →', base + 'lab/#doe-corp-hq')); },
     vim: function () { print('Opened and closed vim for you. You\'re welcome.'); }
   };
-  var ALIAS = { '?': 'help', man: 'help', ll: 'ls', dir: 'ls', less: 'cat', more: 'cat', search: 'grep', about: 'cat about.txt', contact: 'cat contact.txt', motd: 'cat .motd', posts: 'ls ~/posts', volumes: 'ls ~/volumes', lab: 'open lab', quit: 'exit', logout: 'exit', su: 'sudo', nano: 'vim', vi: 'vim', emacs: 'vim', az5: 'az-5', scram: 'az-5', doecorp: 'status' };
+  var ALIAS = { '?': 'help', man: 'help', ll: 'ls', dir: 'ls', less: 'cat', more: 'cat', search: 'grep', about: 'cat about.txt', contact: 'cat contact.txt', motd: 'cat .motd', posts: 'ls ~/posts', volumes: 'ls ~/volumes', lab: 'open lab', library: 'open library', quit: 'exit', logout: 'exit', su: 'sudo', nano: 'vim', vi: 'vim', emacs: 'vim', az5: 'az-5', scram: 'az-5', doecorp: 'status' };
 
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 

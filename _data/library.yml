@@ -1,0 +1,202 @@
+# The library shelf at /library/, in shelf order.
+# status: next   = green bookmark, "up next" (one book at a time)
+# status: tested = full colour; also needs claim, test, verdict, stamp and post (the post's address)
+# No status      = dimmed, and the card shows `idea`
+# Only real results go in here. Example of a tested book:
+#   status: tested
+#   claim: "One idea from the book."
+#   test: "What I did in the lab."
+#   verdict: "What happened."
+#   stamp: "HOLDS UP"
+#   post: /testing-the-art-of-deception/
+- title: "How the Internet Really Works"
+  spine: "How the Internet Really Works"
+  by: "Article 19"
+  idea: "Follow one sign-in to Doe Corp from keyboard to Keycloak, and name everything it passes through."
+  clip: "It looks like you're trying to explain DNS. Shall I fetch snacks?"
+  colour: "#A9CFC3"
+  ink: "#1D2B28"
+  band: "#7FB0A2"
+  width: 42
+  height: 296
+- title: "The Art of Intrusion"
+  spine: "The Art of Intrusion"
+  by: "Kevin Mitnick and William Simon"
+  idea: "Pick one break-in from the book and see which Doe Corp control would have stopped it."
+  clip: "It looks like you're trying to get in. The front door is port 8443."
+  colour: "#1B1719"
+  ink: "#FF5A48"
+  band: "#B3261E"
+  width: 46
+  height: 270
+- title: "The Art of Deception"
+  spine: "The Art of Deception"
+  by: "Kevin Mitnick and William Simon"
+  status: next
+  idea: "Ring the Doe Corp help desk as a locked-out Jim Doe, and see if Jack resets the password."
+  clip: "It looks like you're trying to trust a caller. Would you like to ring them back?"
+  colour: "#26222B"
+  ink: "#F4F0FA"
+  band: "#C8452F"
+  width: 48
+  height: 264
+- title: "Linux Basics for Hackers"
+  spine: "Linux Basics for Hackers"
+  by: "OccupyTheWeb"
+  idea: "Use only what's in the book to look around Pi 1, then check which commands left a trace."
+  clip: "It looks like you're trying to exit vim. I can't help you."
+  colour: "#F1E7C0"
+  ink: "#1D1626"
+  band: "#B3372F"
+  width: 42
+  height: 268
+- title: "Blue Team Handbook: SOC, SIEM, and Threat Hunting Use Cases"
+  spine: "Blue Team Handbook: SOC, SIEM and Threat Hunting"
+  by: "Don Murdoch"
+  idea: "Build one of its use cases in Loki, then attack it and see if it fires."
+  clip: "It looks like you're trying to read logs. All of them?"
+  colour: "#2D4E9C"
+  ink: "#FFFFFF"
+  band: "#E8EAF4"
+  width: 50
+  height: 292
+- title: "Security Awareness For Dummies"
+  spine: "Security Awareness for Dummies"
+  by: "Ira Winkler"
+  idea: "Write Doe Corp's first awareness message, then test it against a phishing email."
+  clip: "It looks like you're trying to send a phishing test. Please be nice."
+  colour: "#F5CF2B"
+  ink: "#1D1626"
+  band: "#6C3BA0"
+  width: 44
+  height: 266
+- title: "Transformational Security Awareness"
+  spine: "Transformational Security Awareness"
+  by: "Perry Carpenter"
+  idea: "Change what's easy instead of what people know: does a better reset form beat a reminder?"
+  clip: "It looks like you're trying to change behaviour. Have you tried making it easy?"
+  colour: "#9C4426"
+  ink: "#FFE3C4"
+  band: "#E0A43A"
+  width: 46
+  height: 258
+- title: "Blue Team Handbook: Incident Response Edition"
+  spine: "Blue Team Handbook: Incident Response"
+  by: "Don Murdoch"
+  idea: "Run its checklist during an AZ-5 drill and time each step."
+  clip: "It looks like you're having an incident. Step one: breathe."
+  colour: "#2B2E3F"
+  ink: "#FFFFFF"
+  band: "#DADCE6"
+  width: 40
+  height: 256
+- title: "Operator Handbook"
+  spine: "Operator Handbook"
+  by: "Netmux"
+  idea: "Open it at random, run the first lab-safe command and see what the logs say."
+  clip: "It looks like you're trying to remember a flag. It's never the one you think."
+  colour: "#EFAE33"
+  ink: "#1D1626"
+  band: "#1D1626"
+  width: 48
+  height: 262
+- title: "The Security Culture Playbook"
+  spine: "The Security Culture Playbook"
+  by: "Perry Carpenter and Kai Roer"
+  idea: "Measure Doe Corp's culture: when Jim reports something odd, what happens next?"
+  clip: "It looks like you're trying to fix culture. This may take more than one click."
+  colour: "#DCDDDC"
+  ink: "#1F5F66"
+  band: "#4D9AA0"
+  width: 44
+  height: 276
+- title: "Cybersecurity First Principles"
+  spine: "Cybersecurity First Principles"
+  by: "Rick Howard"
+  idea: "Strip the lab back to one question: which control lowers the risk most?"
+  clip: "It looks like you're trying to ask why. Good."
+  colour: "#2A2530"
+  ink: "#F4F0FA"
+  band: "#E0702F"
+  width: 50
+  height: 262
+- title: "PTFM: Purple Team Field Manual"
+  spine: "PTFM"
+  by: ""
+  idea: "Attack and detect one technique side by side, using one page for each."
+  clip: "Red and blue make purple. I have always been right."
+  colour: "#1C1822"
+  ink: "#B98AF0"
+  band: "#7536C4"
+  width: 32
+  height: 236
+- title: "Understand the Cyber Attacker Mindset"
+  spine: "Understand the Cyber Attacker Mindset"
+  by: "Sarah Armstrong-Smith"
+  idea: "Write the attacker's plan for Doe Corp before looking at my own diagram."
+  clip: "It looks like you're trying to think like an attacker. Should I be worried?"
+  colour: "#1F4E79"
+  ink: "#FFFFFF"
+  band: "#5CC3C7"
+  width: 46
+  height: 264
+- title: "The Art of Mac Malware: Analysis"
+  spine: "The Art of Mac Malware"
+  by: "Patrick Wardle"
+  idea: "Follow the analysis steps on one of its harmless examples."
+  clip: "It looks like you downloaded something. Did you mean to?"
+  colour: "#3E7278"
+  ink: "#FFFFFF"
+  band: "#A9CFC3"
+  width: 48
+  height: 266
+- title: "The Art of Mac Malware: Detection"
+  spine: "The Art of Mac Malware Vol 2"
+  by: "Patrick Wardle"
+  idea: "Try one of its detection ideas and count the false alarms."
+  clip: "Volume two! The malware came back."
+  colour: "#8A6240"
+  ink: "#FFFFFF"
+  band: "#2A2530"
+  width: 48
+  height: 266
+- title: "Cybersecurity Myths and Misconceptions"
+  spine: "Cybersecurity Myths and Misconceptions"
+  by: "Eugene Spafford, Leigh Metcalf and Josiah Dykstra"
+  idea: "Pick one myth and try to prove it right in the lab."
+  clip: "It looks like you're trying to change your password every 30 days. Why?"
+  colour: "#DD4A2C"
+  ink: "#FFFFFF"
+  band: "#FFD9CC"
+  width: 50
+  height: 262
+- title: "Hacking the Hacker"
+  spine: "Hacking the Hacker"
+  by: "Roger Grimes"
+  idea: "Take one expert's advice and check whether Doe Corp follows it."
+  clip: "It looks like you're trying to hack a hacker. Bold."
+  colour: "#242128"
+  ink: "#F4F0FA"
+  band: "#8F8399"
+  width: 40
+  height: 254
+- title: "Securely Yours"
+  spine: "Securely Yours"
+  by: "Amelia Hewitt and Rebecca Taylor"
+  idea: "Answer one of its questions from Jim Doe's point of view."
+  clip: "Dear Paperclip, my colleague keeps sharing a password…"
+  colour: "#E9EEF5"
+  ink: "#1F4E79"
+  band: "#79AEDD"
+  width: 38
+  height: 260
+- title: "Project Zero Trust"
+  spine: "Project Zero Trust"
+  by: "George Finney"
+  idea: "Mark my own five networks against it, and publish the gaps."
+  clip: "It looks like you're trying to trust nobody. Not even me?"
+  colour: "#5BA4DC"
+  ink: "#0E2740"
+  band: "#FFFFFF"
+  width: 48
+  height: 272
