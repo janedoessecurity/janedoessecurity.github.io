@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Is Your Kill Switch Safe to Press?"
-subtitle: "Chernobyl had an emergency shutdown button. Pressing it probably made things worse."
+subtitle: "Chernobyl had an emergency shutdown button. Under the wrong conditions, it made things worse. What about yours?"
 phase: Defend
 stack: [Raspberry Pi, Keycloak]
 description: "What the Chernobyl disaster can teach incident responders about emergency shutdowns, quiet dashboards and known flaws nobody fixed, and the tests I'm planning for an AZ-5 button in my home lab."
@@ -12,116 +12,200 @@ volume: "01"
 
 > "3.6 roentgen. Not great, not terrible."
 
-I'm watching *Chernobyl*, and this is the scene where it stopped being history and started sounding like work. The dosimeter has reached its maximum reading, and everyone in the room mistakes that number for how bad things really are. Security has its own version of that meter, and I'll come back to it.
+I'm watching HBO's *Chernobyl* (great series) and this is the scene that first reminded me of Security incident response.
 
-That scene is about not knowing how bad it is. But the damage was done a little earlier, when somebody pressed the button that was supposed to make everything safe.
+The dosimeter has reached the limit of what it can measure. Its reading is mistaken for the severity of the incident.
 
-At 01:23:40 on 26 April 1986, someone in the control room of Chernobyl's Unit 4 pressed AZ-5, the emergency shutdown button. It was meant to drop the control rods into the reactor and stop it. Within seconds the power surged, and the reactor was destroyed.
+Security has its own version of that dosimeter. But before we get to detection, there's a rather more uncomfortable question: containment.
+
+On 26 April 1986, the emergency shutdown button at Chernobyl's Unit 4 was pressed. Known as AZ-5, it was designed to stop the nuclear reaction. Under the conditions present that night, it likely contributed to the destruction of the reactor.
 
 <!--more-->
 
-People died, and many more lost their homes or their health. Nothing that happens to a company's login page belongs on the same scale, and I'm not claiming it does. But the decisions leading up to that button are ones incident responders will recognise, and I'm about to fit an emergency shutdown to my own lab.
+Growing up, my community welcomed children affected by the Chernobyl disaster each year. Watching the series as an adult has made me reflect on the events in a different way, particularly the role of engineering, human decision making, and organisational culture.
+
+Don't get me wrong: the human consequences of Chernobyl are incomparable to those of a corporate security incident, but its lessons about engineering, risk and organisational behaviour are remarkably transferable.
 
 ## The button that made it worse
 
-The control rods had a design flaw. Each had a graphite section below the part that absorbs neutrons. When a rod started from fully withdrawn, its first movement pushed water out of the bottom of the core and put graphite in its place, which *raised* the reaction there before the rest of the rod could lower it.
+The reactor's control rods had a design flaw. Under certain conditions, inserting them could briefly increase reactivity before reducing it.
 
-Normally that didn't matter much. That night most of the rods were withdrawn and the reactor was unstable at low power. The international review, [INSAG-7](https://pub.iaea.org/MTCD/publications/PDF/Pub913e_web.pdf), concluded that the most likely final event was the shutdown itself. It also says we may never know for certain, and that this hardly matters: a flaw like that should never have been left in place.
+The very mechanism designed to make the reactor safe could make it more dangerous.
 
-Security has graphite tips too. They're containment steps that look safe and aren't:
+The International Atomic Energy Agency's subsequent investigation, [INSAG-7](https://pub.iaea.org/MTCD/publications/PDF/Pub913e_web.pdf), identified the emergency shutdown as the likely final trigger, although the precise circumstances remain uncertain.
 
-- **Pulling the power** on a compromised server, and losing everything that was only in memory.
-- **Disabling every account**, including the ones your responders need.
-- **Blocking one thing the attacker uses**, and telling them you've noticed before you know what else they have.
+Security has its own graphite tips:
 
-You press the button because things are already bad, which is exactly when its side effects are hardest to deal with.
+| Containment action | Unintended consequence |
+|---|---|
+| Powering off a compromised server | Losing volatile forensic evidence |
+| Revoking every user's access | Locking out the incident responders |
+| Isolating a compromised endpoint | Losing remote investigative access |
+| Blocking malicious infrastructure | Alerting an adversary before the full compromise is understood |
+| Applying an emergency network rule | Interrupting critical business services |
+
+None of these actions is inherently wrong. The problem is assuming that a defensive action is safe simply because it is defensive.
+
+**Containment has a blast radius too.**
 
 ## They already knew
 
-The flaw wasn't a surprise to everyone. It was found in tests in 1983, at the Ignalina plant in Lithuania and at Chernobyl Unit 4 itself, the reactor that exploded. Other plants were told that restrictions would follow. INSAG-7 says they were never imposed, and that "apparently the matter was forgotten".
+The shutdown flaw had been identified in 1983. Restrictions were proposed, but according to INSAG-7, they were never implemented:
 
-Anyone who has run a risk register knows that sentence. The finding was real, somebody wrote it down, a fix was promised, and then nobody owned it. A known flaw without an owner and a date is just a well-documented surprise.
+> "Apparently the matter was forgotten."
+
+Anyone who has experienced a security risk register will recognise the uncomfortable familiarity of that sentence.
+
+A finding was documented and remediation was anticipated but the risk remained.
+
+A known flaw without an owner and a deadline is just a well-documented surprise.
 
 ## The test that slipped to the night shift
 
-The reactor was being shut down for maintenance, and the plan was to run a safety test on the way. Then Kyiv's grid controller asked for the electricity, so the test waited about nine hours. It had been due on the day shift, and the night shift ran it instead.
+The safety test had originally been scheduled for earlier in the day. A request from the electricity grid delayed it, and the night shift inherited the task.
 
-By then the power had dropped far below the planned level, to about 30 MW, and only recovered to around 200 MW. The plan called for 700 or more. [They went ahead anyway](https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/appendices/chernobyl-accident-appendix-1-sequence-of-events).
+By the time the test proceeded, the reactor was operating under [substantially different conditions](https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/appendices/chernobyl-accident-appendix-1-sequence-of-events) from those originally intended.
 
-The security version is the change window that overruns. The people who planned it go home, the conditions no longer match the plan, some alerts are still muted, and stopping now feels harder than carrying on. The useful control there isn't technical. It's agreeing in advance what would make you stop, and who is allowed to say so.
+The security equivalent is the change window that overruns. The engineers who planned it have gone home, the environment no longer matches the original assumptions, and stopping feels increasingly inconvenient.
+
+The useful control here isn't necessarily technical.
+
+It's establishing clear abort criteria, and giving people the authority to invoke them.
+
+**A runbook should tell you when to stop, not just how to proceed.**
 
 ## 3.6 roentgen
 
-Back to that dosimeter. 3.6 was the most it could show, so 3.6 is what got reported. The real figure was far higher.
+Back to that dosimeter.
 
-The cybersecurity equivalent is **false confidence in security telemetry**. It's like assuming an environment is secure because your EDR or SIEM isn't reporting anything worse, without understanding the limitations of your detection coverage.
+Its reading tells us more about the instrument's capabilities than it does about the incident.
 
-"No alerts" can mean nothing is happening. It can also mean the laptop never had the agent installed, the log source died on Tuesday, or nobody wrote a rule for what the attacker is doing. From across the room, they all look the same. So the question to ask of a quiet dashboard is: **what's the highest number this thing can show me?**
+In security, a quiet dashboard can mean several things:
 
-I've already done this to myself. My first alert in the lab counted failed sign-ins per account, and [a password spray walked straight past it](/watching-sign-ins-password-spray/). The screen was calm because I was measuring the wrong thing.
+- Nothing malicious is happening.
+- The endpoint doesn't have an agent installed.
+- A log source stopped ingesting events on Tuesday.
+- The attacker is doing something your detection rules don't cover.
+
+From across the room, they all look remarkably similar.
+
+I encountered my own version of this at Doe Corp. My initial detection counted failed authentication attempts per account, allowing [a password spray to walk straight past it](/watching-sign-ins-password-spray/).
+
+The dashboard was quiet. The attack wasn't.
+
+Before celebrating the absence of alerts, it's worth understanding what your monitoring infrastructure is incapable of seeing.
 
 ## Who tells whom
 
-The explosion was in the early hours of 26 April. The nearby town of Pripyat was evacuated the next day. The wider world found out on 28 April, after [radiation alarms went off at Forsmark](https://sverigesradio.se/artikel/25-years-after-chernobyl-how-sweden-found-out), a nuclear plant in Sweden, and the Soviet Union confirmed an accident that evening.
+The wider world learned of the Chernobyl disaster after [radiation alarms were triggered at a nuclear power plant in Sweden](https://sverigesradio.se/artikel/25-years-after-chernobyl-how-sweden-found-out).
 
-If your customers, a journalist or a stranger on the internet tell you about your own breach, you've lost control of the story. Worse, the people affected have lost time they could have used to protect themselves.
+The equivalent in incident response is discovering that someone outside your organisation already knows about your breach.
+
+External detection isn't necessarily a failure in itself. What matters is how quickly the organisation acknowledges, investigates and communicates the incident.
+
+Delayed communications cost affected people time they could have used to protect themselves.
+
+Incident communications are a security control, not merely a public relations exercise.
 
 ## It wasn't just the operators
 
-The first international report, in 1986, put most of the weight on the operators. INSAG-7 revised that in 1992. The operators did make serious mistakes, and it says so, but it gave much more weight to the reactor's design and to a poor safety culture throughout the whole system.
+The original international assessment placed considerable emphasis on operator error. The revised investigation in 1992 attributed greater significance to the reactor's design and the wider safety culture.
 
-We still write the first version of that report all the time. "A user clicked a link" is where a lot of incident reviews stop. The better questions are why one click was enough, and who already knew that it was.
+We still write versions of that first report in cybersecurity.
+
+> Root cause: user clicked a phishing link.
+
+That describes an event. It doesn't necessarily explain the failure.
+
+- Why was one click sufficient?
+- Which controls were expected to prevent or detect the compromise?
+- Were those controls working?
+- Were the weaknesses already known?
+
+A good post-incident review examines the system that allowed a mistake to become an incident, rather than simply identifying the person who made it.
 
 ## The button
 
-So, naturally, I've bought one.
+Naturally, I've now bought an AZ-5 button for my home lab.
 
-It's a replica AZ-5 button for the front of the [Doe Corp](/lab/) rack. The replica is for show. The real work will be done by two big programmable buttons on a keyboard plugged into one of the Pis, which have to be held down together for two seconds so that nobody shuts down a company while dusting.
+It's a replica AZ-5 button for the front of the [Doe Corp](/lab/) rack.
 
-The button is still in the post, but the drill is ready for it. Shutters drop over every doorway on the lab's pixel-art screen, the lights go red, the staff freeze, and nothing real is touched.
+The replica is decorative. The actual containment mechanism will use two programmable buttons connected to one of the Raspberry Pis, held simultaneously for two seconds.
+
+Nobody should inadvertently shut down a company while dusting.
+
+The button is still on its way in the post, but the simulation is ready. Shutters descend across the Doe Corp pixel-art office, the lights turn red, and the staff stop what they're doing.
+
+For now, it's entirely cosmetic. No real services are affected.
+
+[View the Doe Corp emergency containment drill](/images/doe-corp-az5-drill.png)
 
 ![The lab screen during a drill: a red banner reading "AZ-5 pressed, Doe Corp isolated", the pixel-art office lit red with striped shutters over the doorways, the receptionist asking "Who pressed that?!", and a side panel saying nothing real is cut off.](/images/doe-corp-az5-drill.png){: width="1280" height="400" loading="lazy"}
-*The drill. Kay would like a word with whoever pressed it.*
+*Kay would like a word with whoever pressed it.*
 
-Once it's wired up, the plan is for it to:
+Once implemented, the containment workflow will attempt to:
 
-1. End every Keycloak session, so stolen ones stop working.
-2. Disable the account under attack.
-3. Cut the Outside network off from the login page, once my firewall is built.
-4. **Leave the server switched on and sending its logs**, because the evidence is the part I can't get back.
+1. Terminate active sessions in Keycloak.
+2. Disable the suspected compromised account.
+3. Restrict external access to the authentication service once the firewall is implemented.
+4. Preserve administrative access, forensic evidence and security telemetry.
 
-Reopening will be a typed command and not a button. Pressing it should be easy. Undoing it should be deliberate.
+The intention is to contain the compromise without compromising the investigation.
 
-## What I'm going to test
+Restoration will require a separate, deliberate command.
 
-I don't want to find my graphite tips during a real incident, so I'll go looking for them:
+Pressing the button should be easy. Undoing it shouldn't be.
 
-| Test | Question | What would worry me |
-|---|---|---|
-| **Time to contain** | I run a password spray and press the button. How long from the first alert to the attacker being out? | Minutes spent deciding whether to press it |
-| **Graphite tips** | What else did the button break? Can real staff work? Can I still get in? | Locking myself out of my own response |
-| **The stolen session** | Does a session taken before the press really stop working afterwards? | An app that keeps trusting its own session after Keycloak has ended it |
-| **3.6 roentgen** | I stop the logs reaching Security. Does anything tell me? | A calm, green, completely blind dashboard |
-| **The reset** | How long does it take to reopen safely, and how do I know it's safe? | Switching everything back on, attacker included |
-| **The night shift** | Could someone else do it from my written instructions alone? | Steps that only exist in my head |
+## Finding my own graphite tips
 
-My prediction: all of them will fail. That's the point of running them now, while the only company at risk is fictional.
+Before trusting the containment mechanism, I want to understand how it fails.
 
-The one I'd expect to catch people out is the third. Ending a session in the login system doesn't always end it in every app that trusted it.
+| Test | What I'm looking for |
+|---|---|
+| **Time to contain** | Time between detection, the decision to contain and verified containment |
+| **Blast radius** | Unintended disruption to legitimate users and administrative access |
+| **The stolen session** | Whether an existing application session or access token remains usable after containment |
+| **3.6 roentgen** | Whether the loss of security telemetry generates its own alert |
+| **Partial failure** | Whether a failed containment action is visibly reported rather than silently ignored |
+| **Recovery** | Whether normal service can be restored safely without restoring the attacker's access |
+| **The night shift** | Whether someone unfamiliar with the lab could execute the documented runbook |
+
+The test that particularly interests me is session revocation.
+
+Terminating a session at the identity provider doesn't necessarily invalidate an access token already issued to an application, or terminate a session maintained by that application independently.
+
+In other words, Keycloak might tell me that the user has been logged out while the attacker continues using a service that previously authenticated them.
+
+Keycloak's documentation acknowledges this distinction.
+
+I'll need to verify containment from the application's perspective, not simply trust the response from the administrative API.
+
+I'd be surprised if everything works on the first attempt.
+
+That's rather the point. The only company at risk here is fictional.
 
 ## Try this without a button
 
-You don't need a lab or a big red button to borrow the idea. Pick the most drastic thing you'd do in an incident, such as disabling an account, isolating a laptop or taking a site offline, and answer four questions:
+You don't need a Raspberry Pi, a replica Soviet control panel or a small workforce of pixelated employees.
 
-1. **Who is allowed to do it**, at 1am, without asking anyone?
-2. **What else does it break?**
-3. **What evidence does it destroy?**
-4. **When did you last try it?**
+Pick the most disruptive action your security team might take during an incident and ask five questions:
 
-If the answer to the last one is "never", you don't have a kill switch. You have a theory about one.
+1. Who is authorised to initiate it at 1 am?
+2. What else does it break?
+3. What evidence or visibility might it destroy?
+4. How do you independently verify that containment succeeded?
+5. When did you last test it?
 
-I'll publish the results once the button is wired up, including whatever breaks.
+If the answer to the last question is *never*, you don't have a tested kill switch.
+
+You have a theory about one.
+
+This would also make a useful addition to a tabletop exercise. Rather than focusing solely on how the team responds to an attack, introduce a complication: the containment action itself causes an outage, disrupts security telemetry or locks out the responders. How does the team respond when the response becomes part of the incident?
+
+A tabletop exercise can expose gaps in decision making, ownership and communication. A technical exercise can reveal if the containment mechanism actually behaves as expected. Both have value.
+
+I'll publish the results once the mechanism is operational, including whatever breaks.
 
 ---
 
-*The history here comes mainly from [INSAG-7](https://pub.iaea.org/MTCD/publications/PDF/Pub913e_web.pdf), the International Atomic Energy Agency's 1992 report, and the World Nuclear Association's [sequence of events](https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/appendices/chernobyl-accident-appendix-1-sequence-of-events). The series is excellent, but it's a drama, so I've used it as a starting point and not as a source. Doe Corp is fictional, and the tests only touch my own systems.*
+*Historical sources: [INSAG-7](https://pub.iaea.org/MTCD/publications/PDF/Pub913e_web.pdf), the International Atomic Energy Agency's 1992 report, and the World Nuclear Association's [sequence of events](https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/appendices/chernobyl-accident-appendix-1-sequence-of-events). HBO's Chernobyl provided the inspiration rather than the historical evidence. Doe Corp is fictional, and all experiments are confined to my own lab.*
