@@ -8,6 +8,8 @@ description: "What the Chernobyl disaster can teach incident responders about em
 tags: [doe-corp, homelab, incident-response, identity, keycloak]
 date: 2026-12-18
 volume: "01"
+image: /images/og-is-your-kill-switch-safe-to-press.png
+image_alt: "The pixel-art Doe Corp office during an emergency shutdown drill, under a red banner reading: AZ-5 pressed, Doe Corp isolated."
 ---
 
 > "3.6 roentgen. Not great, not terrible."
@@ -176,7 +178,7 @@ Terminating a session at the identity provider doesn't necessarily invalidate an
 
 In other words, Keycloak might tell me that the user has been logged out while the attacker continues using a service that previously authenticated them.
 
-Keycloak's documentation acknowledges this distinction.
+[Keycloak's documentation](https://www.keycloak.org/docs/latest/server_admin/index.html#signing-out-all-active-sessions) acknowledges this distinction.
 
 I'll need to verify containment from the application's perspective, not simply trust the response from the administrative API.
 
