@@ -41,7 +41,7 @@ Five networks, each a VLAN, with traffic between them **denied by default**:
 | VLAN | Network | Role |
 |---|---|---|
 | 66 | <span class="vlan vlan-outside">Outside</span> | The attacker: a Kali Linux laptop playing the internet. It only sees the login page. |
-| 20 | <span class="vlan vlan-servers">Doe Corp Servers</span> | Keycloak (login, MFA, passkeys), plus an HR portal and staff wiki that sign in through it |
+| 20 | <span class="vlan vlan-servers">Doe Corp Servers</span> | Keycloak (login, MFA, passkeys), plus an HR portal and staff wiki that sign in through it, and a canary that should never be touched |
 | 40 | <span class="vlan vlan-security">Security</span> | Where the evidence ends up: Grafana and Loki, detection rules and a dashboard screen |
 | 30 | <span class="vlan vlan-staff">Doe Corp Staff</span> | The fictional employees' devices and Wi-Fi |
 | 1 | <span class="vlan vlan-home">Home</span> | My own devices, and the only place the lab is managed from |
@@ -64,7 +64,7 @@ Five networks, each a VLAN, with traffic between them **denied by default**:
 </table>
 </div>
 
-Staff and Outside can only reach Pi 1 inside Servers, and the push into Security can only reach Loki. Two rules matter more than the rest: **nothing in the lab can reach my home network**, and **Doe Corp can send logs to Security but can't read or delete them**. The reasoning behind each rule is in [Building My Home Security Lab]({% post_url 2026-12-01-building-my-home-security-lab %}#the-networks).
+Staff and Outside can only reach Pi 1 inside Servers, and the push into Security can only reach Loki. That means only someone already inside Servers can find the canary. Two rules matter more than the rest: **nothing in the lab can reach my home network**, and **Doe Corp can send logs to Security but can't read or delete them**. The reasoning behind each rule is in [Building My Home Security Lab]({% post_url 2026-12-01-building-my-home-security-lab %}#the-networks).
 
 The same lab, drawn as a building. Each room is a network and each wall is a firewall rule:
 {: #doe-corp-hq}
@@ -83,7 +83,7 @@ The planned kit and software. It joins in phases, so each step can be checked be
 | One | Spare laptop | Kali Linux (the attacker) |
 | One | My laptop | The UniFi controller, for now |
 | Two | Raspberry Pi 5 (Pi 2), 128GB high-endurance microSD | Grafana, Loki and the detection rules; later the UniFi controller |
-| Two | Raspberry Pi Zero 2 W | A canary running OpenCanary: fake services no one has any reason to touch, so any connection to it becomes an alert in Loki |
+| Two | Raspberry Pi Zero 2 W | A canary on the Servers network running OpenCanary: fake services no one has any reason to touch. If an attacker gets onto Pi 1 and starts looking around, connecting to it sends an alert to Loki |
 | Later | UniFi U6+ | Staff Wi-Fi |
 | Later | Second spare laptop | Windows Server with Active Directory |
 | Later | Raspberry Pi 5 (network sensor) | Zeek and Suricata watching a copy of the traffic between networks, with alerts sent to Loki |
