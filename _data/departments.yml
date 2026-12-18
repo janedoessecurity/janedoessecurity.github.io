@@ -1,7 +1,13 @@
-# The rooms on the map at /departments/, in map order: the first four are the back row, the rest the front.
-# state: open     = has something real to link to, so give it `links`
-#        building = nothing to show yet, so give it `opens`: what would finish the room
-# To open a room: change its state, swap `opens` for `links`, then draw its furniture in departments.js (look for the room's id).
+# The rooms on the map at /departments/. The walls, doors, corridor, labels and size of the map are all worked out from this file.
+# state: planned     = kept off the public page
+#        building    = nothing to show yet, so give it `opens`: what would finish the room
+#        open        = has something real to link to, so give it `links`
+#        degraded, isolated, maintenance = open, but not at its best. Say why in `note`
+# floor: 0 is the ground floor. The map only draws the ground floor until there's a second one
+# at, size: in floor tiles. x runs down to the right, y runs down to the left. Rooms can be any size but must not overlap
+#           A row or column with no rooms in it becomes a corridor. Any other gap is left as a bare slab, ready to build on
+# tiles: lavender, mint, blue, peach. Leave it out for bare concrete
+# furniture: what's in the room, placed from the room's back corner. The catalogue is FURNITURE in departments.js
 - id: identity
   name: Identity Clinic
   field: IAM, authentication and access management
@@ -11,12 +17,32 @@
     - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/, kind: post }
     - { title: "Password guessing: the patient chart", url: "/ward/#chart-password-guessing", kind: chart }
     - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/, kind: post }
+  floor: 0
+  at: [0, 0]
+  size: [5, 4]
+  tiles: lavender
+  furniture:
+    - { is: window-left, at: [0, 1] }
+    - { is: lock-poster, at: [1.2, 0] }
+    - { is: person, at: [1.5, 1.1], look: kay-twin, seated: true }
+    - { is: desk, at: [0.9, 1.4], w: 1.7, colour: wood }
+    - { is: bed, at: [3.3, 0.7], blanket: green, patient: padlock }
+    - { is: plant, at: [0.4, 3] }
 - id: quarantine
   name: Quarantine Ward
   field: Endpoint isolation and containment
   state: building
   about: "Solitary rooms for devices that have been somewhere they shouldn't."
   opens: "a lab device cut off from the network on purpose, with proof that it worked."
+  floor: 0
+  at: [5, 0]
+  size: [5, 4]
+  furniture:
+    - { is: window, at: [1.2, 0] }
+    - { is: crate, at: [1.9, 1.1], size: 0.9 }
+    - { is: glass-cell, at: [1.2, 0.5] }
+    - { is: person, at: [4.1, 2.8], look: builder-orange }
+    - { is: cone, at: [0.6, 2.8] }
 - id: diagnostics
   name: Diagnostics
   field: Threat detection and observability
@@ -25,6 +51,16 @@
   links:
     - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/, kind: post }
     - { title: "Password spraying: the patient chart", url: "/ward/#chart-password-spraying", kind: chart }
+  floor: 0
+  at: [10, 0]
+  size: [5, 4]
+  tiles: mint
+  furniture:
+    - { is: screens, at: [0.5, 0] }
+    - { is: person, at: [1.9, 1.2], look: analyst, seated: true }
+    - { is: desk, at: [1, 1.5], w: 2, colour: white }
+    - { is: rack, at: [3.9, 0.2] }
+    - { is: plant, at: [4.2, 3] }
 - id: icu
   name: Intensive Care Unit
   field: Incident response
@@ -33,6 +69,15 @@
   links:
     - { title: "Is Your Kill Switch Safe to Press?", url: /is-your-kill-switch-safe-to-press/, kind: post }
     - { title: "Run the AZ-5 shutdown drill", url: "/lab/#doe-corp-hq", kind: simulation }
+  floor: 0
+  at: [15, 0]
+  size: [5, 4]
+  tiles: blue
+  furniture:
+    - { is: bed, at: [0.9, 0.7], blanket: blue, patient: server }
+    - { is: heart-monitor, at: [2.1, 0.3] }
+    - { is: person, at: [2.8, 2.1], look: medic }
+    - { is: red-button, at: [3.7, 1.6] }
 - id: phish
   name: Phish Reception
   field: Email security
@@ -41,21 +86,53 @@
   links:
     - { title: "Advent of Cyber, Day 3: Gone Phishing", url: "/advent-of-cyber-2026-week-1/#day-3--gone-phishing-dont-take-the-festive-bait", kind: training }
     - { title: "Phishing: still in the waiting room", url: "/ward/#chart-phishing", kind: chart }
+  floor: 0
+  at: [0, 6]
+  size: [5, 4]
+  tiles: peach
+  furniture:
+    - { is: window-left, at: [0, 1] }
+    - { is: fish-tank, at: [0.5, 0.4] }
+    - { is: person, at: [2, 2.2], look: receptionist, seated: true }
+    - { is: desk, at: [1.1, 2.5], w: 1.9, colour: purple }
+    - { is: inbox, at: [3.6, 1.2] }
 - id: pathology
   name: Pathology Lab
   field: Malware analysis
   state: building
   about: "The microscope has arrived. Nobody is allowed to touch it yet."
   opens: "a safe, isolated place to take a sample apart, and a write-up of the first one."
+  floor: 0
+  at: [5, 6]
+  size: [5, 4]
+  furniture:
+    - { is: microscope-bench, at: [0.8, 0.9] }
+    - { is: crate, at: [3.7, 2.1], size: 0.8 }
+    - { is: cone, at: [0.7, 2.7] }
 - id: occupational
   name: Occupational Health
   field: Security awareness and human risk
   state: building
   about: "Will one day ask how you're sitting, and what you clicked."
   opens: "an awareness experiment with the fictional staff."
+  floor: 0
+  at: [10, 6]
+  size: [5, 4]
+  furniture:
+    - { is: stacked-chairs, at: [0.8, 0.8] }
+    - { is: person, at: [3.1, 1.6], look: builder-yellow }
+    - { is: crate, at: [3.8, 0.7], size: 0.7 }
+    - { is: cone, at: [1, 2.7] }
 - id: discharge
   name: Discharge Lounge
   field: Employee offboarding
   state: building
   about: "For leavers. Their accounts are supposed to leave with them."
   opens: "a Doe Corp leaver whose access is removed, then checked everywhere it might still work."
+  floor: 0
+  at: [15, 6]
+  size: [5, 4]
+  furniture:
+    - { is: seats, at: [0.8, 0.7], count: 3 }
+    - { is: leaving-box, at: [2, 2] }
+    - { is: cone, at: [3.8, 2.6] }
