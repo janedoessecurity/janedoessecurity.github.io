@@ -1,0 +1,57 @@
+/* /ward/ and patient charts in posts (_includes/patient-chart.html) */
+.ward .page-header{border:0;margin-bottom:0}
+.ward *,.chart *{box-sizing:border-box;min-width:0}
+.ward-room{--wall:#CFE9E4;--stripe:#C2E0DA;--tile:#F1EAD8;--tile2:#E2D8C0;--ink:#1D1626;border:1px solid var(--border);border-radius:8px;overflow:hidden;color:var(--ink);
+ background:repeating-conic-gradient(var(--tile) 0 25%,var(--tile2) 0 50%) 0 0/48px 48px}
+:root[data-theme=dark] .ward-room{--wall:#1F3A3C;--stripe:#1A3335;--tile:#4A4560;--tile2:#3F3A54;--ink:#F4F0FA}
+.ward-sign{padding:14px 20px 78px;margin-bottom:-64px;font:600 15px/1.4 'JetBrains Mono',monospace;background:linear-gradient(#0000 0 calc(100% - 6px),#7C5236 0),repeating-linear-gradient(90deg,var(--wall) 0 24px,var(--stripe) 24px 48px)}
+.ward-sign i{display:inline-block;width:24px;height:24px;margin-right:8px;background:#fff;color:#D8433A;border:2px solid #1D1626;font:700 20px/19px 'JetBrains Mono',monospace;text-align:center}
+.ward-beds{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px 8px;padding:0 14px 20px}
+.bed{display:flex;flex-direction:column;align-items:center;padding:6px 4px 10px;color:var(--ink);text-align:center;text-decoration:none;border:3px solid transparent;font:14px/1.4 'JetBrains Mono',monospace}
+.bed:hover,.bed:focus-visible{color:var(--ink);border-color:#8F55D6}
+.bed[aria-current]{border-color:#7536C4;background:#ffffff8c}
+:root[data-theme=dark] .bed[aria-current]{border-color:#BE83FF;background:#0000004d}
+.bed-art{width:108px}
+.bed-art svg{display:block;width:108px;height:138px}
+.bed b{margin-top:6px;font-size:14px;line-height:1.25}
+.bed small{font-size:13px}
+.bed .bed-state{margin-top:4px;padding:1px 8px;background:#5B6780;color:#fff}
+.bed-treated .bed-state{background:#0E7A46}.bed-diagnosed .bed-state{background:#8A5A00}
+.beat{stroke-dasharray:40;animation:beat 2.4s linear infinite}
+.bed-waiting .beat{stroke-dasharray:none;animation:none}
+@keyframes beat{from{stroke-dashoffset:40}60%,to{stroke-dashoffset:0}}
+
+.chart{position:relative;max-width:760px;margin:44px auto 36px;padding:20px 16px 16px;background:#A8744F;border:3px solid #1D1626;box-shadow:inset 4px 4px #C28D63,inset -4px -4px #7C5236;color:#1D1626;font-size:16px;line-height:1.6}
+.chart[hidden]{display:none}
+.chart-clip{position:absolute;left:50%;top:-16px;width:120px;height:34px;margin-left:-60px;background:#C9C4D6;border:3px solid #1D1626;box-shadow:inset 3px 3px #F4F1FA,inset -3px -3px #9C94AE;z-index:1}
+.chart-paper{padding:26px 24px 14px;background:#FFFEFA}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px}
+.chart .chart-name{margin:0;font:700 24px/1.2 'JetBrains Mono',monospace;color:#1D1626}
+.chart .chart-sub{margin:4px 0 0;font-size:15px;line-height:1.5;color:#4B4057}
+.chart a{color:#6427B3;text-decoration:underline;text-underline-offset:3px}
+.chart .chart-stamp{flex:none;margin:4px 0 0;padding:6px 12px;border:4px double;font:700 18px/1.2 'JetBrains Mono',monospace;transform:rotate(6deg);color:#5B6780}
+.chart .chart-treated{color:#0E7A46}.chart .chart-diagnosed{color:#8A5A00}
+.chart dl{margin:0}
+.chart dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #B9D3E8}
+.chart dt{font:600 14px/1.8 'JetBrains Mono',monospace;color:#1D1626}
+.chart dd{margin:0;color:#1D1626}
+.chart dd ul{margin:0;padding:0;list-style:none}
+.chart dd li{margin:0 0 8px;padding:0;color:#1D1626}
+.chart dd li::before,.chart dd li::marker{content:none}
+.chart dd li span{display:block;color:#4B4057}
+.rx{display:inline-block;margin-left:4px;padding:0 8px;background:#5B6780;color:#fff;font:600 13px/1.6 'JetBrains Mono',monospace}
+.rx-worked{background:#0E7A46}.rx-no-effect{background:#B3261E}
+
+.ward-h{margin:48px 0 8px}
+.ward-doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px;margin:20px 0;padding:0;list-style:none}
+.ward-doors li{margin:0;padding:0}
+.ward-doors li::before,.ward-doors li::marker{content:none}
+.ward-doors a{display:flex;flex-direction:column;height:100%;padding:12px;background:var(--surface);border:2px solid var(--border);color:var(--text-secondary);text-decoration:none;font:14px/1.35 'JetBrains Mono',monospace}
+.ward-doors i{width:100%;height:18px;margin-bottom:10px;background:var(--border);border:2px solid #1D1626}
+.ward-doors small{margin-top:auto;padding-top:6px;font-size:13px;color:var(--text-muted)}
+.ward-doors .is-open a{border-color:var(--accent);color:var(--text)}
+.ward-doors .is-open i{background:#FFD98A}
+.ward-doors a:hover{border-color:var(--accent);color:var(--text)}
+.ward .ward-note{margin:24px 0 56px;font-size:14px;color:var(--text-muted)}
+@media(max-width:560px){.ward-beds{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{padding:18px 8px 8px}.chart-paper{padding:24px 14px 8px}.chart-head{flex-direction:column;gap:8px}.chart dl>div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){.beat{animation:none;stroke-dasharray:none}}

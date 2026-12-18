@@ -7,7 +7,7 @@ pinned: true
 case: 1
 phase: Build
 result: "Five networks, a default-deny firewall policy and the kit, all chosen before anything was plugged in."
-attack: [T1110.003, T1566, T1621, T1539, T1528, T1656]
+attack: [T1110.003, T1566, T1621, T1539, T1528, T1684.001]
 stack: [UniFi, Raspberry Pi, Keycloak, Grafana, Loki]
 description: "The plan for Doe Corp: five networks, a default-deny firewall policy, the kit and the decisions behind it, and the identity attacks I’ll test first."
 image: /images/og-building-my-home-security-lab.png
@@ -87,7 +87,7 @@ I'm starting with identity: passwords, MFA and the login system, because that's 
 | MFA fatigue | [T1621](https://attack.mitre.org/techniques/T1621/) Multi-Factor Authentication Request Generation | Push limits, number matching, and alerting on repeated prompts |
 | Session cookie theft | [T1539](https://attack.mitre.org/techniques/T1539/) Steal Web Session Cookie | Session lifetime, and spotting a session reused from a new device |
 | OAuth consent abuse | [T1528](https://attack.mitre.org/techniques/T1528/) Steal Application Access Token | Which apps users are allowed to grant access to |
-| Help desk impersonation | [T1656](https://attack.mitre.org/techniques/T1656/) Impersonation | How the help desk verifies someone before a reset |
+| Help desk impersonation | [T1684.001](https://attack.mitre.org/techniques/T1684/001/) Impersonation | How the help desk verifies someone before a reset |
 
 The lab isn't limited to identity. The same setup covers network attacks and segmentation testing, the company's web apps, hardening and detection engineering, and Active Directory once it joins.
 

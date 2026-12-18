@@ -1,0 +1,89 @@
+---
+layout: default
+title: The attack ward
+permalink: /ward/
+wide: true
+description: "Every attack in the Doe Corp lab as a patient chart: symptoms, diagnosis and treatment, mapped to MITRE ATT&CK."
+---
+{% assign W = site.data.ward %}
+<link rel="stylesheet" href="{{ '/ward.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<article class="page ward">
+  <header class="page-header">
+    <h1>The attack ward</h1>
+    <p class="page-lede">Every attack I test on Doe Corp gets a bed and a chart: the symptoms in the logs, how to diagnose it, and which treatments worked. Pick a patient.</p>
+  </header>
+
+<div class="ward-room">
+  <div class="ward-sign" aria-hidden="true"><i>+</i> Doe Corp Infirmary</div>
+  <div class="ward-beds" id="ward-beds">
+  {% for p in W.patients %}<a class="bed bed-{{ p.state }}" href="#chart-{{ p.id }}" data-id="{{ p.id }}"><span class="bed-art" aria-hidden="true"></span><b>{{ p.name }}</b><small>{{ p.technique }}</small><small class="bed-state">{{ p.state }}</small></a>
+  {% endfor %}</div>
+</div>
+
+<div id="ward-charts">
+{% for p in W.patients %}{% include patient-chart.html id=p.id %}
+{% endfor %}</div>
+
+<h2 class="ward-h">Departments</h2>
+<p>The 15 ATT&amp;CK tactics for enterprise networks, in order. Lights are on where a Doe Corp patient has been admitted.</p>
+<ol class="ward-doors">
+{% for t in W.tactics %}{% assign here = W.patients | where: "tactic", t.id %}<li{% if here.size > 0 %} class="is-open"{% endif %}><a href="https://attack.mitre.org/tactics/{{ t.id }}/"><i aria-hidden="true"></i><b>{{ t.name }}</b><small>{% if here.size > 0 %}{{ here.size }} patient{% if here.size > 1 %}s{% endif %}{% else %}no patients yet{% endif %}</small></a></li>
+{% endfor %}</ol>
+<p class="ward-note">Technique, tactic and mitigation codes checked against {{ W.checked }}. MITRE ATT&amp;CK&reg; is a registered trademark of The MITRE Corporation. Doe Corp and its infirmary are fictional; the lab results are real.</p>
+</article>
+
+<script>
+// The beds: pixel patients, and one chart at a time. Without JavaScript every chart is simply listed.
+(function () {
+  'use strict';
+  var C = { k: '#1D1626', E: '#1D1626', W: '#FFFFFF', w: '#FFFFFF', g: '#9C94AE', p: '#8F55D6', s: '#7FC3E8', a: '#E0A43A', b: '#4F9FD8', r: '#E5483E', c: '#A8DCF5', t: '#C98D4F', h: '#4A3040', f: '#F0C6A0' };
+  var PATIENT = {
+    'password-spraying': ['...kkk.s.s..', '...kkkk.s.s.', '...kk..s.s..', '..gggggg....', '.pppppppp...', '.pWEppWEp...', '.pWEppWEp...', '.pppppppp...', '.pwwwwwwp...', '.pwwwwwwp...', '.pppppppp...'],
+    'password-guessing': ['...gggggg...', '..gg....gg..', '..gg....gg..', '.aaaaaaaaaa.', '.aaaaaaaaaa.', '.aWEaaaWEaa.', '.aWEaaaWEaa.', '.aaaaaaaaaa.', '.aaaakkaaaa.', '.aaaakkaaaa.', '.aaaaaaaaaa.'],
+    'phishing': ['............', '.....bb.....', '...bbbbb..b.', '..bbbbbbbbb.', '.bWEbbbbbbb.', '.bWEbbbbbbb.', '.bbbbbbbbbb.', '..bbbbbb..b.', '...bbb......', '............', '............'],
+    'mfa-fatigue': ['r.kkkkkkkk.r', '..kcccccck..', 'r.kcWEcWEk.r', '..kcWEcWEk..', 'r.kcccccck.r', '..kcrrrrck..', '..kcccccck..', '..kcccccck..', '..kkkkkkkk..', '..kkkwwkkk..', '..kkkkkkkk..'],
+    'cookie-theft': ['...tttttt...', '..tttttttt..', '.ttktttttkt.', '.tWEttWEttt.', '.tWEttWEttt.', '.tttttttktt.', '.tktttttttt.', '.ttttkttttt.', '..tttttttt..', '...tttttt...', '............'],
+    'consent-abuse': ['..wwwwwwww..', '..wggggggw..', '..wwwwwwww..', '..wEEwwEEw..', '..wEEwwEEw..', '..wwwwwwww..', '..wggggwww..', '..wwwwwwww..', '..wgggwaaw..', '..wwwwwaaw..', '..wwwwwwww..'],
+    'impersonation': ['...hhhhhh...', '..hhhhhhhh..', '..hffffffh..', '..kkkffkkk..', '..kWEkkWEk..', '..kkkffkkk..', '..ffffffff..', '..fhhhhhhf..', '.hhhffffhhh.', '...ffffff...', '....ffff....']
+  };
+  var STATE = {
+    treated: ['#12A05C', '#70E5A5', 'M4 10h3v-1h1v-4h1v7h1v-3h1v1h5'],
+    diagnosed: ['#E0A43A', '#FFD27A', 'M4 10h2v-2h1v3h2v-5h1v5h2v-2h1v1h3'],
+    waiting: ['#A9B6CC', '#8F9BB3', 'M6 8h2M9 8h2M12 8h2']
+  };
+  var NS = 'http://www.w3.org/2000/svg';
+  function shape(tag, at) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); return n; }
+  function bed(id, state) {
+    var v = shape('svg', { viewBox: '0 0 36 46', 'shape-rendering': 'crispEdges' }), S = STATE[state];
+    function r(x, y, w, h, c) { v.appendChild(shape('rect', { x: x, y: y, width: w, height: h, fill: c })); }
+    r(2, 3, 16, 11, '#1D1626'); r(3, 4, 14, 9, '#16302C');                                 // monitor
+    v.appendChild(shape('path', { d: S[2], fill: 'none', stroke: S[1], 'stroke-width': 1, 'class': 'beat' }));
+    r(29, 2, 1, 22, '#9C94AE'); r(27, 2, 5, 1, '#9C94AE'); r(27, 4, 4, 6, '#CDEBF7'); r(27, 7, 4, 3, S[1]);   // drip
+    r(5, 15, 26, 8, '#7C5236'); r(5, 15, 26, 1, '#A8744F');                                // headboard
+    r(6, 18, 24, 22, '#FFFFFF'); r(9, 19, 18, 8, '#E6DAF5');                                 // mattress, pillow
+    (PATIENT[id] || []).forEach(function (row, y) { row.split('').forEach(function (ch, x) { if (C[ch]) r(12 + x, 17 + y, 1, 1, C[ch]); }); });
+    r(6, 28, 24, 13, S[0]); r(6, 28, 24, 2, '#FFFFFF'); r(6, 34, 24, 1, '#00000022'); r(28, 30, 2, 11, '#00000022');   // blanket
+    r(5, 41, 26, 2, '#7C5236'); r(5, 43, 2, 2, '#4A3040'); r(29, 43, 2, 2, '#4A3040');
+    r(15, 36, 6, 7, '#A8744F'); r(16, 37, 4, 5, '#FFFFFF'); r(17, 38, 2, 1, '#9C94AE'); r(17, 40, 2, 1, '#9C94AE');    // chart on the bed
+    return v;
+  }
+  var beds = [].slice.call(document.querySelectorAll('.bed')), charts = document.getElementById('ward-charts');
+  function show(id) {
+    if (!beds.some(function (b) { return b.dataset.id === id; })) id = beds[0].dataset.id;
+    beds.forEach(function (b) { if (b.dataset.id === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    [].forEach.call(charts.children, function (c) { if (c.classList.contains('chart')) c.hidden = c.id !== 'chart-' + id; });
+  }
+  beds.forEach(function (b) { b.querySelector('.bed-art').appendChild(bed(b.dataset.id, b.className.match(/bed-(treated|diagnosed|waiting)/)[1])); });
+  document.getElementById('ward-beds').addEventListener('click', function (e) {
+    var b = e.target.closest('.bed');
+    if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    show(b.dataset.id);
+    history.replaceState(null, '', '#chart-' + b.dataset.id);
+    document.getElementById('chart-' + b.dataset.id).scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  function fromHash() { show(location.hash.replace('#chart-', '')); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>

@@ -1,0 +1,96 @@
+# The attack ward at /ward/: one patient per ATT&CK technique. Real results only.
+# state: treated   = a defence stopped it in the lab
+#        diagnosed = I can detect it, but nothing stops it yet
+#        waiting   = not tested. Leave out symptoms, diagnosis and notes
+# rx: ATT&CK mitigations. Add `outcome` (worked | no effect | to try) and `note` once there's something real to say.
+# Put one chart in a post with:  {% include patient-chart.html id="password-spraying" %}
+checked: "ATT&CK v20.1, 18 December 2026"
+tactics:   # departments, in ATT&CK order
+  - { id: TA0043, name: Reconnaissance }
+  - { id: TA0042, name: Resource Development }
+  - { id: TA0001, name: Initial Access }
+  - { id: TA0002, name: Execution }
+  - { id: TA0003, name: Persistence }
+  - { id: TA0004, name: Privilege Escalation }
+  - { id: TA0005, name: Stealth }
+  - { id: TA0112, name: Defense Impairment }
+  - { id: TA0006, name: Credential Access }
+  - { id: TA0007, name: Discovery }
+  - { id: TA0008, name: Lateral Movement }
+  - { id: TA0009, name: Collection }
+  - { id: TA0011, name: Command and Control }
+  - { id: TA0010, name: Exfiltration }
+  - { id: TA0040, name: Impact }
+patients:
+  - id: password-spraying
+    name: Password spraying
+    technique: T1110.003
+    official: "Brute Force: Password Spraying"
+    tactic: TA0006
+    state: diagnosed
+    symptoms: "One wrong password on every staff account. No account fails more than once, so each one looks like an ordinary typo."
+    diagnosis: "Count how many different accounts fail together, not how often one account fails. The alert fired at the fourth account."
+    rx:
+      - { id: M1036, name: Account Use Policies, outcome: no effect, note: "Lockout after five failures never triggered. Every count stopped at one." }
+      - { id: M1032, name: Multi-factor Authentication, outcome: to try, note: "Next on the list: a correct password alone should open nothing." }
+    posts:
+      - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+      - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
+  - id: password-guessing
+    name: Password guessing
+    technique: T1110.001
+    official: "Brute Force: Password Guessing"
+    tactic: TA0006
+    state: treated
+    symptoms: "Wrong password after wrong password, all on one account."
+    diagnosis: "Five failed sign-ins on one account within five minutes."
+    rx:
+      - { id: M1036, name: Account Use Policies, outcome: worked, note: "Keycloak locked the account on the fifth failure. After that, even the right password was refused." }
+    effects: "Anyone can lock a colleague out on purpose with five bad guesses."
+    posts:
+      - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
+  - id: phishing
+    name: Phishing
+    technique: T1566
+    official: Phishing
+    tactic: TA0001
+    state: waiting
+    rx:
+      - { id: M1017, name: User Training }
+      - { id: M1021, name: Restrict Web-Based Content }
+  - id: mfa-fatigue
+    name: MFA fatigue
+    technique: T1621
+    official: Multi-Factor Authentication Request Generation
+    tactic: TA0006
+    state: waiting
+    rx:
+      - { id: M1036, name: Account Use Policies }
+      - { id: M1032, name: Multi-factor Authentication }
+  - id: cookie-theft
+    name: Cookie theft
+    technique: T1539
+    official: Steal Web Session Cookie
+    tactic: TA0006
+    state: waiting
+    rx:
+      - { id: M1032, name: Multi-factor Authentication }
+      - { id: M1054, name: Software Configuration }
+  - id: consent-abuse
+    name: Consent abuse
+    technique: T1528
+    official: Steal Application Access Token
+    tactic: TA0006
+    state: waiting
+    rx:
+      - { id: M1018, name: User Account Management }
+      - { id: M1047, name: Audit }
+  - id: impersonation
+    name: Impersonation
+    technique: T1684.001
+    official: "Social Engineering: Impersonation"
+    tactic: TA0005
+    state: waiting
+    rx:
+      - { id: M1017, name: User Training }
+      - { id: M1019, name: Threat Intelligence Program }

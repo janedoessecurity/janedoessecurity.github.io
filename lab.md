@@ -95,7 +95,7 @@ The planned kit and software. It joins in phases, so each step can be checked be
 
 ## Planned attacks
 
-Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique.
+Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique, and gets a bed and a chart in [the attack ward]({{ '/ward/' | relative_url }}).
 
 | Attack | ATT&CK technique | Status |
 |---|---|---|
@@ -104,7 +104,7 @@ Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack
 | MFA fatigue | [T1621](https://attack.mitre.org/techniques/T1621/) Multi-Factor Authentication Request Generation | Planned |
 | Session cookie theft | [T1539](https://attack.mitre.org/techniques/T1539/) Steal Web Session Cookie | Planned |
 | OAuth consent abuse | [T1528](https://attack.mitre.org/techniques/T1528/) Steal Application Access Token | Planned |
-| Help desk impersonation | [T1656](https://attack.mitre.org/techniques/T1656/) Impersonation | Planned |
+| Help desk impersonation | [T1684.001](https://attack.mitre.org/techniques/T1684/001/) Impersonation | Planned |
 
 ## Rules of engagement
 

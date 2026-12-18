@@ -1,0 +1,29 @@
+{%- comment -%}
+  A patient chart for one attack, from _data/ward.yml: {% include patient-chart.html id="password-spraying" %}
+  Used on /ward/, and can go in any post.
+{%- endcomment -%}
+{%- assign pt = site.data.ward.patients | where: "id", include.id | first -%}
+{%- assign dept = site.data.ward.tactics | where: "id", pt.tactic | first -%}
+{%- assign pt_path = pt.technique | replace: ".", "/" -%}
+<link rel="stylesheet" href="{{ '/ward.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<section class="chart" id="chart-{{ pt.id }}" aria-label="Patient chart: {{ pt.name }}">
+<div class="chart-clip" aria-hidden="true"></div>
+<div class="chart-paper">
+<div class="chart-head">
+<div><p class="chart-name">{{ pt.name }}</p>
+<p class="chart-sub"><a href="https://attack.mitre.org/techniques/{{ pt_path }}/">{{ pt.technique }}</a> {{ pt.official }}</p>
+<p class="chart-sub">Department: <a href="https://attack.mitre.org/tactics/{{ dept.id }}/">{{ dept.name }}</a></p></div>
+<p class="chart-stamp chart-{{ pt.state }}">{% if pt.state == "treated" %}Treated{% elsif pt.state == "diagnosed" %}Diagnosed{% else %}Waiting{% endif %}</p>
+</div>
+<dl>
+{% if pt.state == "waiting" %}<div><dt>Symptoms</dt><dd>Not examined yet. This one is still to be tested in the lab.</dd></div>
+{% else %}<div><dt>Symptoms</dt><dd>{{ pt.symptoms }}</dd></div>
+<div><dt>Diagnosis</dt><dd>{{ pt.diagnosis }}</dd></div>
+{% endif %}<div><dt>Treatment</dt><dd>{% if pt.state == "waiting" %}What MITRE suggests, among others:{% endif %}<ul>
+{% for m in pt.rx %}<li><a href="https://attack.mitre.org/mitigations/{{ m.id }}/">{{ m.id }}</a> {{ m.name }}{% if m.outcome %} <b class="rx rx-{{ m.outcome | replace: ' ', '-' }}">{{ m.outcome }}</b>{% endif %}{% if m.note %}<span>{{ m.note }}</span>{% endif %}</li>
+{% endfor %}</ul></dd></div>
+{% if pt.effects %}<div><dt>Side effects</dt><dd>{{ pt.effects }}</dd></div>
+{% endif %}{% if pt.posts %}<div><dt>Case notes</dt><dd>{% for n in pt.posts %}<a href="{{ n.url | relative_url }}">{{ n.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}</dl>
+</div>
+</section>
