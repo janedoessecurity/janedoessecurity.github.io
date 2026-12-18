@@ -6,15 +6,9 @@ phase: Defend
 stack: [Raspberry Pi, Keycloak]
 description: "What the Chernobyl disaster can teach incident responders about emergency shutdowns, quiet dashboards and known flaws nobody fixed, and the tests I'm planning for an AZ-5 button in my home lab."
 tags: [doe-corp, homelab, incident-response, identity, keycloak]
-slug: is-your-kill-switch-safe-to-press
-permalink: /draft/is-your-kill-switch-safe-to-press/
 date: 2026-12-18
-# Unlisted draft for review: not in the post list, feed, sitemap or search. Delete when the post is published.
-noindex: true
-sitemap: false
+volume: "01"
 ---
-
-*This is an unfinished draft, so expect changes.*
 
 > "3.6 roentgen. Not great, not terrible."
 
@@ -23,6 +17,8 @@ I'm watching *Chernobyl*, and this is the scene where it stopped being history a
 That scene is about not knowing how bad it is. But the damage was done a little earlier, when somebody pressed the button that was supposed to make everything safe.
 
 At 01:23:40 on 26 April 1986, someone in the control room of Chernobyl's Unit 4 pressed AZ-5, the emergency shutdown button. It was meant to drop the control rods into the reactor and stop it. Within seconds the power surged, and the reactor was destroyed.
+
+<!--more-->
 
 People died, and many more lost their homes or their health. Nothing that happens to a company's login page belongs on the same scale, and I'm not claiming it does. But the decisions leading up to that button are ones incident responders will recognise, and I'm about to fit an emergency shutdown to my own lab.
 
@@ -82,7 +78,12 @@ So, naturally, I've bought one.
 
 It's a replica AZ-5 button for the front of the [Doe Corp](/lab/) rack. The replica is for show. The real work will be done by two big programmable buttons on a keyboard plugged into one of the Pis, which have to be held down together for two seconds so that nobody shuts down a company while dusting.
 
-For now it only runs a drill. Shutters drop over every doorway on the lab's pixel-art screen, the lights go red, the staff freeze, and nothing real is touched. The plan is for it to:
+The button is still in the post, but the drill is ready for it. Shutters drop over every doorway on the lab's pixel-art screen, the lights go red, the staff freeze, and nothing real is touched.
+
+![The lab screen during a drill: a red banner reading "AZ-5 pressed, Doe Corp isolated", the pixel-art office lit red with striped shutters over the doorways, the receptionist asking "Who pressed that?!", and a side panel saying nothing real is cut off.](/images/doe-corp-az5-drill.png){: width="1280" height="400" loading="lazy"}
+*The drill. Kay would like a word with whoever pressed it.*
+
+Once it's wired up, the plan is for it to:
 
 1. End every Keycloak session, so stolen ones stop working.
 2. Disable the account under attack.
