@@ -20,7 +20,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;font-variant-ligatures:no-common-ligatures}
 .wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
 .eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.08em;color:var(--accent);margin:0 0 6px;text-transform:uppercase}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,48px);line-height:1;margin:0 0 10px;letter-spacing:.01em;text-wrap:balance}
@@ -637,10 +637,11 @@ function overlayLow(t,b){
 
 /* ================= HI-RES LAYER (text) ================= */
 const hf=(size,fam)=>`${Math.round(size*S)}px ${fam}`;
-function tw(s,size,fam){ ctx.font=hf(size,fam); return ctx.measureText(s).width/S; }
+const unjoin=s=>String(s).replace(/f(?=[fijl])/g,'f\u200c');   // the pixel font joins "fi" into something that reads as an A, so keep the letters apart
+function tw(s,size,fam){ ctx.font=hf(size,fam); return ctx.measureText(unjoin(s)).width/S; }
 function wrap(s,size,fam,max){ const out=[]; let line=''; for(const w of s.split(' ')){ const tryL=line?line+' '+w:w; if(line&&tw(tryL,size,fam)>max){ out.push(line); line=w; } else line=tryL; } if(line) out.push(line); return out; }
 function panel(x,y,w,h,fill,edge){ x=Math.round(x); y=Math.round(y); w=Math.round(w); h=Math.round(h); ctx.fillStyle=edge; ctx.fillRect((x+1)*S,y*S,(w-2)*S,h*S); ctx.fillRect(x*S,(y+1)*S,w*S,(h-2)*S); ctx.fillStyle=fill; ctx.fillRect((x+1)*S,(y+1)*S,(w-2)*S,(h-2)*S); }
-function text(s,x,y,size,fam,color,align='left'){ ctx.font=hf(size,fam); ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='top'; ctx.fillText(s,x*S,y*S); }
+function text(s,x,y,size,fam,color,align='left'){ ctx.font=hf(size,fam); ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='top'; ctx.fillText(unjoin(s),x*S,y*S); }
 const PHASE={tour:['TOUR','#7fc3e8'],setup:['SETUP','#f2b84b'],attack:['ATTACK','#ef6a5f'],detect:['DETECT','#ad8cf5'],defend:['DEFEND','#55c995']};
 
 const LABELS=[
@@ -1028,12 +1029,12 @@ drawLabels=function(){
 };
 
 /* ================= EXPLORING THE BUILDING =================
-   Pan, zoom, pick rooms, the department inspector and the map views, for the blog's embeds.
+   Pan, zoom, pick rooms, the department inspector and the map views, for the blog's embeds. The snapshot page uses the parts outside `if(EMBED)`: the plan, the furniture and the new art.
    Everything about the lab itself comes from plan.json, which the blog builds from _data/hq.yml, so a new room, person,
    piece of equipment or view is added there. This file only knows how to draw and how to move around.
-   build-embed.sh adds it to the blog's copy between hospital.js and drill.js. The snapshot page and the rack screen don't use it. */
+   build-embed.sh adds it to the blog's copy between hospital.js and drill.js. The rack screen doesn't use it. */
 let HIRES=false;   // true once a room has new art: the building is then painted straight onto the screen at full detail
-if(EMBED){
+{
 const HQ={rooms:[],equipment:[],people:[],tour:[],views:[],rules:[],networks:{},overview:null}, XLAB={labels:{},kit:{}};
 const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
 const btn=(cls,txt,label,fn)=>{ const b=el('button',cls,txt); b.type='button'; if(label){ b.setAttribute('aria-label',label); b.title=label; } b.addEventListener('click',fn); return b; };
@@ -1051,39 +1052,9 @@ let Z=2, ZFIT=2, ZMIN=1, ZMAX=6, U=2, moving=false;
 // the box around some floor areas, walls included, in drawn pixels
 function bounds(areas){ const c=areas.flatMap(([a,b,x,y])=>[P(a,b,36),P(x,b),P(a,y),P(x,y)]), X=c.map(p=>p[0]), Y=c.map(p=>p[1]);
   return {x:Math.min(...X),y:Math.min(...Y),w:Math.max(...X)-Math.min(...X),h:Math.max(...Y)-Math.min(...Y)}; }
-function building(){ const r=HQ.rooms.filter(r=>!r.outdoors).map(r=>r.area); return bounds(r.length?r:ROOMS.map(r=>r.r)); }
-function aim(x,y,jump){
-  const keep=(v,size,seen)=>{ const m=Math.min(seen/2,size/2); return Math.max(m-30,Math.min(size-m+30,v)); };
-  goal.x=keep(x,LW,cv.width/Z); goal.y=keep(y,LH,cv.height/Z); if(jump||reduce){ cam.x=goal.x; cam.y=goal.y; } dirty=true;
-}
-const density=()=>cv.width/(cv.clientWidth||cv.width);   // screen pixels to a CSS pixel
-function measure(){
-  const b=building(), W=cv.width, H=cv.height; U=Math.max(1,Math.round(2*density()));
-  ZMIN=Math.max(1,Math.floor(Math.min(W/LW,H/LH))); ZFIT=Math.max(ZMIN,Math.floor(Math.min(W/(b.w*.92),H/(b.h*.88)))); ZMAX=Math.max(ZFIT*2+1,ZFIT+3);
-}
-function zoomTo(z,ax=cv.width/2,ay=cv.height/2){   // ax, ay: the spot on the screen that stays put
-  z=Math.max(ZMIN,Math.min(ZMAX,Math.round(z))); if(z===Z) return;
-  const wx=cam.x+(ax-cv.width/2)/Z, wy=cam.y+(ay-cv.height/2)/Z; Z=z; aim(wx-(ax-cv.width/2)/Z,wy-(ay-cv.height/2)/Z,true); syncTools();
-}
-const zoomStep=d=>{ follow=false; if(sel){ const b=frameOf(sel); cam.x=goal.x=b[0]; cam.y=goal.y=b[1]; } zoomTo(Z+d*Math.max(1,Math.round(Z*.25))); };
-function home(jump){ const b=building(); Z=ZFIT; follow=true; aim(b.x+b.w/2,b.y+b.h/2,jump); syncTools(); }
-function frameOf(p){ if(p.area){ const b=bounds([p.area]); return [b.x+b.w/2,b.y+b.h/2+9]; } const m=p.line[p.line.length>>1]; return P(...m); }
-// bring a place into view, and only move if it isn't already
-function reveal(p){ const [x,y]=frameOf(p), w=cv.width/Z/2, h=cv.height/Z/2, mx=Math.min(70,w*.6), my=Math.min(50,h*.6);
-  if(Z>ZFIT) return aim(x,y); aim(Math.max(x-w+mx,Math.min(x+w-mx,goal.x)),Math.max(y-h+my,Math.min(y+h-my,goal.y))); }
-
-/* ---------------- what's under the pointer ---------------- */
-function floorAt(wx,wy,z){ const a=(wx-OX)/T, b=(wy-OY+z)*2/T; return [(a+b)/2,(b-a)/2]; }
-function pick(wx,wy){
-  for(const e of HQ.equipment){ if(!there(e)) continue; const p=e.line.map(q=>P(...q));
-    for(let i=0;i<p.length;i++){ const a=p[Math.max(0,i-1)], b=p[i], dx=b[0]-a[0], dy=b[1]-a[1], l=dx*dx+dy*dy, u=l?Math.max(0,Math.min(1,((wx-a[0])*dx+(wy-a[1])*dy)/l)):0;
-      if(Math.hypot(wx-a[0]-dx*u,wy-a[1]-dy*u)<=(e.reach||5)) return e; } }
-  const bySize=HQ.rooms.slice().sort((a,b)=>size(a)-size(b));
-  for(const z of [0,12,24,36]){ const [x,y]=floorAt(wx,wy,z), r=bySize.find(({area:[a,b,c,d]})=>x>=a&&x<c&&y>=b&&y<d); if(r) return r; }   // higher up for the back walls
-  return null;
-}
+let ox=0, oy=0;   // where the view starts, in screen pixels
+let onPlan=()=>{}, noPlan=()=>{}, placeArtButton=b=>{};   // the embed and the snapshot page each fill these in
 const size=r=>(r.area[2]-r.area[0])*(r.area[3]-r.area[1]);
-function personAt(wx,wy){ return [...Object.values(chars),...HPWALK].filter(c=>!c.hidden&&c.x!=null).find(c=>{ const [x,y]=P(c.x,c.y,c.sit?4:0); return Math.abs(wx-x)<=5&&wy<=y&&wy>=y-16; })||null; }
 
 /* ---------------- extra furniture: add(depth, draw), like the rest of the building ---------------- */
 const CABF=F('#9097a3','#b4bac4'), PAPERF=F('#e9e4da','#ffffff'), INKF=F('#2c2e3b','#454858'), POTF=F('#7536c4','#9a63dd'), LADF=F('#e0a43a','#f2c766');
@@ -1132,7 +1103,7 @@ const xStatic=drawStatic; drawStatic=function(){
 };
 
 /* ---------------- highlights, and the traffic in a map view ---------------- */
-const lit=()=>{ const on=new Map(), add1=(p,k)=>{ if(p&&there(p)&&!on.has(p)) on.set(p,k); }; add1(sel,'sel'); add1(hover,'hover');
+const lit=()=>{ const on=new Map(); if(!EMBED) return on; const add1=(p,k)=>{ if(p&&there(p)&&!on.has(p)) on.set(p,k); }; add1(sel,'sel'); add1(hover,'hover');
   if(playing&&!view&&scene.id==='building-tour') (HQ.tour[beatIdx]||[]).forEach(id=>add1(place(id),'tour')); return on; };
 function edge(p,k,t){
   if(!p.area) return; const [a,b,c,d]=p.area, C=k==='hover'?'#ffffff':colour(p), w=.13, i=.1, f=hx(colour(p));
@@ -1180,40 +1151,6 @@ const xWorld=world; world=function(t){
   for(const [p,k] of lit()) add(-98,()=>edge(p,k,t));
 };
 const xLow=overlayLow; overlayLow=function(t,b){ xLow(t,b); drawTraffic(t); if(sel&&there(sel)) brackets(sel,t); };
-
-/* ---------------- words on the map. U is the size of one unit of text, so it stays readable at any zoom ---------------- */
-let ox=0, oy=0;
-const seen=(x,y)=>[(x*Z-ox)/U,(y*Z-oy)/U];
-function words(fn,scale){ const s=S, w=LW; S=scale||U; LW=cv.width/S; try{ fn(); } finally{ S=s; LW=w; hpLight=false; } }
-const INK='#1d1626', INK2='#4a4058';
-function plate(x,y,name,sub,c,taken){
-  const w=Math.ceil(Math.max(tw(name,8,FP),sub?tw(sub,6.5,FP):0))+12, h=sub?21:12; let lx=Math.max(2,Math.min(LW-w-2,Math.round(x-w/2))), ly=Math.max(22,Math.round(y-h));   // clear of the buttons along the top
- 
-  if(taken){ for(let i=0;i<14&&taken.some(q=>lx<q[0]+q[2]+1&&lx+w+1>q[0]&&ly<q[1]+q[3]+1&&ly+h+1>q[1]);i++) ly+=4; taken.push([lx,ly,w,h]); }
-  panel(lx,ly,w,h,'rgba(24)','#0f0e14'); ctx.fillStyle=c; ctx.fillRect((lx+2)*S,(ly+2)*S,3*S,(h-4)*S);
-  hpText(name,lx+7.5,ly+2,8,FP,INK); if(sub) hpText(sub,lx+7.5,ly+12,6.5,FP,INK2);
-}
-function plateFor(p,full,taken){
-  const b=p.area?bounds([p.area]):null, n=HQ.networks[p.network], [wx,wy]=b?[b.x+b.w/2,names&&!full?b.y+b.h*.62:b.y+(p.outdoors?b.h/2:18)]:frameOf(p), [x,y]=seen(wx,wy), W=cv.width/U, H=cv.height/U;
-  if(x<-20||x>W+20||y<-20||y>H+30) return; plate(x,y-(b?0:8),p.name,full?[n&&'VLAN '+n.vlan,p.sub].filter(Boolean).join(' · '):'',colour(p),taken);
-}
-function chip(x,y,s,c,taken){ const w=Math.ceil(tw(s,7,FP))+7; x=Math.round(x); y=Math.round(y);
-  for(let i=0;i<9&&taken.some(q=>x-w/2<q[0]+q[2]&&x+w/2>q[0]&&y-5<q[1]+q[3]&&y+6>q[1]);i++) y+=4; taken.push([x-w/2,y-5,w,11]); panel(x-w/2,y-5,w,11,c,OUT); hpText(s,x,y-3.4,7,FP,OUT,'center'); }
-function hud(t,b,p){
-  const on=opts.labels?lit():new Map(), taken=[];
-  words(()=>{
-    for(const [pts,c,no,s] of traffic()) if(s){ const [x,y]=along(pts,view.shows==='path'?.5:.42); chip(...seen(x,y),s,c,taken); }
-    if(opts.labels&&!who) for(const [q,k] of on) plateFor(q,true,taken);
-    if(opts.labels&&names) for(const r of HQ.rooms) if(!on.has(r)) plateFor(r,false,taken);
-    if(opts.names) for(const c of Object.values(chars)) if(!c.hidden) nameTag(c);
-    if(who&&opts.labels){ const [x,y]=P(who.x,who.y,who.sit?4:0), [n,s]=who.name.split(' · '); plate(...seen(x,y-18),n,s||'',who.bad?'#ef6a5f':'#7536c4'); }
-    const cur={}; (b.say||[]).forEach(s=>{ if(p>=(s.at||0)&&p<(s.until??1.01)) cur[s.who]=s; });
-    for(const id in cur){ const c=chars[id]; if(!c||c.hidden) continue; const [x,y]=P(c.x,c.y,(c.sit?4:0)+16), [vx,vy]=seen(x,y); if(vx>0&&vx<LW&&vy>0&&vy<cv.height/U+10) bubble(vx,vy,cur[id].text,c.bad); }
-    if(b.buzz){ const z=b.buzz, n=String(Math.min(z.to,z.from+Math.floor(p*(z.to-z.from+1)))), f=phonePos(z,t), [x,y]=seen(f[0]+5,f[1]-2), w=Math.ceil(tw(n,6,FS))+6; panel(x,y-4,w,10,'#ef6a5f',OUT); hpText(n,x+3,y-2.5,6,FS,OUT); }
-  });
-  if(b.card) words(()=>card(b.card,t),Math.min(U,cv.width/230));
-}
-function nameTag(c){ const [x,y]=seen(...P(c.x,c.y,c.sit?4:0)), w=Math.ceil(tw(c.name,5.5,FP))+6; panel(x-w/2,y+1,w,10,'rgba(24)','#0f0e14'); hpText(c.name,x,y+3,5.5,FP,c.bad?'#a8261c':INK,'center'); }
 
 /* ---------------- repainting only what changed (new art) ----------------
    Most of the building stands still, so each frame is first drawn into `note`, which paints nothing: it only notes where each thing would go and what it looks like.
@@ -1264,8 +1201,93 @@ function paintScene(t,b,pat,fresh){   // D is this frame's list, already in orde
   for(const q of ps) paintPatch(q,items,t,over,pat);
 }
 
-/* ---------------- drawing a frame ---------------- */
+
+/* ---------------- the snapshot page ----------------
+   The same drawing at a fixed size, S, with the page's own labels and captions on top. Live frames repaint only what changed. Exported ones go straight onto the export's canvas. */
 const xRender=render, checks=document.createElement('canvas'); checks.width=checks.height=24;
+if(!EMBED){
+  render=function(t,b,p){
+    if(!HIRES) return xRender(t,b,p);
+    if(!exporting){ if(Math.abs(t-drawnAt)<30) return; drawnAt=t; }
+    const fresh=staticDirty; if(fresh) drawStatic(); Z=S; ox=oy=0; ctx.imageSmoothingEnabled=false;
+    G=note.ctx; D.length=0; world(t); for(const c of Object.values(chars)) if(!c.hidden) add(c.x+c.y,()=>drawChar(c,t)); D.sort((a,c)=>a.k-c.k);
+    if(exporting){ G=ctx; ctx.setTransform(Z,0,0,Z,0,0); ctx.drawImage(st,0,0); for(const d of D) d.fn(t); overlayLow(t,b); ctx.setTransform(1,0,0,1,0,0); }
+    else { const g=checks.getContext('2d'); g.drawImage(st,0,0,24,24,0,0,24,24); paintScene(t,b,bctx.createPattern(checks,'repeat'),fresh); ctx.drawImage(scene2,0,0); }
+    G=lctx; overlayHi(t,b,p);
+  };
+  onPlan=()=>{ if(cv.width!==LW*S||cv.height!==LH*S){ cv.width=LW*S; cv.height=LH*S; } };   // the plan can make the drawing bigger
+  placeArtButton=b=>{ const d=el('div'); b.className='px xart'; d.append(el('span','label','Drawing style'),b); $('snap').parentElement.before(d); };
+}
+
+/* ================= THE EMBED: camera, controls and inspector ================= */
+if(EMBED){
+function building(){ const r=HQ.rooms.filter(r=>!r.outdoors).map(r=>r.area); return bounds(r.length?r:ROOMS.map(r=>r.r)); }
+function aim(x,y,jump){
+  const keep=(v,size,seen)=>{ const m=Math.min(seen/2,size/2); return Math.max(m-30,Math.min(size-m+30,v)); };
+  goal.x=keep(x,LW,cv.width/Z); goal.y=keep(y,LH,cv.height/Z); if(jump||reduce){ cam.x=goal.x; cam.y=goal.y; } dirty=true;
+}
+const density=()=>cv.width/(cv.clientWidth||cv.width);   // screen pixels to a CSS pixel
+function measure(){
+  const b=building(), W=cv.width, H=cv.height; U=Math.max(1,Math.round(2*density()));
+  ZMIN=Math.max(1,Math.floor(Math.min(W/LW,H/LH))); ZFIT=Math.max(ZMIN,Math.floor(Math.min(W/(b.w*.92),H/(b.h*.88)))); ZMAX=Math.max(ZFIT*2+1,ZFIT+3);
+}
+function zoomTo(z,ax=cv.width/2,ay=cv.height/2){   // ax, ay: the spot on the screen that stays put
+  z=Math.max(ZMIN,Math.min(ZMAX,Math.round(z))); if(z===Z) return;
+  const wx=cam.x+(ax-cv.width/2)/Z, wy=cam.y+(ay-cv.height/2)/Z; Z=z; aim(wx-(ax-cv.width/2)/Z,wy-(ay-cv.height/2)/Z,true); syncTools();
+}
+const zoomStep=d=>{ follow=false; if(sel){ const b=frameOf(sel); cam.x=goal.x=b[0]; cam.y=goal.y=b[1]; } zoomTo(Z+d*Math.max(1,Math.round(Z*.25))); };
+function home(jump){ const b=building(); Z=ZFIT; follow=true; aim(b.x+b.w/2,b.y+b.h/2,jump); syncTools(); }
+function frameOf(p){ if(p.area){ const b=bounds([p.area]); return [b.x+b.w/2,b.y+b.h/2+9]; } const m=p.line[p.line.length>>1]; return P(...m); }
+// bring a place into view, and only move if it isn't already
+function reveal(p){ const [x,y]=frameOf(p), w=cv.width/Z/2, h=cv.height/Z/2, mx=Math.min(70,w*.6), my=Math.min(50,h*.6);
+  if(Z>ZFIT) return aim(x,y); aim(Math.max(x-w+mx,Math.min(x+w-mx,goal.x)),Math.max(y-h+my,Math.min(y+h-my,goal.y))); }
+
+/* ---------------- what's under the pointer ---------------- */
+function floorAt(wx,wy,z){ const a=(wx-OX)/T, b=(wy-OY+z)*2/T; return [(a+b)/2,(b-a)/2]; }
+function pick(wx,wy){
+  for(const e of HQ.equipment){ if(!there(e)) continue; const p=e.line.map(q=>P(...q));
+    for(let i=0;i<p.length;i++){ const a=p[Math.max(0,i-1)], b=p[i], dx=b[0]-a[0], dy=b[1]-a[1], l=dx*dx+dy*dy, u=l?Math.max(0,Math.min(1,((wx-a[0])*dx+(wy-a[1])*dy)/l)):0;
+      if(Math.hypot(wx-a[0]-dx*u,wy-a[1]-dy*u)<=(e.reach||5)) return e; } }
+  const bySize=HQ.rooms.slice().sort((a,b)=>size(a)-size(b));
+  for(const z of [0,12,24,36]){ const [x,y]=floorAt(wx,wy,z), r=bySize.find(({area:[a,b,c,d]})=>x>=a&&x<c&&y>=b&&y<d); if(r) return r; }   // higher up for the back walls
+  return null;
+}
+function personAt(wx,wy){ return [...Object.values(chars),...HPWALK].filter(c=>!c.hidden&&c.x!=null).find(c=>{ const [x,y]=P(c.x,c.y,c.sit?4:0); return Math.abs(wx-x)<=5&&wy<=y&&wy>=y-16; })||null; }
+
+/* ---------------- words on the map. U is the size of one unit of text, so it stays readable at any zoom ---------------- */
+const seen=(x,y)=>[(x*Z-ox)/U,(y*Z-oy)/U];
+function words(fn,scale){ const s=S, w=LW; S=scale||U; LW=cv.width/S; try{ fn(); } finally{ S=s; LW=w; hpLight=false; } }
+const INK='#1d1626', INK2='#4a4058';
+function plate(x,y,name,sub,c,taken){
+  const w=Math.ceil(Math.max(tw(name,8,FP),sub?tw(sub,6.5,FP):0))+12, h=sub?21:12; let lx=Math.max(2,Math.min(LW-w-2,Math.round(x-w/2))), ly=Math.max(22,Math.round(y-h));   // clear of the buttons along the top
+ 
+  if(taken){ for(let i=0;i<14&&taken.some(q=>lx<q[0]+q[2]+1&&lx+w+1>q[0]&&ly<q[1]+q[3]+1&&ly+h+1>q[1]);i++) ly+=4; taken.push([lx,ly,w,h]); }
+  panel(lx,ly,w,h,'rgba(24)','#0f0e14'); ctx.fillStyle=c; ctx.fillRect((lx+2)*S,(ly+2)*S,3*S,(h-4)*S);
+  hpText(name,lx+7.5,ly+2,8,FP,INK); if(sub) hpText(sub,lx+7.5,ly+12,6.5,FP,INK2);
+}
+function plateFor(p,full,taken){
+  const b=p.area?bounds([p.area]):null, n=HQ.networks[p.network], [wx,wy]=b?[b.x+b.w/2,names&&!full?b.y+b.h*.62:b.y+(p.outdoors?b.h/2:18)]:frameOf(p), [x,y]=seen(wx,wy), W=cv.width/U, H=cv.height/U;
+  if(x<-20||x>W+20||y<-20||y>H+30) return; plate(x,y-(b?0:8),p.name,full?[n&&'VLAN '+n.vlan,p.sub].filter(Boolean).join(' · '):'',colour(p),taken);
+}
+function chip(x,y,s,c,taken){ const w=Math.ceil(tw(s,7,FP))+7; x=Math.round(x); y=Math.round(y);
+  for(let i=0;i<9&&taken.some(q=>x-w/2<q[0]+q[2]&&x+w/2>q[0]&&y-5<q[1]+q[3]&&y+6>q[1]);i++) y+=4; taken.push([x-w/2,y-5,w,11]); panel(x-w/2,y-5,w,11,c,OUT); hpText(s,x,y-3.4,7,FP,OUT,'center'); }
+function hud(t,b,p){
+  const on=opts.labels?lit():new Map(), taken=[];
+  words(()=>{
+    for(const [pts,c,no,s] of traffic()) if(s){ const [x,y]=along(pts,view.shows==='path'?.5:.42); chip(...seen(x,y),s,c,taken); }
+    if(opts.labels&&!who) for(const [q,k] of on) plateFor(q,true,taken);
+    if(opts.labels&&names) for(const r of HQ.rooms) if(!on.has(r)) plateFor(r,false,taken);
+    if(opts.names) for(const c of Object.values(chars)) if(!c.hidden) nameTag(c);
+    if(who&&opts.labels){ const [x,y]=P(who.x,who.y,who.sit?4:0), [n,s]=who.name.split(' · '); plate(...seen(x,y-18),n,s||'',who.bad?'#ef6a5f':'#7536c4'); }
+    const cur={}; (b.say||[]).forEach(s=>{ if(p>=(s.at||0)&&p<(s.until??1.01)) cur[s.who]=s; });
+    for(const id in cur){ const c=chars[id]; if(!c||c.hidden) continue; const [x,y]=P(c.x,c.y,(c.sit?4:0)+16), [vx,vy]=seen(x,y); if(vx>0&&vx<LW&&vy>0&&vy<cv.height/U+10) bubble(vx,vy,cur[id].text,c.bad); }
+    if(b.buzz){ const z=b.buzz, n=String(Math.min(z.to,z.from+Math.floor(p*(z.to-z.from+1)))), f=phonePos(z,t), [x,y]=seen(f[0]+5,f[1]-2), w=Math.ceil(tw(n,6,FS))+6; panel(x,y-4,w,10,'#ef6a5f',OUT); hpText(n,x+3,y-2.5,6,FS,OUT); }
+  });
+  if(b.card) words(()=>card(b.card,t),Math.min(U,cv.width/230));
+}
+function nameTag(c){ const [x,y]=seen(...P(c.x,c.y,c.sit?4:0)), w=Math.ceil(tw(c.name,5.5,FP))+6; panel(x-w/2,y+1,w,10,'rgba(24)','#0f0e14'); hpText(c.name,x,y+3,5.5,FP,c.bad?'#a8261c':INK,'center'); }
+
+/* ---------------- drawing a frame ---------------- */
 render=function(t,b,p){
   if(exporting) return xRender(t,b,p);
   const gap=moving?0:reduce&&!playing?250:30; if(!dirty&&t-drawnAt<gap) return; drawnAt=t;   // about 30 frames a second is plenty for pixel art
@@ -1370,22 +1392,29 @@ const xSync=syncUI; syncUI=function(){ xSync(); beat(); };
 const xPlay=syncPlay; syncPlay=function(){ xPlay(); dirty=true; if(playing&&view) setView(null); };
 [$('ePlay'),$('ePrev'),$('eNext')].forEach(b=>b.addEventListener('click',()=>{ if(view) setView(null); }));
 
-/* ---------------- the plan ---------------- */
-function load(d){
-  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
-  // make the drawing bigger if the plan has outgrown it
-  const b=bounds([GROUND,...HQ.rooms.map(r=>r.area)]), l=Math.max(0,Math.ceil(20-b.x)), u=Math.max(0,Math.ceil(16-b.y));
-  OX+=l; OY+=u; LW=Math.max(LW+l,Math.ceil(b.x+b.w+l+20)); LH=Math.max(LH+u,Math.ceil(b.y+b.h+u+20)); lo.width=st.width=LW; lo.height=st.height=LH; staticDirty=true;
-  for(const q of HQ.people||[]){ const c={id:q.id,name:q.name,hair:q.hair,carries:q.carries,at:q.start||0,path:q.route,palFull:buildPal(q.colours)}; let s=0;
-    c.legs=c.path.map((p,i)=>{ const n=c.path[(i+1)%c.path.length], g={p,q:n,s,d:Math.max(.01,Math.hypot(n[0]-p[0],n[1]-p[1])/.95)}; s+=p[2]+g.d; return g; }); c.total=s; HPWALK.push(c); }
+onPlan=()=>{
   list.append(...HQ.rooms.map(r=>{ const b=btn('xroom','','',()=>choose(r,r!==sel)); const i=el('i'); i.style.background=colour(r); i.setAttribute('aria-hidden','true'); b.append(i,r.name); b.dataset.id=r.id; b.setAttribute('aria-pressed','false'); return b; }));
   if(HQ.views.length) views.append(...[{id:'',name:'Office'},...HQ.views].map(v=>{ const b=btn('eb',v.name,'',()=>setView(v.id?v:null)); b.dataset.id=v.id; b.setAttribute('aria-pressed',String(!v.id)); return b; }));
   if(dims){ refit=true; resize(...dims); }
   inspect(); const r=place(qs.get('room')); if(r) choose(r,true); const v=HQ.views.find(v=>v.id===(qs.get('view')||(opts.network?'network':''))); if(v) setView(v); else beat();
+};
+noPlan=()=>{ panel1.hidden=true; };
+placeArtButton=b=>{ const corner=el('div','xtools'); corner.style.cssText='top:54px;left:8px;right:auto;bottom:auto'; corner.append(b); tools.after(corner); };
+beat();
+}
+
+/* ---------------- the plan ---------------- */
+function load(d){
+  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
+  // make the drawing bigger if the plan has outgrown it
+  const m=EMBED?20:8, b=bounds([GROUND,...HQ.rooms.map(r=>r.area)]), l=Math.max(0,Math.ceil(m-b.x)), u=Math.max(0,Math.ceil(16-b.y));
+  OX+=l; OY+=u; LW=Math.max(LW+l,Math.ceil(b.x+b.w+l+m)); LH=Math.max(LH+u,Math.ceil(b.y+b.h+u+m)); lo.width=st.width=LW; lo.height=st.height=LH; staticDirty=true;
+  for(const q of HQ.people||[]){ const c={id:q.id,name:q.name,hair:q.hair,carries:q.carries,at:q.start||0,path:q.route,palFull:buildPal(q.colours)}; let s=0;
+    c.legs=c.path.map((p,i)=>{ const n=c.path[(i+1)%c.path.length], g={p,q:n,s,d:Math.max(.01,Math.hypot(n[0]-p[0],n[1]-p[1])/.95)}; s+=p[2]+g.d; return g; }); c.total=s; HPWALK.push(c); }
+  onPlan();
 }
 // without the plan you can still look around and play the scenes
-fetch('/doe-corp-hq/plan.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw r.status; return r.json(); }).then(load).catch(e=>{ console.warn('No floor plan:',e); panel1.hidden=true; });
-beat();
+fetch('/doe-corp-hq/plan.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw r.status; return r.json(); }).then(load).catch(e=>{ console.warn('No floor plan:',e); noPlan(); });
 /* ---------------- the new art: sprites rendered by art/, standing in the same building ----------------
    A room switches over when it has an entry in ART_ROOMS. Everything else keeps its original drawing, so rooms can move across one at a time.
    Depth, routes, highlights, views and the drill don't know the difference. build-embed.sh puts this inside explore.js. */
@@ -1572,12 +1601,12 @@ const aWorld=world; world=function(t){
 };
 
 /* the switch, for comparing the two */
-const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
-const corner=document.createElement('div'); corner.className='xtools'; corner.style.cssText='top:54px;left:8px;right:auto;bottom:auto'; corner.append(bArt); tools.after(corner);
+const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ if(exporting) return; HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
+placeArtButton(bArt);
 // two copies of the sheet: half size is all a normal zoom can show, and the full one is only fetched for a closer look or a sharper screen
 const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp'; return i.decode().then(()=>i); };
 let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
-Promise.all([fetch('/doe-corp-hq/art/sprites.json').then(r=>r.json()),sheetOf('sprites-half')]).then(([d,sheet])=>{ const go=()=>{ if(!HQ.rooms.length) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+Promise.all([fetch('/doe-corp-hq/art/sprites.json').then(r=>r.json()),sheetOf('sprites-half')]).then(([d,sheet])=>{ const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 
 }
