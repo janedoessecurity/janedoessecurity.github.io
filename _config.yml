@@ -38,7 +38,7 @@ collections:
     permalink: /awarebyte/:name/
 
 # Guides for writing, not pages of the site
-exclude: [AWAREBYTE_SCENE_GUIDE.md, FLACK_GUIDE.md, AUTHUR_GUIDE.md]
+exclude: [AWAREBYTE_SCENE_GUIDE.md, FLACK_GUIDE.md, AUTHUR_GUIDE.md, BARRY_GUIDE.md]
 
 defaults:
   - scope:

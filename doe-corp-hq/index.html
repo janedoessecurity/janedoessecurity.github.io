@@ -264,6 +264,10 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
 /* phones: a second row, beside Original art */
 @media (max-width:700px){.xapps{position:absolute;left:113px;top:46px;margin:0}.xapps .xapp{height:40px;padding:0 8px}.xdock{bottom:56px;max-width:70%}.xdock .xchip{height:40px}.xv .fl-toast{bottom:56px}}
 @media (max-width:345px){.xapps .xapp>img{display:none}}
+/* Barry's staff file: barry-hq.js */
+.pm .pmrates li{display:grid;grid-template-columns:118px minmax(0,1fr) 42px;align-items:center;gap:8px;padding:2px 0}.pmten{display:flex;gap:2px;height:12px;padding:2px;background:#1B1430}.pmten i{flex:1;background:#4A3D66}.pmten .on{background:#F2C230}.pmrates b{text-align:right;font-variant-numeric:tabular-nums}
+.pm .pmfacts div{grid-template-columns:150px minmax(0,1fr)}.xi .xopen{margin-top:8px}
+@media (max-width:700px){.pm .pmfacts div{grid-template-columns:1fr 1.2fr}.pm .pmfacts dt{display:block}}
 /* the building as an episode's set: only the picture. The player around it has the controls */
 .staged .stage>:not(.xv){display:none!important}
 .staged .xv>:not(canvas){display:none!important}
@@ -1124,6 +1128,7 @@ drawLabels=function(){
    Everything about the lab itself comes from plan.json, which the blog builds from _data/hq.yml, so a new room, person,
    piece of equipment or view is added there. This file only knows how to draw and how to move around.
    build-embed.sh adds it to the blog's copy between hospital.js and drill.js. The rack screen doesn't use it. */
+const OPENS={};   // things on the map that open a program instead of the inspector, by name
 let DRAW=null;   // the new art's own drawing functions, for the rack screen
 let HIRES=false;   // true once a room has new art: the building is then painted straight onto the screen at full detail
 {
@@ -1443,7 +1448,7 @@ cv.addEventListener('pointermove',e=>{
   if(!start.drag){ start.drag=true; hover=who=null; follow=false; cv.classList.add('drag'); } aim(start.x-dx/Z,start.y-dy/Z,true);
 });
 function up(e){ const had=down.delete(e.pointerId); cv.classList.remove('drag'); if(!had||!start) return;
-  if(e.type==='pointerup'&&!start.drag&&!down.size) { const w=worldAt(at(e)), c=personAt(...w); if(c&&staffOf(c.id)) pmOpen(c.id); else choose(pick(...w)); } if(!down.size) start=null; else start={p:[...down.values()][0],x:cam.x,y:cam.y,drag:true,z:Z}; }
+  if(e.type==='pointerup'&&!start.drag&&!down.size) { const w=worldAt(at(e)), c=personAt(...w); if(c&&staffOf(c.id)) pmOpen(c.id); else { const p=pick(...w); if(p&&p.line&&OPENS[p.opens]) OPENS[p.opens](); else choose(p); } } if(!down.size) start=null; else start={p:[...down.values()][0],x:cam.x,y:cam.y,drag:true,z:Z}; }
 cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{ hover=who=null; dirty=true; });
 cv.addEventListener('dblclick',e=>{ follow=false; zoomTo(Z+Math.max(1,Math.round(Z*.25)),...at(e)); });
@@ -1471,7 +1476,7 @@ function inspect(){
   const main=el('div','xmain'), head=el('div','xhead'), h=el('h2','',p.name); head.append(h); if(p.sub) head.append(el('span','xsub',p.sub)); main.append(head);
   const tags=el('p','xtags'); tags.append(net(p.network),tag(policy?view.label:p.label));   // the rules are only as real as the view says, however well tested the room is
   if(tags.childNodes.length&&tags.textContent) main.append(tags);
-  main.append(el('p','xabout',p.about)); if(p.aside) main.append(el('p','xaside',p.aside)); info.append(main);
+  main.append(el('p','xabout',p.about)); if(p.aside) main.append(el('p','xaside',p.aside)); if(OPENS[p.opens]) main.append(btn('eb xopen',p.opens_text,'',()=>OPENS[p.opens]())); info.append(main);
   if(policy) return info.append(...reach(p));
   if(p.steps){ const o=block('Step by step',p.steps.map(s=>s.text)); o.classList.add('xsteps'); info.append(o); }
   const kit=(p.kit||[]).map(id=>XLAB.kit[id]).filter(Boolean); if(kit.length) info.append(block('In the real lab',kit.map(k=>[k.name,' ',el('small','xk'+(k.status==='online'?' ok':''),k.state)])));
@@ -1503,8 +1508,10 @@ placeArtButton=b=>{ const corner=el('div','xtools'); corner.style.cssText='top:5
 const PM={on:null, tab:'file', turn:{}, saved:null, quiet:false, from:null};
 const PM_PICS='/doe-corp-hq/staff/', PM_ICONS=['phone','floppy','cable','stamp','briefcase','mug','prev','next','file','access','incidents','leave'];
 try{ PM.quiet=localStorage.getItem('doe-commentary')==='off'; }catch(e){}
-const staffOf=id=>XLAB.staff&&XLAB.staff.people.find(p=>p.id===id);
-const figureOf=id=>chars[id]||HPWALK.find(c=>c.id===id);
+const crew=()=>[...XLAB.staff.people,...(XLAB.staff.support||[])];   // the six, then anyone under `support:`
+const staffOf=id=>XLAB.staff&&crew().find(p=>p.id===id);
+const FIXED={};   // staff who are part of the furniture
+const figureOf=id=>chars[id]||HPWALK.find(c=>c.id===id)||FIXED[id];
 const turn=(id,what,list)=>{ if(!list||!list.length) return ''; const k=id+what, n=PM.turn[k]=PM.turn[k]===undefined?(what==='bio'?0:Math.floor(Math.random()*list.length)):(PM.turn[k]+1)%list.length; return list[n]; };   // works through a list, so nothing repeats until it has all been seen
 const picture=(id,small,w,h)=>{ const i=el('img'); i.src=PM_PICS+id+(small?'-small':'')+'.webp'; i.alt=''; i.width=w; i.height=h; i.draggable=false; return i; };
 const icon=n=>{ const i=el('i','pmi'); i.style.setProperty('--n',PM_ICONS.indexOf(n)); i.setAttribute('aria-hidden','true'); return i; };
@@ -1521,7 +1528,7 @@ pmStrip.setAttribute('role','group'); pmStrip.setAttribute('aria-label','Employe
 const pmOpenBtn=btn('eb xstaff','Staff','Open the staff files',()=>PM.on?pmClose():pmOpen('kay'));
 
 function pmTab(t){ PM.tab=t; pmFill(); }
-function pmStep(d){ const l=XLAB.staff.people, n=l.findIndex(p=>p.id===PM.on); pmOpen(l[(n+d+l.length)%l.length].id); }
+function pmStep(d){ const l=crew(), n=l.findIndex(p=>p.id===PM.on); pmOpen(l[(n+d+l.length)%l.length].id); }
 function pmOpen(id){
   const p=staffOf(id); if(!p) return; const first=!PM.on, same=PM.on===id;
   if(first){ PM.from=document.activeElement; PM.saved={x:goal.x,y:goal.y,z:Z,follow}; pm.hidden=false; pm.style.left=pm.style.top=''; pmOpenBtn.setAttribute('aria-pressed','true'); }
@@ -1532,9 +1539,9 @@ function pmClose(){ if(!PM.on) return; const s=PM.saved; PM.on=null; pm.hidden=t
 // bring them into the part of the map the window leaves clear
 function pmLook(){ const c=figureOf(PM.on); if(!c||c.hidden||c.x==null) return; const k=density(), [x,y]=P(c.x,c.y,10), v=box1.getBoundingClientRect(), w=pm.getBoundingClientRect(), narrow=w.width>v.width*.8;
   goal.x=x+(narrow?0:(v.right-Math.max(v.left,w.left))*k/2/Z); goal.y=y+(narrow?Math.max(0,v.bottom-w.top)*k/2/Z:0); if(reduce){ cam.x=goal.x; cam.y=goal.y; } dirty=true; }
-function pmRemark(){   // Kay usually has something to say. Otherwise they speak for themselves
+function pmRemark(){   // Kay usually has something to say. Otherwise they speak for themselves, unless they have `remarks`: those are other people's
   const p=staffOf(PM.on); pmSay.textContent=''; if(!p) return; if(PM.quiet){ pmSay.append(el('span','',`File ${p.number}`)); return; }
-  const kay=Math.random()<.55, who=kay?staffOf('kay'):p; pmSay.append(picture(who.id,true,27,32)); const s=el('span'); s.append(el('b','',who.name.split(' ')[0]+': '),'“'+turn(p.id,kay?'kay':'say',kay?p.kay_says:p.dialogue)+'”'); pmSay.append(s); }
+  const said=p.remarks&&turn(p.id,'remark',p.remarks), kay=Math.random()<.55, who=said?staffOf(said[0]):kay?staffOf('kay'):p; pmSay.append(picture(who.id,true,27,32)); const s=el('span'); s.append(el('b','',who.name.split(' ')[0]+': '),'“'+(said?said[1]:turn(p.id,kay?'kay':'say',kay?p.kay_says:p.dialogue))+'”'); pmSay.append(s); }
 
 const field=(k,v)=>{ const d=el('div'); d.append(el('dt','',k),el('dd','',v)); return d; };
 const listed=(items,fn)=>{ const u=el('ul','pmlist'); items.forEach(x=>{ const li=el('li'); li.append(...fn(x)); u.append(li); }); return u; };
@@ -1562,7 +1569,7 @@ const PM_PAGES={
     return out; }
 };
 const PM_NAMES={file:'01 Personnel',access:'02 Identity and access',incidents:'03 Incident history'};
-function pmFill(){ const p=staffOf(PM.on); if(!p) return; for(const t in PM_TABS) PM_TABS[t].setAttribute('aria-pressed',String(t===PM.tab)); const h=el('p','pmpage',PM_NAMES[PM.tab]); if(PM.tab!=='file') h.append(el('b','',p.name));
+function pmFill(){ const p=staffOf(PM.on); if(!p) return; for(const t in PM_TABS) PM_TABS[t].setAttribute('aria-pressed',String(t===PM.tab)); const h=el('p','pmpage',PM.tab==='file'&&p.division?'01 '+p.division:PM_NAMES[PM.tab]); if(PM.tab!=='file') h.append(el('b','',p.name));
   pmBody.replaceChildren(h,...PM_PAGES[PM.tab](p)); pmBody.className='pmbody pm-'+PM.tab; pmBody.scrollTop=0; pmBody.setAttribute('aria-label',`${PM_NAMES[PM.tab]}, ${p.name}`); }
 
 pm.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==='Escape') pmClose(); else if(e.key==='ArrowRight') pmStep(1); else if(e.key==='ArrowLeft') pmStep(-1); else return; e.preventDefault(); e.stopPropagation(); });
@@ -1581,11 +1588,11 @@ sayMore=(t,b,busy)=>{
   if(!XLAB.staff) return; const now=performance.now(), tour=scene.id==='building-tour'; if(!CHAT.at) CHAT.at=now+20000;
   if(PM.quiet||PM.on||reduce||SCRAM.on||view||!opts.labels||(playing&&!tour)){ CHAT.talk=null; CHAT.at=Math.max(CHAT.at,now+8000); return; }
   if(!CHAT.talk){ const next=scene.beats[(beatIdx+1)%scene.beats.length]; if(now<CHAT.at||!tour||(b.say||[]).length||(playing&&(next.say||[]).length)) return;
-    if(!CHAT.bag.length) CHAT.bag=XLAB.staff.conversations.map(c=>[Math.random(),c]).sort((a,c)=>a[0]-c[0]).map(c=>c[1]); const talk=CHAT.bag.pop(); if(talk.some(([id])=>{ const c=figureOf(id); return !c||c.hidden||c.x==null; })) return; CHAT.talk=talk; CHAT.line=-1; CHAT.until=0; }
+    if(!CHAT.bag.length){ const rare=(XLAB.staff.rarely||[]).slice().sort(()=>Math.random()-.5).slice(0,2); CHAT.bag=[...XLAB.staff.conversations,...rare].map(c=>[Math.random(),c]).sort((a,c)=>a[0]-c[0]).map(c=>c[1]); } const talk=CHAT.bag.pop(); if(talk.some(([id])=>{ const c=figureOf(id); return !c||c.hidden||c.x==null; })) return; CHAT.talk=talk; CHAT.line=-1; CHAT.until=0; }
   if(now>=CHAT.until){ CHAT.line++; if(CHAT.line>=CHAT.talk.length){ CHAT.talk=null; CHAT.at=now+45000+Math.random()*45000; return; } CHAT.until=now+1600+CHAT.talk[CHAT.line][1].length*50; }
   const [id,text]=CHAT.talk[CHAT.line]; if(busy[id]) return; const c=figureOf(id), [x,y]=seen(...P(c.x,c.y,(c.sit?4:0)+20)); if(x>0&&x<LW&&y>0&&y<cv.height/U+10) bubble(x,y,text);
 };
-const pmReady=()=>{ if(!XLAB.staff) return; pmStrip.append(...XLAB.staff.people.map(p=>{ const b=btn('pmwho','','',()=>pmOpen(p.id)); b.setAttribute('aria-label',`${p.name}, ${p.role}`); b.dataset.id=p.id; b.dataset.tip=p.name; b.append(picture(p.id,true,44,52)); return b; })); pmOpenBtn.setAttribute('aria-pressed','false'); tools.prepend(pmOpenBtn); if(staffOf(qs.get('staff'))) setTimeout(()=>pmOpen(qs.get('staff')),300); appsReady(); };
+const pmReady=()=>{ if(!XLAB.staff) return; pmStrip.append(...crew().map(p=>{ const b=btn('pmwho','','',()=>pmOpen(p.id)); b.setAttribute('aria-label',`${p.name}, ${p.role}`); b.dataset.id=p.id; b.dataset.tip=p.name; b.append(picture(p.id,true,44,52)); return b; })); pmOpenBtn.setAttribute('aria-pressed','false'); tools.prepend(pmOpenBtn); if(staffOf(qs.get('staff'))) setTimeout(()=>pmOpen(qs.get('staff')),300); appsReady(); barryReady(); };
 /* ================= DOE CORP'S OWN SOFTWARE, IN THE BUILDING =================
    Flack 98 and AUTHur 98: their launchers beside Office, Network and Log trail, the windows they open, and Flack's occasional notification.
    The programs are flack/ and authur/ in the blog, and their words are in _data/flack.yml and _data/authur.yml there. Neither is fetched until somebody opens it.
@@ -1598,15 +1605,15 @@ const pic=(src,n)=>{ const i=el('img'); i.src=src; i.alt=''; i.width=i.height=n;
 // o: { id, name (what the buttons show), label, icon, win (the program's name on the page), badge(), open(data, args, hooks) -> { el, title() }, again(ui, args) }
 function deskApp(o){
   const A=APPS[o.id]={o, ui:null, down:false, got:null}, dir=`/${o.id}/`;
-  const btn1=btn('eb xapp','','',()=>A.isOpen()?A.hide():A.show()), badge=el('span','xfn'), chip=btn('eb xchip','','',()=>A.show()); btn1.append(pic(dir+'icon.svg',16),words1(...o.name()),badge); btn1.dataset.app=o.id; chip.dataset.app=o.id; appBox.append(btn1); appDock.append(chip);
+  const btn1=btn('eb xapp','','',()=>A.isOpen()?A.hide():A.show()), badge=el('span','xfn'), chip=btn('eb xchip','','',()=>A.show()); btn1.append(pic(dir+'icon.svg',16),words1(...o.name()),badge); btn1.dataset.app=o.id; chip.dataset.app=o.id; if(!o.tucked) appBox.append(btn1); appDock.append(chip);   // tucked: no button along the top
   A.isOpen=()=>!!A.ui&&!A.ui.el.hidden;
   A.sync=()=>{ const n=o.badge?o.badge():0; badge.textContent=n||''; badge.hidden=!n; btn1.setAttribute('aria-label',o.label+(n?`, ${n} unread`:'')); btn1.setAttribute('aria-pressed',String(A.isOpen())); chip.hidden=!A.down; if(A.down){ chip.replaceChildren(pic(dir+'icon.svg',16),words1(...o.name(),': '+A.ui.title())); chip.setAttribute('aria-label',`Restore ${o.plain}, ${A.ui.title()}`); } };
   // the program and its words, the first time they're needed
   A.load=()=>A.got||(A.got=new Promise((ok,no)=>{ const v='?v='+XLAB.apps.v, l=el('link'), s=el('script'); l.rel='stylesheet'; l.href=`${dir}${o.id}.css${v}`; l.onload=()=>{ s.src=`${dir}${o.id}.js${v}`; s.onload=()=>window[o.win].load().then(ok,no); s.onerror=no; document.head.append(s); }; l.onerror=no; document.head.append(l); }).catch(e=>{ A.got=null; throw e; }));
   A.show=(...args)=>A.load().then(d=>{ fkDrop(); if(PM.on) pmClose(); for(const B of Object.values(APPS)) if(B!==A&&B.isOpen()) B.hide(true,true);
     const first=!A.ui; if(first) A.ui=o.open(d,args,{onClose:()=>A.close(),onMinimise:()=>A.hide()}); A.ui.el.hidden=false; A.down=false; o.again(A.ui,args,first); A.ui.el.focus({preventScroll:true}); A.sync(); }).catch(e=>{ console.warn(o.plain+' didn’t open:',e); told.textContent=o.plain+' didn’t open. Please try again.'; });
-  A.hide=(down=true,quiet)=>{ if(!A.ui) return; A.ui.el.hidden=true; A.down=down; A.sync(); if(!quiet) (down?chip:btn1).focus({preventScroll:true}); };   // put away, as it was
-  A.close=()=>{ if(!A.ui) return; A.ui.el.remove(); A.ui=null; A.down=false; A.sync(); btn1.focus({preventScroll:true}); };
+  A.hide=(down=true,quiet)=>{ if(!A.ui) return; A.ui.el.hidden=true; A.down=down; A.sync(); if(!quiet) (down?chip:o.tucked?box1:btn1).focus({preventScroll:true}); };   // put away, as it was
+  A.close=()=>{ if(!A.ui) return; A.ui.el.remove(); A.ui=null; A.down=false; A.sync(); (o.tucked?box1:btn1).focus({preventScroll:true}); };
   return A;
 }
 // from one program to another: put this one away first
@@ -1624,7 +1631,7 @@ function fkDrop(){ if(FK.toast){ clearTimeout(FK.toast.timer); FK.toast.remove()
 const anyApp=()=>Object.values(APPS).some(A=>A.isOpen());
 function fkAmbient(){
   const kinds=FK_MODES[FK.pref]||[], now=performance.now(), busy=anyApp()||PM.on||SCRAM.on||view||document.hidden||(playing&&scene.id!=='building-tour');
-  if(busy||!kinds.length){ if(FK.toast) fkDrop(); FK.next=Math.max(FK.next,now+8000); return; } if(FK.toast||now<FK.next) return; FK.next=now+60000+Math.random()*60000;
+  if(busy||!kinds.length){ if(FK.toast&&!FK.toast.asked) fkDrop(); FK.next=Math.max(FK.next,now+8000); return; } if(FK.toast||now<FK.next) return; FK.next=now+60000+Math.random()*60000;
   FLK.load().then(d=>{ if(FK.toast||anyApp()) return; FK.ws=FK.ws||Flack.workspace(d); const list=[]; for(const c of FK.ws.chats) for(const m of c.messages) if(m.notify&&kinds.includes(m.notify)&&!FK.seen.has(c.id+m.at+m.text)) list.push([c,m]); if(!list.length) return; const [c,m]=list[Math.floor(Math.random()*list.length)]; FK.seen.add(c.id+m.at+m.text);
     const t=FK.toast=Flack.toast(box1,FK.ws,{from:m.from,text:m.text,chat:c.id},{onOpen:()=>FLK.show(c.id,null,m),onClose:()=>{ fkDrop(); box1.focus({preventScroll:true}); }}); const later=()=>{ t.timer=setTimeout(()=>{ if(t.matches(':hover,:focus-within')) later(); else if(FK.toast===t) fkDrop(); },12000); }; later(); },()=>{}); }
 
@@ -1642,6 +1649,34 @@ const appsReady=()=>{
   const {file,access}=PM_PAGES; PM_PAGES.file=q=>{ const out=file(q); out.splice(2,0,also(q)); return out; }; PM_PAGES.access=q=>[also(q),...access(q)];
   const f=qs.get('flack'), a=qs.get('authur'); if(f) FLK.show(f==='1'?null:f); else if(a) AUT.show(staffOf(a)?a:null,staffOf(a)?null:a==='1'?null:a);
 };
+/* ================= BARRY'S WINDOW AND STAFF FILE =================
+   What opens when you click him. barry-art.js draws him, and BARRY_GUIDE.md in the blog explains the rest. build-embed.sh puts this inside the embed's part of explore.js, after the other programs. */
+/* the window. He has no button of his own along the top: you find him, or somebody's file mentions him */
+function barrySee(ui){   // come closer, with him in the part of the map the window leaves clear, and put the map back afterwards
+  const o=barryCage(); if(!o) return; const k=density(), v=box1.getBoundingClientRect(), w=ui.el.getBoundingClientRect(), below=w.width>v.width*.8; if(!BARRY.home) BARRY.home={x:goal.x,y:goal.y,z:Z,follow};
+  follow=false; hover=who=null; if(sel) choose(null); Z=BARRY.home.near=Math.max(Z,Math.min(ZMAX,Math.round((below?3:5)*k))); const [x,y]=P(...o.at,(o.up||0)+8), top=below?96:0;   // on a phone, two rows of buttons sit across the top
+  aim(x+(below?0:(v.right-Math.max(v.left,w.left))*k/2/Z),y+(below?(Math.max(0,v.bottom-w.top)-top)*k/2/Z:0),true); syncTools(); }
+const barryBack=()=>{ const h=BARRY.home; if(!h) return; BARRY.home=null; follow=h.follow; if(Z===h.near){ Z=h.z; aim(h.x,h.y,true); syncTools(); } dirty=true; };   // unless they've zoomed for themselves
+const CAN=deskApp({id:'canary',win:'Canary',plain:'Canary Monitor 98',tucked:true,name:()=>['Canary Monitor'],label:'Canary Monitor 98',
+  open:(d,a,on)=>Canary.open(stage,d,{...on,state:BARRY.state,onFile:()=>toFile('barry'),onAcknowledge:()=>{ fkDrop(); CAN.sync(); dirty=true; },onSimulate:e=>{ CAN.sync(); dirty=true; barryTell(d,e); }}),
+  again:ui=>{ ui.show('main'); barrySee(ui); }});
+for(const k of ['hide','close']){ const f=CAN[k]; CAN[k]=(...a)=>{ f(...a); barryBack(); }; }
+// Jane says so in Flack's own notification, where there's room for it beside the window. It's the answer to a button somebody has just pressed, so it doesn't wait for a setting.
+// Not a speech bubble: hers would cover Barry
+function barryTell(d,e){ if(box1.clientWidth<760) return; FLK.load().then(f=>{ if(BARRY.state.alert!==e||!CAN.isOpen()) return; fkDrop(); FK.ws=FK.ws||Flack.workspace(f);
+  const t=FK.toast=Flack.toast(box1,FK.ws,{from:'jane',text:d.canary.jane},{onClose:()=>{ fkDrop(); if(CAN.ui) CAN.ui.el.focus({preventScroll:true}); }}); t.asked=true; t.timer=setTimeout(()=>{ if(FK.toast===t) fkDrop(); },9000); },()=>{}); }
+
+/* his staff file: the same window as everybody else's, with the parts that apply to a bird */
+function barryFile(p){
+  const top=el('div','pmtop'), pic=el('div','pmpic'), id=el('div','pmid'), dl=el('dl'), lcd=el('p','pmlcd'); pic.append(picture(p.id,false,162,192)); dl.append(field('File',p.number),field('Position',p.role),field('Department',p.department)); lcd.append(el('small','','Current activity'),turn(p.id,'now',p.activities)); id.append(el('h3','',p.name),dl,lcd); top.append(pic,id);
+  const rates=el('ul','pmrates'); for(const [k,v] of Object.entries(p.ratings)){ const li=el('li'), bar=el('span','pmten'); bar.setAttribute('aria-hidden','true'); for(let i=0;i<10;i++) bar.append(el('i',i<v?'on':'')); li.append(el('span','',k),bar,el('b','',`${v}/10`)); rates.append(li); }
+  const more=el('dl','pmfacts'); for(const [k,v] of Object.entries(p.details)) more.append(field(k,v)); const go=el('div','pmalso'); go.append(btn('pmmore','Canary Monitor 98','',()=>CAN.show()));
+  return [top,well('Biography','mint',el('p','',p.biography[0])),well('Elsewhere','lav',go),well('Assessment','',rates),well('Performance review','mint',el('p','',p.review)),well('Particulars','',more)]; }
+const barryAccess=p=>{ const S=XLAB.staff; return [well('Account','',el('p','',p.account)),well('Controls','lav',listed(p.controls.map(x=>S.controls[x]),rated)),el('p','pmsmall','Barry is fictional. The label says how real the device he stands for is.')]; };
+const barryReady=()=>{
+  const o=barryCage(); if(!XLAB.canary||!o||qs.get('stage')==='1') return; FIXED.barry={x:o.at[0],y:o.at[1]};
+  OPENS.canary=()=>CAN.show(); for(const [k,f] of [['file',barryFile],['access',barryAccess]]){ const was=PM_PAGES[k]; PM_PAGES[k]=p=>p.ratings?f(p):was(p); }
+  if(qs.get('barry')) CAN.show(); };
 /* ================= THE STAGE: the building as a set for AwareByte episodes =================
    Only wakes up with ?stage=1, in a frame of its own, so an episode can never disturb the building on the lab page.
    This file knows nothing about any episode. It puts people in places, walks them along a route, moves the camera and
@@ -1737,7 +1772,7 @@ beat();
 
 /* ---------------- the plan ---------------- */
 function load(d){
-  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; XLAB.staff=d.staff; XLAB.files=d.files||[]; XLAB.apps=d.apps; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
+  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; XLAB.staff=d.staff; XLAB.files=d.files||[]; XLAB.apps=d.apps; XLAB.canary=d.canary; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
   // make the drawing bigger if the plan has outgrown it
   const m=EMBED?20:8, b=bounds([GROUND,...HQ.rooms.map(r=>r.area)]), l=Math.max(0,Math.ceil(m-b.x)), u=Math.max(0,Math.ceil(16-b.y));
   OX+=l; OY+=u; LW=Math.max(LW+l,Math.ceil(b.x+b.w+l+m)); LH=Math.max(LH+u,Math.ceil(b.y+b.h+u+m)); lo.width=st.width=LW; lo.height=st.height=LH; staticDirty=true;
@@ -1751,7 +1786,7 @@ fetch('/doe-corp-hq/plan.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw r.s
    A room switches over when it has an entry in ART_ROOMS. Everything else keeps its original drawing, so rooms can move across one at a time.
    Depth, routes, highlights, views and the drill don't know the difference. build-embed.sh puts this inside explore.js. */
 {   // ?art=0 opens on the original drawing, which also stands in until the sheet has loaded
-const ART={k:6,s:null,img:null,q:1,z:0,made:new Map()};   // q: the size of the loaded sheet against the numbers in sprites.json
+const ART={k:6,s:null,img:null,q:1,z:0,made:new Map(),more:{}};   // q: the size of the loaded sheet against the numbers in sprites.json
 const FENCE=Array.from({length:14},(_,i)=>({is:'out-fence',at:[14.2,i-1],depth:.6}));
 const ART_ROOMS=[
   // outside. The ground comes in three pieces, with the shadows already in it
@@ -1792,7 +1827,8 @@ const areaOf=r=>HQ.rooms.find(q=>q.id===r.id)?.area||[0,0,0,0], redone=(x,y)=>HI
 function sized(n){
   const dark=HP.dark(); if(ART.z!==Z||ART.dark!==dark){ ART.made.clear(); ART.z=Z; ART.dark=dark; } let c=ART.made.get(n); if(c) return c;
   if(n[0]==='!'){ const a=sized(n.slice(1)); c=document.createElement('canvas'); c.width=a.width; c.height=a.height; const g=c.getContext('2d'); g.drawImage(a,0,0); g.globalCompositeOperation='source-in'; g.fillStyle='#d8433a'; g.fillRect(0,0,c.width,c.height); ART.made.set(n,c); return c; }   // the same shape in red
-  let [x,y,w,h,,,own]=ART.s[n], from=own?ART.cast:ART.img; const W=w/ART.k*Z, H=h/ART.k*Z, q=own?1:ART.q; x*=q; y*=q; w*=q; h*=q; if(Z>ART.k*q&&!own) wantFull();
+  let [x,y,w,h,,,own]=ART.s[n], from=own||ART.img;   // own: a drawing from a sheet of its own
+   const W=w/ART.k*Z, H=h/ART.k*Z, q=own?1:ART.q; x*=q; y*=q; w*=q; h*=q; if(Z>ART.k*q&&!own) wantFull();
   for(;;){ const last=w/2<W, a=last?W:w>>1, b=last?H:h>>1; c=document.createElement('canvas'); c.width=a; c.height=b; const g=c.getContext('2d'); g.imageSmoothingEnabled=w!==a; g.imageSmoothingQuality='high'; g.drawImage(from,x,y,w,h,0,0,a,b); if(last) break; from=c; x=y=0; w=a; h=b; }
   if(dark&&!n.endsWith('~')) nightfall(c,n,dark); ART.made.set(n,c); return c;
 }
@@ -1948,7 +1984,7 @@ const aWorld=world; world=function(t){
   for(const c of [...Object.values(chars),...HPWALK]){ const n=figure(c); c.redrawn=!!n; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
 };
 
-DRAW={put,stand,led,redone,flash};
+DRAW={put,stand,led,redone,flash,sheet(index,img){ for(const n in index) ART.more[n]=[...index[n],img]; if(ART.s) Object.assign(ART.s,ART.more); }};   // sheet: more drawings, once they've loaded
 
 /* the switch, for comparing the two */
 const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ if(exporting) return; HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
@@ -1958,8 +1994,46 @@ const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=ed3
 let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
 // episodes need Viktor, Barbara and Alan on their feet. Those drawings have a small sheet of their own, which the lab page never loads
 const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=ed32cbe189').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
-castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=ed32cbe189').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast){ ART.cast=cast[1]; for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,1]; } const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=ed32cbe189').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
+/* ================= BARRY THE CANARY, CAN-01 =================
+   The cage on the wall in Security, the four ways Barry can be, and what opens when you click him. His words are in _data/canary.yml in the blog and BARRY_GUIDE.md explains the rest.
+   Where he hangs is a line of furniture in _data/hq.yml ({ is: canary }), so he can be moved, or put in another room for a scene. An episode changes how he is by name, like any other object: { object: barry, state: alert }.
+     monitoring   looks about, blinks, hops, preens. Green lamp
+     alert        a flap, then very still. Red lamp, until somebody acknowledges it
+     offline      asleep. No lamp, because nobody is watching
+     maintenance  awake, with an amber lamp and a tag on the cage: the real one isn't running yet
+   Nothing here listens to a network. An alert only ever starts with a visitor pressing the button, or an episode asking for one.
+   This file only draws him, so the snapshot page has him too. His window and staff file are in barry-hq.js. build-embed.sh puts this beside art.js, after the rest of explore.js. */
+const BARRY={state:{alert:null,log:[],next:0,turn:0}, look:'maintenance', was:'', since:0, home:null, ready:false}, STAGED=qs.get('stage')==='1';
+const barryLook=()=>PROPS.barry?.is||(BARRY.state.alert?'alert':BARRY.look);
+// which pose, and how far off the perch. Mostly he keeps still: each round is 26 seconds, and something small happens five times
+function barryPose(look,t){
+  if(look==='alert'){ const a=t-BARRY.since; if(reduce) return ['startled',0]; const k=STAGED?a%7000:a; return k<1700?['flap-'+Math.floor(k/95)%2,k<1400?.9+.5*Math.sin(k/120):.3]:['startled',0]; }
+  if(look==='offline') return ['asleep',0]; if(reduce) return ['left',0];
+  const u=t/1000%26, side=u<11?'left':'right', hop=Math.abs(u-11)<.16?1.3*(1-Math.abs(u-11)/.16):0; if(u>19&&u<21.4) return ['preen-'+Math.floor(u/.28)%2,0];
+  if([3.1,7.4,7.7,14.2,17.6,23.5].some(b=>u>b&&u<b+.13)) return [side+'-blink',0]; return [side+((u>4.6&&u<6.6)||(u>15&&u<16.8)?'-look':''),hop]; }
+const LAMPS={offline:0,monitoring:1,maintenance:2,alert:3};
+HQ_KIT.canary=(x,y,o)=>{ const up=o.up||0; add(x+y+(o.depth||0),t=>{
+  const look=barryLook(); if(look!==BARRY.was||t<BARRY.since){ BARRY.was=look; BARRY.since=t; } const [pose,hop]=barryPose(look,t), a=t-BARRY.since;
+  if(!HIRES) return barryPlain(x,y,up,look,pose); if(!BARRY.ready) return;
+  // red, and for the first few seconds it dips about once a second. Then it just stays on
+  const dim=look==='alert'&&!reduce&&a<6000&&a%1000>620; DRAW.put('canary-lamp-'+(dim?0:LAMPS[look]),x,y,null,up+15.3); DRAW.put('canary-cage',x,y,null,up); DRAW.put('canary-bird-'+pose,x,y,null,up+hop); DRAW.put('canary-bars',x,y,null,up);
+  if(look==='maintenance') DRAW.put('canary-tag',x+.16,y+.12,null,up+2.2);
+  if(look==='alert'&&!dim){ const [X,Y]=P(x,y-.16,up+15.3), g=G.createRadialGradient(X,Y,0,X,Y,8); g.addColorStop(0,'rgba(255,90,70,.5)'); g.addColorStop(1,'rgba(255,90,70,0)'); G.fillStyle=g; G.fillRect(X-8,Y-8,16,16); }
+  if(look==='offline'){ const u=reduce?.45:(t/1000%9)/3; if(u<1){ const [X,Y]=P(x,y,up+9.5), s=1.5+u, l=X-3-u*2.5, v=Y-u*5; G.globalAlpha=u<.75?1:(1-u)*4; G.strokeStyle='#3B2F63'; G.lineWidth=.55; G.lineCap=G.lineJoin='round'; G.beginPath(); G.moveTo(l,v); G.lineTo(l+s,v); G.lineTo(l,v+s); G.lineTo(l+s,v+s); G.stroke(); G.globalAlpha=1; } }
+}); };
+// the original drawing has him too, in its own pixels
+function barryPlain(x,y,up,look,pose){ const [a,b]=P(x,y,up), L=Math.round(a)-5, B=Math.round(b), r=(c,...q)=>{ G.fillStyle=c; G.fillRect(...q); }, m='#c99b4a';
+  r('#8a6a2a',L,B-2,11,2); for(let c=0;c<11;c+=2) r(m,L+c,B-11,1,9); r(m,L+1,B-12,9,1); r(m,L+3,B-13,5,1); r(OUT,L+5,B-16,1,3); r('#6e4a30',L+2,B-5,7,1); const f=/^right|^preen/.test(pose)?1:0, u=/^flap/.test(pose)?1:0, X=L+4, Y=B-8-u;
+  r(OUT,X-1,Y-1,5,5); r('#ffd21f',X,Y,3,3); r('#e0a012',X+(f?0:1),Y+1,2,1); if(u) for(const s of [-2,4]) r('#ffd21f',X+s,Y-1,1,2); r('#f07a1e',f?X+3:X-1,Y+1,1,1); r(OUT,f?X+2:X,/blink|asleep/.test(pose)?Y+1:Y,1,1);
+  r(OUT,L+8,B-18,4,4); r(['#4a4452','#46d98a','#f2a63a','#ff5a48'][LAMPS[look]],L+9,B-17,2,2); if(look==='offline') r('#3B2F63',L+1,B-17,2,1); if(look==='maintenance') r('#f6cf58',L+9,B-5,2,3); }
+
+
+const barryCage=()=>{ for(const r of HQ.rooms) for(const o of r.furniture||[]) if(o.is==='canary') return o; return null; };
+// his drawings are a small sheet of their own (/canary/), fetched once the plan says he's here
+const barryPlan=onPlan; onPlan=()=>{ barryPlan(); const c=XLAB.canary; if(!c||!barryCage()) return; BARRY.look=STAGED?'monitoring':c.look; const i=new Image(), v='?v='+c.v; i.src='/canary/sprites.webp'+v;
+  Promise.all([fetch('/canary/sprites.json'+v).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]).then(([d])=>{ DRAW.sheet(d.sprites,i); BARRY.ready=true; dirty=true; }).catch(e=>console.warn('No Barry:',e)); };
 
 }
 

@@ -1,0 +1,3 @@
+{%- comment -%} What Canary Monitor 98 needs: the words from _data/canary.yml, and how far the real device has got from _data/hardware.yml. {%- endcomment -%}
+{%- assign c = site.data.canary -%}{%- assign item = site.data.hardware.items | where: "id", c.hardware | first -%}
+{ "canary": {{ c | jsonify | replace: "</", "<\/" }}, "status": {{ item.status | jsonify }} }

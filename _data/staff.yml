@@ -168,6 +168,41 @@ people:
       controls: [lockout, number-matching, staff-network]
     empty: "Nothing on file. Viktor finds that statistically interesting."
 
+# Non-human resources. The same files, for staff who can't hold an account. They aren't in Flack or AUTHur, and don't count towards the six.
+#   ratings: out of ten. remarks: [who, what they say about him], because he can't speak for himself
+support:
+  - id: barry
+    number: CAN-01
+    name: Barry
+    division: Non-Human Resources
+    role: Junior Threat Detection Analyst
+    department: Security Operations
+    room: security
+    biography: ["Highly sensitive to unexpected network activity. Has never attended a stand-up. Consistently exceeds expectations."]
+    activities: [Monitoring the situation, Looking at something, Looking at something else, Preening, "Remaining suspicious", Guarding the millet]
+    ratings: { Technical ability: 9, Observation: 10, Communication: 3, Teamwork: 5, Enthusiasm: 10 }
+    review: "An exceptionally reliable member of the security team. Management is currently investigating whether he could cover weekends."
+    details:
+      Employment status: Permanent
+      Reports to: Jane
+      Salary: An undisclosed quantity of millet
+      Platform: Raspberry Pi Zero
+      Technology: OpenCanary
+      Favourite food: Millet
+      Favourite protocol: Undisclosed
+      Known weaknesses: Sudden movements
+      Qualifications: None formally recognised
+      Annual leave: Never requested
+    account: "None. Barry doesn't sign in to anything. Things sign in to Barry, and then Jane has questions."
+    controls: [canary]
+    remarks:
+      - [kay, "He's ever so good with visitors. He stares at them."]
+      - [jane, "He has never once sent me a meeting invite."]
+      - [clive, "Low power, no moving parts. Well, some moving parts."]
+      - [barbara, "His millet is claimed under consumables. I have the receipts."]
+      - [viktor, "The only colleague whose alerts I read."]
+    empty: "Nothing on file. Demonstrations don't count, and Barry knows the difference."
+
 # How everyone signs in. label says how real it is in the lab, from _data/labels.yml
 sign_in:
   - { name: Password, label: tested, about: "Checked by Keycloak." }
@@ -189,7 +224,7 @@ controls:
   staff-network: { name: Staff network, label: designed, about: "Staff devices can reach the sign-in page and the staff apps, and nothing else.", url: /lab/architecture/#firewall-policy }
   network-rules: { name: Default-deny firewall, label: designed, about: "Five networks. Anything not on the list is refused.", url: /lab/architecture/#firewall-policy }
   one-way-logs: { name: One-way logs, label: designed, about: "Logs go to Security and can't be read or deleted from the servers.", url: /lab/architecture/#firewall-policy }
-  canary: { name: Canary, label: planned, about: "A decoy nobody should ever touch." }
+  canary: { name: Canary, label: planned, about: "A decoy nobody should ever touch. Barry, in Security, stands for it." }
 
 # Scenes and exercises someone took part in. staff: who, and what they did. Only add what really exists on the site
 incidents:
@@ -225,3 +260,11 @@ conversations:
   - [[alan, "Can we reduce the security budget without increasing risk?"], [jane, "Which part of the budget?"], [alan, "Ideally all of it."]]
   - [[barbara, "Who authorised this?"], [alan, "I did."], [barbara, "That's what I was afraid of."]]
   - [[clive, "You'll never guess what I've found."], [jane, "Does it take floppy disks?"], [clive, "Two of them."]]
+
+# Much rarer: two of these join the list above each time round
+rarely:
+  - [[clive, "That bird's been more reliable than the printer."]]
+  - [[viktor, "An impressive amount of observability for something that eats seeds."]]
+  - [[kay, "Has anyone remembered Barry's birthday?"], [barbara, "I still haven't received his mandatory training certificate."]]
+  - [[alan, "Could we explore whether Barry can cover weekends?"], [jane, "He already does."]]
+  - [[alan, "Is there an AI version of Barry?"], [viktor, "There is already an intelligence in the cage, Alan."]]

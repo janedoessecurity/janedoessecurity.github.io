@@ -226,6 +226,7 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 | AwareByte episodes | `_awarebyte/` |
 | Flack conversations and statuses | `_data/flack.yml` |
 | AUTHur accounts, applications and groups | `_data/authur.yml` |
+| Barry the canary and Canary Monitor 98 | `_data/canary.yml`. When the real one is running, see `BARRY_GUIDE.md` |
 | AwareByte wording, floor marks and object states | `_data/awarebyte.yml` |
 | Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml` |

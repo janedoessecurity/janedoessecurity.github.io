@@ -164,6 +164,13 @@ chats:
           - { at: "13:02", from: kay, text: "What's number five?" }
           - { at: "13:03", from: viktor, text: "Sharing articles." }
       - { at: "15:30", from: kay, text: "Has anyone seen my purple pen? Not that one. The other one." }
+      - at: "15:41"
+        from: kay
+        text: "Has anyone remembered Barry's birthday?"
+        react: { heart: [jane, clive] }
+        replies:
+          - { at: "15:44", from: barbara, text: "I still haven't received his mandatory training certificate." }
+          - { at: "15:46", from: clive, text: "That bird's been more reliable than the printer." }
 
   - id: mandatory-fun
     name: mandatory-fun
@@ -191,6 +198,8 @@ chats:
       - { at: "11:53", from: alan, text: "It says all of them." }
       - { at: "11:53", from: jane, text: "Then that's a no until we've checked it." }
       - { at: "11:55", from: alan, text: "Very agile." }
+      - { at: "16:20", from: alan, text: "Is there an AI version of Barry?" }
+      - { at: "16:21", from: viktor, text: "There is already an intelligence in the cage, Alan." }
 
   - id: reducing-notifications
     name: reducing-notifications

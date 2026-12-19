@@ -113,6 +113,7 @@ The first state is the normal one.
 | `noticeboard` | Kitchen noticeboard | `kitchen` | `normal`, `new-announcement`, `temporary-poster` |
 | `mobile-phone` | A phone left on the kitchen table | `kitchen` | `away`, `unattended`, `notification`, `incoming-call` |
 | `usb-stick` | A USB stick nobody recognises | `staff-office` | `away`, `on-floor`, `on-desk`, `with-security` |
+| `barry` | Barry the canary, in his cage | `security` | `monitoring`, `alert`, `offline`, `maintenance` |
 | `security-console` | Jane's console and the alert wall | `security` | `normal`, `investigating`, `alert` |
 
 PRN-01 is always asset `PRN-01`, department Shared Services, owner disputed, status "Requires attention". Keep it that way in every episode.

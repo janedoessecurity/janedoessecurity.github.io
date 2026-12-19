@@ -157,7 +157,8 @@ items:
     kit: "Raspberry Pi 5 (Pi 2), 128GB high-endurance microSD"
     job: "Grafana, Loki and the detection rules; later the UniFi controller"
 
-  - id: canary
+  - id: canary          # Barry, in the building. `status:` here is what his window, his lamp and his cage follow: planned, fitted, online or offline
+    status: planned
     phase: Two
     kit: Raspberry Pi Zero 2 W
     job: "A canary on the Servers network running OpenCanary: fake services no one has any reason to touch. If an attacker gets onto Pi 1 and starts looking around, connecting to it sends an alert to Loki"

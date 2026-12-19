@@ -8,6 +8,7 @@ sitemap: false
   "labels": {{ site.data.labels | jsonify }},
   "staff": {{ site.data.staff | jsonify }},
   "apps": { "v": "{{ site.time | date: '%s' }}", "unread": { {%- assign sep = "" -%}{%- for c in site.data.flack.chats -%}{%- if c.unread -%}{{ sep }}{{ c.id | jsonify }}: {{ c.unread }}{%- assign sep = ", " -%}{%- endif -%}{%- endfor -%} } },
+  "canary": {% assign can = site.data.hardware.items | where: "id", site.data.canary.hardware | first %}{ "v": "{{ site.time | date: '%s' }}", "look": {{ site.data.canary.deployments[can.status].look | jsonify }} },
   "files": [ {%- assign sep = "" -%}
     {%- for p in site.posts -%}{%- if p.staff -%}{{ sep }}
     { "staff": {{ p.staff | jsonify }}, "kind": {{ site.data.types[p.type].name | default: "Article" | jsonify }}, "title": {{ p.title | jsonify }}, "about": {{ p.result | default: p.subtitle | jsonify }}, "label": {{ p.label | jsonify }}, "url": {{ p.url | relative_url | jsonify }} }{%- assign sep = "," -%}{%- endif -%}{%- endfor -%}

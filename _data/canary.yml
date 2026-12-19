@@ -1,0 +1,81 @@
+# Barry the Canary, CAN-01: the bird in Security, and the window he opens (Canary Monitor 98). BARRY_GUIDE.md explains all of this, including what to change when the real one is running.
+# How far the real device has got is kept in ONE place: `status:` on the `canary` item in _data/hardware.yml. The window, the cage, the lamp and the lab pages all follow it.
+# Everything under `events:` is made up. No real alerts, addresses or network details belong in this file: the repo is public.
+
+hardware: canary        # the id in _data/hardware.yml
+article:                # the write-up, once it's published: /my-post-name/. Until then there's no link
+about:
+  name: Canary Monitor 98
+  strapline: "Network Deception & Early Warning"
+  version: "1.0"
+sensor:                 # the list at the top of the window
+  Sensor: CAN-01
+  Hostname: barry
+  Platform: Raspberry Pi Zero
+  Software: OpenCanary
+  Location: Security Operations
+mode: Simulation        # what this website does, whatever the real device is doing. It stays Simulation
+demo: "Nothing here is from a real network."
+
+# What each hardware status means here.   look: monitoring, maintenance or offline. lines: one is shown each time
+deployments:
+  planned:
+    word: Planned
+    look: maintenance
+    lines: ["Suspiciously quiet.", "Suspiciously quiet. The sensor hasn't been built yet.", "Awaiting hardware. Morale is good."]
+  fitted:
+    word: Being set up
+    look: maintenance
+    lines: ["Settling in.", "Not yet listening. Very much watching."]
+  online:
+    word: Online
+    look: monitoring
+    lines: ["Suspiciously quiet.", "Nothing to report. He has checked.", "All quiet. He doesn't trust it."]
+  offline:
+    word: Offline
+    look: offline
+    lines: ["Asleep. Nothing is being watched.", "Off duty. An empty log means nothing while he's asleep."]
+
+# "Simulate alert" works through these in order
+alert_line: "Something moved."
+events:
+  - event: Unexpected service interaction
+    source: DOCORP-WS03
+    service: Decoy HTTP service
+  - event: Unexpected sign-in attempt
+    source: DOCORP-WS05
+    service: Decoy SSH service
+  - event: Unexpected service interaction
+    source: DOCORP-PRN01
+    service: Decoy file share
+priority: Investigation required
+meaning: "Something has interacted with a network service that nobody should normally need to access. This may indicate unexpected network activity and warrants investigation."
+caution: "It doesn't say who was at the computer, why it happened or whether it was an attack. That's what the investigation is for."
+acknowledged: "Alert acknowledged. Barry has resumed normal duties."
+empty_log: "Nothing recorded. Barry finds this suspicious."
+jane: "Barry has detected something. I'll have a look."     # in a Flack notification, during a demonstration
+
+# About OpenCanary
+honeypot:
+  title: "What is a honeypot?"
+  text:
+    - "A honeypot is a decoy system designed to attract or reveal unexpected activity. Because legitimate users should generally have little reason to interact with it, activity involving the decoy can provide an early warning that something needs investigating."
+    - "Barry represents a real OpenCanary honeypot I am building using a Raspberry Pi Zero as part of my home security lab."
+detail_title: "For anyone who writes detection rules"
+detail:
+  - title: Network deception
+    text: "OpenCanary is free software that imitates ordinary services, such as a web sign-in page, SSH or a file share. Nothing behind them does real work, so there's no normal traffic to hide among."
+  - title: Unexpected interactions
+    text: "It records contact with the decoys that are switched on: what connected, which service it used, and any sign-in it tried. It only sees what reaches it. It doesn't watch the rest of the network."
+  - title: Early warning
+    text: "Someone who gets into a network usually has to look around to find out what's there. Touching a decoy can give that away early, and one event is enough for an alert. There's no threshold to tune."
+  - title: Investigating an alert
+    text: "The log gives an address, a service and a time. The next questions are which device that was, who looks after it, what else it did around then, and whether anything was scheduled. What people noticed often fills in what the log can't."
+  - title: False positives
+    text: "Vulnerability scanners, inventory tools, a wrong setting and a curious colleague can all set it off. Known scanners can be ignored by address, but anyone using that address is then ignored too."
+  - title: Limitations
+    text: "Someone who never touches a decoy, or recognises one, sets nothing off. So a quiet canary doesn't prove a quiet network. It's one layer among several, and it needs isolating and updating like anything else that invites strangers."
+links:
+  - { title: "OpenCanary, by Thinkst", url: "https://github.com/thinkst/opencanary" }
+  - { title: "Where it fits in the lab", url: /lab/architecture/ }
+place: "In the lab's plan, the real device sits with the servers, where a decoy belongs. Barry's cage is in Security because that's where the alert goes."

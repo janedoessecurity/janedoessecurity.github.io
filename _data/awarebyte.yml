@@ -180,6 +180,14 @@ objects:
       on-floor: { add: { art: ab-usb, at: [7.0, 6.6], depth: 0 } }
       on-desk: { add: { art: ab-usb, at: [8.3, 5.85], up: 9, depth: 1 } }
       with-security: { add: { art: ab-usb, at: [9.38, 1.42], up: 6.4, depth: 0.6 } }
+  barry:          # drawn by barry-hq.js. `is:` is how he is. Where he hangs is in _data/hq.yml
+    name: Barry the canary, CAN-01
+    room: security
+    states:
+      monitoring: {}
+      alert: { is: alert }
+      "offline": { is: offline }
+      maintenance: { is: maintenance }
   security-console:
     name: Jane's console and the alert wall
     room: security

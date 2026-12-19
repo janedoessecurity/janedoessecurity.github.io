@@ -162,19 +162,22 @@ def floor_plan(site):
     for i in [i for beat in hq["tour"] for i in beat] + [i for r in hq["rules"] for i in r["draw"]] + [s[k] for s in steps for k in ("from", "to", "via") if s.get(k)]:
         if i not in ids: yield None, f"nothing in the building is called {i}"
     # the staff files: everyone, everything and every label they name has to exist too
-    staff = plan["staff"]; who = {p["id"] for p in staff["people"]}; rows = [*staff["sign_in"], *staff["apps"].values(), *staff["controls"].values(), *staff["incidents"], *plan["files"]]
+    staff = plan["staff"]; who = {p["id"] for p in staff["people"]}; support = staff.get("support") or []; rows = [*staff["sign_in"], *staff["apps"].values(), *staff["controls"].values(), *staff["incidents"], *plan["files"]]
     for r in rows:
         name = r.get("name") or r["title"]
         if r.get("url"): yield r["url"], None
         if r.get("label") and r["label"] not in plan["labels"]: yield None, f"{name} (staff files) has label {r['label']}, which isn't in _data/labels.yml"
         for i in r.get("staff") or []:
             if i not in who: yield None, f"{name} (staff files) names {i}, who isn't in _data/staff.yml"
-    for i in [i for talk in staff["conversations"] for i, _ in talk] + [c["id"] for p in staff["people"] for c in p.get("colleagues") or []]:
+    for i in [i for talk in staff["conversations"] + (staff.get("rarely") or []) for i, _ in talk] + [i for p in support for i, _ in p["remarks"]] + [c["id"] for p in staff["people"] for c in p.get("colleagues") or []]:
         if i not in who: yield None, f"{i} isn't in _data/staff.yml"
-    for p in staff["people"]:
+    for p in support:
+        if p["id"] in who: yield None, f"{p['name']} is in _data/staff.yml twice"
+        if any(not 1 <= n <= 10 for n in p["ratings"].values()): yield None, f"{p['name']} (staff files) has a rating that isn't from 1 to 10"
+    for p in staff["people"] + support:
         if p["room"] not in ids: yield None, f"{p['name']} (staff files) works in {p['room']}, which isn't in the building"
         for kind in ("apps", "controls"):
-            for i in p["access"][kind]:
+            for i in p["access"][kind] if "access" in p else p.get(kind) or []:
                 if i not in staff[kind]: yield None, f"{p['name']} (staff files): {i} isn't under {kind}: in _data/staff.yml"
         for size in ("", "-small"):
             if not (site / f"doe-corp-hq/staff/{p['id']}{size}.webp").is_file(): yield None, f"{p['name']} has no portrait at doe-corp-hq/staff/{p['id']}{size}.webp"
@@ -410,15 +413,38 @@ def authur(site):
     for s in AUTHUR_STEPS:
         if f"authur: {s}" not in guide: yield f"AUTHUR_GUIDE.md doesn't mention {s}"
 
+def canary(site):
+    """Barry: the real device's status has to mean something here, he has to be drawn and in the building, and nothing from a real network can be in his data."""
+    at = "_data/canary.yml"
+    try: d = json.loads((site / "canary/data.json").read_text()); plan = json.loads((site / "doe-corp-hq/plan.json").read_text()); drawn = json.loads((site / "canary/sprites.json").read_text())["sprites"]
+    except (OSError, ValueError) as e: yield f"canary/data.json or its drawings are missing or broken ({e})"; return
+    c = d["canary"]; guide = (ROOT / "BARRY_GUIDE.md").read_text(); looks = ("monitoring", "maintenance", "offline")
+    if d["status"] not in c["deployments"]: yield f"_data/hardware.yml: the canary's status is {d['status']}. {at} knows {', '.join(c['deployments'])}"
+    for k, v in c["deployments"].items():
+        if v.get("look") not in looks or not v.get("word") or not v.get("lines"): yield f"{at}: {k} needs a word, some lines and a look ({', '.join(looks)})"
+        if f"`{k}`" not in guide: yield f"BARRY_GUIDE.md doesn't mention {k}"
+    for e in c["events"]:
+        if not all(e.get(k) for k in ("event", "source", "service")): yield f"{at}: {e.get('event', 'an event')} needs event, source and service"
+        if not str(e.get("source")).startswith("DOCORP-"): yield f"{at}: {e.get('source')} should be a made-up name that starts DOCORP-"
+    if c["mode"] != "Simulation": yield f"{at}: mode has to stay Simulation. This site never shows real monitoring"
+    if not any(o["is"] == "canary" for r in plan["hq"]["rooms"] for o in r.get("furniture") or []): yield "_data/hq.yml: Barry's cage isn't in any room"
+    if len(drawn) != 19 or not (site / "canary/sprites.webp").is_file(): yield "canary/ should have 19 drawings. Run art/canary.sh"
+    for text in re.findall(r'"((?:[^"\\\\]|\\\\.)*)"', json.dumps(c)):
+        if re.search(r"\b\d{1,3}(?:\.\d{1,3}){3}\b|\b(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\b|@[\w-]+\.|\bVLAN \d", text): yield f"{at}: {text[:60]!r} looks like a real network detail"
+
 def built(site):
     pages = {}
     for f in sorted(site.rglob("*.html")):
         pages[f] = page = Page(); page.feed(f.read_text(encoding="utf-8"))
     if len(pages) < 10: yield f"only {len(pages)} pages were built"; return
+    try: more = json.loads((site / "canary/data.json").read_text())["canary"]
+    except (OSError, ValueError, KeyError): more = {}
+    for link in [more.get("article"), *(l["url"] for l in more.get("links") or [])]:
+        if link and link.startswith("/") and site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
     for link, wrong in floor_plan(site):
         if wrong: yield f"doe-corp-hq/plan.json: {wrong}"
         elif site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
-    yield from flack(site); yield from authur(site)
+    yield from flack(site); yield from authur(site); yield from canary(site)
     if (site / "awarebyte").is_dir(): yield from episodes(site)
     art = site / "doe-corp-hq/art"; stamp = hashlib.sha256(b"".join((art / n).read_bytes() for n in ("cast.json", "cast.webp", "sprites-half.webp", "sprites.json", "sprites.webp"))).hexdigest()[:10]
     if (site / "doe-corp-hq/index.html").read_text().count(f"?v={stamp}'") != 3: yield "doe-corp-hq/index.html was built before its art changed, so returning visitors would see the wrong people. Run build-embed.sh again"
