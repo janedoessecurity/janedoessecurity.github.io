@@ -1,0 +1,19 @@
+# Typewritten verdicts: one record per finished experiment. This is the only place a verdict is written down.
+# It feeds the book's card and the typewriter at /library/, the end of the matching post, and the Lab Defragmenter.
+# Real results only. Nothing here is generated: Jane writes each record after the test, then sets confirmed: true.
+# A book can have several records over the years. Its card shows the newest.
+#
+# - id: TV-001
+#   book: the-art-of-deception          # an `id` from _data/library.yml, which needs a `year`
+#   principle: "The technique or security principle investigated."
+#   experiment: { title: "What the test was", url: /ward/#chart-impersonation }   # where it is in the lab
+#   findings:
+#     - "One short finding per line."
+#   verdict: evolved                    # a key from _data/verdict_types.yml
+#   because: "Why it got that verdict, in a sentence or two."
+#   date: 2027-01-31                    # when the test finished
+#   post: /the-post-address/            # must be published and labelled tested
+#   confirmed: true
+#   scan: { src: /images/verdict-tv-001.jpg, width: 1200, height: 1600, alt: "What the photo shows" }   # optional
+#   transcript: "Exactly what the typed page says. Needed with a scan."
+[]

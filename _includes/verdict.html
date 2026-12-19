@@ -1,0 +1,23 @@
+{%- comment -%}
+  Typewritten verdict: one record from _data/verdicts.yml. {% raw %}{% include verdict.html record=v %}{% endraw %}
+  It's added to the end of a post by itself (article-end.html) when a record names that post.
+{%- endcomment -%}
+{%- assign vd = include.record -%}
+{%- assign vd_book = site.data.library | where: "id", vd.book | first -%}
+{%- assign vd_type = site.data.verdict_types[vd.verdict] -%}
+<link rel="stylesheet" href="{{ '/typewriter.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<section class="tv-sheet" id="verdict-{{ vd.id | downcase }}" aria-labelledby="{{ vd.id | downcase }}-h">
+<h2 class="tv-head" id="{{ vd.id | downcase }}-h">Research verdict <span>{{ vd.id }}</span></h2>
+<dl>
+<div><dt>Book</dt><dd><cite>{{ vd_book.title }}</cite> ({{ vd_book.year }}){% if vd_book.by != "" %}, {{ vd_book.by }}{% endif %}</dd></div>
+<div><dt>Investigated</dt><dd>{{ vd.principle }}</dd></div>
+<div><dt>Experiment</dt><dd><a href="{{ vd.experiment.url | relative_url }}">{{ vd.experiment.title }}</a></dd></div>
+<div><dt>Findings</dt><dd><ul>{% for f in vd.findings %}<li>{{ f }}</li>{% endfor %}</ul></dd></div>
+<div><dt>Verdict</dt><dd><b class="tv-stamp {{ vd_type.tag }}">{{ vd_type.name }}</b><span class="tv-why">{{ vd.because }}</span></dd></div>
+<div><dt>Date</dt><dd><time datetime="{{ vd.date | date: '%Y-%m-%d' }}">{{ vd.date | date: "%d %B %Y" }}</time></dd></div>
+</dl>
+{% if vd.scan %}<figure class="tv-scan"><a href="{{ vd.scan.src | relative_url }}"><img src="{{ vd.scan.src | relative_url }}" width="{{ vd.scan.width }}" height="{{ vd.scan.height }}" loading="lazy" alt="{{ vd.scan.alt | escape }}" /></a>
+<figcaption>Typed on my own typewriter.</figcaption></figure>
+<details class="tv-text"><summary>Read the typed page as text</summary><div>{{ vd.transcript | escape | newline_to_br }}</div></details>
+{% endif %}<p class="tv-foot"><a href="{{ '/library/' | relative_url }}#{{ vd.book }}">See the book in the library</a></p>
+</section>

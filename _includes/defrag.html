@@ -1,6 +1,6 @@
 {%- comment -%}
   The Lab Defragmenter on /lab/. Every block is something real and counts itself:
-  posts (and `planned:` in lab.md), the status list, the attacks in _data/ward.yml, and _data/library.yml.
+  posts (and `planned:` in lab.md), the status list, the attacks in _data/ward.yml, _data/library.yml and _data/verdicts.yml.
   Planned things are pale and fill in when they're done. No dates or streaks, on purpose.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/defrag.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function add(kind, state, name, url) { items.push({ kind: kind, state: state, name: name, url: url }); }
   {% for p in site.posts reversed %}add('post', 'done', {{ p.title | jsonify }}, {{ p.url | relative_url | jsonify }});
   {% endfor %}{% for p in page.planned %}add('post', 'todo', {{ p | jsonify }});
-  {% endfor %}{% for b in site.data.library %}add('book', {% if b.status == 'tested' %}'done'{% elsif b.status == 'next' %}'now'{% else %}'todo'{% endif %}, {{ b.title | jsonify }}, {{ '/library/' | relative_url | jsonify }});
+  {% endfor %}{% for b in site.data.library %}{% assign b_done = site.data.verdicts | where: 'confirmed', true | where: 'book', b.id %}add('book', {% if b_done.size > 0 %}'done'{% elsif b.status == 'next' %}'now'{% else %}'todo'{% endif %}, {{ b.title | jsonify }}, {{ '/library/' | relative_url | jsonify }});
   {% endfor %}
   {% for a in site.data.ward.patients %}add('attack', {% if a.state == 'waiting' %}'todo'{% else %}'done'{% endif %}, {{ a.full | default: a.name | jsonify }}{% if a.posts %}, {{ a.posts[0].url | relative_url | jsonify }}{% endif %});
   {% endfor %}

@@ -35,6 +35,33 @@ def photo_metadata(data):
             if kind == b"eXIf" or (kind == b"iTXt" and b"XML:com.adobe.xmp" in data[at + 8:at + 8 + size]): yield "EXIF or XMP"
             at += 12 + size
 
+def verdicts():
+    """A verdict has to point at a real, published, tested post, and Jane has to have confirmed it."""
+    text = lambda name: (ROOT / "_data" / name).read_text()
+    field = lambda block, key: (re.search(rf"(?m)^  {key}:[ \t]*[\"']?(.*?)[\"']?[ \t]*(?:#.*)?$", block) or [0, ""])[1]
+    books, kinds, seen = {}, set(re.findall(r"(?m)^([a-z-]+):", text("verdict_types.yml"))), set()
+    for b in re.split(r"(?m)^- id: ", text("library.yml"))[1:]:
+        books[b.split()[0]] = field(b, "year")
+        if field(b, "status") not in ("", "next"): yield f"_data/library.yml: {b.split()[0]} has status {field(b, 'status')}. Only `next` goes there; results go in _data/verdicts.yml"
+    for v in re.split(r"(?m)^- id: ", text("verdicts.yml"))[1:]:
+        name = v.split()[0]; at = f"_data/verdicts.yml: {name}"
+        if name in seen: yield f"{at} is used twice"
+        seen.add(name)
+        for key in ("principle", "experiment", "because", "date", "post"):
+            if not field(v, key): yield f"{at} has no `{key}:`"
+        if not re.search(r"(?m)^  findings:[^\n]*\n    - \S", v): yield f"{at} has no findings"
+        if field(v, "confirmed") != "true": yield f"{at} isn't confirmed, so it must not be in this public repo yet"
+        if field(v, "verdict") not in kinds: yield f"{at}: verdict {field(v, 'verdict') or 'missing'} isn't in _data/verdict_types.yml"
+        if field(v, "book") not in books: yield f"{at}: no book called {field(v, 'book') or '(missing)'}"
+        elif not books[field(v, "book")]: yield f"{at}: add the book's `year:` to _data/library.yml"
+        hit = [p for p in (ROOT / "_posts").glob("*.md") if f"/{p.stem[11:]}/" == field(v, "post")]
+        if not hit: yield f"{at}: there's no published post at {field(v, 'post') or '(missing)'}"
+        elif front_matter(hit[0].read_text()).get("label") != "tested": yield f"{at}: its post isn't labelled tested"
+        scan = re.search(r"(?m)^  scan:.*src: ([^,\s}]+)", v)
+        if scan and not (ROOT / scan[1].lstrip("/")).is_file(): yield f"{at}: scan {scan[1]} doesn't exist"
+        if re.search(r"(?m)^  scan:", v) and not (field(v, "transcript") and re.search(r"(?m)^  scan:.*alt: \S", v)): yield f"{at}: a scan needs `alt:` and a `transcript:`"
+        if re.search(r"\bTODO\b", v): yield f"{at} still has a TODO"
+
 def source():
     volumes = set(re.findall(r'(?m)^- num: "(\d+)"', (ROOT / "_data/volumes.yml").read_text()))
     types = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/types.yml").read_text()))
@@ -54,6 +81,7 @@ def source():
         if state not in ("treated", "diagnosed", "waiting"): yield f"_data/ward.yml: {name} has state {state}, which should be treated, diagnosed or waiting"
         elif state == "waiting" and re.search(r"(?m)^    (symptoms|diagnosis|effects|posts|lab):|outcome:", who): yield f"_data/ward.yml: {name} is waiting, so it can't have results yet"
         elif state != "waiting" and not re.search(r"(?m)^    posts:", who): yield f"_data/ward.yml: {name} is {state}, so it needs the post that shows it"
+    yield from verdicts()
     for p in tracked():
         data = (ROOT / p).read_bytes()
         if p.suffix.lower() in BINARY:

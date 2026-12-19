@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Start an article from its template, in the private drafts folder.
   python3 _tools/new-post.py experiment "My title"
-Types: see _data/types.yml. To publish, move it to _posts/ with the date in front of its name."""
+Types: see _data/types.yml. book-test is an experiment that starts from a book in the library. To publish, move it to _posts/ with the date in front of its name."""
 import datetime, pathlib, re, sys, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 kinds = sorted(p.stem for p in (ROOT / "_templates").glob("*.md"))

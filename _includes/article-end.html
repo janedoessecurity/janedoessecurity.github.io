@@ -2,9 +2,14 @@
   Everything after an article. Each block only shows when there's something to put in it.
   takeaways: ["...", "..."]                                 -> Key takeaways
   references: [{ title: "...", url: "https://...", by: "NIST" }] -> References
+  A typewritten verdict comes from _data/verdicts.yml, when a record names this post.
   Evidence comes from _data/evidence.yml, when an item lists this post.
   Related posts are worked out from shared tags and ATT&CK codes, and lab posts favour each other. To choose them yourself: related: [/post-name/]
 {%- endcomment -%}
+{%- assign sheets = site.data.verdicts | where: "confirmed", true | where: "post", page.url -%}
+{%- for v in sheets %}
+{% include verdict.html record=v %}
+{%- endfor %}
 {%- if page.takeaways.size > 0 %}
 <section class="post-extra post-takeaways" aria-labelledby="takeaways">
   <h2 id="takeaways">Key takeaways</h2>

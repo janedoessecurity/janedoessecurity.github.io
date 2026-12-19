@@ -23,6 +23,7 @@ Written by Jane, documenting the journey along the way.
    | `research` | AI security, threats, past incidents, how things work |
    | `human-risk` | social engineering, awareness, behaviour |
    | `build-journal` | the rack and its networks |
+   | `book-test` | an experiment that starts from a book in the library |
 
 2. Write it. The headings are suggestions, so delete any that don't fit. Fill in or delete every TODO.
 3. Make the link preview card: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase`. Copy it to `images/og-<slug>.png`.
@@ -83,7 +84,13 @@ For a new room, copy an entry and give it an `at:` and `size:` that don't overla
 
 ## Add a book result
 
-In `_data/library.yml`, the book being tested has `status: next`. When its post is out, change that to `status: tested` and add `claim`, `test`, `verdict`, `stamp` and `post`. Then give `status: next` to the next book.
+1. Pick: give the book `status: next` in `_data/library.yml`, and check its `year:` against your copy.
+2. Test one idea from it in the lab, then start the post: `python3 _tools/new-post.py book-test "My title"`. Label it `tested`.
+3. Type the verdict on the typewriter. A photo or scan is optional: strip its metadata and save it in `images/`.
+4. Add a record to `_data/verdicts.yml`, following the example at the top of that file. Delete the `[]` the first time. Set `confirmed: true` only when it's your own result.
+5. Move `status: next` to the next book.
+
+The book's card and stamp, the typewriter, the sheet at the end of the post and the Lab Defragmenter all read that one record. The verdicts to choose from are in `_data/verdict_types.yml`. The machine itself is drawn in `typewriter.js`, under `MACHINE`.
 
 ## Put it live
 
@@ -151,7 +158,8 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 | Attack ward, attack table, outpatients | `_data/ward.yml` |
 | Evidence Locker | `_data/evidence.yml` and `evidence/files/` |
 | Departments map | `_data/departments.yml` |
-| Library | `_data/library.yml` |
+| Library shelf | `_data/library.yml` |
+| Book verdicts and the typewriter | `_data/verdicts.yml` |
 | Kay's announcements | `_data/kay.yml`. Add `?kay` to the address to hear one straight away |
 | Volumes (the floppies) | `_data/volumes.yml` |
 | Terminal (the `>_` button, or the backtick key) | `terminal.js`. Posts, volumes and `status` update themselves |

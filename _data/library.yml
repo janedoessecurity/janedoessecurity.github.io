@@ -1,15 +1,10 @@
 # The library shelf at /library/, in shelf order.
-# status: next   = green bookmark, "up next" (one book at a time)
-# status: tested = full colour; also needs claim, test, verdict, stamp and post (the post's address)
-# No status      = dimmed, and the card shows `idea`
-# Only real results go in here. Example of a tested book:
-#   status: tested
-#   claim: "One idea from the book."
-#   test: "What I did in the lab."
-#   verdict: "What happened."
-#   stamp: "HOLDS UP"
-#   post: /testing-the-art-of-deception/
-- title: "How the Internet Really Works"
+# id: used by _data/verdicts.yml and in links (/library/#the-art-of-deception), so don't change it
+# year: when the book was published. Needed before it can have a verdict. Check it against the copy on the shelf
+# status: next = green bookmark, "up next" (one book at a time). Leave it out for the rest
+# Verdicts don't go here. Add a record to _data/verdicts.yml, and the book's card, stamp and the typewriter follow
+- id: how-the-internet-really-works
+  title: "How the Internet Really Works"
   spine: "How the Internet Really Works"
   by: "Article 19"
   idea: "Follow one sign-in to Doe Corp from keyboard to Keycloak, and name everything it passes through."
@@ -19,7 +14,8 @@
   band: "#7FB0A2"
   width: 42
   height: 296
-- title: "The Art of Intrusion"
+- id: the-art-of-intrusion
+  title: "The Art of Intrusion"
   spine: "The Art of Intrusion"
   by: "Kevin Mitnick and William Simon"
   idea: "Pick one break-in from the book and see which Doe Corp control would have stopped it."
@@ -29,8 +25,10 @@
   band: "#B3261E"
   width: 46
   height: 270
-- title: "The Art of Deception"
+- id: the-art-of-deception
+  title: "The Art of Deception"
   spine: "The Art of Deception"
+  year: 2002
   by: "Kevin Mitnick and William Simon"
   status: next
   idea: "Ring the Doe Corp help desk as a locked-out Jim Doe, and see if Jack resets the password."
@@ -40,7 +38,8 @@
   band: "#C8452F"
   width: 48
   height: 264
-- title: "Linux Basics for Hackers"
+- id: linux-basics-for-hackers
+  title: "Linux Basics for Hackers"
   spine: "Linux Basics for Hackers"
   by: "OccupyTheWeb"
   idea: "Use only what's in the book to look around Pi 1, then check which commands left a trace."
@@ -50,7 +49,8 @@
   band: "#B3372F"
   width: 42
   height: 268
-- title: "Blue Team Handbook: SOC, SIEM, and Threat Hunting Use Cases"
+- id: blue-team-handbook-soc-siem-and-threat-hunting-use-cases
+  title: "Blue Team Handbook: SOC, SIEM, and Threat Hunting Use Cases"
   spine: "Blue Team Handbook: SOC, SIEM and Threat Hunting"
   by: "Don Murdoch"
   idea: "Build one of its use cases in Loki, then attack it and see if it fires."
@@ -60,7 +60,8 @@
   band: "#E8EAF4"
   width: 50
   height: 292
-- title: "Security Awareness For Dummies"
+- id: security-awareness-for-dummies
+  title: "Security Awareness For Dummies"
   spine: "Security Awareness for Dummies"
   by: "Ira Winkler"
   idea: "Write Doe Corp's first awareness message, then test it against a phishing email."
@@ -70,7 +71,8 @@
   band: "#6C3BA0"
   width: 44
   height: 266
-- title: "Transformational Security Awareness"
+- id: transformational-security-awareness
+  title: "Transformational Security Awareness"
   spine: "Transformational Security Awareness"
   by: "Perry Carpenter"
   idea: "Change what's easy instead of what people know: does a better reset form beat a reminder?"
@@ -80,7 +82,8 @@
   band: "#E0A43A"
   width: 46
   height: 258
-- title: "Blue Team Handbook: Incident Response Edition"
+- id: blue-team-handbook-incident-response-edition
+  title: "Blue Team Handbook: Incident Response Edition"
   spine: "Blue Team Handbook: Incident Response"
   by: "Don Murdoch"
   idea: "Run its checklist during an AZ-5 drill and time each step."
@@ -90,7 +93,8 @@
   band: "#DADCE6"
   width: 40
   height: 256
-- title: "Operator Handbook"
+- id: operator-handbook
+  title: "Operator Handbook"
   spine: "Operator Handbook"
   by: "Netmux"
   idea: "Open it at random, run the first lab-safe command and see what the logs say."
@@ -100,7 +104,8 @@
   band: "#1D1626"
   width: 48
   height: 262
-- title: "The Security Culture Playbook"
+- id: the-security-culture-playbook
+  title: "The Security Culture Playbook"
   spine: "The Security Culture Playbook"
   by: "Perry Carpenter and Kai Roer"
   idea: "Measure Doe Corp's culture: when Jim reports something odd, what happens next?"
@@ -110,7 +115,8 @@
   band: "#4D9AA0"
   width: 44
   height: 276
-- title: "Cybersecurity First Principles"
+- id: cybersecurity-first-principles
+  title: "Cybersecurity First Principles"
   spine: "Cybersecurity First Principles"
   by: "Rick Howard"
   idea: "Strip the lab back to one question: which control lowers the risk most?"
@@ -120,7 +126,8 @@
   band: "#E0702F"
   width: 50
   height: 262
-- title: "PTFM: Purple Team Field Manual"
+- id: ptfm-purple-team-field-manual
+  title: "PTFM: Purple Team Field Manual"
   spine: "PTFM"
   by: ""
   idea: "Attack and detect one technique side by side, using one page for each."
@@ -130,7 +137,8 @@
   band: "#7536C4"
   width: 32
   height: 236
-- title: "Understand the Cyber Attacker Mindset"
+- id: understand-the-cyber-attacker-mindset
+  title: "Understand the Cyber Attacker Mindset"
   spine: "Understand the Cyber Attacker Mindset"
   by: "Sarah Armstrong-Smith"
   idea: "Write the attacker's plan for Doe Corp before looking at my own diagram."
@@ -140,7 +148,8 @@
   band: "#5CC3C7"
   width: 46
   height: 264
-- title: "The Art of Mac Malware: Analysis"
+- id: the-art-of-mac-malware-analysis
+  title: "The Art of Mac Malware: Analysis"
   spine: "The Art of Mac Malware"
   by: "Patrick Wardle"
   idea: "Follow the analysis steps on one of its harmless examples."
@@ -150,7 +159,8 @@
   band: "#A9CFC3"
   width: 48
   height: 266
-- title: "The Art of Mac Malware: Detection"
+- id: the-art-of-mac-malware-detection
+  title: "The Art of Mac Malware: Detection"
   spine: "The Art of Mac Malware Vol 2"
   by: "Patrick Wardle"
   idea: "Try one of its detection ideas and count the false alarms."
@@ -160,7 +170,8 @@
   band: "#2A2530"
   width: 48
   height: 266
-- title: "Cybersecurity Myths and Misconceptions"
+- id: cybersecurity-myths-and-misconceptions
+  title: "Cybersecurity Myths and Misconceptions"
   spine: "Cybersecurity Myths and Misconceptions"
   by: "Eugene Spafford, Leigh Metcalf and Josiah Dykstra"
   idea: "Pick one myth and try to prove it right in the lab."
@@ -170,7 +181,8 @@
   band: "#FFD9CC"
   width: 50
   height: 262
-- title: "Hacking the Hacker"
+- id: hacking-the-hacker
+  title: "Hacking the Hacker"
   spine: "Hacking the Hacker"
   by: "Roger Grimes"
   idea: "Take one expert's advice and check whether Doe Corp follows it."
@@ -180,7 +192,8 @@
   band: "#8F8399"
   width: 40
   height: 254
-- title: "Securely Yours"
+- id: securely-yours
+  title: "Securely Yours"
   spine: "Securely Yours"
   by: "Amelia Hewitt and Rebecca Taylor"
   idea: "Answer one of its questions from Jim Doe's point of view."
@@ -190,7 +203,8 @@
   band: "#79AEDD"
   width: 38
   height: 260
-- title: "Project Zero Trust"
+- id: project-zero-trust
+  title: "Project Zero Trust"
   spine: "Project Zero Trust"
   by: "George Finney"
   idea: "Mark my own five networks against it, and publish the gaps."

@@ -34,6 +34,8 @@ description: "The security books on my shelf, and the idea from each one I want 
 
 <section class="lib-card" id="lib-card" aria-live="polite" aria-label="Library card"></section>
 
+{% include typewriter.html %}
+
 <section class="lib-real">
   <img src="{{ '/images/library-shelf.jpg' | relative_url }}" alt="My real bookshelf: a row of cybersecurity books with a paperclip figure with googly eyes sitting on top" width="1200" height="1118" loading="lazy" />
   <div>
@@ -46,17 +48,23 @@ description: "The security books on my shelf, and the idea from each one I want 
 </section>
 </article>
 
+<script src="{{ '/typewriter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
-// The shelf: books come from _data/library.yml
+// The shelf: books come from _data/library.yml, and their verdicts from _data/verdicts.yml
 (function () {
   'use strict';
   var BOOKS = {{ site.data.library | jsonify }};
+  var VERDICTS = {{ site.data.verdicts | where: "confirmed", true | sort: "date" | reverse | jsonify }}, TYPES = {{ site.data.verdict_types | jsonify }};
   var LABEL = { tested: 'tested', next: 'up next', todo: 'not tested yet' };
   var shelf = document.getElementById('lib-case'), card = document.getElementById('lib-card');
   var say = document.getElementById('lib-say'), clip = document.getElementById('lib-clip'), eyes = document.getElementById('lib-eyes');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var sel = 0, lastWidth = 0;
-  BOOKS.forEach(function (b, i) { b.i = i; b.state = b.status || 'todo'; if (b.state === 'next') sel = i; });
+  BOOKS.forEach(function (b, i) { b.i = i; b.records = VERDICTS.filter(function (v) { return v.book === b.id; }); b.state = b.records.length ? 'tested' : b.status || 'todo'; if (b.state === 'next') sel = i; });
+
+  var typewriter = window.LibraryTypewriter({ types: TYPES });
+  // /library/#the-art-of-deception opens that book
+  BOOKS.forEach(function (b, i) { if (location.hash === '#' + b.id) sel = i; });
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -102,24 +110,25 @@ description: "The security books on my shelf, and the idea from each one I want 
   }
 
   function show() {
-    var b = BOOKS[sel], main = el('div'), list = el('dl'), side = el('div', 'lib-side');
+    var b = BOOKS[sel], main = el('div'), list = el('dl'), side = el('div', 'lib-side'), v = b.records[0];
     card.textContent = '';
     main.appendChild(el('h2', '', b.title));
-    main.appendChild(el('p', 'lib-by', b.by || 'Pocket reference'));
-    (b.state === 'tested' ? ['claim', 'test', 'verdict'] : ['idea']).forEach(function (k) {
-      list.appendChild(el('dt', '', k));
-      list.appendChild(el('dd', '', b[k]));
+    main.appendChild(el('p', 'lib-by', (b.by || 'Pocket reference') + (b.year ? ', ' + b.year : '')));
+    (v ? [['idea', v.principle], ['found', v.findings.join(' ')], ['verdict', v.because]] : [['idea', b.idea]]).forEach(function (k) {
+      list.appendChild(el('dt', '', k[0]));
+      list.appendChild(el('dd', '', k[1]));
     });
     main.appendChild(list);
-    side.appendChild(el('div', 'lib-stamp lib-stamp-' + b.state, b.state === 'tested' ? b.stamp : b.state === 'next' ? 'UP NEXT' : 'NOT TESTED YET'));
-    if (b.post) {
+    side.appendChild(el('div', 'lib-stamp lib-stamp-' + b.state, v ? TYPES[v.verdict].name.toUpperCase() : b.state === 'next' ? 'UP NEXT' : 'NOT TESTED YET'));
+    if (v) {
       var a = el('a', '', 'Read the post →');
-      a.href = b.post;
+      a.href = v.post;
       side.appendChild(a);
     } else side.appendChild(el('small', '', b.state === 'next' ? 'The green bookmark marks the book I’m testing next.' : 'Still on the shelf.'));
     card.appendChild(main);
     card.appendChild(side);
     say.textContent = b.clip;
+    typewriter.load(b);
   }
 
   shelf.addEventListener('click', function (e) {

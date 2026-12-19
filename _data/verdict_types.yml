@@ -1,0 +1,6 @@
+# The only verdicts a book idea can get. A record in _data/verdicts.yml picks one by its key.
+still-relevant: { name: Still Relevant, tag: is-ok, about: "The idea held up when I tested it." }
+evolved:        { name: Evolved, tag: is-info, about: "The idea still applies, but the technique or the defence has changed." }
+mitigated:      { name: Mitigated, tag: is-info, about: "A control available today stopped it." }
+obsolete:       { name: Obsolete, tag: is-plan, about: "It no longer applies to current systems." }
+inconclusive:   { name: Inconclusive, tag: is-warn, about: "The test didn't settle it." }
