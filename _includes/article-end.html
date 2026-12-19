@@ -3,7 +3,7 @@
   takeaways: ["...", "..."]                                 -> Key takeaways
   references: [{ title: "...", url: "https://...", by: "NIST" }] -> References
   Evidence comes from _data/evidence.yml, when an item lists this post.
-  Related posts are worked out from shared tags and ATT&CK codes. To choose them yourself: related: [/post-name/]
+  Related posts are worked out from shared tags and ATT&CK codes, and lab posts favour each other. To choose them yourself: related: [/post-name/]
 {%- endcomment -%}
 {%- if page.takeaways.size > 0 %}
 <section class="post-extra post-takeaways" aria-labelledby="takeaways">
@@ -34,6 +34,7 @@
     {%- assign score = 100 -%}
     {%- for t in page.tags -%}{%- unless t == "doe-corp" or t == "homelab" -%}{%- if p.tags contains t -%}{%- assign score = score | plus: 1 -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
     {%- for a in page.attack -%}{%- if p.attack contains a -%}{%- assign score = score | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if score > 100 and page.tags contains "doe-corp" and p.tags contains "doe-corp" -%}{%- assign score = score | plus: 4 -%}{%- endif -%}
     {%- if score > 100 -%}{%- assign day = p.date | date: "%Y%m%d" -%}{%- assign entry = score | append: "~" | append: day | append: "~" | append: p.url -%}{%- assign scored = scored | push: entry -%}{%- endif -%}
   {%- endif -%}{%- endfor -%}
   {%- assign scored = scored | sort | reverse -%}
