@@ -3,7 +3,7 @@
   python3 _tools/check-site.py source        post details, YAML traps, leaks and photo metadata
   python3 _tools/check-site.py built _site   broken links, images and missing page details
 It backs up a careful read. It doesn't replace one."""
-import html.parser, json, pathlib, re, subprocess, sys, urllib.parse
+import hashlib, html.parser, json, pathlib, re, subprocess, sys, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://janedoessecurity.com"
 
@@ -289,6 +289,8 @@ def built(site):
         if wrong: yield f"doe-corp-hq/plan.json: {wrong}"
         elif site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
     if (site / "awarebyte").is_dir(): yield from episodes(site)
+    art = site / "doe-corp-hq/art"; stamp = hashlib.sha256(b"".join((art / n).read_bytes() for n in ("cast.json", "cast.webp", "sprites-half.webp", "sprites.json", "sprites.webp"))).hexdigest()[:10]
+    if (site / "doe-corp-hq/index.html").read_text().count(f"?v={stamp}'") != 3: yield "doe-corp-hq/index.html was built before its art changed, so returning visitors would see the wrong people. Run build-embed.sh again"
     for f, page in pages.items():
         here = "/" + f.relative_to(site).as_posix().removesuffix("index.html")
         if not page.title.strip(): yield f"{here}: no title"

@@ -7,6 +7,7 @@
   var root = document.getElementById('player'), src = document.getElementById('ab-data');
   if (!root || !src) return;
   var EP = JSON.parse(src.textContent), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  var VER = document.currentScript ? document.currentScript.src.split('?')[1] || '' : '';   // so a browser never opens a building it saved before the last change
   var BASE = document.currentScript ? document.currentScript.src.replace(/awarebyte\.js.*$/, '') : '/';
 
   /* ---------------- small helpers ---------------- */
@@ -99,7 +100,7 @@
 
   function load() {
     if (loading) return loading;
-    frame = el('iframe'); frame.src = BASE + 'doe-corp-hq/?embed=1&autoplay=0&stage=1'; frame.title = 'Animated picture of the Doe Corp office'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); stageBox.append(frame);
+    frame = el('iframe'); frame.src = BASE + 'doe-corp-hq/?embed=1&autoplay=0&stage=1&' + VER; frame.title = 'Animated picture of the Doe Corp office'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); stageBox.append(frame);
     loading = new Promise(function (ok, no) {
       var late = setTimeout(function () { no(Error('slow')); }, 25000);
       (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; ok(w); }); })();

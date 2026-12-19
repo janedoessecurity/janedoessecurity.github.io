@@ -1889,11 +1889,11 @@ DRAW={put,stand,led,redone,flash};
 const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ if(exporting) return; HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
 placeArtButton(bArt);
 // two copies of the sheet: half size is all a normal zoom can show, and the full one is only fetched for a closer look or a sharper screen
-const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp'; return i.decode().then(()=>i); };
+const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=ed32cbe189'; return i.decode().then(()=>i); };
 let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
 // episodes need Viktor, Barbara and Alan on their feet. Those drawings have a small sheet of their own, which the lab page never loads
-const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
-castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast){ ART.cast=cast[1]; for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,1]; } const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=ed32cbe189').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
+castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=ed32cbe189').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast){ ART.cast=cast[1]; for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,1]; } const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 
 }

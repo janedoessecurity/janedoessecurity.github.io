@@ -126,7 +126,8 @@ A new drawing needs a shape in `props.inc` and a render, in `~/janedoessecurity/
 1. Add the shape, with a name that starts `ab-`. If only episodes show it, add the name to `stage-only.txt` too, and the lab page won't load it.
 2. Run `build-art.sh` with the blog's `doe-corp-hq/art` folder and that name. Only that drawing is rendered, and finished art isn't touched.
 3. For episode-only drawings, run `pack-cast.py` as well. It puts them in the small sheet that only episodes load.
-4. Permanent objects go under a room's `furniture:` in `_data/hq.yml`, as `is: prop` with an `id:`. If there's writing too small to read, add it to `equipment:` there, and visitors can point at it.
+4. Run `build-embed.sh` again afterwards, so returning visitors get the new art.
+5. Permanent objects go under a room's `furniture:` in `_data/hq.yml`, as `is: prop` with an `id:`. If there's writing too small to read, add it to `equipment:` there, and visitors can point at it.
 
 ## Things to find
 
