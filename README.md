@@ -4,90 +4,177 @@ Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
 
 Written by Jane, documenting the journey along the way.
 
-## Writing posts
+**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
 
-Start one with `python3 _tools/new-post.py experiment "My title"`. It copies the starter from `_templates/` into the private drafts folder. When it's finished, move it to `_posts/` as `YYYY-MM-DD-name.md`. The site check fails while any TODO is left.
+**Look up:** [post settings](#post-settings) · [formatting](#formatting) · [where things live](#where-things-live) · [design system](#design-system) · [brand](#brand) · [yearly jobs](#yearly-jobs)
 
-| `type:` | For |
-|---|---|
-| `experiment` | something tested in the lab |
-| `case-file` | one incident, from first symptom to fix |
-| `research` | AI security, threats, past incidents, how things work |
-| `human-risk` | social engineering, awareness, behaviour |
-| `build-journal` | the rack and its networks |
+**This repo is public.** No IP addresses, serial numbers, credentials, locations or real people, in files, photos or commit messages. Real results only.
 
-Every type uses the same layout. The headings in the starters are suggestions, so delete any that don't fit. All of these are optional, and only show when they're filled in:
+# How to
 
-- `updated: 2027-01-31` after a real change, and `summary:` for a short introduction in larger text.
-- `takeaways:` and `references:` are lists that show after the article.
-- Evidence shows by itself when an item in `_data/evidence.yml` lists the post. Related posts are picked from shared tags and ATT&CK codes; `related: [/post-name/]` overrides them.
+## Publish a post
 
-More front matter and formatting:
+1. Start it: `python3 _tools/new-post.py experiment "My title"`. This puts a starter in `_drafts/`, which is a separate private repo.
 
-- How real is it: `label:` is `tested`, `simulated`, `designed` or `planned`, and shows in the panel under the title. The meanings live in `_data/labels.yml`, and evidence uses the same four. Anywhere else: `{% include label.html id="simulated" %}`. A tested post needs a `result:`.
+   | Type | For |
+   |---|---|
+   | `experiment` | something tested in the lab |
+   | `case-file` | one incident, from first symptom to fix |
+   | `research` | AI security, threats, past incidents, how things work |
+   | `human-risk` | social engineering, awareness, behaviour |
+   | `build-journal` | the rack and its networks |
 
-- Front matter: `title`, `date`, `tags`, and an optional `description` (one or two full sentences) used on the homepage card and in link previews. `pinned: true` puts a post under "Start here".
-- Tag a post `doe-corp` and it joins the lab's build log at `/lab/` and gets the Doe Corp note at the end.
-- Terminal commands: use a ` ```console ` block with `$ ` prompts. The prompt shows in green and the block gets a small "terminal" label.
-- Callouts: put `{: .callout}` on the line straight after a paragraph or blockquote. Add `.callout-terminal` for a green, status-style note.
-- Wide diagrams: add `{: .diagram-wide}` after the image.
-- Update `updated:` and the status lines in `lab.md` as the build moves on.
-- `.well-known/security.txt` expires on 2027-11-30: renew the `Expires:` date before then (keep it under a year ahead).
-- Doe Corp case numbers: add `case: 2` (and so on) to a Doe Corp post's front matter and it shows as `DC-002` on the post, its card and the lab build log.
-- ATT&CK techniques: link the ID to its page, e.g. `[T1621](https://attack.mitre.org/techniques/T1621/)`, and it shows as a badge automatically.
-- Case-file panel: add any of `phase:`, `attack: [T1621, T1110.003]`, `stack: [Keycloak, Loki]`, `result: "one line: what the post found"` (and `case:`) to a post's front matter; the panel under the title builds itself. Lab posts should always have a `result:`.
-- Build / Attack / Detect / Defend labels: put `{: .phase-build}`, `{: .phase-attack}`, `{: .phase-detect}` or `{: .phase-defend}` on the line straight after a heading.
-- Contents panel: appears automatically on posts with three or more `##` sections; `toc: false` hides it.
-- Images: add `{: width="1600" height="1061" loading="lazy"}` after a post image (its real size), so the space is held while it loads. Leave `loading="lazy"` off the first image in a post.
-- Series: add `series: aoc-2026` and `series_part: 2` to a post's front matter and it gets the series links under the title. Series and their number of parts live in `_data/series.yml`.
-- Small terminal-style asides (e.g. a pun under a heading): `{: .movie-line}` after the paragraph. A section's ATT&CK techniques: `{: .attack-line}`.
-- Terminal: the `>_` button, or the backtick key. Commands live in `terminal.js`; posts and volumes come from `terminal.json`, which builds itself, and `status` reads the lab page, so new posts and lab updates need nothing extra.
-- Library: the books at `/library/` come from `_data/library.yml`. Move `status: next` to the book being tested; when its post is out, set `status: tested` and add `claim`, `test`, `verdict`, `stamp` and `post`. Real results only.
-- Lab Defragmenter (`/lab/`): counts itself from the posts, `planned:` and the status list in `lab.md`, the attacks in `_data/ward.yml` and `_data/library.yml`.
-- Kay's reception announcements (`/departments/` and `/lab/`, never posts): lines live in `_data/kay.yml`. Add `?kay` to the address to hear one straight away.
-- Evidence Locker (`/evidence/`): entries in `_data/evidence.yml`, files in `evidence/files/`. This repo is public: never commit a file that isn't approved. `python3 _tools/check-evidence.py` checks for leaks, unapproved files and changes since approval. To run it before every push on a new machine, call it from `.git/hooks/pre-push`.
-- Security department map (`/departments/`): rooms, their size, position and furniture live in `_data/departments.yml`, and the map lays itself out from that. `departments.js` only changes for a new kind of furniture. A room only opens when there's something real to link to.
-- Outpatients on `/ward/`: made-up ailments with real advice, under `ailments` in `_data/ward.yml`. Put one in a post with `{% include ailment-chart.html id="phantom-account" %}`.
-- Attack ward (`/ward/`): patients live in `_data/ward.yml` (real results only). Change an attack's `state:` there and the ward, the attack table and the Defragmenter all follow. Put a chart in a post with `{% include patient-chart.html id="password-spraying" %}`. Re-check the codes when ATT&CK gets a new version, and update `checked:`.
-- Behind the Pixels (the rack on `/lab/`): see "Looking after the rack" below.
-- Homepage: the lab text and the three selected posts live in `_data/home.yml`. The rack picture draws itself from `_data/hardware.yml`.
-- Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.
+2. Write it. The headings are suggestions, so delete any that don't fit. Fill in or delete every TODO.
+3. Make the link preview card: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase`. Copy it to `images/og-<slug>.png`.
+4. Move the post to `_posts/YYYY-MM-DD-name.md`, with the same date in `date:`. The name becomes its address, so don't change it later.
+5. If it's a lab post, take it off `planned:` at the top of `lab.md`. If it belongs on the homepage, add it to `selected:` in `_data/home.yml`.
+6. [Put it live](#put-it-live).
 
-## Checks before going live
+The homepage, post list, tags, volumes, related posts, build log and terminal all update themselves.
 
-Every push to GitHub runs "Site checks" (`.github/workflows/site-checks.yml`). It builds the site with the same Jekyll as GitHub Pages, then looks for broken links, missing post details, YAML traps, leaks and photo metadata. A failed check doesn't stop GitHub Pages publishing `main`, so try changes on a branch first:
+## Record a lab result
 
-1. `git switch -c my-change`, commit, then `git push -u origin my-change`.
-2. Look at the result under Actions on GitHub. The built site is attached to each run as `site`, for trying it out.
-3. When it passes, merge the branch into `main` and push.
+1. In `_data/ward.yml`, find the attack and change `state:` from `waiting` to `diagnosed` (I can detect it) or `treated` (a defence stopped it).
+2. Add `symptoms`, `diagnosis`, `posts` and `lab` (the note in the lab table). Give each treatment under `rx` an `outcome` and a `note`.
+3. In `lab.md`, update the status list and the `updated:` date.
 
-The first half also runs here without Jekyll: `python3 _tools/check-site.py source`.
+The attack ward, the attack table and the Lab Defragmenter all follow. A new attack is a new entry under `patients`, plus a small drawing under `PATIENT` in `ward.html`.
 
-## Looking after the rack
+## Log evidence
 
-The rack on `/lab/` and the stack table on `/lab/architecture/` both come from `_data/hardware.yml`, so each piece of hardware is described once. `architecture.md` is the place for technical detail: the diagram, networks, firewall policy, stack and decisions.
+1. Take out addresses, clock times, IDs, usernames that aren't fictional, and anything secret. Then read the whole file.
+2. Save it in `evidence/files/` as `EV-004-short-name.ext`, using the next number.
+3. Copy an entry in `_data/evidence.yml` and fill it in. `handling:` says what was removed or changed, and `posts:` links it to its posts. Set `approved: true` only once you've read it.
+4. Run `python3 _tools/check-evidence.py`. It prints the `sha256:` to paste in. Run it again until it says all clear.
 
-- **Add hardware:** add an entry under `items` with `rack: main` and an `at:`. `{ unit: 5.5, height: 1 }` screws it in, counting down from the top; `{ place: tray, x: 60 }` or `{ place: top, x: 60 }` stands it somewhere (`x` is % across). Give it a `phase`, `kit` and `job` too if it belongs in the stack table.
-- **Move or remove it:** change `at:`. Delete `at:` and it moves to the "Planned for this rack" list; delete the entry and it goes from the table too. Empty space becomes "reserved" by itself.
-- **Status:** `status:` is `online`, `fitted` or `planned`, and `note:` says more. Update the status list in `lab.md` at the same time.
-- **Posts and experiments:** add `{ title: "...", url: /post-name/ }` under the item's `links:`.
-- **View Blueprints:** `blueprint:` is the heading to jump to on `/lab/architecture/`: `network-topology`, `firewall-policy`, `the-stack` or `decisions`. Leave it out for no link.
-- **New photo:** strip the metadata, check the background and what's on the screen, save it about 1200 and 640 pixels wide in `images/`, then update everything under `photo:`, including `alt`.
-- **Another rack or expansion unit:** add an entry under `racks` (`photo` is optional), give its hardware that `rack:`, and put `{% include rack.html id="its-id" %}` in `lab.md`.
+Never commit a file that isn't approved, because deleting it later doesn't remove it from the history. The check also runs before every push. On a new machine, call it from `.git/hooks/pre-push`.
+
+## Add hardware
+
+The rack and the stack table on the architecture page both come from `_data/hardware.yml`.
+
+1. Copy an entry under `items`, and give it a new `id` and `rack: main`.
+2. Say where it goes with `at:`.
+   - `{ unit: 5.5, height: 1 }` screws it in, counting down from the top.
+   - `{ place: tray, x: 60 }` or `{ place: top, x: 60 }` stands it somewhere. `x` is % across.
+   - With no `at:`, it's listed as planned for the rack.
+3. Set `status:` to `online`, `fitted` or `planned`, and say more in `note:`.
+4. Add `phase`, `kit` and `job` if it belongs in the stack table.
+5. Update the status list in `lab.md` if that has changed too.
+
+Also in that file:
+
+- **Move or remove it:** change `at:`, or delete the entry. Empty space becomes "reserved" by itself.
+- **Link a post:** add `{ title: "...", url: /post-name/ }` under `links:`.
+- **View Blueprints:** `blueprint:` is the heading to jump to on the architecture page: `network-topology`, `firewall-policy`, `the-stack` or `decisions`. Leave it out for no button.
+- **New photo:** strip the metadata, and check the background and what's on the screen. Save it about 1200 and 640 pixels wide in `images/`, then update everything under `photo:`, including `alt`.
+- **Another rack:** add it under `racks` (`photo` is optional), give its hardware that `rack:`, and put `{% include rack.html id="its-id" %}` in `lab.md`.
 - **New drawing:** add it to `ART` in `rack.js`. Until then, an unknown `art:` shows a plain panel. Things that overlap or don't fit are reported in the browser console.
-- This repo is public: no IP addresses, serial numbers or locations.
+
+## Open a room
+
+The map on the departments page draws itself from `_data/departments.yml`. A room only opens when there's something real to link to.
+
+1. Find the room and change `state:` from `building` to `open`.
+2. Swap `opens:` for `links:`, with at least one post, chart or file.
+3. Replace the cones, crates and builders under `furniture:`. The catalogue is `FURNITURE` in `departments.js`.
+
+For a new room, copy an entry and give it an `at:` and `size:` that don't overlap another room. `state: planned` keeps it off the page until you're ready.
+
+## Add a book result
+
+In `_data/library.yml`, the book being tested has `status: next`. When its post is out, change that to `status: tested` and add `claim`, `test`, `verdict`, `stamp` and `post`. Then give `status: next` to the next book.
+
+## Put it live
+
+A failed check doesn't stop GitHub Pages publishing `main`, so use a branch:
+
+1. `git switch -c my-change`, then commit.
+2. `python3 _tools/check-site.py source` catches most mistakes straight away.
+3. `git push -u origin my-change`, then look under Actions on GitHub. "Site checks" builds the site with the same Jekyll as GitHub Pages. It looks for broken links, missing details, YAML traps, leaks and photo metadata.
+4. To try the built site, download `site` from that run, unzip it, and run `python3 -m http.server` inside it.
+5. When it passes, merge it: `git switch main`, `git merge my-change`, `git push`.
+
+If something goes wrong on the live site, `git revert <commit>` and push.
+
+# Look up
+
+## Post settings
+
+Every post needs `title`, `date`, `description`, `tags`, `volume`, `image` and `image_alt`. The rest is optional:
+
+| Setting | What it does |
+|---|---|
+| `subtitle` | the hook, under the title and on the card |
+| `type` | the kind of article, beside the date (`_data/types.yml`) |
+| `label` | how real it is: `tested`, `simulated`, `designed` or `planned` (`_data/labels.yml`). A tested post needs a `result` |
+| `phase` | `Build`, `Attack`, `Detect` or `Defend`. Lab posts need one |
+| `result` | one line saying what the post found. Lab posts should have one |
+| `attack` | ATT&CK codes, such as `[T1621, M1032]` |
+| `stack` | tools used, such as `[Keycloak, Loki]` |
+| `case` | `2` shows as DC-002 |
+| `summary` | a short introduction in larger text |
+| `updated` | `2027-01-31`, after a real change |
+| `takeaways`, `references` | lists shown after the article |
+| `related` | `[/post-name/]` chooses the related posts by hand. Otherwise they come from shared tags and ATT&CK codes |
+| `series`, `series_part` | joins a series from `_data/series.yml` |
+| `pinned: true` | pins it on the homepage |
+| `toc: false` | hides the contents panel, which shows with three or more `##` headings |
+| `noindex: true`, `sitemap: false` | together, hide a page from search |
+
+The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a post when `_data/evidence.yml` lists it there.
+
+## Formatting
+
+| To get | Write |
+|---|---|
+| Terminal block | a ` ```console ` block with `$ ` prompts |
+| Callout | `{: .callout}` on the line after a paragraph or quote. Add `.callout-terminal` for a green one |
+| Phase label on a heading | `{: .phase-build}`, `{: .phase-attack}`, `{: .phase-detect}` or `{: .phase-defend}` on the next line |
+| ATT&CK badge | link the code to its page: `[T1621](https://attack.mitre.org/techniques/T1621/)` |
+| A section's ATT&CK line | `{: .attack-line}` after the paragraph |
+| Small aside | `{: .movie-line}` after the paragraph |
+| Image | `{: width="1600" height="1061" loading="lazy"}` after it, with its real size. Leave `loading` off the first one |
+| Wide diagram | `{: .diagram-wide}` after the image |
+| Honest label | `{% include label.html id="simulated" %}` |
+| Patient chart | `{% include patient-chart.html id="password-spraying" %}` |
+| Made-up ailment, real advice | `{% include ailment-chart.html id="phantom-account" %}` |
+
+## Where things live
+
+| Page or feature | Change it in |
+|---|---|
+| Homepage lab section and selected posts | `_data/home.yml` |
+| Lab status list and upcoming posts | `lab.md` |
+| Diagram, networks, firewall policy, decisions | `architecture.md` |
+| Rack and stack table | `_data/hardware.yml` |
+| Attack ward, attack table, outpatients | `_data/ward.yml` |
+| Evidence Locker | `_data/evidence.yml` and `evidence/files/` |
+| Departments map | `_data/departments.yml` |
+| Library | `_data/library.yml` |
+| Kay's announcements | `_data/kay.yml`. Add `?kay` to the address to hear one straight away |
+| Volumes (the floppies) | `_data/volumes.yml` |
+| Terminal (the `>_` button, or the backtick key) | `terminal.js`. Posts, volumes and `status` update themselves |
+| Lab Defragmenter | nothing: it counts posts, the status list, attacks and books |
+| Starters for new posts | `_templates/` |
 
 ## Design system
 
 - Site colours for light and dark live in `_sass/_variables.scss`. The parts for old-school windows live in `_sass/_retro.scss`, and look the same in both themes.
 - New window: `<div class="retro-win"><div class="retro-bar"><span>Title</span></div><div class="retro-well">…</div></div>`.
-- Buttons: `class="retro-btn"`, on a button or a link. Status labels: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
-- A feature's own stylesheet only covers its layout and artwork. Use the names from `_retro.scss`, such as `var(--w-face)`, and not colour codes.
+- Buttons: `class="retro-btn"`, on a button or a link. Coloured tags: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
+- A feature's own stylesheet only covers its layout and artwork. Use the names from `_sass/_retro.scss`, such as `var(--w-face)`, and not colour codes.
 - `rack.js`, `departments.js` and the pixel patients keep their own palettes, because those are drawings.
+- Try changes in light, dark, on a phone, with the keyboard and without JavaScript.
 
 ## Brand
 
-- Logo: the floppy with `j_` on its label (`images/favicon.svg` dark, `images/logo-light.svg` light; app icons and `logo.png` are rendered from them).
-- Phases: Build › Attack › Detect › Defend. Posts set `phase:` to one of these; the tagline matches.
-- Titles say what the post is about; the hook goes in `subtitle:` (shown under the title and on the card).
-- Link preview cards: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase` (AoC: `N/4` instead of the phase, for the week strip), then copy to `images/og-<slug>.png` and set `image:`.
+- Logo: the floppy with `j_` on its label (`images/favicon.svg` dark, `images/logo-light.svg` light; app icons and `images/logo.png` are rendered from them).
+- Phases: Build › Attack › Detect › Defend. The tagline matches.
+- Titles say what the post is about, and the hook goes in `subtitle:`.
+- Preview cards for Advent of Cyber use `N/4` instead of the phase, for the week strip.
+
+## Yearly jobs
+
+- Renew `Expires:` in `.well-known/security.txt` before 2027-11-30, keeping it under a year ahead.
+- When ATT&CK gets a new version, check the codes in `_data/ward.yml` again and update `checked:`.

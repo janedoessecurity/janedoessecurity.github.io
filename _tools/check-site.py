@@ -39,6 +39,12 @@ def source():
     volumes = set(re.findall(r'(?m)^- num: "(\d+)"', (ROOT / "_data/volumes.yml").read_text()))
     types = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/types.yml").read_text()))
     labels = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/labels.yml").read_text()))
+    guide = (ROOT / "README.md").read_text()   # the handbook mustn't point at files or headings that have gone
+    for name in sorted(set(re.findall(r"`((?:[\w.-]+/)*[\w.-]+\.(?:yml|html|md|js|css|scss|py|svg|png|txt)|(?:[\w.-]+/)+)`", guide))):
+        if not (ROOT / name).exists() and name != "_drafts/" and "YYYY" not in name: yield f"README.md: {name} doesn't exist"
+    heads = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", guide)}
+    for a in re.findall(r"\]\(#([\w-]+)\)", guide):
+        if a not in heads: yield f"README.md: no heading for #{a}"
     for n, line in enumerate((ROOT / "_data/evidence.yml").read_text().splitlines(), 1):
         m = re.match(r"\s+label:\s*(\S+)", line)
         if m and m.group(1) not in labels: yield f"_data/evidence.yml:{n}: label {m.group(1)} isn't in _data/labels.yml"
