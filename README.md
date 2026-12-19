@@ -39,7 +39,7 @@ The homepage, post list, tags, volumes, related posts, build log and terminal al
 2. Add `symptoms`, `diagnosis`, `posts` and `lab` (the note in the lab table). Give each treatment under `rx` an `outcome` and a `note`.
 3. In `lab.md`, update the status list and the `updated:` date.
 
-The attack ward, the attack table and the Lab Defragmenter all follow. A new attack is a new entry under `patients`, plus a small drawing under `PATIENT` in `ward.html`.
+The attack ward, the attack table and the Lab Defragmenter all follow. A new attack is a new entry under `patients`, plus a small drawing under `PATIENT` in `ward.js`. Patients sit in the waiting room until they're tested, then move to their bed.
 
 ## Log evidence
 
