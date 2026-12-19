@@ -538,7 +538,7 @@ function world(t){
   nook();
   // reception: the login page
   desk({x:.5,y:5.6,w:2.1,d:.6,h:10,cols:RECEPF,kb:.8,extra:()=>{ onL(6.2,1.28,1.72,3,7,'#f2b84b'); onL(6.2,1.36,1.5,4,6,'#7c4f35'); }});
-  add(.42+7.3, ()=>box(.2,6.6,0,.45,1.4,5,WOODF));
+  if(!HIRES) add(.42+7.3, ()=>box(.2,6.6,0,.45,1.4,5,WOODF));
   plant(.35,8.35);
   // staff office
   [[3.8,5.4],[5.6,5.4],[7.4,5.4],[3.8,7.6,'jim'],[5.6,7.6],[7.4,7.6,'help']].forEach(([x,y,id])=>desk({x,y,extra:
@@ -1032,6 +1032,7 @@ drawLabels=function(){
    Everything about the lab itself comes from plan.json, which the blog builds from _data/hq.yml, so a new room, person,
    piece of equipment or view is added there. This file only knows how to draw and how to move around.
    build-embed.sh adds it to the blog's copy between hospital.js and drill.js. The snapshot page and the rack screen don't use it. */
+let HIRES=false;   // true once a room has new art: the building is then painted straight onto the screen at full detail
 if(EMBED){
 const HQ={rooms:[],equipment:[],people:[],tour:[],views:[],rules:[],networks:{},overview:null}, XLAB={labels:{},kit:{}};
 const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
@@ -1175,7 +1176,7 @@ const xWorld=world; world=function(t){
     (r.walls||[]).forEach(w=>(w.side==='x'?wallsX:wallsY)(w.at,w.from,w.to,w.height||14,w.gaps,WALLF));
     (r.furniture||[]).forEach(o=>{ if(HQ_KIT[o.is]) HQ_KIT[o.is](...o.at,o); });
   }
-  for(const c of HPWALK) if(CARRY[c.carries]) add(c.x+c.y+.02,()=>{ const [x,y]=P(c.x,c.y); CARRY[c.carries](Math.round(x),Math.round(y)); });
+  for(const c of HPWALK) if(CARRY[c.carries]&&!(HIRES&&c.carries==='parcel')) add(c.x+c.y+.02,()=>{ const [x,y]=P(c.x,c.y); CARRY[c.carries](Math.round(x),Math.round(y)); });
   for(const [p,k] of lit()) add(-98,()=>edge(p,k,t));
 };
 const xLow=overlayLow; overlayLow=function(t,b){ xLow(t,b); drawTraffic(t); if(sel&&there(sel)) brackets(sel,t); };
@@ -1223,16 +1224,15 @@ render=function(t,b,p){
   if(view) b={...b,flows:[],say:[],buzz:null,card:null,pipeGlow:view.shows==='path'};
   const dx=goal.x-cam.x, dy=goal.y-cam.y; moving=Math.hypot(dx,dy)>.4; if(moving){ cam.x+=dx*.16; cam.y+=dy*.16; } else { cam.x=goal.x; cam.y=goal.y; }
   if(staticDirty) drawStatic();
-  G=lctx; lctx.drawImage(st,0,0); D.length=0; world(t);
-  for(const c of Object.values(chars)) if(!c.hidden) add(c.x+c.y,()=>drawChar(c,t));
-  D.sort((a,c)=>a.k-c.k); for(const d of D) d.fn(t);
-  overlayLow(t,b);
-  ox=Math.round(cam.x*Z-cv.width/2); oy=Math.round(cam.y*Z-cv.height/2);
-  ctx.imageSmoothingEnabled=false;
+  ox=Math.round(cam.x*Z-cv.width/2); oy=Math.round(cam.y*Z-cv.height/2); ctx.imageSmoothingEnabled=false;
   // the checked backdrop carries on past the edge of the drawing
   const g=checks.getContext('2d'); g.drawImage(st,0,0,24,24,0,0,24,24); const pat=ctx.createPattern(checks,'repeat');
   ctx.setTransform(Z,0,0,Z,-ox,-oy); ctx.fillStyle=pat; ctx.fillRect(ox/Z-1,oy/Z-1,cv.width/Z+2,cv.height/Z+2);
-  ctx.drawImage(lo,0,0); ctx.setTransform(1,0,0,1,0,0);
+  G=HIRES?ctx:lctx; G.drawImage(st,0,0); D.length=0; world(t);
+  for(const c of Object.values(chars)) if(!c.hidden) add(c.x+c.y,()=>drawChar(c,t));
+  D.sort((a,c)=>a.k-c.k); for(const d of D) d.fn(t);
+  overlayLow(t,b);
+  if(!HIRES) ctx.drawImage(lo,0,0); G=lctx; ctx.setTransform(1,0,0,1,0,0);
   hud(t,b,p); dirty=false;
 };
 
@@ -1337,6 +1337,95 @@ function load(d){
 // without the plan you can still look around and play the scenes
 fetch('/doe-corp-hq/plan.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw r.status; return r.json(); }).then(load).catch(e=>{ console.warn('No floor plan:',e); panel1.hidden=true; });
 beat();
+/* ---------------- the new art: sprites rendered by art/, standing in the same building ----------------
+   A room switches over when it has an entry in ART_ROOMS. Everything else keeps its original drawing, so rooms can move across one at a time.
+   Depth, routes, highlights, views and the drill don't know the difference. build-embed.sh puts this inside explore.js. */
+if(qs.has('art')){
+const ART={k:6,s:null,img:null,z:0,made:new Map()};
+const ART_ROOMS=[
+  { id:'server-room', shell:'server-shell',
+    walls:[{is:'server-wall-front',side:'x',at:4,from:3,to:4},{is:'server-wall-side',side:'y',at:4,from:0,to:4}],
+    pieces:[{is:'server-spares',at:[.17,2.22],depth:1.1}] },
+  { id:'reception', shell:'reception-shell',
+    walls:[{is:'reception-wall-back',side:'x',at:4,from:0,to:3},{is:'reception-wall-side',side:'y',at:3,from:4,to:9},{is:'reception-wall-front',side:'x',at:9,from:0,to:3}],
+    // at: where it stands. depth: added to x + y to decide what's in front
+    pieces:[{is:'counter',at:[.5,5.6],depth:1.35},{is:'vending',at:[.2,4.22],depth:.6},{is:'sofa',at:[.2,6.55],depth:1.05},{is:'plant',at:[.5,8.5]},{is:'plant',at:[2.52,8.5]},
+      {is:'bin',at:[2.62,4.62]},{is:'extinguisher',at:[2.35,4.08],depth:.1},{is:'door-left',at:[1,9],depth:-.1},{is:'door-right',at:[2,9]},{is:'door-top',at:[1,9],depth:.5}] } ];
+// who has been redrawn, whichever room they're in
+const FIGURES={kay:'kay',sysadmin:'sysadmin',courier:'courier'};
+const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });
+
+// a sprite at the size this zoom needs, reduced in halves so no detail is skipped
+function sized(n){
+  if(ART.z!==Z){ ART.made.clear(); ART.z=Z; } let c=ART.made.get(n); if(c) return c;
+  let [x,y,w,h]=ART.s[n], from=ART.img; const W=w/ART.k*Z, H=h/ART.k*Z;
+  for(;;){ const last=w/2<W, a=last?W:w>>1, b=last?H:h>>1; c=document.createElement('canvas'); c.width=a; c.height=b; const g=c.getContext('2d'); g.imageSmoothingEnabled=w!==a; g.imageSmoothingQuality='high'; g.drawImage(from,x,y,w,h,0,0,a,b); if(last) break; from=c; x=y=0; w=a; h=b; }
+  ART.made.set(n,c); return c;
+}
+// cut: [from, to] across the sprite, in the building's pixels, for walls that people walk behind
+function put(n,x,y,cut,up){
+  const q=ART.s[n]; if(!q) return; const c=sized(n), [sx,sy]=P(x,y,up||0), X=(Math.round(sx*Z-ox)+ox)/Z-q[4]/ART.k, Y=(Math.round(sy*Z-oy)+oy)/Z-q[5]/ART.k, w=q[2]/ART.k, h=q[3]/ART.k;
+  if(!cut) return G.drawImage(c,X,Y,w,h); const a=Math.max(0,cut[0]+q[4]/ART.k), b=Math.min(w,cut[1]+q[4]/ART.k); if(b>a) G.drawImage(c,a*Z,0,(b-a)*Z,c.height,X+a,Y,b-a,h);
+}
+function shadowIn([a,b,c,d],n,x,y){ if(!ART.s[n+'~']) return; G.save(); G.beginPath(); [P(a,b),P(c,b),P(c,d),P(a,d)].forEach((p,i)=>i?G.lineTo(...p):G.moveTo(...p)); G.clip(); put(n+'~',x,y); G.restore(); }
+
+/* what the original drawing leaves out of a redone room */
+const gapsFor=(side,at,gaps)=>ART_ROOMS.flatMap(r=>r.walls).filter(w=>w.side===side&&w.at===at).map(w=>[w.from,w.to]).concat(gaps||[]);
+const aX=wallsX, aY=wallsY, aDesk=desk, aPlant=plant, aVend=hpVending, aBin=hpBin, aExt=hpExtinguisher;
+wallsX=(y,a,b,h,gaps,c,f)=>aX(y,a,b,h,HIRES&&f==null?gapsFor('x',y,gaps):gaps,c,f); wallsY=(x,a,b,h,gaps,c,f)=>aY(x,a,b,h,HIRES&&f==null?gapsFor('y',x,gaps):gaps,c,f);
+desk=o=>redone(o.x,o.y)||aDesk(o); plant=(x,y)=>redone(x,y)||aPlant(x,y); hpVending=(x,y)=>redone(x,y)||aVend(x,y); hpBin=(x,y)=>redone(x,y)||aBin(x,y); hpExtinguisher=(x,y)=>redone(x,y)||aExt(x,y);
+const aPoster=hpPoster, aRack=rack, aAz5=az5Button;
+hpPoster=(y,x,...a)=>redone(x,y)||aPoster(y,x,...a);
+
+/* racks. UNITS is the same list as RACKS in art/models.cpp: what it is, then its bottom and top. The lights are drawn live on top */
+const UNITS=[[['U',2.4,6.4],['S',6.8,11],['S',11.4,15.6],['V',16,17.6],['S',18,22.2],['W',22.6,25],['P',25.4,28.2]],[['U',2.4,6.4],['S',6.8,11],['P',11.4,14.2],['R',14.4,20.4],['S',20.8,25],['W',25.4,28.2]],[['S',2.4,6.6],['S',7,11.2],['S',11.6,15.8],['P',16.2,19],['W',19.4,22],['S',22.4,26.6],['V',27,28.2]]];
+// a small light on a face that looks along +y (side 'x') or +x (side 'y')
+function led(side,x,y,z,c,w=.026,h=.62){ const X=side==='x', q=X?[P(x,y,z),P(x+w,y,z),P(x+w,y,z+h),P(x,y,z+h)]:[P(x,y,z),P(x,y+w,z),P(x,y+w,z+h),P(x,y,z+h)]; G.fillStyle=c; G.beginPath(); q.forEach((p,i)=>i?G.lineTo(...p):G.moveTo(...p)); G.fill(); }
+const blink=(a,t,ms)=>hash(a,Math.floor(t/ms))>.4;
+function rackArt(x,y,i,t){
+  const k=i%3; put('server-rack-'+k,x,y);
+  UNITS[k].forEach(([is,lo,hi],r)=>{ const f=y+.662, n=i*31+r*7;
+    if(is==='S'){ led('x',x+.585,f,hi-1.15,'#5be08e'); led('x',x+.635,f,hi-1.15,blink(n,t,340)?'#f2b84b':'#4a4738'); for(let b=0;b<5;b++) led('x',x+.15+b*.083,f+.004,lo+.9,blink(n+b,t,(b%3+2)*170)?'#7cf0a8':'#3b5a48',.022,.45); }
+    if(is==='W') for(let b=0;b<8;b++) led('x',x+.143+b*.058,f,hi-.5,blink(n+b,t,(b%4+1)*150)?'#3fc46c':'#8d88a0',.024,.36);
+    if(is==='R'){ led('x',x+.235,y+.655,lo+1.1,'#ff6a58'); led('x',x+.27,y+.655,lo+1.1,blink(n,t,260)?'#5be08e':'#2f5a3c'); } });
+}
+rack=(x,y,i)=>redone(x,y)?add(x+y+.75,t=>rackArt(x,y,i,t)):aRack(x,y,i);
+az5Button=()=>HIRES&&ART.s['server-az5-0']?add(-99.35,()=>put('server-az5-'+(SCRAM.on?1:0),0,0)):aAz5();
+
+/* furniture from the rooms file that has new art. Anything else still uses its original drawing, even in a redone room */
+const areaAt=(x,y)=>areaOf(ART_ROOMS.find(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; }));
+const KIT_ART={
+  rack:{shadow:'server-rack-0',draw:(x,y)=>rack(x,y,Math.floor(x*3+y))},
+  'air-con':{shadow:'server-aircon-0',depth:.7,draw:(x,y,o,t)=>put('server-aircon-'+(reduce?0:Math.floor(t/90)%3),x,y)},
+  'comms-cabinet':{shadow:'server-cabinet',depth:.6,draw:(x,y,o,t)=>{ put('server-cabinet',x,y); const f=x+.474; led('y',f,y+.25,18.1,Math.floor(t/900)%2?'#4f8fe6':'#b9d4ff',.05,1); for(let i=0;i<8;i++) led('y',f,y+.14+i*.07,12.6,hash(i,Math.floor(t/(170+i*40)))>.35?'#3fc46c':'#8b92a3',.03,.5); }},
+  robot:{depth:.3,draw:(x,y,o,t)=>{ put('server-robot-0~',x,y,null,o.lift); put('server-robot-'+(!reduce&&Math.floor(t/2300)%3===0?1:0),x,y,null,o.lift); }} };
+for(const [is,k] of Object.entries(KIT_ART)){ const was=HQ_KIT[is]; HQ_KIT[is]=(x,y,o)=>{ if(!redone(x,y)) return was(x,y,o); if(k.shadow) add(-97.6,()=>shadowIn(areaAt(x,y),k.shadow,x,y)); k.depth==null?k.draw(x,y):add(x+y+(o.lift||0)*.03+k.depth,t=>k.draw(x,y,o,t)); }; }
+
+/* people: walk frames follow the distance covered, so feet don't slide */
+const STAND=[0,0,0,0,3,0,0,1,1,1,1,0,0,0,2,2,2,0,3,0], TYPE=[0,1,2,3,0,1,2,3,5,1,2,3,0,1,4,4,4,4,0,1,2,3];
+function frameOfPerson(c,t){
+  const n=FIGURES[c.id]; if(n==='kay'){ const b=scene.beats[beatIdx], p=elapsed/b.dur, talks=!view&&(b.say||[]).some(s=>s.who==='kay'&&p>=(s.at||0)&&p<(s.until??1.01)); return talks?'kay-wave-'+Math.floor(t/130)%6:'kay-type-'+TYPE[Math.floor(t/170)%TYPE.length]; }
+  const dx=c.x-(c.lx??c.x), dy=c.y-(c.ly??c.y), d=Math.hypot(dx,dy); c.lx=c.x; c.ly=c.y; if(d>.001&&d<1){ c.went=(c.went||0)+d; c.face=Math.abs(dx)>Math.abs(dy)?(dx>0?'se':'nw'):(dy>0?'sw':'ne'); }
+  return c.moving?`${n}-walk-${c.face||'sw'}-${Math.floor((c.went||0)/.8*8)%8}`:`${n}-stand-${c.face||'sw'}-${STAND[Math.floor(t/330)%STAND.length]}`;
+}
+const aChar=drawChar; drawChar=(c,t)=>HIRES&&FIGURES[c.id]?put(frameOfPerson(c,t),c.x,c.y):aChar(c,t);
+
+const aWorld=world; world=function(t){
+  aWorld(t); if(!HIRES) return;
+  for(const r of ART_ROOMS){ const area=areaOf(r), [a,b,c,d]=area, room=HQ.rooms.find(q=>q.id===r.id);
+    add(-99.4,()=>put(r.shell,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly([P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
+    for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at,()=>put(w.is,0,0,s)); }
+    for(const o of r.pieces){ const [x,y]=o.at; add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
+  for(const c of [...Object.values(chars),...HPWALK]){ const n=FIGURES[c.id]; if(n&&!c.hidden) add(-97.5,()=>put((n==='kay'?'kay-type-0':n+'-stand-sw-0')+'~',c.x,c.y)); }
+};
+
+/* the switch, for comparing the two */
+const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
+const corner=document.createElement('div'); corner.className='xtools'; corner.style.cssText='top:54px;left:8px;right:auto;bottom:auto'; corner.append(bArt); tools.after(corner);
+const sheet=new Image(); sheet.src='/doe-corp-hq/art/sprites.webp';
+Promise.all([fetch('/doe-corp-hq/art/sprites.json').then(r=>r.json()),sheet.decode()]).then(([d])=>{ const go=()=>{ if(!HQ.rooms.length) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+}
+
 }
 
 /* ================= AZ-5 DRILL FOR THE BLOG =================
