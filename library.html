@@ -63,7 +63,8 @@ description: "The security books on my shelf, and the idea from each one I want 
   BOOKS.forEach(function (b, i) { b.i = i; b.records = VERDICTS.filter(function (v) { return v.book === b.id; }); b.state = b.records.length ? 'tested' : b.status || 'todo'; if (b.state === 'next') sel = i; });
 
   var typewriter = window.LibraryTypewriter({ types: TYPES });
-  // /library/#the-art-of-deception opens that book
+  // Opens on the book being tested next, or else the newest verdict. /library/#the-art-of-deception opens that book
+  if (!BOOKS.some(function (b) { return b.state === 'next'; }) && VERDICTS[0]) BOOKS.forEach(function (b, i) { if (b.id === VERDICTS[0].book) sel = i; });
   BOOKS.forEach(function (b, i) { if (location.hash === '#' + b.id) sel = i; });
 
   function el(tag, cls, text) {
