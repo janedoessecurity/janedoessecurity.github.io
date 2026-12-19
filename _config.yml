@@ -32,8 +32,24 @@ plugins:
   - jekyll-sitemap
 
 # Keep the embedded HQ page out of the sitemap (the noindex pages set sitemap: false themselves)
+collections:
+  awarebyte:
+    output: true
+    permalink: /awarebyte/:name/
+
+# A guide for writing episodes, not a page of the site
+exclude: [AWAREBYTE_SCENE_GUIDE.md]
+
 defaults:
   - scope:
       path: "doe-corp-hq"
     values:
+      sitemap: false
+  # AwareByte episodes. They stay drafts, out of search and off the episode list, until the episode itself says otherwise
+  - scope:
+      path: ""
+      type: awarebyte
+    values:
+      layout: episode
+      status: draft
       sitemap: false

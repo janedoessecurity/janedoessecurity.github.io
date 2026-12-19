@@ -1,0 +1,57 @@
+{%- comment -%}
+  The AwareByte front page. It shows the newest published episode, and lists the rest once there are more.
+  With drafts=true it treats drafts as if they were published, which is how /awarebyte/preview/ works.
+{%- endcomment -%}
+{%- assign ab = site.data.awarebyte -%}
+{%- if include.drafts -%}{%- assign eps = site.awarebyte | sort: "number" | reverse -%}{%- else -%}{%- assign eps = site.awarebyte | where: "status", "published" | sort: "number" | reverse -%}{%- endif -%}
+{%- assign now = eps | first -%}
+<link rel="stylesheet" href="{{ '/awarebyte.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<article class="page awarebyte">
+  {% if include.drafts %}<p class="ab-draft"><strong>Preview.</strong> This is the front page as it would look with every draft published.</p>{% endif %}
+  <header class="ab-hero">
+    <div>
+      <h1>{% include awarebyte/wordmark.html id="hero" %}</h1>
+      <p class="ab-tag">{{ ab.tagline }}</p>
+      <p class="ab-sub">{{ ab.supporting }}</p>
+      <div class="ab-hero-say"><strong>{{ ab.welcome }}</strong>{% for p in ab.intro %}<p>{{ p }}</p>{% endfor %}</div>
+      {% if now %}<a class="ab-watch" href="{{ now.url | relative_url }}"><span class="ab-tri" aria-hidden="true"></span>Watch Episode</a>{% endif %}
+    </div>
+    {% if now %}<a class="ab-tv" href="{{ now.url | relative_url }}" aria-label="Watch {{ now.title | escape }}"><span class="ab-tv-glass"><img src="{{ now.image | relative_url }}" alt="{{ now.image_alt | escape }}" width="1200" height="675" /></span><span class="ab-tv-low"><i></i><span>{{ now.title }}</span><span aria-hidden="true">|||||</span></span></a>
+    {% else %}<div class="ab-tv"><span class="ab-tv-glass"><img src="{{ '/awarebyte/doe-corp.webp' | relative_url }}" alt="The Doe Corp office from above: reception, the server room, desks and the security team" width="1200" height="675" /></span><span class="ab-tv-low"><i></i><span>Doe Corp HQ</span><span aria-hidden="true">|||||</span></span></div>{% endif %}
+  </header>
+
+  {% if now %}<section class="ab-sec">
+    <h2>{% if eps.size > 1 %}Latest episode{% else %}Now showing{% endif %}</h2>
+    <div class="ab-now">
+      <div><h3>{{ now.title }}</h3><p>{{ now.description }}</p><p class="ab-facts"><span>{{ now.topic }}</span> <span>{{ now.duration }} minutes</span></p></div>
+      <a class="ab-watch" href="{{ now.url | relative_url }}" aria-label="Watch {{ now.title | escape }}"><span class="ab-tri" aria-hidden="true"></span>Watch Episode</a>
+    </div>
+  </section>{% endif %}
+
+  {% if eps.size > 1 %}<section class="ab-sec">
+    <h2>More episodes</h2>
+    <ul class="ab-guide">{% for e in eps offset: 1 %}
+      <li><a href="{{ e.url | relative_url }}"><img src="{{ e.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" /><b>{{ e.title }}</b><span class="ab-facts"><span>{{ e.topic }}</span> <span>{{ e.duration }} minutes</span></span></a></li>{% endfor %}
+    </ul>
+  </section>{% endif %}
+
+  <section class="ab-sec">
+    <h2>Meet the employees</h2>
+    <ul class="ab-cast">{% for p in site.data.staff.people %}
+      <li><a href="{{ '/doe-corp-hq/' | relative_url }}?embed=1&amp;scene=building-tour&amp;autoplay=0&amp;staff={{ p.id }}"><img src="{{ '/doe-corp-hq/staff/' | append: p.id | append: '.webp' | relative_url }}" alt="" width="324" height="384" loading="lazy" /><span><b>{{ p.name }}</b><small>{{ p.role }}</small><span>{{ p.biography | first }}</span></span></a></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="ab-sec">
+    <h2>Every episode answers three questions</h2>
+    <p>{{ ab.strapline }}</p>
+    <dl class="ab-ways">{% for a in ab.approach %}<div><dt>{{ a.ask }}</dt><dd>{{ a.about }}</dd></div>{% endfor %}</dl>
+  </section>
+
+  <section class="ab-sec">
+    <h2>Behind the Byte</h2>
+    <p>The stories are fiction, and the office is too. For anyone who wants the technical side, each episode can link to related work from <a href="{{ '/lab/' | relative_url }}">my homelab</a>, where I build, attack and defend a small company&rsquo;s network for real.</p>
+  </section>
+
+  <footer class="ab-made"><p>Created by <a href="{{ '/about/' | relative_url }}">Jane Does Security</a>.</p><p>Doe Corp and everyone who works there is fictional.</p></footer>
+</article>

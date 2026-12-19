@@ -1,0 +1,13 @@
+{%- comment -%} Part of the transcript. Calls itself once for what happens after an answer. {%- endcomment -%}
+{%- for l in include.steps -%}
+{%- if l.speaker -%}{%- assign sp = site.data.staff.people | where: "id", l.speaker | first -%}{%- assign guest = include.episode.guests[l.speaker] -%}
+<p><b>{{ sp.name | default: guest.name | split: " " | first }}:</b> {{ l.text }}</p>
+{%- elsif l.caption -%}<p class="ab-dir">{{ l.caption }}</p>
+{%- elsif l.action -%}<p class="ab-dir">{{ l.action }}</p>
+{%- elsif l.show == "chat" -%}<p class="ab-dir">Messages on screen. {% for m in l.lines %}{%- assign sp = site.data.staff.people | where: "id", m.from | first -%}{{ sp.name | default: include.episode.guests[m.from].name | split: " " | first }}: &ldquo;{{ m.text }}&rdquo; {% endfor %}</p>
+{%- elsif l.show == "email" -%}<p class="ab-dir">An email from {{ l.from }}: &ldquo;{{ l.subject }}&rdquo;. {{ l.body | join: " " }}</p>
+{%- elsif l.show and l.show != "none" -%}<p class="ab-dir">{{ l.alt }}</p>
+{%- elsif l.decision -%}{%- assign dc = include.episode.decisions[l.decision] -%}
+<p><b>Question:</b> {{ dc.ask }}</p><ul>{% for a in dc.answers %}<li>{{ a.text }} <em>{% if a.correct %}Right answer. {% endif %}{{ a.feedback }}</em></li>{% endfor %}</ul>
+{%- endif -%}
+{%- endfor -%}

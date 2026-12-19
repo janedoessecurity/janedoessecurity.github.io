@@ -175,6 +175,111 @@ def floor_plan(site):
         for size in ("", "-small"):
             if not (site / f"doe-corp-hq/staff/{p['id']}{size}.webp").is_file(): yield None, f"{p['name']} has no portrait at doe-corp-hq/staff/{p['id']}{size}.webp"
 
+def episodes(site):
+    """AwareByte: every person, room, mark, object and state an episode names has to exist, and a published one has to be finished."""
+    shown = set().union(*(json.loads((site / f"doe-corp-hq/art/{n}.json").read_text())["sprites"] for n in ("sprites", "cast"))); plan = json.loads((site / "doe-corp-hq/plan.json").read_text())["hq"]
+    rooms = {r["id"] for r in plan["rooms"]}; things = {f.get("id") or f["is"] for r in plan["rooms"] for f in r.get("furniture") or []}; listed = (site / "sitemap.xml").read_text() if (site / "sitemap.xml").is_file() else ""
+    guide = (ROOT / "AWAREBYTE_SCENE_GUIDE.md").read_text(); shared = False
+    for f in sorted((site / "awarebyte").glob("*/index.html")):
+        m = re.search(r'<script type="application/json" id="ab-data">(.*?)</script>', f.read_text(), re.S)
+        if not m: continue
+        try: ep = json.loads(m[1])
+        except ValueError: continue   # broken JSON is reported with the rest of the page
+        at = f"_awarebyte/{ep['id']}.md"; spots, objects, live = ep["spots"], ep["objects"], ep["status"] == "published"; people = set(ep["people"]) | set(ep["guests"] or {})
+        if not shared:   # the marks and objects every episode uses
+            shared = True; near = {}
+            for a, s in spots.items():
+                if f"`{a}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention the mark {a}"
+                for b in s.get("to") or []:
+                    if b not in spots: yield f"_data/awarebyte.yml: {a} leads to {b}, which isn't a mark"
+                    near.setdefault(a, set()).add(b); near.setdefault(b, set()).add(a)
+            reach, todo = set(), ["kay-desk"]
+            while todo:
+                k = todo.pop()
+                if k not in reach: reach.add(k); todo += near.get(k, ())
+            for a in spots.keys() - reach: yield f"_data/awarebyte.yml: nobody can walk to {a}"
+            for p in ep["people"]:
+                if f"{p}-desk" not in spots: yield f"_data/awarebyte.yml: {p} has no mark called {p}-desk"
+            for r in rooms:
+                if f"`{r}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention the room {r}"
+            for o, d in objects.items():
+                if d["room"] not in rooms: yield f"_data/awarebyte.yml: {o} is in {d['room']}, which isn't a room"
+                for s, v in d["states"].items():
+                    if f"`{s}`" not in guide or f"`{o}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention {o}: {s}"
+                    for art in (v.get("art"), v.get("screen"), (v.get("add") or {}).get("art")):
+                        if art and art not in shown: yield f"_data/awarebyte.yml: {o} ({s}) uses the drawing {art}, which hasn't been made"
+                    if (v.get("art") or v.get("is")) and o not in things: yield f"_data/awarebyte.yml: {o} isn't furniture in _data/hq.yml, so its drawing can't be swapped"
+        def named(who, where):
+            if who not in people: yield f"{at}: {where} names {who}, who isn't in _data/staff.yml or `guests:`"
+        def stood(m, where):
+            if m not in spots: yield f"{at}: {where} uses the mark {m}, which isn't in _data/awarebyte.yml"
+        def state(o, s, where):
+            if o not in objects: yield f"{at}: {where} uses the object {o}, which isn't in _data/awarebyte.yml"
+            elif s not in objects[o]["states"]: yield f"{at}: {where}: {o} has no state called {s}. It can be {', '.join(objects[o]['states'])}"
+        def shot(c, where):
+            c = c if isinstance(c, dict) else {"size": c}
+            if c.get("size", c.get("camera")) not in ("close", "medium", "wide", "building"): yield f"{at}: {where}: camera is close, medium, wide or building"
+            if c.get("room") and c["room"] not in rooms: yield f"{at}: {where}: there's no room called {c['room']}"
+            for who in ([c["of"]] if isinstance(c.get("of"), str) else c.get("of") or []) + ([c["follow"]] if c.get("follow") else []): yield from named(who, where)
+        def steps(lines, where, pos, deep=False):
+            total = 0
+            for n, l in enumerate(lines or [], 1):
+                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision") if k in l]
+                if len(kinds) != 1: wrong.append(f"{at}: {w} should do one thing, and does {' and '.join(kinds) or 'nothing the player knows'}"); continue
+                k = kinds[0]
+                if k == "speaker":
+                    wrong.extend(named(l["speaker"], w))
+                    if not l.get("text"): wrong.append(f"{at}: {w} has nobody's words in it: add `text:`")
+                if k in ("speaker", "action"): total += 900 + len(l.get("text") or l.get("action") or "") * 60 + (l.get("hold") or 0)
+                if k == "caption": total += 2600
+                if k == "pause": total += l["pause"]
+                if k == "camera": wrong.extend(shot(l["camera"] if isinstance(l["camera"], dict) else l, w))
+                if k == "object": wrong.extend(state(l["object"], l.get("state"), w))
+                if k in ("turn", "place", "hide", "move"): wrong.extend(named(l[k], w))
+                if k == "turn" and l.get("face") not in ("ne", "se", "sw", "nw"): wrong.append(f"{at}: {w}: face is ne, se, sw or nw")
+                if k in ("place", "move"):
+                    bad = list(stood(l.get("to"), w)); wrong.extend(bad)
+                    if not bad and k == "move" and l.get("wait") is not False and pos.get(l["move"]) in spots: a, b = spots[pos[l["move"]]]["at"], spots[l["to"]]["at"]; total += (abs(a[0] - b[0]) + abs(a[1] - b[1])) / 1.9 / (l.get("speed") or 1) * 1000
+                    pos[l[k]] = l.get("to")
+                if k == "show":
+                    if l["show"] not in ("email", "document", "picture", "keys", "chat", "phone", "notice", "none"): wrong.append(f"{at}: {w} shows {l['show']}, which the player can't draw")
+                    elif l["show"] not in ("none", "email", "chat") and not l.get("alt"): wrong.append(f"{at}: {w} shows something, so it needs `alt:` for people who can't see it")
+                    for m2 in l.get("lines") or []: wrong.extend(named(m2.get("from"), w))
+                    if re.search(r"https?://|www\.", json.dumps(l)): wrong.append(f"{at}: {w} has a web address in it. Pretend screens use made-up names and no links")
+                if k == "decision":
+                    used.append(l["decision"]); total += 15000
+                    if deep or l["decision"] not in (ep["decisions"] or {}): wrong.append(f"{at}: {w} asks {l['decision']}, which isn't under `decisions:`")
+            return total
+        wrong, used, length, ids = [], [], 7400, []
+        for p in ep["cast"] or []: wrong.extend(named(p, "`cast:`"))
+        for s in ep["scenes"] or []:
+            w = f"scene {s.get('id')}"; ids.append(s.get("id")); pos = {p: f"{p}-desk" for p in ep["people"]}
+            if s.get("room") not in rooms: wrong.append(f"{at}: {w} is in {s.get('room')}, which isn't a room in _data/hq.yml")
+            for p, m2 in (s.get("cast") or {}).items():
+                wrong.extend(named(p, w)); wrong.extend([] if m2 == "away" else stood(m2, w)); pos[p] = m2
+            for o, v in (s.get("objects") or {}).items(): wrong.extend(state(o, v, w))
+            if s.get("camera"): wrong.extend(shot(s["camera"], w))
+            length += 250 + steps(s.get("dialogue"), w, pos)
+        if len(set(ids)) != len(ids): wrong.append(f"{at}: two scenes have the same id")
+        for name, q in (ep["decisions"] or {}).items():
+            if name not in used: wrong.append(f"{at}: nothing asks the question {name}")
+            if sum(bool(a.get("correct")) for a in q["answers"]) != 1: wrong.append(f"{at}: {name} needs exactly one answer with `correct: true`")
+            for n, a in enumerate(q["answers"], 1):
+                if not a.get("feedback"): wrong.append(f"{at}: {name}, answer {n} has no feedback")
+                steps(a.get("then"), f"{name}, answer {n}", {}, True)
+        for key in ("happened", "matters", "do"):
+            if not (ep["summary"] or {}).get(key): wrong.append(f"{at}: the summary has no `{key}:`")
+        for key in ("topic", "objective", "remember"):
+            if not ep.get(key): wrong.append(f"{at} has no `{key}:`")
+        unfinished = "TODO" in m[1]; public = f"/awarebyte/{ep['id']}/" in listed
+        if (live or not unfinished) and abs(length / 60000 - (ep["duration"] or 0)) > .75: wrong.append(f"{at}: `duration:` says {ep['duration']}, but it plays for about {length / 60000:.1f} minutes")
+        if ep["status"] not in ("draft", "published"): wrong.append(f"{at}: status is draft or published")
+        if live and unfinished: wrong.append(f"{at} is published and still has a TODO")
+        if live and not ep["reviewed"]: wrong.append(f"{at} is published, so it needs `reviewed:`, the date you last checked its advice")
+        if live != public: wrong.append(f"{at} is {'published, so it needs `sitemap: true`' if live else 'a draft, so take out `sitemap: true`'}")
+        yield from wrong
+        if not live: yield f"Note: {at} is a draft{' with a TODO in it' if unfinished else ''}. It plays for about {length / 60000:.1f} minutes"
+
 def built(site):
     pages = {}
     for f in sorted(site.rglob("*.html")):
@@ -183,6 +288,7 @@ def built(site):
     for link, wrong in floor_plan(site):
         if wrong: yield f"doe-corp-hq/plan.json: {wrong}"
         elif site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
+    if (site / "awarebyte").is_dir(): yield from episodes(site)
     for f, page in pages.items():
         here = "/" + f.relative_to(site).as_posix().removesuffix("index.html")
         if not page.title.strip(): yield f"{here}: no title"

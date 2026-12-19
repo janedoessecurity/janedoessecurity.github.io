@@ -1,0 +1,258 @@
+/* The AwareByte player. It plays whatever episode is in #ab-data, which the page builds from a file in _awarebyte/. There is nothing about any one episode in here.
+   The picture is a separate copy of the Doe Corp building in a frame (its "stage", see story.js in the building's own source). The player asks it to place people,
+   walk them about and move the camera. Words, questions, emails and controls are ordinary page elements, so they can be read at any size and by a screen reader.
+   For sound later on: the player sends out awarebyte:scene, awarebyte:line and awarebyte:end events, and a line can carry any extra fields it likes. */
+(function () {
+  'use strict';
+  var root = document.getElementById('player'), src = document.getElementById('ab-data');
+  if (!root || !src) return;
+  var EP = JSON.parse(src.textContent), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  var BASE = document.currentScript ? document.currentScript.src.replace(/awarebyte\.js.*$/, '') : '/';
+
+  /* ---------------- small helpers ---------------- */
+  function el(tag, cls, kids) { var e = document.createElement(tag); if (cls) e.className = cls; [].concat(kids == null ? [] : kids).forEach(function (k) { e.append(k); }); return e; }
+  function btn(cls, text, label, fn) { var b = el('button', cls, text); b.type = 'button'; if (label) { b.setAttribute('aria-label', label); b.title = label; } b.addEventListener('click', fn); return b; }
+  function person(id) { return EP.people[id] || (EP.guests && EP.guests[id]) || { name: id, role: '' }; }
+  var list = function (v) { return v == null ? [] : [].concat(v); };
+  var NS = 'http://www.w3.org/2000/svg';
+  function pixels(rows, cls) {   // a little picture from rows of characters. # is ink, and . is empty
+    var s = document.createElementNS(NS, 'svg'), d = ''; rows.forEach(function (r, y) { r.replace(/#+/g, function (m, x) { d += 'M' + x + ' ' + y + 'h' + m.length + 'v1h-' + m.length + 'z'; }); });
+    s.setAttribute('viewBox', '0 0 ' + rows[0].length + ' ' + rows.length); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true'); s.setAttribute('shape-rendering', 'crispEdges');
+    var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); s.append(p); return s;
+  }
+  var ICONS = {
+    house: ['....#....', '...###...', '..#####..', '.#######.', '#########', '.##...##.', '.##...##.', '.##...##.', '.##...##.'],
+    car: ['.........', '..#####..', '.#...#.#.', '.#...#..#', '#########', '#########', '#########', '.##...##.', '.##...##.'],
+    office: ['.#######.', '.#.#.#.#.', '.#######.', '.#.#.#.#.', '.#######.', '.#.#.#.#.', '.#######.', '.###.###.', '.###.###.'],
+    bank: ['....#....', '..#####..', '#########', '.........', '.#.#.#.#.', '.#.#.#.#.', '.#.#.#.#.', '.........', '#########'],
+    shop: ['...###...', '..#...#..', '..#...#..', '#########', '#########', '#########', '#########', '#########', '#########'],
+    email: ['.........', '#########', '##.....##', '#.#...#.#', '#..#.#..#', '#...#...#', '#.......#', '#########', '.........'],
+    phone: ['..#####..', '..#...#..', '..#...#..', '..#...#..', '..#...#..', '..#...#..', '..#####..', '..##.##..', '..#####..'],
+    star: ['....#....', '....#....', '...###...', '#########', '.#######.', '..#####..', '..#####..', '.##...##.', '.#.....#.'],
+    back: ['#.....#', '#...###', '#.#####', '#######', '#.#####', '#...###', '#.....#'], on: ['#.....#', '###...#', '#####.#', '#######', '#####.#', '###...#', '#.....#'],
+    again: ['..####.#', '.#....##', '#....###', '#.......', '#.......', '#......#', '.#....#.', '..####..'],
+    key: ['.###.........', '#####........', '##.##########', '#####....#.#.', '.###.....#.#.']
+  };
+
+  function fake(names) { return el('p', 'ab-fake', list(names).map(function (n) { return el('span', '', n); })); }   // drawn buttons. Nothing on a pretend screen can be pressed, typed in or followed
+  /* ---------------- what can be shown over the picture. A new kind is one more function here ---------------- */
+  var SHOW = {
+    email: function (s) {
+      var w = el('div', 'retro-win ab-mail'), body = el('div', 'retro-well ab-mail-in', [el('p', 'ab-mail-h', [el('b', '', 'From: '), s.from]), el('p', 'ab-mail-h', [el('b', '', 'Subject: '), s.subject])]);
+      list(s.body).forEach(function (p) { body.append(el('p', '', p)); }); w.append(el('div', 'retro-bar', el('span', '', s.window || 'Inbox')), body); return w;
+    },
+    document: function (s) {
+      var w = el('div', 'retro-win ab-mail'), body = el('div', 'retro-well ab-mail-in'); list(s.body).forEach(function (p) { body.append(el('p', '', p)); });
+      w.append(el('div', 'retro-bar', el('span', '', s.title || 'Document')), body); return w;
+    },
+    // instant messages. lines: [{ from, text }]. me: whose side of the conversation it is
+    chat: function (s) {
+      var w = el('div', 'retro-win ab-mail'), body = el('div', 'retro-well ab-mail-in ab-chat'); list(s.lines).forEach(function (m) { body.append(el('p', m.from === s.me ? 'is-me' : '', [el('b', '', person(m.from).name + ' '), m.text])); });
+      w.append(el('div', 'retro-bar', el('span', '', s.title || 'Messages')), body); return w;
+    },
+    // a phone's screen: a notification, a sign-in request or a call. The buttons are pictures of buttons and do nothing
+    phone: function (s) {
+      var body = el('div', 'ab-phone-in', [el('b', 'ab-phone-app', s.app), el('p', 'ab-phone-t', s.title)]); list(s.body).forEach(function (p) { body.append(el('p', '', p)); }); if (s.buttons) body.append(fake(s.buttons)); return el('div', 'ab-phone', body);
+    },
+    // any other window: an announcement, calendar invitation, shared file, update, permission request, warning, AI assistant or password manager
+    notice: function (s) {
+      var w = el('div', 'retro-win ab-mail'), body = el('div', 'retro-well ab-mail-in' + (s.tone ? ' is-' + s.tone : '')); if (s.heading) body.append(el('p', 'ab-notice-h', s.heading)); list(s.body).forEach(function (p) { body.append(el('p', '', p)); });
+      list(s.rows).forEach(function (r) { body.append(el('p', 'ab-mail-h', [el('b', '', r[0] + ': '), r[1]])); }); if (s.buttons) body.append(fake(s.buttons)); w.append(el('div', 'retro-bar', el('span', '', s.title || 'Notice')), body); return w;
+    },
+    picture: function (s) { var i = el('img', 'ab-pic'); i.src = s.src; i.alt = ''; return i; },
+    keys: function (s) {
+      var row = el('div', 'ab-doors'); row.style.setProperty('--n', s.doors.length);
+      s.doors.forEach(function (d, i) {
+        var k = el('span', 'ab-key', pixels(ICONS.key, '')); k.dataset.key = d.key || 1;
+        var door = el('span', 'ab-door' + (d.open ? ' is-open' : ''), el('span', 'ab-leaf', pixels(ICONS[d.icon] || ICONS.star, 'ab-ico'))); door.style.setProperty('--i', i);
+        row.append(el('div', 'ab-way', [door, el('b', '', d.name), k]));
+      });
+      var w = el('div', 'ab-keys', row); if (s.copied) w.append(el('p', 'ab-copied', [el('span', 'ab-key is-copy', pixels(ICONS.key, '')), 'Somebody has a copy'])); return w;
+    }
+  };
+
+  /* ---------------- the episode as one list of steps ---------------- */
+  var steps = [{ type: 'title' }], starts = [];
+  EP.scenes.forEach(function (s, i) { starts.push(steps.length); steps.push({ type: 'scene', scene: s, n: i }); s.dialogue.forEach(function (d) { steps.push({ type: 'line', line: d, n: i }); }); });
+  steps.push({ type: 'credits' });
+  var PACES = [['Normal', 1], ['Relaxed', 1.5], ['Brisk', 0.75], ['My own', 0]], pace = 0;
+  try { pace = Math.max(0, PACES.findIndex(function (p) { return p[0] === localStorage.getItem('awarebyte-pace'); })); } catch (e) {}
+  var speed = function () { return PACES[pace][1] || 1; };
+  // how long something stays up. The site check works out an episode's length with the same sums
+  function lasts(l) { return l.speaker || l.action ? (900 + String(l.text || l.action).length * 60 + (l.hold || 0)) * speed() : l.caption ? 2600 * speed() : l.pause || 0; }
+
+  /* ---------------- the player itself ---------------- */
+  var screen = document.getElementById('ab-screen'), poster = screen.querySelector('.ab-poster'), stageBox = el('div', 'ab-stage'), over = el('div', 'ab-over'), cardBox = el('div', 'ab-card'), where = el('p', 'ab-where');
+  var talk = el('div', 'ab-talk retro-well'), face = el('img', 'ab-face'), said = el('div', 'ab-said'), nameEl = el('b', 'ab-name'), text = el('p', 'ab-text'), ask = el('div', 'ab-ask retro-well'), ctrl = el('div', 'ab-ctrl'), told = el('p', 'sr-only');
+  var summary = document.getElementById('summary'), sumHome = summary.querySelector('.ab-sum'), frame, stage = null, loading = null;
+  var at = 0, playing = false, left = 0, tail = null, track = null, spot = {}, done = false, began = false, waiting = null, last = 0, shot = null, prop = null, asked = null;
+  face.alt = ''; face.width = 54; face.height = 64; said.append(nameEl, text); text.setAttribute('aria-live', 'polite'); told.setAttribute('role', 'status');
+  var bNext = btn('retro-btn ab-next', 'Next', 'Next line', function () { step(1); }); talk.append(face, said, bNext);
+  cardBox.hidden = where.hidden = ask.hidden = true; screen.append(stageBox, over, where, cardBox);
+  var bPlay = btn('retro-btn ab-play', 'Play', '', function () { toggle(); }), bBack = btn('retro-btn ab-icon', pixels(ICONS.back, ''), 'Previous scene', function () { hop(-1); }), bOn = btn('retro-btn ab-icon', pixels(ICONS.on, ''), 'Next scene', function () { hop(1); }),
+    bAgain = btn('retro-btn ab-icon', pixels(ICONS.again, ''), 'Start again', function () { seek(0, true); }), bPace = btn('retro-btn ab-pace', '', '', function () { pace = (pace + 1) % PACES.length; try { localStorage.setItem('awarebyte-pace', PACES[pace][0]); } catch (e) {} sync(); told.textContent = 'Reading speed: ' + PACES[pace][0]; }),
+    bFull = btn('retro-btn ab-full', 'Full screen', '', full);
+  var bar = el('ol', 'ab-bar'), segs = EP.scenes.map(function (s, i) { var b = btn('ab-seg', el('i'), 'Scene ' + (i + 1) + ': ' + s.name, function () { seek(starts[i], playing || !began); }); bar.append(el('li', '', b)); return b; });
+  bar.setAttribute('aria-label', 'Scenes'); ctrl.append(el('div', 'ab-btns', [bPlay, bBack, bOn, bAgain]), bar, el('div', 'ab-btns', [bPace, bFull]));
+  root.append(talk, ask, ctrl, told); root.classList.add('is-ready'); summary.hidden = true; talk.hidden = true;
+  var start = el('button', 'ab-start', [el('span', 'ab-tri'), 'Watch the episode']); start.type = 'button'; start.addEventListener('click', function () { play(); }); screen.append(start);
+
+  function load() {
+    if (loading) return loading;
+    frame = el('iframe'); frame.src = BASE + 'doe-corp-hq/?embed=1&autoplay=0&stage=1'; frame.title = 'Animated picture of the Doe Corp office'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); stageBox.append(frame);
+    loading = new Promise(function (ok, no) {
+      var late = setTimeout(function () { no(Error('slow')); }, 25000);
+      (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; ok(w); }); })();
+    });
+    return loading;
+  }
+  function fire(name, detail) { root.dispatchEvent(new CustomEvent('awarebyte:' + name, { bubbles: true, detail: detail || {} })); }
+
+  /* ---------------- finding the way between marks on the floor ---------------- */
+  var links = {}; Object.keys(EP.spots).forEach(function (k) { (EP.spots[k].to || []).forEach(function (o) { (links[k] = links[k] || []).push(o); (links[o] = links[o] || []).push(k); }); });
+  function route(a, b) {
+    var far = {}, from = {}, open = [a]; far[a] = 0;
+    while (open.length) { open.sort(function (p, q) { return far[p] - far[q]; }); var k = open.shift(); if (k === b) break;
+      (links[k] || []).forEach(function (o) { var p = EP.spots[k].at, q = EP.spots[o].at, d = far[k] + Math.hypot(p[0] - q[0], p[1] - q[1]); if (far[o] === undefined || d < far[o]) { far[o] = d; from[o] = k; open.push(o); } }); }
+    var out = []; for (var n = from[b]; n && n !== a; n = from[n]) out.unshift(EP.spots[n].at); return out;
+  }
+  function marked(name, l) { var s = EP.spots[name]; return { at: s.at, sit: s.sit, face: (l && l.face) || s.face }; }
+
+  /* ---------------- doing one step ---------------- */
+  function camera(s, jump) { shot = s || shot; if (!stage || !shot) return; var c = {}; for (var k in shot) c[k] = shot[k]; if (prop && root.clientWidth > 620) c.beside = true; stage.look(c, jump); }
+  function shotOf(c, l, room) { var o = typeof c === 'object' ? c : l || {}; return { size: typeof c === 'object' ? c.size : c, room: o.room || room, on: o.of ? list(o.of) : undefined, follow: o.follow }; }
+  function showProp(l) { over.textContent = ''; prop = l && l.show !== 'none' ? l : null; if (!prop) return; var p = SHOW[l.show](l); p.classList.add('ab-prop'); if (l.alt || l.show === 'email') { p.setAttribute('role', 'img'); p.setAttribute('aria-label', l.alt || 'An email from ' + l.from + ': ' + l.subject + '. ' + list(l.body).join(' ')); } over.append(p); fit(); }
+  // a long email on a small phone shrinks a little rather than losing its last line
+  function fit() { var p = over.firstChild; if (!p) return; p.style.zoom = 1; var room = over.clientHeight - 16, k = room / p.offsetHeight; if (k < 1 && room > 60) p.style.zoom = Math.max(0.6, k); }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(over);
+  function say(l) {
+    var who = l && l.speaker; stage.speaker(who && stage.has(who) ? who : null);
+    talk.classList.toggle('is-quiet', !who); nameEl.textContent = who ? person(who).name : ''; text.textContent = !l ? '' : who ? l.text : l.action || '';
+    if (who && EP.people[who]) { var u = BASE + 'doe-corp-hq/staff/' + who + '-small.webp'; if (face.src !== u) face.src = u; face.hidden = false; } else face.hidden = true;
+  }
+  function setScene(s) {
+    stage.reset(); spot = {}; showProp(null); say(null); where.hidden = true;
+    Object.keys(EP.people).forEach(function (id) { spot[id] = id + '-desk'; });
+    Object.keys(s.cast || {}).forEach(function (id) { var m = s.cast[id]; if (m === 'away') stage.hide(id); else { stage.place(id, marked(m)); spot[id] = m; } });
+    Object.keys(EP.objects).forEach(function (id) { thing(id, (s.objects || {})[id] || Object.keys(EP.objects[id].states)[0]); });
+    if (s.effects) stage.effects(s.effects); camera(shotOf(s.camera || 'wide', null, s.room), true);
+  }
+  function thing(id, state) { var o = EP.objects[id]; stage.object(id, o.states[state] || {}, o.desk); }
+  // does it, and says how long to stay. `now` skips to the end of anything that takes time, for jumping about
+  function act(l, room, now) {
+    if (l.speaker || l.action) { if (!now) { say(l); fire('line', { line: l }); } return now ? 0 : lasts(l); }
+    if (l.caption) { if (!now) { say(null); where.textContent = l.caption; where.hidden = false; tail = function () { where.hidden = true; }; told.textContent = l.caption; } return now ? 0 : lasts(l); }
+    if (l.pause) { if (!now) { stage.speaker(null); } return now ? 0 : l.pause; }
+    if (l.camera) { camera(shotOf(l.camera, l, room), now); return 0; }
+    if (l.show) { showProp(l); camera(null, now); return 0; }
+    if (l.turn) { stage.face(l.turn, l.face); return 0; }
+    if (l.effects) { stage.effects(l.effects); return 0; }
+    if (l.object) { thing(l.object, l.state); return 0; }
+    if (l.place) { stage.place(l.place, marked(l.to, l)); spot[l.place] = l.to; return 0; }
+    if (l.hide) { stage.hide(l.hide); return 0; }
+    if (l.move) { if (!now) stage.speaker(null); var ms = stage.walk(l.move, route(spot[l.move], l.to), marked(l.to, l), { now: now, speed: l.speed, leave: l.leave }); spot[l.move] = l.to; return l.wait === false ? 0 : ms + 150; }
+    return 0;
+  }
+  function card(kind) {
+    cardBox.textContent = ''; cardBox.hidden = !kind; cardBox.className = 'ab-card' + (kind ? ' is-' + kind : ''); if (!kind) return;
+    var m = document.querySelector('.ab-home .ab-mark').cloneNode(true), id = 'ab-card-scan'; m.querySelector('mask').id = id; m.querySelector('.ab-mark-b').setAttribute('mask', 'url(#' + id + ')'); cardBox.append(m);
+    if (kind === 'title') cardBox.append(el('p', 'ab-card-t', EP.title));
+    else { var ul = el('ul', 'ab-roll'); list(EP.cast).forEach(function (c) { var p = person(c); ul.append(el('li', '', [el('span', '', p.role), el('b', '', p.name)])); }); cardBox.append(ul, el('p', 'ab-card-s', 'Doe Corp and everyone in it is fictional. Created by Jane Does Security.')); }
+  }
+  function enter(i) {   // start step i, with everything before it already in place
+    at = i; tail = null; var s = steps[i]; root.dataset.step = s.type;
+    if (s.type === 'title') { setScene(EP.scenes[0]); stage.look({ size: 'building' }, true); card('title'); left = 3200; }
+    else if (s.type === 'credits') { say(null); showProp(null); card('credits'); left = 4200; fire('credits'); }
+    else { card(null); if (s.type === 'scene') { setScene(s.scene); left = 250; fire('scene', { scene: s.scene.id }); } else if (s.line.decision) { left = Infinity; question(s.line.decision); } else left = act(s.line, EP.scenes[s.n].room); }
+    waiting = !PACES[pace][1] && s.type === 'line' && (s.line.speaker || s.line.action || s.line.caption); sync();
+  }
+  function rebuild(i) {   // put the scene back exactly as it is when step i begins
+    var n = steps[i].n; if (n === undefined) return; setScene(EP.scenes[n]); for (var j = starts[n] + 1; j < i; j++) act(steps[j].line, EP.scenes[n].room, true); stage.settle(); camera(null, true);
+  }
+  function seek(i, go) {
+    if (!stage) { began = true; return play(i); }
+    began = true; ended(false); track = null; asked = null; ask.hidden = true; talk.hidden = false; i = Math.max(0, Math.min(steps.length - 1, i));
+    if (steps[i].type === 'line') rebuild(i); enter(i); if (go !== undefined) run(go); if (go && !asked) intoView();
+  }
+  function finishStep() { if (tail) { tail(); tail = null; } }
+  function step(d) {   // one line forward, or back to the one before
+    if (!stage || asked || done) return; if (track) { finishStep(); return branch(); }
+    if (d > 0) { finishStep(); stage.settle(); return advance(); }
+    var i = at - 1, spoken = function (k) { var l = steps[k].line; return steps[k].type === 'title' || (l && (l.speaker || l.caption || l.action || l.decision)); }; while (i > 0 && !spoken(i)) i--; seek(i);
+  }
+  function advance() { if (at >= steps.length - 1) return ended(true); enter(at + 1); if (left === 0 && !waiting) tick0(); }
+  function tick0() { var guard = 0; while (left <= 0 && !waiting && !done && !asked && guard++ < 50) { finishStep(); if (track) branch(); else { if (at >= steps.length - 1) { ended(true); return; } enter(at + 1); } } }
+  function hop(d) { var n = steps[at].n; if (n === undefined) n = at === 0 ? -1 : EP.scenes.length; if (d < 0 && at - starts[n] > 4) d = 0; var t = n + d; if (done && d < 0) t = EP.scenes.length - 1; if (t >= EP.scenes.length) seek(steps.length - 1); else seek(t < 0 ? 0 : starts[t]); }
+
+  /* ---------------- the question ---------------- */
+  function question(id) {
+    var q = EP.decisions[id], box = el('div', 'ab-q'); asked = { id: id, q: q, at: at }; stage.speaker(null); ask.textContent = ''; box.append(el('p', 'ab-ask-k', 'Your turn'), el('h2', '', q.ask)); var h = box.lastChild; h.tabIndex = -1;
+    var ul = el('div', 'ab-answers'); q.answers.forEach(function (a, i) { ul.append(btn('retro-btn ab-answer', [el('b', '', 'ABCDEF'[i]), el('span', '', a.text)], '', function () { choose(a); })); }); box.append(ul); ask.append(box); ask.hidden = false; talk.hidden = true; sync(); h.focus({ preventScroll: true }); keepInView(); fire('question', { decision: id });
+  }
+  function choose(a) {
+    var q = asked; asked = null; ask.hidden = true; talk.hidden = false; fire('answer', { decision: q.id, correct: !!a.correct });
+    track = { q: q, a: a, list: a.then || [], i: 0 }; root.focus({ preventScroll: true }); run(true); if (track.list.length) intoView(); branch(); if (left === 0) tick0();
+  }
+  function branch() {
+    var t = track; if (t.i < t.list.length) { left = act(t.list[t.i++], EP.scenes[steps[t.q.at].n].room); waiting = !PACES[pace][1] && left > 0 && !!text.textContent; sync(); return; }
+    track = null; left = Infinity; waiting = null; asked = t.q; var a = t.a, q = t.q, box = el('div', 'ab-q ' + (a.correct ? 'is-right' : 'is-almost')), right = q.q.answers.find(function (x) { return x.correct; }); ask.textContent = ''; stage.speaker(null);
+    var h = el('h2', '', a.correct ? 'That’s the one' : a.almost || 'Not quite'); h.tabIndex = -1; box.append(h, el('p', '', a.feedback)); var row = el('div', 'ab-btns');
+    if (a.correct) row.append(btn('retro-btn ab-go', 'Carry on', '', function () { carryOn(q); }));
+    else row.append(btn('retro-btn ab-go', 'Try another answer', '', function () { asked = null; ask.hidden = true; seek(q.at, true); }), btn('retro-btn', 'Show me the answer', '', function () { asked = q; choose(right); }));
+    box.append(row); ask.append(box); ask.hidden = false; talk.hidden = true; sync(); h.focus({ preventScroll: true }); keepInView();
+  }
+  function carryOn(q) { asked = null; ask.hidden = true; talk.hidden = false; showProp(null); at = q.at; root.focus({ preventScroll: true }); run(true); intoView(); advance(); }
+  // bring the player out from under the site's header, and all of it into view when there's room
+  function intoView(whole) {
+    if (document.fullscreenElement || root.classList.contains('is-full')) return; var h = document.querySelector('.masthead'), top = (h ? h.getBoundingClientRect().bottom : 0) + 8, r = root.getBoundingClientRect(), d = r.top - top;
+    if (d < 0 || (whole && r.bottom > innerHeight)) window.scrollBy({ top: d, behavior: calm && calm.matches ? 'auto' : 'smooth' });
+  }
+  function keepInView() { if (document.fullscreenElement || root.classList.contains('is-full')) return; var r = ask.getBoundingClientRect(); if (r.bottom > innerHeight) ask.scrollIntoView({ block: 'end', behavior: calm && calm.matches ? 'auto' : 'smooth' }); }
+
+  /* ---------------- play, pause and the end ---------------- */
+  var clock = 0;
+  function run(v) {
+    if (stage) stage.pause(!v); if (v === playing) return sync(); playing = v; sync(); if (!v) return;
+    var me = ++clock; last = performance.now(); requestAnimationFrame(function tick(now) {
+      if (!playing || me !== clock) return; var dt = Math.min(200, now - last); last = now;   // a new run stops an old clock, so there's only ever one
+      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0) tick0(); }
+      paint(); requestAnimationFrame(tick);
+    });
+  }
+  function toggle() { if (!began || !stage) return play(); if (done) { seek(0, true); root.focus({ preventScroll: true }); return; } run(!playing); }
+  function play(i) {
+    began = true; start.disabled = true; start.lastChild.textContent = 'Opening the office…'; load().then(function () {
+      start.remove(); poster.hidden = true; root.classList.add('is-on'); talk.hidden = false; seek(typeof i === 'number' ? i : 0, true); root.focus({ preventScroll: true }); intoView(true);
+    }, function () { start.disabled = false; loading = null; stageBox.textContent = ''; start.lastChild.textContent = 'The office didn’t open. Try again?'; });
+  }
+  function ended(v) {
+    if (v === done) return; done = v; root.classList.toggle('is-done', v);
+    if (v) { run(false); say(null); card(null); asked = null; ask.hidden = talk.hidden = true; screen.before(sumHome); told.textContent = 'The end. Here is the summary.'; fire('end'); var h = sumHome.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); var r = root.getBoundingClientRect(); if (r.top < 0) root.scrollIntoView({ block: 'start' }); }
+    else summary.append(sumHome);
+    sync();
+  }
+  function full() {
+    var el0 = document.fullscreenElement; if (el0) return document.exitFullscreen();
+    if (root.requestFullscreen && document.fullscreenEnabled) return root.requestFullscreen().catch(fill); fill();
+  }
+  function fill() { root.classList.toggle('is-full'); document.documentElement.classList.toggle('ab-held', root.classList.contains('is-full')); sync(); }   // phones that can't give a page the whole screen
+  function paint() {
+    var n = steps[at].n, i = n === undefined ? (at ? EP.scenes.length : -1) : n; segs.forEach(function (b, k) { var f = k < i || done ? 1 : k > i ? 0 : (at - starts[k] + 0.5) / ((starts[k + 1] || steps.length - 1) - starts[k]); b.firstChild.style.width = f * 100 + '%'; if (k === i && !done) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  function sync() {
+    bPlay.textContent = done ? 'Replay' : playing ? 'Pause' : 'Play'; bPace.textContent = 'Pace: ' + PACES[pace][0]; bPace.setAttribute('aria-label', 'Reading speed: ' + PACES[pace][0] + '. Press to change');
+    if (waiting && PACES[pace][1]) waiting = null; root.classList.toggle('is-waiting', !!waiting && playing); root.classList.toggle('is-asking', !ask.hidden); bBack.disabled = at === 0 && !done; bOn.disabled = done;
+    bFull.textContent = document.fullscreenElement || root.classList.contains('is-full') ? 'Close' : 'Full screen'; paint();
+  }
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) run(false); });
+  root.tabIndex = -1;
+  root.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; var onBtn = e.target.closest && e.target.closest('button, a');
+    if (e.key === ' ' && onBtn) return;
+    if (e.key === ' ' || e.key === 'k') toggle(); else if (e.key === 'ArrowRight') e.shiftKey ? hop(1) : step(1); else if (e.key === 'ArrowLeft') e.shiftKey ? hop(-1) : step(-1);
+    else if (e.key === 'f') full(); else if (e.key === 'Escape' && root.classList.contains('is-full')) fill(); else if (/^[a-f]$/.test(e.key) && asked && !ask.hidden) { var b = ask.querySelectorAll('.ab-answer')['abcdef'.indexOf(e.key)]; if (!b) return; b.click(); } else return;
+    e.preventDefault();
+  });
+  sync(); window.AwareByte = { seek: seek, steps: steps, load: load, state: function () { return { at: at, playing: playing, done: done, asked: asked && asked.id, left: left, waiting: !!waiting, stage: !!stage }; } };
+})();

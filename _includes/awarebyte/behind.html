@@ -1,0 +1,14 @@
+{%- comment -%} Behind the Byte: the optional technical companion. Links are to posts or pages on this site, and a post's title looks itself up. A link can have a `label` from _data/labels.yml. {%- endcomment -%}
+{%- assign bh = include.episode.behind -%}
+<details class="ab-fold" id="behind-the-byte">
+  <summary><span class="ab-fold-t">Behind the Byte</span> <span>For the technically curious</span></summary>
+  <div class="ab-fold-in">
+    <p>{{ bh.intro }}</p>
+    {% if bh.terms %}<dl class="ab-terms">{% for t in bh.terms %}<div><dt>{{ t.name }}</dt><dd>{{ t.about }}</dd></div>{% endfor %}</dl>{% endif %}
+    {% if bh.links %}<h3>Related investigations</h3>
+    <ul class="ab-links">{% for l in bh.links %}{% assign post = site.posts | where: "url", l.url | first %}
+      <li><a href="{{ l.url | relative_url }}">{{ l.title | default: post.title }}</a>{% if l.label %} {% include label.html id=l.label %}{% endif %}<br />{{ l.about }}</li>{% endfor %}
+    </ul>{% endif %}
+    {% if bh.note %}<p class="ab-note">{{ bh.note }}</p>{% endif %}
+  </div>
+</details>

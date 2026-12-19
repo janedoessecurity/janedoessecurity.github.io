@@ -1,0 +1,10 @@
+{%- comment -%} The end summary: the same three questions every time. Usage: {% raw %}{% include awarebyte/summary.html episode=page %}{% endraw %} {%- endcomment -%}
+{%- assign sm = include.episode.summary -%}
+<div class="ab-sum" id="ab-sum">
+  <h2 id="summary-title">{{ include.episode.remember }}</h2>
+  <div class="ab-sum-q">
+    <div><h3>What happened?</h3><p>{{ sm.happened }}</p></div>
+    <div><h3>Why does it matter?</h3><p>{{ sm.matters }}</p></div>
+    <div><h3>What should you do?</h3><ul>{% for d in sm.do %}<li>{{ d }}</li>{% endfor %}</ul></div>
+  </div>
+</div>

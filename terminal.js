@@ -11,7 +11,7 @@
   var version = document.currentScript.getAttribute('data-version') || '';
   var HOME = '~';
   var DIRS = ['posts', 'volumes'];
-  var PAGES = { lab: 'lab/', posts: 'posts/', library: 'library/', ward: 'ward/', departments: 'departments/', evidence: 'evidence/', tags: 'tags/', about: 'about/', verify: 'verify/', home: '' };
+  var PAGES = { lab: 'lab/', posts: 'posts/', awarebyte: 'awarebyte/', library: 'library/', ward: 'ward/', departments: 'departments/', evidence: 'evidence/', tags: 'tags/', about: 'about/', verify: 'verify/', home: '' };
 
   var data = null, cwd = HOME, opener = null;
   var history = [], at = 0, draft = '';

@@ -90,12 +90,33 @@ Doe Corp HQ on the lab page reads its rooms, people, equipment and map views fro
 - **Add a room:** copy an entry and give it an `area:` in free space, plus `floor:`, `walls:` and `furniture:`. It's added to the list and the inspector, and the map grows to fit.
 - **Add a building or a floor:** put its rooms on an empty plot. Each room away from the main site gets its own ground, so an upstairs is drawn beside the building, not on top of it.
 - **Add a person:** Doe Corp has six staff: Kay, Jane, Clive, Barbara, Alan and Viktor. For a visitor, copy an entry under `people:`, give them a route through the doorways, and add `scenes: [mfa-fatigue]` so they only appear while that scene plays.
+- **Add an everyday object:** `furniture:` takes `is: prop` with the name of a drawing. It has no label, because it isn't part of the lab. See `AWAREBYTE_SCENE_GUIDE.md`.
 - **Add a view:** `shows: path` draws numbered steps between rooms, and `shows: rules` draws the firewall policy.
 - **If the firewall policy changes,** change `rules:` as well as the architecture page and EV-002.
 
 New kinds of furniture and floor patterns go in the explorer script, with the rest of the building's drawing code in `~/janedoessecurity/doe-corp-hq/`. Run the embed build script there afterwards, and don't edit `doe-corp-hq/index.html` by hand.
 
 The rendered look is in `doe-corp-hq/art/`, made by `~/janedoessecurity/doe-corp-hq/art/build-art.sh`. A room uses it once it has an entry in `ART_ROOMS` in `~/janedoessecurity/doe-corp-hq/art.js`, and a new one shows in the original pixel art until then. `?art=0` opens the building in the original art.
+
+## Make an AwareByte episode
+
+AwareByte is the animated series at `/awarebyte/`. Each episode is one file in `_awarebyte/`, and the player, summary, transcript and catalogue entry are all made from it. One episode, one lesson.
+
+1. **Start:** `python3 _tools/new-post.py awarebyte "My title"`. `_awarebyte/one-size-fits-all.md` is the worked example.
+2. **Write the scenes.** `AWAREBYTE_SCENE_GUIDE.md` lists every place, mark, object, state and pretend screen.
+3. **Write the question** under `decisions:`. One answer has `correct: true`, and every answer has `feedback:`. Add `then:` to show what would have happened.
+4. **Link research** under `behind:`, if there's any. Only link posts that support the lesson, and say what they didn't test. Doe Corp's incidents are fictional, so never present one as a result.
+5. **Watch it** at its own address. `/awarebyte/preview/` shows the front page with every draft on it. Try it on a phone, and with the pace set to "My own".
+6. **Run the site checks.** They name anything that doesn't exist, and work out the real length.
+7. **Publish:** check the advice and set `reviewed:` to today's date, then `status: published` and `sitemap: true`. To take it down, undo the last two.
+
+A draft isn't listed on the site and asks search engines to stay away, but it isn't secret: once it's pushed, anyone can open its address or read the file in this repo.
+
+The catalogue picture is 1200 x 675. `node --experimental-websocket thumbnail.mjs` in `~/janedoessecurity/awarebyte/` photographs a scene. The comment at the top shows how.
+
+Nothing in an episode touches the lab. It plays in its own copy of the building, and the lab page never loads the episode code.
+
+The player adds no third-party code and uses no outside services. The AwareByte wordmark was drawn from Inter ExtraBold (SIL Open Font License 1.1, which allows this), and the artwork was made for this site. Write any other font, sound or picture you add here, with its licence.
 
 ## Update the staff files
 
@@ -189,6 +210,8 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 | Evidence Locker | `_data/evidence.yml` and `evidence/files/` |
 | Departments map | `_data/departments.yml` |
 | Doe Corp HQ, the building on the lab page | `_data/hq.yml` |
+| AwareByte episodes | `_awarebyte/` |
+| AwareByte wording, floor marks and object states | `_data/awarebyte.yml` |
 | Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml` |
 | Book verdicts and the typewriter | `_data/verdicts.yml` |

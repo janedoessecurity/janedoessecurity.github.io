@@ -12,6 +12,7 @@ overview:
     - { title: "How the lab is designed", url: /lab/architecture/ }
     - { title: "The real rack behind the pixels", url: /lab/#behind-the-pixels }
     - { title: "The security department", url: /departments/ }
+    - { title: "What's still to come", url: /lab/architecture/#the-stack }
 
 # The lab's networks. `role` is said in one line
 networks:
@@ -54,6 +55,11 @@ rooms:
     aside: "Kay remembers every face, and every wrong password."
     kit: [pi-1]
     pattern: slabs
+    furniture:
+      - { is: prop, id: telephone, art: ab-phone-0, at: [0.78, 6.02], up: 10, depth: 1.2, shadow: false }
+      - { is: prop, id: visitor-book, art: ab-visitor-book, at: [2.0, 6.0], up: 10, depth: 1.2 }
+      - { is: prop, id: visitor-badges, art: ab-badges-3, at: [2.42, 5.98], up: 10, depth: 1.2 }
+      - { is: prop, id: door-reader, art: ab-reader, at: [2.07, 9.09], up: 0.01, depth: 0.3 }
     links:
       - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
       - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
@@ -71,6 +77,7 @@ rooms:
     furniture:
       - { is: air-con, at: [3.35, 2.45] }
       - { is: robot, at: [1.9, 0.65], lift: 30 }
+      - { is: prop, id: might-need, art: ab-need-box, at: [2.3, 2.6], depth: 0.6, box: [0.52, 0.42, 6], colour: ["#b98a5a", "#d9b184"] }
     links:
       - { title: "The rack, piece by piece", url: /lab/#behind-the-pixels }
       - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/ }
@@ -101,6 +108,9 @@ rooms:
     pattern: planks
     furniture:
       - { is: chair, at: [5, 2.45] }
+      - { is: prop, id: alan-poster, art: ab-do-more, at: [4.07, 1.9], up: 0.01, depth: 0.95 }
+      - { is: prop, id: alan-chart, art: ab-chart, at: [4.07, 2.95], up: 0.01, depth: 0.95 }
+      - { is: prop, id: alan-mug, art: ab-boss-mug, at: [5.62, 2.05], up: 9.4, depth: 0.9, shadow: false }
     links:
       - { title: "Phantom Account Disorder, in the ward", url: /ward/ }
       - { title: "Who can reach what", url: /lab/architecture/#firewall-policy }
@@ -130,6 +140,19 @@ rooms:
     pattern: carpet
     furniture:
       - { is: printer, at: [3.15, 4.75] }
+      - { is: prop, id: printer-tag, art: ab-prn-tag, at: [3.15, 4.75], up: 0.01, depth: 0.52 }
+      - { is: prop, id: shredder-bin, art: ab-shred-bin, at: [3.15, 5.42], depth: 0.4, box: [0.36, 0.32, 10], colour: ["#8b92a3", "#5d6478"] }
+      - { is: prop, id: whiteboard, art: ab-whiteboard-0, at: [3.07, 7.12], up: 0.01, depth: 0.75 }
+      - { is: prop, id: meeting-screen, art: ab-screen-0, at: [3.07, 8.02], up: 0.01, depth: 0.75 }
+      - { is: prop, id: meeting-table, art: ab-meeting-table, at: [3.75, 7.65], depth: 1.0, box: [1.2, 0.62, 8], colour: ["#b98af0", "#fdf6e6"] }
+      - { is: prop, art: chair, at: [4.15, 7.45] }
+      - { is: prop, art: chair, at: [4.75, 7.45] }
+      - { is: prop, art: chair-back, at: [4.15, 8.55], depth: 0.1 }
+      - { is: prop, art: chair-back, at: [4.75, 8.55], depth: 0.1 }
+      - { is: prop, id: pigeonholes, art: ab-pigeonholes, at: [7.25, 4.07], up: 0.01, depth: 0.6 }
+      - { is: prop, id: lost-property, art: ab-lost, at: [7.2, 4.15], depth: 0.65, box: [0.56, 0.4, 6], colour: ["#b98a5a", "#d9b184"] }
+      - { is: prop, id: viktor-desk-kit, art: ab-viktor, at: [5.4, 7.3], up: 0.01, depth: 0.95 }
+      - { is: prop, id: turned-poster, art: ab-turned-poster, at: [6.75, 8.6], depth: 0.4 }
     links:
       - { title: "The attack ward: MFA fatigue and friends", url: /ward/ }
       - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/ }
@@ -144,6 +167,8 @@ rooms:
     aside: "If it's quiet, either all is well or the logging is broken."
     kit: [pi-2]
     pattern: inlay
+    furniture:
+      - { is: prop, id: jane-books, art: ab-jane-books, at: [9.2, 1.3], depth: 0.5, box: [0.36, 0.26, 6], colour: ["#7945d6", "#b98af0"] }
     links:
       - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
       - { title: "EV-001, the detection rule", url: /evidence/#EV-001 }
@@ -164,19 +189,27 @@ rooms:
     links:
       - { title: "The Evidence Locker", url: /evidence/ }
       - { title: "EV-003, a real sign-in log", url: /evidence/#EV-003 }
-  - id: annex
-    name: Annex
-    sub: room to grow
-    network: servers
+  # The kitchen isn't part of the lab, so it has no network and no status label
+  - id: kitchen
+    name: Staff kitchen
+    sub: "kettle, when necessary"
     area: [9, 6, 13, 9]
     spot: [11, 7.5, 8]
-    label: planned
-    about: "Empty on purpose. The lab is built in phases, and each step gets checked before the next piece goes in."
-    aside: "The cone has been here longer than some of the staff."
-    pattern: tape
+    floor: ["#f6ecd6", "#a9dccb"]
+    about: "Not part of the lab. It's where Doe Corp's staff make tea, and where most of the company's confidential information is discussed."
+    aside: "There are six employees and nine mugs. One of them is Kay's, and everybody knows which."
+    furniture:
+      - { is: prop, id: kitchen-counter, art: ab-counter, at: [9.62, 6.08], depth: 0.7, strips: [-1, 3.5], box: [2.7, 0.5, 9], colour: ["#cdb9ea", "#fdf6e6"] }
+      - { is: prop, id: kitchen-notes, art: ab-kitchen-notes, at: [0, 0], up: 0.01, depth: 12.5, strips: [4.5, 6.5] }
+      - { is: prop, id: fridge, art: ab-fridge, at: [12.38, 6.08], depth: 0.6, box: [0.55, 0.5, 22], colour: ["#e9e4da", "#ffffff"] }
+      - { is: prop, id: kitchen-table, art: ab-table, at: [10.95, 7.5], depth: 0.75, box: [0.8, 0.8, 8], colour: ["#c98a4e", "#e2b27a"] }
+      - { is: prop, art: ab-wood-chair, at: [11.35, 7.22] }
+      - { is: prop, art: chair-back, at: [11.4, 8.62], depth: 0.1 }
+      - { is: prop, id: noticeboard, art: ab-noticeboard, at: [9.07, 8.1], up: 0.01, depth: 0.75 }
+      - { is: prop, id: awareness-poster, art: ab-think, at: [9.07, 6.12], up: 0.01, depth: 0.75 }
+      - { is: bin, at: [12.5, 8.45] }
     links:
-      - { title: "What's still to come", url: /lab/architecture/#the-stack }
-      - { title: "Where the build is up to", url: /lab/#where-its-at }
+      - { title: "Meet the staff", url: /departments/ }
   - id: street
     name: The street
     sub: "Kali · plays the internet"
@@ -249,6 +282,83 @@ equipment:
     kit: [robot]
     links:
       - { title: "See it on the rack", url: /lab/#behind-the-pixels }
+
+  # Everyday objects. They aren't part of the lab, so they have no label
+  - id: telephone
+    name: Reception telephone
+    sub: purple, naturally
+    line: [[0.78, 6.02, 12]]
+    about: "Every unexpected caller gets the same cheerful greeting and the same request for a number Kay can look up and ring back."
+    aside: "It has a hold button. Alan has been on it since Tuesday."
+  - id: visitor-register
+    name: Visitor register
+    sub: sign in, please
+    line: [[2.0, 6.0, 11], [2.42, 5.98, 12]]
+    about: "Name, company, who you're seeing, and the time. Visitors get a temporary badge and give it back on the way out."
+    aside: "Somebody has signed in as 'IT'. Kay is looking into it."
+  - id: prn-01
+    name: PRN-01
+    sub: "Shared Services · multifunction printer"
+    line: [[3.45, 5.05, 14]]
+    about: "Asset ID: PRN-01. Department: Shared Services. Assigned owner: Disputed. Status: Requires attention."
+    aside: "Handwritten notice: 'Engineer called. Engineer came. Engineer left.'"
+  - id: shredder-bin
+    name: Confidential waste
+    sub: for paper you wouldn't leave on a train
+    line: [[3.33, 5.58, 10]]
+    about: "Anything with a name, a number or a customer on it goes in here, not in the ordinary bin."
+    aside: "It is not for sandwiches. This has come up."
+  - id: meeting-corner
+    name: Meeting corner
+    sub: "room for four, booked for eleven"
+    line: [[4.3, 7.95, 9], [3.07, 7.5, 9], [3.07, 8.4, 9]]
+    about: "A table, a whiteboard and a screen. Wipe the board afterwards: whatever is on it can be read by the next visitor."
+    aside: "This meeting could have been an email. The email could have been nothing."
+  - id: might-need
+    name: "Box labelled 'Might Need'"
+    sub: "property of Clive"
+    line: [[2.56, 2.8, 6]]
+    about: "Adapters, spare cables and the manual for a modem. Clive has never needed any of it, and won't hear of parting with it."
+    aside: "There's a second box at home labelled 'Definitely Might Need'."
+  - id: alan-wall
+    name: Alan's wall
+    sub: "Do More With Less"
+    line: [[4.07, 2.3, 9], [4.07, 3.2, 9]]
+    about: "One framed motivational poster and one productivity graph. The graph goes up. Nobody has established what it measures."
+    aside: "His 'World's Best Boss' mug was a gift. The receipt is in his name."
+  - id: turned-poster
+    name: A poster, facing the wall
+    sub: Viktor's contribution to the decor
+    line: [[7.06, 8.7, 6]]
+    about: "It says 'Teamwork'. Viktor turned it round on his first day, and nobody has asked him about it."
+  - id: lost-property
+    name: Post and lost property
+    sub: one pigeonhole each
+    line: [[7.48, 4.3, 5], [7.47, 4.1, 11]]
+    about: "Post for all six staff, and a box for anything left behind. If a USB stick turns up, hand it to Jane and don't plug it in to see whose it is."
+    aside: "The umbrella has been claimed four times, by four people."
+  - id: jane-books
+    name: Jane's reading pile
+    sub: research, she says
+    line: [[9.38, 1.44, 5]]
+    about: "Security books, a lab notebook and one floppy disk, which still works and is nobody else's business."
+  - id: noticeboard
+    name: Staff noticeboard
+    sub: "kitchen, by the door"
+    line: [[9.07, 8.5, 9]]
+    about: "A rota, a lost glove, a bicycle for sale, and a reminder that personal details on a public noticeboard can be read by the public."
+    aside: "The bicycle is Clive's. It has been for sale since the last bicycle."
+  - id: kettle-notice
+    name: "Staff notice: the kettle"
+    sub: "laminated, by order"
+    line: [[11.04, 6.07, 12], [11.25, 6.35, 12]]
+    about: "'Due to rising operational costs, employees are reminded that the kettle should only be boiled when necessary. Management.' Underneath, in pen: 'Please define necessary.'"
+    aside: "Barbara laminated it. Nobody has admitted to the pen."
+  - id: kays-mug
+    name: Kay's mug
+    sub: the purple one
+    line: [[11.13, 7.9, 10]]
+    about: "Every other mug in this kitchen is shared. This one isn't."
 
 # People who walk about. Kay, Jane, Viktor, Barbara and Alan sit at desks, so they're in the building's own script.
 # Doe Corp is six people. Visitors should only come for a scene: give them scenes: [mfa-fatigue] and they stay away until it plays.

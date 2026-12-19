@@ -1,0 +1,10 @@
+{%- comment -%} The whole episode in words, from the same lines the player uses, so the two can't drift apart. {%- endcomment -%}
+<details class="ab-fold" id="transcript">
+  <summary><span class="ab-fold-t">Transcript</span> <span>Everything said and shown, in words</span></summary>
+  <div class="ab-fold-in ab-script">
+  {% for s in include.episode.scenes %}
+    <h3>{{ s.name }}</h3>
+    {% include awarebyte/lines.html steps=s.dialogue episode=include.episode %}
+  {% endfor %}
+  </div>
+</details>

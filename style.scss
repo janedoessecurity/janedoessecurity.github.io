@@ -318,8 +318,8 @@ button.cursor {
     a { padding: 4px 8px; }
   }
 
-  // Five links have to fit a small phone
-  @media screen and (max-width: 400px) {
+  // Six links have to fit a small phone
+  @media screen and (max-width: 430px) {
     flex-wrap: wrap;
     gap: 0;
     a { padding: 4px 5px; }
@@ -378,6 +378,12 @@ button.cursor {
 @include mobile {
   .masthead .site-nav { margin-left: 0; }
   .theme-switch { margin-left: auto; }
+}
+
+// Six links take two rows on most phones. The theme switch sits in the space after the last one, so the header is no taller
+@media screen and (min-width: 345px) and (max-width: 430px) {
+  .masthead .site-nav { width: 100%; }
+  .masthead .theme-switch { position: relative; margin-top: -44px; }
 }
 
 // ————— Homepage intro —————

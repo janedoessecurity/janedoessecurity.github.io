@@ -1,0 +1,189 @@
+# AwareByte: the words, the approach and the marks on the office floor that every episode shares.
+# Episodes are in _awarebyte/, one file each. How to write one: README.md, "Make an AwareByte episode".
+# The six staff come from _data/staff.yml and the rooms from _data/hq.yml, so nothing about them is repeated here.
+
+tagline: "Security awareness worth watching."
+supporting: "Real security lessons. Fictional employees. Questionable management."
+welcome: "Welcome to Doe Corp."
+intro:
+  - "A perfectly ordinary company with a slightly above-average number of security incidents."
+  - "Follow six employees as they navigate everyday cybersecurity challenges, questionable management decisions and the occasional unsolicited attachment."
+strapline: "Short animated episodes. One practical security lesson at a time."
+
+# What every episode answers. The summary at the end of an episode uses the same three headings
+approach:
+  - { id: happened, ask: "What happened?", about: "A small, believable incident in an ordinary office. No hoodies." }
+  - { id: matters, ask: "Why does it matter to me?", about: "What it could mean for you, your work and the people around you." }
+  - { id: do, ask: "What can I do differently?", about: "One thing to remember, and something you can do today." }
+
+# Marks on the floor: where people can stand or sit, and which marks they can walk between.
+#   at:   [x, y] on the same grid as the rooms in _data/hq.yml
+#   face: which way they look. sw and se are towards the camera, ne and nw away from it
+#   sit:  true where there's a chair
+#   to:   the marks next to it. Links work both ways, and people find their own route, so they always use the doors
+spots:
+  kay-desk: { at: [1.55, 5.35], sit: true, to: [behind-counter] }
+  beside-kay: { at: [0.95, 5.35], sit: true, to: [behind-counter] }       # a second chair behind the front desk
+  behind-counter: { at: [2.8, 5.2], face: sw, to: [counter-end] }
+  counter-end: { at: [2.75, 6.5], face: nw, to: [reception-floor, reception-door] }
+  counter: { at: [2.15, 6.75], face: ne, to: [reception-floor, counter-end] }       # a visitor's side of the front desk
+  counter-left: { at: [1.35, 6.75], face: ne, to: [reception-floor, entrance] }
+  reception-floor: { at: [1.95, 7.35], face: ne, to: [entrance] }
+  entrance: { at: [1.5, 8.4], face: ne, to: [outside] }
+  outside: { at: [1.5, 9.8], face: ne }
+  reception-door: { at: [3.4, 6.45], face: nw, to: [office-left] }
+  office-left: { at: [4.2, 6.45], face: se, to: [office-middle] }
+  office-middle: { at: [5.3, 6.45], face: sw, to: [office-top, viktor-side, office-right] }
+  whiteboard-side: { at: [3.4, 7.1], face: nw, to: [office-left] }       # the presenter's end of the meeting corner
+  meeting-1: { at: [4.15, 7.45], sit: true, to: [office-left] }
+  meeting-2: { at: [4.75, 7.45], sit: true, to: [office-middle] }
+  meeting-end: { at: [5.1, 8.5], face: nw, to: [viktor-left] }
+  viktor-left: { at: [5.15, 6.9], face: se, to: [office-middle, meeting-end] }
+  printer: { at: [4.05, 4.95], face: nw, to: [printer-queue] }
+  printer-queue: { at: [4.9, 4.65], face: nw, to: [office-top, printer] }
+  viktor-side: { at: [5.95, 6.45], face: sw, to: [viktor-desk, office-right, viktor-front] }
+  viktor-front: { at: [6.85, 7.45], face: nw, to: [office-right] }      # across the desk from him
+  viktor-desk: { at: [5.95, 7.05], sit: true }
+  office-right: { at: [7.2, 6.45], face: nw, to: [barbara-side] }
+  kitchen-approach: { at: [8.1, 7.45], face: se, to: [office-right, kitchen-door] }
+  kitchen-door: { at: [9.45, 7.5], face: se, to: [noticeboard, kettle-left, kitchen-middle] }
+  noticeboard: { at: [9.75, 8.4], face: nw, to: [kitchen-middle] }
+  kitchen-middle: { at: [10.35, 7.35], face: se, to: [kettle-left, table-left] }
+  kettle-left: { at: [10.85, 6.95], face: sw, to: [kettle-right] }      # two people can talk by the kettle
+  kettle-right: { at: [11.75, 6.95], face: sw, to: [fridge] }
+  fridge: { at: [12.6, 7.0], face: sw, to: [table-right] }
+  table-left: { at: [10.5, 8.2], face: se, to: [noticeboard] }
+  table-right: { at: [12.2, 7.95], face: nw }
+  barbara-side: { at: [8.75, 6.3], face: nw, to: [barbara-back] }
+  barbara-back: { at: [8.75, 5.15], face: sw, to: [barbara-desk] }
+  barbara-desk: { at: [7.95, 5.15], sit: true }
+  office-top: { at: [5.3, 4.5], face: sw, to: [alan-door] }
+  alan-door: { at: [5.5, 3.4], face: ne, to: [alan-side] }
+  alan-side: { at: [6.05, 2.5], face: nw, to: [alan-back] }
+  alan-back: { at: [6.05, 1.35], face: sw, to: [alan-desk] }
+  alan-desk: { at: [5.15, 1.35], sit: true }
+  jane-desk: { at: [11.55, 1.75], sit: true, to: [jane-back] }
+  jane-back: { at: [12.65, 1.6], face: sw, to: [jane-visitor] }
+  jane-visitor: { at: [12.65, 3.3], face: nw, to: [security-floor] }
+  security-floor: { at: [10.9, 3.15], face: ne, to: [security-door] }
+  security-door: { at: [9.45, 2.5], face: se, to: [wiki-floor] }
+  wiki-floor: { at: [8.6, 3.0], face: sw, to: [wiki-door] }
+  wiki-door: { at: [8.0, 4.7], face: sw, to: [wiki-corner] }
+  wiki-corner: { at: [6.9, 4.8], face: sw, to: [office-top] }
+  clive-desk: { at: [2.9, 1.5], face: sw, to: [server-aisle] }       # he doesn't have a desk. He has a spot
+  server-aisle: { at: [1.45, 3], face: sw, to: [behind-reception] }
+  behind-reception: { at: [1.45, 4.7], face: sw, to: [behind-counter] }
+
+# Objects an episode can change. In a scene: objects: { telephone: ringing }. In a step: { object: telephone, state: ringing }
+# The first state is the normal one, and every scene starts there. The full list is in AWAREBYTE_SCENE_GUIDE.md.
+# The drawings on the lab page never change. A state only exists while an episode is playing.
+#   art:     swap the object's drawing for this one
+#   add:     put an extra drawing on top: { art, at, up, depth }
+#   light:   a small light: { at: [x, y, z], side: x or y, colour, flash: true }
+#   signal:  [x, y, z] moving lines over it, for something ringing or buzzing
+#   screen:  what the monitor on the desk at `desk:` shows
+#   effects: the building's own effects, the same names as the effects step
+#   is:      for the printer, which draws its own light and paper
+objects:
+  telephone:
+    name: Reception telephone
+    room: reception
+    states:
+      idle: {}
+      ringing: { signal: [0.78, 6.02, 13] }
+      answered: { art: ab-phone-1 }
+  visitor-badges:
+    name: Temporary visitor badges
+    room: reception
+    states:
+      available: {}
+      issued: { art: ab-badges-2 }
+  door-reader:
+    name: Front door card reader
+    room: reception
+    states:
+      idle: {}
+      approved: { light: { at: [2.04, 9.13, 8.4], side: x, colour: "#5be08e" } }
+      denied: { light: { at: [2.04, 9.13, 8.4], side: x, colour: "#ff5a48", flash: true } }
+  parcel:
+    name: Parcel on the front desk
+    room: reception
+    states:
+      collected: {}
+      awaiting-collection: { add: { art: ab-parcel, at: [1.04, 5.84], up: 10, depth: 1.2 } }
+  printer:
+    name: "PRN-01, the shared printer"
+    room: staff-office
+    states:
+      idle: { is: idle }
+      printing: { is: printing }
+      document-waiting: { is: waiting }
+      fault: { is: fault, signal: [3.45, 5.05, 18] }
+  whiteboard:
+    name: Meeting corner whiteboard
+    room: staff-office
+    states:
+      blank: {}
+      meeting-notes: { art: ab-whiteboard-1 }
+      confidential: { art: ab-whiteboard-2 }
+  meeting-screen:
+    name: Meeting corner screen
+    room: staff-office
+    states:
+      "off": {}
+      presenting: { art: ab-screen-1 }
+      video-call: { art: ab-screen-2 }
+  viktor-workstation:
+    name: Viktor's computer
+    room: staff-office
+    desk: [5.4, 7.3]
+    states: &workstation
+      active: {}
+      locked: { screen: ab-monitor-locked }
+      "off": { screen: ab-monitor-off }
+      warning: { screen: staff-monitor-2 }
+  barbara-workstation:
+    name: Barbara's computer
+    room: staff-office
+    desk: [7.4, 5.4]
+    states: *workstation
+  spare-workstation:
+    name: The spare desk's computer
+    room: staff-office
+    desk: [3.8, 5.4]
+    states: *workstation
+  alan-workstation:
+    name: Alan's computer
+    room: hr
+    desk: [4.6, 1.6]
+    states: *workstation
+  noticeboard:
+    name: Kitchen noticeboard
+    room: kitchen
+    states:
+      normal: {}
+      new-announcement: { add: { art: ab-notice-0, at: [9.07, 8.36], up: 0.01, depth: 0.8 } }
+      temporary-poster: { add: { art: ab-notice-1, at: [9.07, 8.36], up: 0.01, depth: 0.8 } }
+  mobile-phone:
+    name: A phone left on the kitchen table
+    room: kitchen
+    states:
+      away: {}
+      unattended: { add: &phone { art: ab-mobile, at: [11.55, 8.05], up: 8, depth: 0.9 } }
+      notification: { add: *phone, light: { at: [11.53, 8.05, 8.5], side: x, colour: "#b98af0", flash: true } }
+      incoming-call: { add: *phone, signal: [11.55, 8.05, 10] }
+  usb-stick:
+    name: A USB stick nobody recognises
+    room: staff-office
+    states:
+      away: {}
+      on-floor: { add: { art: ab-usb, at: [7.0, 6.6], depth: 0 } }
+      on-desk: { add: { art: ab-usb, at: [8.3, 5.85], up: 9, depth: 1 } }
+      with-security: { add: { art: ab-usb, at: [9.38, 1.42], up: 6.4, depth: 0.6 } }
+  security-console:
+    name: Jane's console and the alert wall
+    room: security
+    states:
+      normal: {}
+      investigating: { effects: { logHot: true } }
+      alert: { effects: { logHot: true, alert: true } }

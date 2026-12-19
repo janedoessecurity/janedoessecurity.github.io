@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- comment -%} One AwareByte episode: the player, the summary, Behind the Byte and the transcript. Everything comes from the episode's file in _awarebyte/. {%- endcomment -%}
+<link rel="stylesheet" href="{{ '/awarebyte.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+{%- assign ep_first = page.image | default: site.preview_image %}
+<article class="page awarebyte ab-episode">
+  {% if page.status != "published" %}<p class="ab-draft"><strong>Preview.</strong> This episode isn&rsquo;t published. It isn&rsquo;t listed anywhere, but anyone with this address can open it.</p>{% endif %}
+  <header class="ab-ep-head">
+    <a class="ab-home" href="{{ '/awarebyte/' | relative_url }}" aria-label="AwareByte, all about the series">{% include awarebyte/wordmark.html id="top" %}</a>
+    <h1>{{ page.title }}</h1>
+    <p class="ab-facts"><span>{{ page.topic }}</span> <span>{{ page.duration }} minutes</span> <span>One question</span></p>
+  </header>
+
+  <section class="ab-player retro-win" id="player" aria-label="Episode player" data-image="{{ ep_first | relative_url }}">
+    <div class="ab-screen" id="ab-screen">
+      <img class="ab-poster" src="{{ ep_first | relative_url }}" alt="{{ page.image_alt }}" width="1200" height="675" />
+      <noscript><p class="ab-nojs">The animation needs JavaScript. <a href="#transcript">The transcript</a> has the whole story.</p></noscript>
+    </div>
+  </section>
+
+  <section class="ab-after" id="summary" aria-labelledby="summary-title">{% include awarebyte/summary.html episode=page %}</section>
+  {% if page.behind %}{% include awarebyte/behind.html episode=page %}{% endif %}
+  {% include awarebyte/transcript.html episode=page %}
+  {{ content }}
+</article>
+<script type="application/json" id="ab-data">{
+"id": {{ page.slug | jsonify }}, "title": {{ page.title | jsonify }}, "status": {{ page.status | jsonify }}, "duration": {{ page.duration | jsonify }}, "cast": {{ page.cast | jsonify }}, "guests": {{ page.guests | jsonify }},
+"reviewed": {{ page.reviewed | jsonify }}, "sitemap": {{ page.sitemap | jsonify }}, "topic": {{ page.topic | jsonify }}, "objective": {{ page.objective | jsonify }}, "remember": {{ page.remember | jsonify }},
+"scenes": {{ page.scenes | jsonify | replace: "</", "<\/" }},
+"decisions": {{ page.decisions | jsonify | replace: "</", "<\/" }},
+"summary": {{ page.summary | jsonify | replace: "</", "<\/" }},
+"spots": {{ site.data.awarebyte.spots | jsonify }},
+"objects": {{ site.data.awarebyte.objects | jsonify }},
+"people": { {% for p in site.data.staff.people %}{{ p.id | jsonify }}: { "name": {{ p.name | split: " " | first | jsonify }}, "role": {{ p.role | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %} }
+}</script>
+<script src="{{ '/awarebyte.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

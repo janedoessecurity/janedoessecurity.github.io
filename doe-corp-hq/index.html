@@ -255,6 +255,11 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
   .pm .pmmore,.pm .pmmute{min-height:36px}
 }
 @media (max-height:520px) and (min-width:560px){.pm{top:0;right:0;width:min(470px,62%);height:100%;box-shadow:-1px 0 #1D1626}.pmb{height:36px}.pmbar{cursor:default}}
+/* the building as an episode's set: only the picture. The player around it has the controls */
+.staged .stage>:not(.xv){display:none!important}
+.staged .xv>:not(canvas){display:none!important}
+.staged .stage .xv canvas{cursor:default;pointer-events:none;transform-origin:50% 50%}
+.staged .stage{display:block}.staged .xv{height:100%}
 </style>
 
 <div class="wrap">
@@ -606,7 +611,6 @@ function world(t){
   // doors
   if(!HIRES) add(9+2.5, ()=>{ box(8.96,2.05,0,.08,.9,13,DOORF); onR(9.04,2.15,2.3,7,9.5,flags.alert?'#ef6a5f':'#55c995'); });
   if(!HIRES) add(11.5+5, ()=>{ box(11.46,4.55,0,.08,.9,13,STEELF); onR(9e-9+11.54,4.88,5.12,5,8,'#f2b84b'); onR(11.54,4.93,5.07,8,10,'#c9cdd6'); onR(11.54,4.97,5.03,8,9.2,'#7d8594'); onR(11.54,4.98,5.02,6,7,'#5a4a20'); });
-  if(!HIRES) add(9+7.6, ()=>{ for(let i=0;i<8;i++) onR(9.0,7+i*.125,7+(i+1)*.125,6,7.6,i%2?OUT:'#f2c230'); });
 
   // server room: Pi 1
   [0.45,1.5,2.55].forEach((x,i)=>rack(x,.3,i));
@@ -631,8 +635,6 @@ function world(t){
   // evidence locker
   if(!HIRES) add(10.4+3.9, ()=>{ box(9.6,3.7,0,1.6,.4,12,STEELF); for(let r=0;r<2;r++) for(let i=0;i<6;i++) onL(4.1,9.66+i*.25,9.66+i*.25+.2,1.5+r*5.5,4.8+r*5.5,i%3?'#c9a66b':'#b18e57'); });
   // annex: Pi 3, coming soon
-  if(!HIRES) add(12.3+6.8, ()=>{ box(11.9,6.4,0,.8,.8,8,CRATEF); onL(7.2,12.0,12.6,3.5,4.5,'#8a6440'); });
-  cone(9.5,6.6);
 
   // street
   if(!HIRES&&HP.van()<.3) add(2.3+11.4, t=>{
@@ -1134,13 +1136,15 @@ let Z=2, ZFIT=2, ZMIN=1, ZMAX=6, U=2, moving=false;
 function bounds(areas){ const c=areas.flatMap(([a,b,x,y])=>[P(a,b,36),P(x,b),P(a,y),P(x,y)]), X=c.map(p=>p[0]), Y=c.map(p=>p[1]);
   return {x:Math.min(...X),y:Math.min(...Y),w:Math.max(...X)-Math.min(...X),h:Math.max(...Y)-Math.min(...Y)}; }
 let ox=0, oy=0;   // where the view starts, in screen pixels
-let onPlan=()=>{}, noPlan=()=>{}, placeArtButton=b=>{}, sayMore=()=>{};   // the embed and the snapshot page each fill these in
+let onPlan=()=>{}, noPlan=()=>{}, placeArtButton=b=>{}, sayMore=()=>{}, castReady=()=>false;   // the embed and the snapshot page each fill these in
 const size=r=>(r.area[2]-r.area[0])*(r.area[3]-r.area[1]);
 
 /* ---------------- extra furniture: add(depth, draw), like the rest of the building ---------------- */
 const CABF=F('#9097a3','#b4bac4'), PAPERF=F('#e9e4da','#ffffff'), INKF=F('#2c2e3b','#454858'), POTF=F('#7536c4','#9a63dd'), LADF=F('#e0a43a','#f2c766');
 const ROBOT=['..o..','.ooo.','oWoWo','ooooo','.ooo.','oo.oo'];
+const PROPS={};   // what an episode has changed about an object, by its id. Always empty on the lab page: only story.js writes here
 const HQ_KIT={
+  prop:(x,y,o)=>{ if(o.box) add(x+y+(o.depth||0),()=>box(x,y,o.up||0,...o.box,o.colour?F(...o.colour):CABF)); },
   desk:(x,y,o)=>desk({...o,x,y,cols:o.wood?WOODF:DESKF}), rack:(x,y)=>rack(x,y,Math.floor(x*3+y)), shelf:(x,y)=>shelf(x,y), plant:(x,y)=>plant(x,y), cone:(x,y)=>cone(x,y), bin:(x,y)=>hpBin(x,y),
   radiator:(x,y,o)=>hpRadiatorL(y,x,o.width||1.2),
   crate:(x,y)=>add(x+y+.8,()=>box(x,y,0,.8,.8,8,CRATEF)),
@@ -1573,6 +1577,95 @@ sayMore=(t,b,busy)=>{
   const [id,text]=CHAT.talk[CHAT.line]; if(busy[id]) return; const c=figureOf(id), [x,y]=seen(...P(c.x,c.y,(c.sit?4:0)+20)); if(x>0&&x<LW&&y>0&&y<cv.height/U+10) bubble(x,y,text);
 };
 const pmReady=()=>{ if(!XLAB.staff) return; pmStrip.append(...XLAB.staff.people.map(p=>{ const b=btn('pmwho','','',()=>pmOpen(p.id)); b.setAttribute('aria-label',`${p.name}, ${p.role}`); b.dataset.id=p.id; b.dataset.tip=p.name; b.append(picture(p.id,true,44,52)); return b; })); pmOpenBtn.setAttribute('aria-pressed','false'); tools.prepend(pmOpenBtn); if(staffOf(qs.get('staff'))) setTimeout(()=>pmOpen(qs.get('staff')),300); };
+/* ================= THE STAGE: the building as a set for AwareByte episodes =================
+   Only wakes up with ?stage=1, in a frame of its own, so an episode can never disturb the building on the lab page.
+   This file knows nothing about any episode. It puts people in places, walks them along a route, moves the camera and
+   switches on the building's own effects, when the player on the page around it (awarebyte.js in the blog) asks.
+   It only draws. Nothing here talks to the lab, and nothing it shows is live.
+   build-embed.sh puts it inside the embed's part of explore.js, after the personnel files. */
+if(qs.get('stage')==='1'){
+  document.body.classList.add('staged'); opts.labels=opts.names=opts.network=false; cv.tabIndex=-1; box1.tabIndex=-1; box1.setAttribute('aria-hidden','true');
+  for(const x of [views,tools,panel1,told,pm,bar,cap]) x.hidden=true;
+  const SPEED=1.9, beat0=()=>({phase:'stage',clock:'',dur:1e9,caption:'',say:[],set:{}});   // tiles a second
+  PHASE.stage=['','#7945D6'];
+  scene={id:'stage',title:'',short:'',loop:true,beats:[beat0()]}; beatIdx=0; resetWorld(); playing=false;
+  let moves=new Map(), paused=false, held=0, shot=null, talker=null, lastMove=0, after=null;
+  sayMore=()=>{}; hpThought=()=>{}; HP.allow=c=>!chars[c.id]&&!gone.has(c.id); const gone=new Set();
+  beat=()=>{};
+
+  /* people */
+  const STAGE_CAST={clive:{name:'Clive',looks:'clive',hair:'short',pal:{h:'#a8744f',s:'#f0bb98',t:'#6f948e'}}};   // he usually wanders, so he only gets a part when a scene gives him one
+  const actor=id=>{ if(!chars[id]&&STAGE_CAST[id]){ const d=STAGE_CAST[id]; chars[id]={id,...d,palFull:buildPal(d.pal),x:2.9,y:1.5,sit:false,hidden:false,path:null,moving:false}; } return chars[id]; };
+  const put1=(c,s)=>{ c.x=c.lx=s.at[0]; c.y=c.ly=s.at[1]; c.sit=!!s.sit; c.moving=false; c.hidden=false; if(s.face) c.face=s.face; };
+  updatePaths=()=>{
+    const now=performance.now(), dt=paused?0:Math.min(100,now-lastMove)/1000; lastMove=now;
+    for(const [id,m] of moves){ const c=actor(id); if(!c){ moves.delete(id); continue; } let d=dt*SPEED*(m.speed||1); c.sit=false; c.moving=!paused;
+      while(d>0&&m.pts.length){ const [x,y]=m.pts[0], L=Math.hypot(x-c.x,y-c.y); if(L<=d){ c.x=x; c.y=y; d-=L; m.pts.shift(); } else { c.x+=(x-c.x)/L*d; c.y+=(y-c.y)/L*d; d=0; } }
+      dirty=true; if(!m.pts.length){ moves.delete(id); put1(c,m.end); if(m.leave) c.hidden=true; } }
+    if(shot&&shot.follow&&!paused){ const c=chars[shot.follow]; if(c) aim(...P(c.x,c.y,9)); }
+  };
+
+  /* whoever is speaking gets a small marker. Their words and portrait are in the player, where they can be read at any size */
+  dot=()=>{};   // no log traffic on the pipes: it's a story, not the lab
+  bubble=(x,y)=>{ const c=chars[talker], X=Math.round(x), Y=Math.round(y-(c&&!c.sit?8*Z/U:0))-3, k=reduce||paused?0:Math.floor(performance.now()/260)%4; panel(X-10,Y-9,20,11,'#FFFEFA',OUT); ctx.fillStyle=OUT; ctx.fillRect((X-2)*S,(Y+1)*S,4*S,2*S); ctx.fillRect((X-1)*S,(Y+3)*S,2*S,S);
+    for(let i=0;i<3;i++){ ctx.fillStyle=i===k-1?'#B79BEA':'#7945D6'; ctx.fillRect((X-6+i*5)*S,(Y-4-(i===k-1?1:0))*S,2.4*S,2.4*S); } };
+  const speak=()=>{ scene.beats[0].say=talker&&!paused?[{who:talker,text:' '}]:[]; dirty=true; };
+
+  /* objects. Each state comes from _data/awarebyte.yml: another drawing, an extra one on top, a light, a signal, or the building's own effects */
+  const things=new Map(), deskAt=(x,y)=>{ for(const o of things.values()) if(o.desk&&o.desk[0]===x&&o.desk[1]===y) return o.st.screen; };
+  const drop=id=>{ const o=things.get(id); if(o) for(const k in o.st.effects||{}) flags[k]=false; things.delete(id); delete PROPS[id]; };
+  const signal=([x,y,z],t)=>{ const [a,b]=P(x,y,z), k=reduce||paused?0:Math.floor(t/130)%2; G.strokeStyle='#7945D6'; G.lineWidth=.8; G.lineCap='round'; for(const s of [-1,1]) for(let i=0;i<2;i++){ const r=3+i*2.1+k*.5; G.beginPath(); for(let j=0;j<5;j++){ const q=.25+j*.27, X=a+s*Math.cos(q)*r, Y=b-Math.sin(q)*r; j?G.lineTo(X,Y):G.moveTo(X,Y); } G.stroke(); } };
+  const bare=world; world=t=>{ bare(t); if(!DRAW) return; for(const {st} of things.values()){
+    if(st.add){ const [x,y]=st.add.at; add(x+y+(st.add.depth||0),()=>DRAW.put(st.add.art,x,y,null,st.add.up)); }
+    if(st.light){ const l=st.light, [x,y,z]=l.at; add(x+y+.9,()=>{ if(!l.flash||DRAW.flash(t)) DRAW.led(l.side||'x',x,y,z,l.colour,.06,1); }); }
+    if(st.signal) add(90,()=>signal(st.signal,t)); } };
+
+  /* the camera. A shot is a place and a size. Sizes are how much of the building to fit in, in drawn pixels */
+  const SIZES={close:[112,62],medium:[168,96],wide:[270,158]};
+  function target(s){
+    if(s.on&&s.on.length){ const ps=s.on.map(id=>actor(id)).filter(Boolean).map(c=>P(c.x,c.y,9)); if(ps.length) return [ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length]; }
+    if(s.at) return P(s.at[0],s.at[1],9); const r=s.room&&place(s.room); if(r) return frameOf(r); const b=building(); return [b.x+b.w/2,b.y+b.h/2]; }
+  function sizeOf(s){ if(s.size==='building'||!SIZES[s.size]){ return Math.max(1,Math.min(cv.width/(building().w*.94),cv.height/(building().h*.94))|0); }
+    let [w,h]=SIZES[s.size]; if(s.size==='wide'&&s.room&&!s.on&&!s.at){ const r=place(s.room); if(r&&r.area){ const b=bounds([r.area]); w=Math.max(150,b.w*1.12); h=Math.max(90,b.h*1.06); } }
+    // a squarer screen, like a phone's, would show a lot of street above and below. Come closer, as long as everyone still fits
+    if(cv.width/cv.height<1.5&&s.on){ const xs=s.on.map(id=>actor(id)).filter(Boolean).map(c=>P(c.x,c.y)[0]); w=Math.max(w*.62,Math.max(...xs)-Math.min(...xs)+44); }
+    return Math.max(1,Math.min(Math.round(7*Math.max(1,density())),Math.floor(Math.min(cv.width/w,cv.height/h)))); }
+  let zooming=null;
+  const framed=z=>{ const [x,y]=target(shot); return [x+(shot.beside?cv.width/z*.23:0),y]; };   // beside: leave the right-hand side free for an email or a picture
+  function frameShot(jump){ if(!shot||!HQ.rooms.length) return; const z=sizeOf(shot), [x,y]=framed(z), from=Z; ZMIN=1; ZMAX=99; if(zooming){ zooming.cancel(); zooming=null; }
+    const ms=shot.ms||700, glide=!jump&&!reduce&&!paused&&cv.animate;
+    if(!glide||z===from){ Z=z; aim(x,y,jump||reduce||paused); return; }
+    // zoom with the browser's own scaling, and only redraw at the new size once: no gaps at the edges, and no work in between
+    if(z>from){ aim(x,y); zooming=cv.animate([{transform:'none'},{transform:`scale(${z/from})`}],{duration:ms,easing:'cubic-bezier(.4,0,.3,1)'}); const me=zooming; me.onfinish=()=>{ if(zooming!==me) return; zooming=null; Z=z; aim(...framed(z),true); }; }
+    else { const keepX=cam.x, keepY=cam.y; Z=z; aim(keepX,keepY,true); aim(x,y); zooming=cv.animate([{transform:`scale(${from/z})`},{transform:'none'}],{duration:ms,easing:'cubic-bezier(.4,0,.3,1)'}); const me=zooming; me.onfinish=()=>{ if(zooming===me) zooming=null; }; }
+    syncTools(); dirty=true; }
+  const rsz=resize; resize=(w,h)=>{ rsz(w,h); frameShot(true); };
+  // holding still: the same moment is drawn again, so people, lights and the printer all stop together
+  const live=render; let skipped=0; render=(t,b,p)=>{ const now=paused?held:t-skipped; held=now; if(paused) skipped=t-held; live(now,b,p); };
+
+  const ready=new Promise(done=>{ const go=()=>HQ.rooms.length&&castReady()?done():setTimeout(go,60); go(); });
+  window.DoeStage={ ready,
+    /** everyone back to their own desk, every effect off */
+    reset(){ [...things.keys()].forEach(drop); moves.clear(); talker=null; resetWorld(); gone.clear(); scene.beats=[beat0()]; speak(); },
+    has:id=>!!(CHAR_DEFS[id]||STAGE_CAST[id]), rooms:()=>HQ.rooms.map(r=>r.id),
+    where:id=>{ const c=actor(id); return c?[c.x,c.y]:null; },
+    place(id,s){ const c=actor(id); if(c){ moves.delete(id); put1(c,s); dirty=true; } },
+    hide(id){ moves.delete(id); gone.add(id); if(chars[id]) chars[id].hidden=true; dirty=true; },
+    /** pts: corners on the way. end: { at, sit, face }. Returns how long it takes, in milliseconds */
+    walk(id,pts,end,o={}){ const c=actor(id); if(!c) return 0; c.hidden=false; const all=[...pts,end.at]; let L=0, a=[c.x,c.y]; for(const q of all){ L+=Math.hypot(q[0]-a[0],q[1]-a[1]); a=q; }
+      if(reduce||o.now){ put1(c,end); if(o.leave) c.hidden=true; dirty=true; return 0; } moves.set(id,{pts:all.map(q=>q.slice()),end,speed:o.speed,leave:o.leave}); lastMove=performance.now(); return L/(SPEED*(o.speed||1))*1000; },
+    settle(){ for(const [id,m] of moves){ put1(actor(id),m.end); if(m.leave) actor(id).hidden=true; } moves.clear(); dirty=true; },
+    face(id,f){ const c=actor(id); if(c){ c.face=f; dirty=true; } },
+    speaker(id){ talker=id&&actor(id)?id:null; speak(); },
+    /** { room, on: [ids], at: [x, y], size: close | medium | wide | building, follow: id, beside, ms } */
+    look(s,jump){ shot=s; frameShot(jump); },
+    /** puts an object into a state. An empty state is its normal one */
+    object(id,st,desk){ drop(id); if(!Object.keys(st).length){ dirty=true; return; } things.set(id,{st,desk}); PROPS[id]={art:st.art,is:st.is}; PROPS.desk=deskAt; if(st.effects) Object.assign(flags,st.effects); staticDirty=dirty=true; },
+    /** the building's own effects: alert, logHot, lunch, street, defended */
+    effects(o){ Object.assign(flags,o); dirty=true; },
+    pause(v){ paused=!!v; lastMove=performance.now(); if(zooming) v?zooming.pause():zooming.play(); speak(); },
+    picture:()=>cv.toDataURL('image/png') };
+}
 
 beat();
 }
@@ -1609,7 +1702,7 @@ const ART_ROOMS=[
       {is:'extinguisher',at:[2.35,4.08],depth:.1},{is:'door-left',at:[1,9],depth:-.1},{is:'door-right',at:[2,9]},{is:'door-top',at:[1,9],depth:.5}] },
   { id:'staff-office', shell:'staff-shell',
     walls:[{is:'staff-wall-back',side:'x',at:4,from:4,to:9},{is:'staff-wall-side',side:'y',at:9,from:4,to:9},{is:'staff-wall-front',side:'x',at:9,from:3,to:9}],
-    pieces:[{is:'cooler',at:[8.4,4.35],depth:.35},{is:'staff-tape',at:[9,7],depth:.6}] },
+    pieces:[{is:'cooler',at:[8.4,4.35],depth:.35},{is:'staff-tape',at:[9,7],depth:.6,unless:'kitchen'}] },
   { id:'hr', shell:'hr-shell', walls:[{is:'hr-wall-side',side:'y',at:7,from:0,to:4}], pieces:[{is:'filing-0',at:[6.2,.3],depth:.55}] },
   { id:'wiki', shell:'wiki-shell', walls:[{is:'wiki-wall-side',side:'y',at:9,from:0,to:4}],
     pieces:[{is:'wiki-table',at:[7.2,2],depth:.4},{is:'wiki-lamp',at:[7.2,1.05],depth:.2}] },
@@ -1621,17 +1714,20 @@ const ART_ROOMS=[
   { id:'evidence-locker', shell:'locker-shell', walls:[{is:'locker-wall-front',side:'x',at:6,from:9,to:11.5},{is:'locker-tube',side:'y',at:9.25,from:0,to:4,depth:.6}],
     pieces:[{is:'locker-sign',at:[0,0],depth:14.4},{is:'locker-intake',at:[9.09,3.62],depth:.45},{is:'locker-shelf',at:[9.7,3.6],depth:1.5}] },
   { id:'annex', shell:'annex-shell', walls:[{is:'annex-wall-front',side:'x',at:9,from:9,to:13},{is:'annex-wall-low',side:'y',at:13,from:6,to:9}],
-    pieces:[{is:'annex-sign',at:[0,0],depth:16.4},{is:'annex-crate',at:[11.9,6.4],depth:.8},{is:'annex-table',at:[11.93,7.74],depth:.6}] } ];
+    pieces:[{is:'annex-sign',at:[0,0],depth:16.4},{is:'annex-crate',at:[11.9,6.4],depth:.8},{is:'annex-table',at:[11.93,7.74],depth:.6}] },
+  // the staff kitchen, where the annex used to be. A plan has one or the other: the rack screen still has the annex until its plan is saved again
+  { id:'kitchen', shell:'ab-kitchen-shell', walls:[{is:'annex-wall-front',side:'x',at:9,from:9,to:13},{is:'annex-wall-low',side:'y',at:13,from:6,to:9}], pieces:[] } ];
+const isRoom=id=>HQ.rooms.some(q=>q.id===id);
 // who has been redrawn, whichever room they're in
 const FIGURES=Object.fromEntries(['kay','jane','analyst','sysadmin','courier','coffee','hr','impostor','jim','john','jack','joan','jenny','facilities','attacker'].map(n=>[n,n]));
 const figure=c=>HP.figure(c)||c.looks||FIGURES[c.id];
-const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });
+const areaOf=r=>HQ.rooms.find(q=>q.id===r.id)?.area||[0,0,0,0], redone=(x,y)=>HIRES&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });
 
 // a sprite at the size this zoom needs, reduced in halves so no detail is skipped
 function sized(n){
   const dark=HP.dark(); if(ART.z!==Z||ART.dark!==dark){ ART.made.clear(); ART.z=Z; ART.dark=dark; } let c=ART.made.get(n); if(c) return c;
   if(n[0]==='!'){ const a=sized(n.slice(1)); c=document.createElement('canvas'); c.width=a.width; c.height=a.height; const g=c.getContext('2d'); g.drawImage(a,0,0); g.globalCompositeOperation='source-in'; g.fillStyle='#d8433a'; g.fillRect(0,0,c.width,c.height); ART.made.set(n,c); return c; }   // the same shape in red
-  let [x,y,w,h]=ART.s[n], from=ART.img; const W=w/ART.k*Z, H=h/ART.k*Z; x*=ART.q; y*=ART.q; w*=ART.q; h*=ART.q; if(Z>ART.k*ART.q) wantFull();
+  let [x,y,w,h,,,own]=ART.s[n], from=own?ART.cast:ART.img; const W=w/ART.k*Z, H=h/ART.k*Z, q=own?1:ART.q; x*=q; y*=q; w*=q; h*=q; if(Z>ART.k*q&&!own) wantFull();
   for(;;){ const last=w/2<W, a=last?W:w>>1, b=last?H:h>>1; c=document.createElement('canvas'); c.width=a; c.height=b; const g=c.getContext('2d'); g.imageSmoothingEnabled=w!==a; g.imageSmoothingQuality='high'; g.drawImage(from,x,y,w,h,0,0,a,b); if(last) break; from=c; x=y=0; w=a; h=b; }
   if(dark&&!n.endsWith('~')) nightfall(c,n,dark); ART.made.set(n,c); return c;
 }
@@ -1661,10 +1757,10 @@ plant=(x,y)=>redone(x,y)?stand(x>12&&y<1?'plant-small':'plant',x+.15,y+.15,.1):a
 // desks: DESK n has its own clutter. The screen goes red in a drill, like the originals, and an empty seat keeps its chair
 desk=o=>{ const {x,y}=o; if(!redone(x,y)) return aDesk(o); if(o.cols===RECEPF) return;
   if(o.cols===DARKDESKF) return console04(x,y);
-  if(o.cols===WOODF){ add(-97.6,()=>shadowIn(areaAt(x,y),'hr-desk',x,y)); add(x+y+.925,()=>{ put('hr-desk',x,y); put('staff-monitor-'+(SCRAM.on?2:1),x+.1,y,null,.4); }); return; }   // Alan sits behind it
+  if(o.cols===WOODF){ add(-97.6,()=>shadowIn(areaAt(x,y),'hr-desk',x,y)); add(x+y+.925,()=>{ put('hr-desk',x,y); put(PROPS.desk?.(x,y)||'staff-monitor-'+(SCRAM.on?2:1),x+.1,y,null,.4); }); return; }   // Alan sits behind it
   const k=o.art??((Math.round((x-3.8)/1.8)+(y>6.5?3:0))%6+6)%6, sx=x+.55, sy=y-.25;
   add(-97.6,()=>shadowIn(areaAt(x,y),'staff-desk-0',x,y));
-  add(x+y+.925,()=>{ put('staff-desk-'+k,x,y); put(HP.screen(o,'staff-monitor-'+(SCRAM.on?2:k%2)),x,y); if(k===3&&flags.lunch) put('staff-lunch',x+.86,y+.38,null,9); });
+  add(x+y+.925,()=>{ put('staff-desk-'+k,x,y); put(PROPS.desk?.(x,y)||HP.screen(o,'staff-monitor-'+(SCRAM.on?2:k%2)),x,y); if(k===3&&flags.lunch) put('staff-lunch',x+.86,y+.38,null,9); });
   if(!Object.values(chars).some(c=>c.sit&&!c.hidden&&Math.hypot(c.x-sx,c.y-sy)<.4)) stand('chair',sx,sy,0); };
 const aRadiator=hpRadiatorL; hpRadiatorL=(y,x,w)=>redone(x,y)?add(x+w/2+y+.12,()=>put('radiator',x,y<1?y+.03:y)):aRadiator(y,x,w); hpVending=(x,y)=>redone(x,y)||aVend(x,y); hpBin=(x,y)=>redone(x,y)?stand('bin',x+.14,y+.14,0):aBin(x,y); hpExtinguisher=(x,y)=>!redone(x,y)?aExt(x,y):x<3||add(x+y+.2,()=>put('extinguisher',x+.085,y-.01));
 const aPoster=hpPoster, aRack=rack, aAz5=az5Button;
@@ -1743,17 +1839,21 @@ function console04(x,y){
 /* furniture from the rooms file that has new art. Anything else still uses its original drawing, even in a redone room */
 const areaAt=(x,y)=>areaOf(ART_ROOMS.find(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; }));
 const KIT_ART={
+  // prop: any one drawing, named in the rooms file. { is: prop, id, art, at, up (height), depth, shadow: false, box: [w, d, h] for the original look }
+  // An id lets an episode change it for a while: see PROPS
+  // strips: [from, to] in tiles, for something long against a wall. It's cut up like the walls, so people can stand in front of either end
+  prop:{draw:(x,y,o)=>{ const now=()=>PROPS[o.id]?.art??o.art; if(o.shadow!==false&&!o.up) add(-97.6,()=>shadowIn(areaAt(x,y),now(),x,y)); if(o.strips) for(let s=o.strips[0];s<o.strips[1]-.01;s+=.5) add(x+y+s+(o.depth||0),()=>put(now(),x,y,[s*16,s*16+8],o.up)); else add(x+y+(o.depth||0),()=>{ if(!PROPS[o.id]?.gone) put(now(),x,y,null,o.up); }); }},
   rack:{shadow:'server-rack-0',draw:(x,y)=>rack(x,y,Math.floor(x*3+y))},
   'air-con':{shadow:'server-aircon-0',depth:.7,draw:(x,y,o,t)=>put('server-aircon-'+(reduce?0:Math.floor(t/90)%3),x,y)},
   'comms-cabinet':{shadow:'server-cabinet',depth:.6,draw:(x,y,o,t)=>{ put('server-cabinet',x,y); const f=x+.474; led('y',f,y+.25,18.1,Math.floor(t/900)%2?'#4f8fe6':'#b9d4ff',.05,1); for(let i=0;i<8;i++) led('y',f,y+.14+i*.07,12.6,hash(i,Math.floor(t/(170+i*40)))>.35?'#3fc46c':'#8b92a3',.03,.5); }},
-  printer:{shadow:'printer',depth:.5,draw:(x,y,o,t)=>{ put('printer',x,y); const u=reduce?0:t/1000%11, l=Math.min(1,u/3)*.3; led('y',x+.562,y+.5,12.4,u<3?'#f2b84b':'#55c995',.04,.8);
+  printer:{shadow:'printer',depth:.5,draw:(x,y,o,t)=>{ put('printer',x,y); const st=PROPS.printer?.is, u=st==='idle'||st==='fault'?9:st==='waiting'?4:st==='printing'?t/1000%3.4:reduce?0:t/1000%11, l=Math.min(1,u/3)*.3; led('y',x+.562,y+.5,12.4,st==='fault'?(flash(t)?'#ff5a48':'#7a3030'):u<3?'#f2b84b':'#55c995',.04,.8);
     if(u<6&&l>.01){ G.fillStyle='#fffefa'; G.beginPath(); [P(x+.37,y+.16,9.55),P(x+.37+l,y+.16,9.55),P(x+.37+l,y+.44,9.55),P(x+.37,y+.44,9.55)].forEach((p,i)=>i?G.lineTo(...p):G.moveTo(...p)); G.fill(); } }},
   'filing-cabinet':{shadow:'filing-0',depth:.55,draw:(x,y)=>put('filing-1',x,y)},
   ladder:{shadow:'annex-ladder',depth:.5,draw:(x,y)=>put('annex-ladder',x,y)}, 'paint-pots':{shadow:'annex-paint',depth:.5,draw:(x,y)=>put('annex-paint',x,y)}, crate:{shadow:'annex-crate',depth:.8,draw:(x,y)=>put('annex-crate',x,y)},
   'file-boxes':{shadow:'locker-boxes',depth:.5,draw:(x,y)=>put('locker-boxes',x,y)},
   chair:{draw:(x,y)=>stand('chair-back',x+.21,y+.21,0)},
   robot:{depth:.3,draw:(x,y,o,t)=>{ put('server-robot-0~',x,y,null,o.lift); put('server-robot-'+(!reduce&&Math.floor(t/2300)%3===0?1:0),x,y,null,o.lift); }} };
-for(const [is,k] of Object.entries(KIT_ART)){ const was=HQ_KIT[is]; HQ_KIT[is]=(x,y,o)=>{ if(!redone(x,y)) return was(x,y,o); if(k.shadow) add(-97.6,()=>shadowIn(areaAt(x,y),k.shadow,x,y)); k.depth==null?k.draw(x,y):add(x+y+(o.lift||0)*.03+k.depth,t=>k.draw(x,y,o,t)); }; }
+for(const [is,k] of Object.entries(KIT_ART)){ const was=HQ_KIT[is]||(()=>{}); HQ_KIT[is]=(x,y,o)=>{ if(!(is==='prop'&&HIRES&&o.up)&&!redone(x,y)) return was(x,y,o); if(k.shadow) add(-97.6,()=>shadowIn(areaAt(x,y),k.shadow,x,y)); k.depth==null?k.draw(x,y,o):add(x+y+(o.lift||0)*.03+k.depth,t=>k.draw(x,y,o,t)); }; }
 
 /* people: walk frames follow the distance covered, so feet don't slide */
 const STAND=[0,0,0,0,3,0,0,1,1,1,1,0,0,0,2,2,2,0,3,0], rest=n=>Array(n).fill(0);
@@ -1773,17 +1873,17 @@ drawChar=(c,t)=>{ if(!HIRES||!figure(c)) return aChar(c,t); const n=frameOfPerso
 
 const aWorld=world; world=function(t){
   aWorld(t); if(!HIRES) return;
-  for(const r of ART_ROOMS){ const area=areaOf(r), [a,b,c,d]=area, room=HQ.rooms.find(q=>q.id===r.id);
+  for(const r of ART_ROOMS){ if(!isRoom(r.id)) continue; const area=areaOf(r), [a,b,c,d]=area, room=HQ.rooms.find(q=>q.id===r.id);
     for(const n of [].concat(r.shell)) add(-99.4,()=>put(n,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly(r.floor?r.floor.map(q=>P(...q)):[P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
     for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at+(w.depth||0),()=>put(w.is,0,0,s)); }
-    for(const o of r.pieces){ const spot=HP.place(o); if(!spot) continue; let [x,y]=spot; if(o.is==='out-van'){ const v=HP.van(); if(v>=9) continue; x+=v; add(-97.7,()=>put('out-van~',v,0)); } add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
+    for(const o of r.pieces){ const spot=HP.place(o); if(!spot||(o.unless&&isRoom(o.unless))) continue; let [x,y]=spot; if(o.is==='out-van'){ const v=HP.van(); if(v>=9) continue; x+=v; add(-97.7,()=>put('out-van~',v,0)); } add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
   if(redone(8,2)) doorLight();
   if(HP.van()<9) add(13.71+HP.van(),()=>led('x',2.02+HP.van(),11.33,24.5,Math.floor(t/400)%2?'#ff7a68':'#7a3030',.06,.9));   // the van is listening
   if(redone(10,4)) add(13.17,t=>led('y',9.504,3.895,7.25,flags.logHot?(flash(t)?'#ffb84d':'#7a5424'):'#5be08e',.055,.8));   // the intake: amber when the story says logs are pouring in
   for(const c of [...Object.values(chars),...HPWALK]){ const n=figure(c); c.redrawn=!!n; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
 };
 
-DRAW={put,stand,led,redone};
+DRAW={put,stand,led,redone,flash};
 
 /* the switch, for comparing the two */
 const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ if(exporting) return; HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
@@ -1791,7 +1891,9 @@ placeArtButton(bArt);
 // two copies of the sheet: half size is all a normal zoom can show, and the full one is only fetched for a closer look or a sharper screen
 const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp'; return i.decode().then(()=>i); };
 let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
-Promise.all([fetch('/doe-corp-hq/art/sprites.json').then(r=>r.json()),sheetOf('sprites-half')]).then(([d,sheet])=>{ const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+// episodes need Viktor, Barbara and Alan on their feet. Those drawings have a small sheet of their own, which the lab page never loads
+const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
+castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast){ ART.cast=cast[1]; for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,1]; } const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 
 }
