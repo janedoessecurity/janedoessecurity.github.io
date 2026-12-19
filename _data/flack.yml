@@ -1,0 +1,303 @@
+# Flack 98: everything said in Doe Corp's messaging app. FLACK_GUIDE.md explains every setting.
+# It's all made up. Names, jobs and portraits come from _data/staff.yml, so there's only one list of staff.
+# Reactions are drawn: heart, thumbs-up, eyes, party, floppy, clap and tick. In a message or status, write :heart:
+# No web addresses, real companies or real people. Times need quotes: "09:01".
+
+about:
+  name: Flack 98
+  product: Corporate Communications Suite
+  version: "4.0"
+  licensed_to: Doe Corp
+  tagline: "Where everyone gets some."
+  strapline: "Bringing interruptions together since 1998."
+  licence: "This licence covers six users and one printer. The printer has not accepted the terms."
+  truth: "Flack is fictional, like everyone in it. Nothing here is sent, stored or connected to anything, and it isn't part of the lab."
+loading:   # shown in the status bar for a moment while the window is already usable
+  - "Synchronising unnecessary conversations..."
+  - "Restoring unread messages..."
+  - "Locating administrator..."
+  - "Checking whether this could have been an email..."
+  - "Reconnecting to Clive..."
+# What Security says when you report a message that's harmless
+report_ordinary:
+  - "Thanks for reporting this. Jane has looked, and it's an ordinary message. Reporting it was still the right thing to do."
+  - "Thank you. This one is harmless. Security would rather have ten of these than miss one."
+
+# presence: online, away, busy (do not disturb) or offline. A different status shows each time Flack is opened
+people:
+  kay:
+    - { presence: online, text: ":heart: Ping me anytime!" }
+    - { presence: away, text: "Just popping out!" }
+    - { presence: online, text: "Gathering information." }
+    - { presence: online, text: "Available for a quick chat." }
+    - { presence: online, text: "At reception, obviously." }
+  jane:
+    - { presence: busy, text: "Hocus Focus" }
+    - { presence: online, text: "Investigating." }
+    - { presence: busy, text: "Deep work." }
+    - { presence: online, text: "Reading the logs." }
+    - { presence: online, text: "Researching something interesting." }
+    - { presence: away, text: "Available asynchronously." }
+  clive:
+    - { presence: away, text: "In the cupboard." }
+    - { presence: away, text: "Investigating a noise." }
+    - { presence: online, text: "Looking for an adapter." }
+    - { presence: offline, text: "Somewhere on site." }
+    - { presence: online, text: "Rebooting something." }
+    - { presence: online, text: "Please raise a ticket." }
+  barbara:
+    - { presence: online, text: "Please email instead." }
+    - { presence: online, text: "Awaiting approval." }
+    - { presence: busy, text: "Month end." }
+    - { presence: busy, text: "Reconciling accounts." }
+    - { presence: online, text: "Reviewing documentation." }
+    - { presence: away, text: "On lunch until precisely 13:00." }
+  alan:
+    - { presence: online, text: "Driving efficiencies." }
+    - { presence: online, text: "Exciting times!" }
+    - { presence: online, text: "Thinking strategically." }
+    - { presence: online, text: "My door is always open." }
+    - { presence: online, text: "Exploring AI opportunities." }
+    - { presence: busy, text: "In back-to-back meetings." }
+  viktor:
+    - { presence: online, text: "Available under protest." }
+    - { presence: busy, text: "Reproducing the unreproducible." }
+    - { presence: online, text: "Technically available." }
+    - { presence: online, text: "Reading the documentation." }
+    - { presence: busy, text: "In a meeting with my debugger." }
+    - { presence: online, text: "It works locally." }
+
+# People from outside. They're marked as external wherever they appear
+guests:
+  other-alan: { name: Alan Doe, role: "Guest account", account: "alan.doe.work (guest)", joined: "Today, 10:38" }
+
+# Channels and direct messages, in the order they're listed. A direct message has `with:` instead of `name:`
+chats:
+  - id: general
+    name: general
+    about: "Company-wide conversation and everyday observations."
+    unread: 2
+    messages:
+      - { day: Monday, at: "08:56", from: kay, text: "Morning everyone! There's a delivery at the front desk for whoever ordered a single envelope.", react: { eyes: [viktor] } }
+      - { at: "09:04", from: barbara, text: "That is mine. It contains an envelope." }
+      - { at: "14:20", from: clive, text: "The lights in the corridor will flicker at three. If they don't flicker, please let me know." }
+      - { day: Tuesday, at: "09:30", from: alan, text: "Fantastic news. Following feedback regarding the number of notifications, we've created a dedicated channel to address this.", notify: all, react: { party: [alan] } }
+      - { at: "09:30", system: "Alan has created the channel #reducing-notifications." }
+      - { at: "09:31", system: "Alan has added everyone to #reducing-notifications." }
+      - { at: "09:32", system: "Clive has left #reducing-notifications." }
+      - { at: "09:32", system: "Alan has added Clive to #reducing-notifications." }
+      - { at: "16:45", from: viktor, text: "Whoever left a mug on the server room floor, the cleaner has labelled it as equipment." }
+      - { at: "16:52", from: clive, text: "It is equipment." }
+
+  - id: announcements
+    name: announcements
+    about: "Important announcements from management, including several that aren't particularly important."
+    unread: 2
+    messages:
+      - { day: Monday, at: "10:00", from: alan, text: "The fire drill is on Thursday at 11:00. Please act surprised.", pinned: true }
+      - at: "10:02"
+        from: flackbot
+        text: "Alan has marked his own announcement as urgent."
+      - day: Tuesday
+        at: "11:15"
+        from: alan
+        text: "The new visitor policy is ready. Please read it before Friday."
+        file: { name: "Visitor policy v7 FINAL (2)", kind: "Document", size: "2 pages", note: "Everyone who visits signs in, wears a badge and is collected from reception." }
+        react: { heart: [kay], thumbs-up: [barbara, clive] }
+        replies:
+          - { at: "11:21", from: barbara, text: "Which version replaces which?" }
+          - { at: "11:24", from: alan, text: "This one replaces all of them. Except v8." }
+      - { at: "16:00", from: alan, text: "Just a quick reminder that our anonymous employee engagement survey closes tomorrow.", notify: all }
+      - { at: "16:01", from: alan, text: "@jane and @viktor, still waiting for yours.", notify: mention }
+
+  - id: security
+    name: security
+    about: "Advice, questions and anything that doesn't look right."
+    unread: 1
+    messages:
+      - { day: Monday, at: "09:15", from: jane, text: "If a message feels odd, report it. You don't have to be sure, and you won't be in trouble if it turns out to be fine.", pinned: true, react: { thumbs-up: [clive, viktor, barbara], heart: [kay] } }
+      - { at: "11:40", from: kay, text: "Could we just make the Wi-Fi password a secret?" }
+      - { at: "11:41", from: jane, text: "It is a secret." }
+      - { at: "11:43", from: kay, text: "Oh." }
+      - { at: "11:44", from: kay, text: "Should I take the sign down?" }
+      - day: Tuesday
+        at: "13:05"
+        from: viktor
+        text: "I've been sent a sign-in code I didn't ask for. I haven't shared it with anyone."
+        replies:
+          - { at: "13:06", from: jane, text: "Good. Somebody may have typed your password. Please change it, and I'll check the sign-ins." }
+          - { at: "13:30", from: viktor, text: "Changed. It was me. I had two windows open." }
+          - { at: "13:31", from: jane, text: "Still the right thing to do." }
+      - { at: "15:10", from: jane, text: "A reminder that guests on Flack are marked External. Anyone can choose a name, so check the marker before you check the name.", notify: all }
+
+  - id: it-support
+    name: it-support
+    about: "Technical problems, and the printer."
+    unread: 1
+    messages:
+      - { day: Monday, at: "09:20", from: kay, text: "The printer isn't working again." }
+      - { at: "09:26", from: clive, text: "Which printer?" }
+      - { at: "09:26", from: kay, text: "We only have one." }
+      - { at: "09:31", from: clive, text: "I was hoping that had changed." }
+      - { day: Tuesday, at: "10:12", from: viktor, text: "Is there a reason that server is still running?" }
+      - { at: "10:40", from: clive, text: "Yes." }
+      - { at: "10:41", from: viktor, text: "What is it?" }
+      - { at: "11:20", from: clive, text: "That's what I'm trying to establish." }
+      - { at: "15:02", from: barbara, text: "My calculator has asked to restart for an update.", notify: all, replies: [ { at: "15:09", from: clive, text: "Decline." } ] }
+
+  - id: random
+    name: random
+    about: "Everything else."
+    unread: 1
+    messages:
+      - { day: Monday, at: "12:31", from: jane, text: "Does anyone have a USB floppy disk drive?" }
+      - { at: "12:32", from: clive, text: "Yes." }
+      - { at: "12:32", from: jane, text: "Brilliant." }
+      - { at: "12:33", from: clive, text: "Which colour?" }
+      - { at: "12:33", from: jane, text: "I've never been happier to receive a message.", react: { floppy: [clive, viktor] } }
+      - day: Tuesday
+        at: "13:00"
+        from: viktor
+        text: "I found this so that nobody else has to read it."
+        link: { title: "Ten ways to look busy in a hybrid workplace", site: "Desk and Chair Monthly", about: "Number four is moving the mouse." }
+        replies:
+          - { at: "13:02", from: kay, text: "What's number five?" }
+          - { at: "13:03", from: viktor, text: "Sharing articles." }
+      - { at: "15:30", from: kay, text: "Has anyone seen my purple pen? Not that one. The other one." }
+
+  - id: mandatory-fun
+    name: mandatory-fun
+    about: "Employee engagement. Attendance is encouraged, and recorded."
+    unread: 1
+    messages:
+      - { day: Monday, at: "15:00", from: alan, text: "I'd love everyone to share an interesting fact about themselves before tomorrow's team call." }
+      - { at: "15:04", from: jane, text: "Is this compulsory?" }
+      - { at: "15:05", from: alan, text: "Absolutely not!" }
+      - { at: "15:05", from: alan, text: "I'll be following up with anyone who hasn't submitted one by 5pm." }
+      - { at: "16:58", from: barbara, text: "I have never missed a deadline." }
+      - { day: Tuesday, at: "10:00", from: flackbot, text: "This meeting has been automatically extended." }
+      - { at: "14:00", from: alan, text: "Friday's optional lunch has moved to a time when everyone is free. I've checked your calendars.", notify: all }
+
+  - id: ai-innovation
+    name: ai-innovation
+    about: "Artificial intelligence, productivity and increasingly optimistic savings."
+    messages:
+      - { day: Monday, at: "09:00", from: alan, text: "Morning dream team! I've created this channel to explore how AI can reduce our workload." }
+      - { at: "09:12", from: viktor, text: "Excellent." }
+      - { at: "09:13", from: alan, text: "Can everyone prepare a presentation for Friday?" }
+      - { at: "09:13", from: viktor, text: "There it is." }
+      - { day: Tuesday, at: "11:50", from: alan, text: "I've found an assistant that reads all our files and writes the minutes. Shall I connect it?" }
+      - { at: "11:52", from: jane, text: "Not yet, please. I'd like to know which files it can read, where they go, and who can see them afterwards." }
+      - { at: "11:53", from: alan, text: "It says all of them." }
+      - { at: "11:53", from: jane, text: "Then that's a no until we've checked it." }
+      - { at: "11:55", from: alan, text: "Very agile." }
+
+  - id: reducing-notifications
+    name: reducing-notifications
+    about: "Reducing the number of unnecessary notifications. Everyone will be notified."
+    unread: 2
+    messages:
+      - { day: Tuesday, at: "09:33", from: alan, text: "Welcome! To keep noise down, please reply to this message so I know you've seen it." }
+      - { at: "09:34", system: "Viktor has muted this conversation." }
+      - { at: "09:40", from: kay, text: "Seen it!" }
+      - { at: "09:41", from: barbara, text: "Acknowledged. I have also sent an email." }
+      - { at: "10:15", from: flackbot, text: "You have been mentioned in a conversation about reducing interruptions." }
+      - { at: "10:15", from: jane, text: "By whom?" }
+      - { at: "10:15", from: flackbot, text: "By Flackbot." }
+      - { at: "12:00", from: flackbot, text: "Your focus time has ended. You have 47 unread messages.", notify: all }
+
+  - id: finance
+    name: finance
+    private: true
+    members: [barbara, alan]
+    about: "Approvals, receipts and the word no."
+    messages:
+      - { day: Monday, at: "11:00", from: alan, text: "Can we approve this without the original receipt?" }
+      - { at: "11:01", from: barbara, text: "No." }
+      - { at: "11:02", from: alan, text: "Even as a one-off?" }
+      - { at: "11:02", from: barbara, text: "Please see my previous message." }
+      - { day: Tuesday, at: "14:30", from: barbara, text: "A supplier has emailed new bank details. I'm ringing them on the number we already have before I change anything." }
+      - { at: "14:31", from: alan, text: "Can't you just reply to the email?" }
+      - { at: "14:33", from: barbara, text: "If the email is false, so is the reply." }
+      - { at: "14:52", from: barbara, text: "They have not changed their bank. I've told Jane." , react: { clap: [alan] } }
+
+  - id: incident-room
+    name: incident-room
+    private: true
+    members: [jane, clive, viktor, alan]
+    about: "Opened when something happens. Closed when somebody writes it up."
+    messages:
+      - { day: Monday, at: "13:40", from: alan, text: "The printer has stopped. Is this a cyber?" }
+      - { at: "13:41", from: jane, text: "Let's find out what happened before we name it." }
+      - { at: "13:44", from: clive, text: "It's been unplugged." }
+      - { at: "13:45", from: viktor, text: "By an attacker?" }
+      - { at: "13:46", from: clive, text: "By a kettle." }
+      - { at: "13:50", from: jane, text: "Closing this. Cause: kettle. Action: the kettle goes back to the kitchen.", react: { tick: [clive, viktor] } }
+      - { at: "13:51", from: alan, text: "Can I tell the board we contained it?" }
+
+  - id: management
+    name: management
+    private: true
+    members: [alan]
+    about: "Strategic leadership discussion."
+    messages:
+      - { day: Monday, at: "08:30", from: alan, text: "Good morning, leadership team." }
+      - { at: "08:30", from: flackbot, text: "You are the only member of this channel." }
+      - { at: "08:31", from: alan, text: "Lean." }
+
+  - id: alan-jane
+    with: [alan, jane]
+    messages:
+      - { day: Tuesday, at: "09:01", from: alan, text: "Hi Jane" }
+      - { at: "09:14", from: alan, text: "Quick question" }
+      - { at: "09:15", from: jane, text: "Morning Alan, what's up?" }
+      - { at: "09:28", from: alan, text: "Have you got five minutes?" }
+      - { at: "09:29", from: jane, text: "What about?" }
+      - { at: "09:46", from: alan, text: "Might be easier to jump on a call." }
+      - { at: "09:46", system: "Jane has enabled Do Not Disturb." }
+
+  - id: kay-jane
+    with: [kay, jane]
+    unread: 1
+    typing: kay          # "Kay is still typing..." under the last message
+    messages:
+      - { day: Tuesday, at: "14:02", from: kay, text: "Are you busy?" }
+      - { at: "14:03", from: jane, text: "A little. What's up?" }
+      - { at: "14:05", from: kay, text: "It's probably nothing." }
+      - { at: "14:05", from: jane, text: "What is it?" }
+      - { at: "14:08", from: kay, text: "Well I don't want to cause a fuss." }
+      - { at: "14:08", from: jane, text: "Kay." }
+      - { at: "14:09", from: kay, text: "I've just given somebody a visitor badge." }
+      - { at: "14:09", from: jane, text: "Okay?" }
+      - { at: "14:10", from: kay, text: "Apparently they don't work here.", notify: direct }
+
+  - id: clive-viktor
+    with: [clive, viktor]
+    messages:
+      - { day: Monday, at: "16:10", from: viktor, text: "What's the password for the old test server? I'd rather not guess." }
+      - { at: "16:14", from: clive, text: "I'll give you your own account. Passwords don't go in Flack." }
+      - { at: "16:15", from: viktor, text: "That's unexpectedly modern." }
+      - { at: "16:20", from: clive, text: "It's written in the manual. From 1994." }
+
+  # A made-up attack to practise on. `exercise:` labels it, and decides what reporting it says
+  - id: other-alan-kay
+    with: [other-alan, kay]
+    exercise:
+      title: "Simulated security exercise"
+      about: "Somebody is pretending to be Alan. Open the options on a message to look at its details, or report it."
+      reported: "Well spotted. Kay reported it too, and Jane has removed the account."
+      clues:
+        - "The name says Alan, but the account is a guest from outside Doe Corp, and it joined this morning."
+        - "It wants personal details, quickly, and asks Kay not to tell anyone."
+        - "Kay checked with the real Alan another way, and didn't use the conversation to check the conversation."
+    messages:
+      - { day: Tuesday, at: "10:38", system: "Alan Doe has joined as an external guest." }
+      - { at: "10:41", from: other-alan, text: "Hi Kay, it's Alan. I'm on my other account." }
+      - { at: "10:42", from: other-alan, text: "I need the names and phone numbers of everyone visiting this week. Quick as you can, I'm about to go into a meeting." }
+      - { at: "10:44", from: kay, text: "The whole visitor register?" }
+      - { at: "10:44", from: other-alan, text: "Yes please. Don't mention it to the others. It's a surprise." }
+      - { at: "10:46", from: kay, text: "Ooh. I'll pop in and ask you about it." }
+      - { at: "10:46", from: other-alan, text: "I'm not in the office today." }
+      - { at: "10:47", from: kay, text: "You are, though. I can see you. You're talking to the whiteboard." }
+      - { at: "10:48", system: "Kay has reported this conversation to Security." }
+      - { at: "10:55", system: "Security has removed the guest account." }

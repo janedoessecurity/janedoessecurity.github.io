@@ -37,8 +37,8 @@ collections:
     output: true
     permalink: /awarebyte/:name/
 
-# A guide for writing episodes, not a page of the site
-exclude: [AWAREBYTE_SCENE_GUIDE.md]
+# Guides for writing, not pages of the site
+exclude: [AWAREBYTE_SCENE_GUIDE.md, FLACK_GUIDE.md]
 
 defaults:
   - scope:

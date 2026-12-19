@@ -1,0 +1,14 @@
+{%- comment -%}
+  One Flack conversation in a post. The words are in the page already, so it can be read without JavaScript and in the feed. flack.js turns it into a window.
+  Usage:  {% raw %}{% include flack/chat.html id="kay-jane" %}{% endraw %}   The ids are in _data/flack.yml
+{%- endcomment -%}
+{%- assign fc = site.data.flack.chats | where: "id", include.id | first -%}
+<div class="flack-chat" data-flack="{{ include.id }}">
+<p><strong>{% if fc.name %}#{{ fc.name }}{% else %}Direct messages{% endif %} on Flack, Doe Corp&rsquo;s fictional messaging app</strong></p>
+{% if fc.exercise %}<p>{{ fc.exercise.title }}. {{ fc.exercise.about }}</p>
+{% endif %}{% for m in fc.messages %}{% if m.system %}<p><em>{{ m.system }}</em></p>
+{% else %}{% assign sp = site.data.staff.people | where: "id", m.from | first %}<p><strong>{{ sp.name | default: site.data.flack.guests[m.from].name | default: "Flackbot" }}{% if site.data.flack.guests[m.from] %} (external){% endif %}:</strong> {{ m.text }}</p>
+{% for r in m.replies %}{% assign sp = site.data.staff.people | where: "id", r.from | first %}<p><strong>{{ sp.name | default: "Flackbot" }}, replying:</strong> {{ r.text }}</p>
+{% endfor %}{% endif %}{% endfor %}</div>
+<link rel="stylesheet" href="{{ '/flack/flack.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<script src="{{ '/flack/flack.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

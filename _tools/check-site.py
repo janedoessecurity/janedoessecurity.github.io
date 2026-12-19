@@ -180,12 +180,14 @@ def episodes(site):
     shown = set().union(*(json.loads((site / f"doe-corp-hq/art/{n}.json").read_text())["sprites"] for n in ("sprites", "cast"))); plan = json.loads((site / "doe-corp-hq/plan.json").read_text())["hq"]
     rooms = {r["id"] for r in plan["rooms"]}; things = {f.get("id") or f["is"] for r in plan["rooms"] for f in r.get("furniture") or []}; listed = (site / "sitemap.xml").read_text() if (site / "sitemap.xml").is_file() else ""
     guide = (ROOT / "AWAREBYTE_SCENE_GUIDE.md").read_text(); shared = False
+    try: flack_data = json.loads((site / "flack/data.json").read_text())
+    except (OSError, ValueError): flack_data = None   # flack() reports it
     for f in sorted((site / "awarebyte").glob("*/index.html")):
         m = re.search(r'<script type="application/json" id="ab-data">(.*?)</script>', f.read_text(), re.S)
         if not m: continue
         try: ep = json.loads(m[1])
         except ValueError: continue   # broken JSON is reported with the rest of the page
-        at = f"_awarebyte/{ep['id']}.md"; spots, objects, live = ep["spots"], ep["objects"], ep["status"] == "published"; people = set(ep["people"]) | set(ep["guests"] or {})
+        at = f"_awarebyte/{ep['id']}.md"; spots, objects, live = ep["spots"], ep["objects"], ep["status"] == "published"; people = set(ep["people"]) | set(ep["guests"] or {}) | (set(flack_data["workspace"]["guests"]) if flack_data else set()); chats = set(ep["chats"] or {}) | ({c["id"] for c in flack_data["workspace"]["chats"]} if flack_data else set())
         if not shared:   # the marks and objects every episode uses
             shared = True; near = {}
             for a, s in spots.items():
@@ -224,7 +226,7 @@ def episodes(site):
         def steps(lines, where, pos, deep=False):
             total = 0
             for n, l in enumerate(lines or [], 1):
-                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision") if k in l]
+                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack") if k in l]
                 if len(kinds) != 1: wrong.append(f"{at}: {w} should do one thing, and does {' and '.join(kinds) or 'nothing the player knows'}"); continue
                 k = kinds[0]
                 if k == "speaker":
@@ -246,6 +248,18 @@ def episodes(site):
                     elif l["show"] not in ("none", "email", "chat") and not l.get("alt"): wrong.append(f"{at}: {w} shows something, so it needs `alt:` for people who can't see it")
                     for m2 in l.get("lines") or []: wrong.extend(named(m2.get("from"), w))
                     if re.search(r"https?://|www\.", json.dumps(l)): wrong.append(f"{at}: {w} has a web address in it. Pretend screens use made-up names and no links")
+                if k == "flack":
+                    f = l["flack"]; t = l.get("text"); says = f in ("message", "reply", "notify", "warning", "system")
+                    if f not in FLACK_STEPS: wrong.append(f"{at}: {w}: Flack can't {f}. It can {', '.join(FLACK_STEPS)}"); continue
+                    if says and not t: wrong.append(f"{at}: {w} needs `text:`")
+                    if f in ("message", "reply", "typing", "react", "status", "join", "notify") and l.get("from") != "flackbot": wrong.extend(named(l.get("from"), w))
+                    if (f == "open" or l.get("chat")) and l.get("chat") not in chats: wrong.append(f"{at}: {w} opens the conversation {l.get('chat')}, which isn't in _data/flack.yml or `chats:`")
+                    if f == "react" and not l.get("emoji"): wrong.append(f"{at}: {w} needs `emoji:`")
+                    if f == "open": pos["flack"] = True
+                    elif f in ("close", "minimise"): pos.pop("flack", None)
+                    elif f not in ("notify", "status") and not deep and "flack" not in pos: wrong.append(f"{at}: {w} happens in Flack, so open it first with flack: open")
+                    if re.search(r"https?://|www\.", json.dumps(l)): wrong.append(f"{at}: {w} has a web address in it. Links in Flack are made up")
+                    total += (l.get("for") or 1800) if f == "typing" else 900 + len(t) * 60 if t else 2600 if f in ("join", "report") else 0; total += l.get("hold") or 0
                 if k == "decision":
                     used.append(l["decision"]); total += 15000
                     if deep or l["decision"] not in (ep["decisions"] or {}): wrong.append(f"{at}: {w} asks {l['decision']}, which isn't under `decisions:`")
@@ -280,6 +294,55 @@ def episodes(site):
         yield from wrong
         if not live: yield f"Note: {at} is a draft{' with a TODO in it' if unfinished else ''}. It plays for about {length / 60000:.1f} minutes"
 
+FLACK_STEPS = ("open", "close", "minimise", "message", "reply", "typing", "react", "status", "system", "join", "report", "warning", "notify")
+
+def flack(site):
+    """Flack: everyone who speaks, every channel mentioned and every reaction has to exist, and the numbers have to add up."""
+    at = "_data/flack.yml"; code = (site / "flack/flack.js").read_text(); drawn = set(re.findall(r"(?m)^    '?([a-z-]+)'?: \['", code[code.index("const REACT"):code.index("function emote")]))
+    try: d = json.loads((site / "flack/data.json").read_text())
+    except (OSError, ValueError) as e: yield f"flack/data.json is missing or broken ({e})"; return
+    w = d["workspace"]; staff = {p["id"] for p in d["staff"]}; people = staff | set(w["guests"] or {}) | {"flackbot"}; ids = [c["id"] for c in w["chats"]]; names = {c.get("name") for c in w["chats"]}
+    for i in {i for i in ids if ids.count(i) > 1}: yield f"{at}: two conversations are called {i}"
+    if set(w["people"]) != staff: yield f"{at}: `people:` should have a status for each of the staff, and nobody else"
+    for p, ss in w["people"].items():
+        for s in ss:
+            if s.get("presence") not in ("online", "away", "busy", "offline") or not s.get("text"): yield f"{at}: {p} has a status that needs `text:` and a presence of online, away, busy or offline"
+    if re.search(r"https?://|www\.", json.dumps(w)): yield f"{at} has a web address in it. Links in Flack are made up and go nowhere"
+    for c in w["chats"]:
+        name = f"{at}: {c['id']}"
+        if bool(c.get("name")) == bool(c.get("with")): yield f"{name} needs a `name:` if it's a channel, or `with:` if it's direct messages"
+        if c.get("name") and c["name"] != c["id"]: yield f"{name}: a channel's id and name have to match, so links to it work"
+        if c.get("name") and not c.get("about"): yield f"{name} has no `about:`"
+        if (c.get("unread") or 0) > len(c["messages"]): yield f"{name} has more unread messages than messages"
+        for p in [*(c.get("with") or []), *(c.get("members") or []), *([c["typing"]] if c.get("typing") else [])]:
+            if p not in people: yield f"{name} names {p}, who isn't in _data/staff.yml or `guests:`"
+        if not c["messages"]: yield f"{name} has no messages"; continue
+        if not c["messages"][0].get("day"): yield f"{name}: the first message needs a `day:`"
+        last = ""
+        for n, m in enumerate([m for x in c["messages"] for m in [x, *({**r, "reply": 1} for r in x.get("replies") or [])]], 1):
+            where = f"{name}, message {n}"; text = m.get("system") or m.get("text") or ""; private = c.get("members") or c.get("with")
+            if not text: yield f"{where} has no words"
+            if not m.get("system") and m.get("from") not in people: yield f"{where} is from {m.get('from')}, who isn't in _data/staff.yml or `guests:`"
+            elif private and not m.get("system") and m["from"] not in [*private, "flackbot"]: yield f"{where} is from {m['from']}, who isn't in this conversation"
+            if not re.fullmatch(r"[0-2]\d:[0-5]\d", str(m.get("at"))): yield f'{where} needs a time with quotes, like at: "09:01"'
+            elif not m.get("reply"):
+                if m.get("day"): last = ""
+                if m["at"] < last: yield f"{where} is earlier than the one before it"
+                last = m["at"]
+            for e, who in (m.get("react") or {}).items():
+                if e not in drawn: yield f"{where} has the reaction {e}. It can be {', '.join(sorted(drawn))}"
+                for p in who:
+                    if p not in people: yield f"{where} has a reaction from {p}, who isn't in _data/staff.yml"
+            if m.get("notify") not in (None, "all", "direct", "mention"): yield f"{where}: `notify:` is all, direct or mention"
+            for ch in re.findall(r"(?<!\w)#([a-z][\w-]*)", text):
+                if ch not in names: yield f"{where} mentions #{ch}, which doesn't exist"
+    guide = (ROOT / "FLACK_GUIDE.md").read_text()
+    for s in (*FLACK_STEPS, *drawn):
+        if f"`{s}`" not in guide and f"flack: {s}" not in guide: yield f"FLACK_GUIDE.md doesn't mention {s}"
+    for f in site.rglob("*.html"):
+        for i in re.findall(r'data-flack="([^"]*)"', f.read_text()):
+            if i not in ids: yield f"/{f.relative_to(site).parent}/: shows the Flack conversation {i}, which isn't in {at}"
+
 def built(site):
     pages = {}
     for f in sorted(site.rglob("*.html")):
@@ -288,6 +351,7 @@ def built(site):
     for link, wrong in floor_plan(site):
         if wrong: yield f"doe-corp-hq/plan.json: {wrong}"
         elif site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
+    yield from flack(site)
     if (site / "awarebyte").is_dir(): yield from episodes(site)
     art = site / "doe-corp-hq/art"; stamp = hashlib.sha256(b"".join((art / n).read_bytes() for n in ("cast.json", "cast.webp", "sprites-half.webp", "sprites.json", "sprites.webp"))).hexdigest()[:10]
     if (site / "doe-corp-hq/index.html").read_text().count(f"?v={stamp}'") != 3: yield "doe-corp-hq/index.html was built before its art changed, so returning visitors would see the wrong people. Run build-embed.sh again"

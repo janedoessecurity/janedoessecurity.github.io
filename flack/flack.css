@@ -1,0 +1,101 @@
+/* Flack 98. Used by the building, by episodes and by posts, so it brings everything it needs with it. flack.js makes the markup.
+   Sizes follow the window's own width (container queries), because it can be a small window on a big screen */
+.fl{--petrol:#174B50;--deep:#10383C;--turq:#48A6A0;--lav:#B9A4DC;--lilac:#E6DDF4;--cream:#FFFDF5;--grey:#D4D0DB;--amber:#E8AB43;--ink:#1D1626;--ink2:#4B4557;--up:#fff #6F6880 #6F6880 #fff;--in:#6F6880 #fff #fff #6F6880;
+  --px:'Silkscreen',ui-monospace,'Courier New',monospace;box-sizing:border-box;padding:3px;background:var(--grey);border:2px solid;border-color:var(--up);box-shadow:0 0 0 1px var(--ink),5px 6px 0 rgba(16,40,43,.35);color:var(--ink);font:15px/1.45 'Inter',system-ui,sans-serif;letter-spacing:0;text-align:left;container-type:inline-size}
+.fl[hidden],.fl [hidden]{display:none!important}.fl:focus{outline:0}
+.fl *{box-sizing:border-box;border-radius:0}
+.fl :is(p,h2,h3,ul,li,dl,dt,dd,fieldset){margin:0;padding:0;border:0;max-width:none}.fl :is(ul,li){list-style:none}.fl :is(li,p)::before{content:none}
+.fl :is(p,li,dt,dd){font-size:inherit;line-height:inherit;color:inherit}
+.fl :is(b,small){color:inherit}
+.fl :is(h2,h3){letter-spacing:0;text-transform:none}
+.fl img{display:block;max-width:none;margin:0;border:0;box-shadow:none}
+.fl button{font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:0}
+.fl :is(button,input):focus-visible,.fl .fl-body:focus-visible{outline:3px solid #7536C4;outline-offset:-2px}
+.fl .fl-nav button:focus-visible,.fl .fl-bar button:focus-visible{outline-color:var(--amber)}
+.fl h2:focus{outline:0}
+.fl .fl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fl-i{display:block;flex:none;width:14px;height:14px;fill:currentColor}
+/* title bar */
+.fl-bar{display:flex;align-items:center;gap:8px;min-height:30px;padding:3px 3px 3px 7px;background:linear-gradient(90deg,var(--petrol),#2F7C7C);color:#fff;font:400 13px/1.2 var(--px);letter-spacing:.03em;user-select:none}
+.fl-bar>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl .fl-x{display:grid;place-items:center;width:26px;height:24px;padding:0;background:var(--grey);border:2px solid;border-color:var(--up);color:var(--ink);font:700 16px/1 'Inter',sans-serif}.fl .fl-x:active{border-color:var(--in)}
+/* the whole app */
+.fl-app{position:absolute;z-index:6;top:50px;right:8px;display:grid;grid-template:auto auto minmax(0,1fr) auto/214px minmax(0,1fr);width:min(730px,calc(100% - 16px));height:min(560px,calc(100% - 70px))}
+.fl-app>.fl-bar,.fl-tools,.fl-app>.fl-foot{grid-column:1/-1}.fl-app>.fl-bar{cursor:move;touch-action:none}
+.fl-tools{display:flex;align-items:center;gap:4px;padding:5px 3px}
+.fl .fl-tool{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 10px;background:var(--grey);border:2px solid;border-color:var(--up);font-size:13px;font-weight:600}.fl .fl-tool:hover,.fl .fl-b:hover{background:var(--lilac)}.fl .fl-tool:active,.fl .fl-tool[aria-pressed=true]{border-color:var(--in);background:var(--lav)}.fl-tool .fl-i{color:var(--petrol)}
+.fl-look{display:flex;align-items:center;gap:7px;flex:0 1 230px;margin-left:auto;min-height:32px;padding:0 8px;background:var(--cream);border:2px solid;border-color:var(--in)}.fl-look:focus-within{outline:3px solid #7536C4;outline-offset:-2px}
+.fl .fl-find{flex:1;min-width:0;width:100%;height:28px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;outline:0;box-shadow:none}.fl-find::placeholder{color:#645D70;opacity:1}
+.fl-nav{overflow:auto;padding:8px 6px 12px;background:var(--petrol);border:2px solid;border-color:var(--in);color:#EAF6F4;font-size:14px}
+.fl .fl-ws{padding:2px 6px 8px;font:400 16px/1.2 var(--px)}.fl .fl-ws small{display:block;margin-top:3px;font:400 12px/1.3 'Inter',sans-serif;color:#B9DDD9}
+.fl .fl-nav h3{padding:9px 6px 3px;color:#B9DDD9;font:400 11px/1.3 var(--px);letter-spacing:.04em}
+.fl .fl-chat{display:flex;align-items:center;gap:8px;width:100%;min-height:30px;padding:3px 6px;background:none;border:1px solid transparent}.fl .fl-chat:hover{background:#23636A}
+.fl .fl-chat[aria-current]{background:var(--lav);color:var(--ink);border-color:#fff #6F58A0 #6F58A0 #fff}.fl-chat.is-new{font-weight:700}
+.fl-hash{display:grid;place-items:center;flex:none;width:14px;font-weight:600;opacity:.85}.fl-hash .fl-i{width:11px;height:11px}
+.fl-cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-n{flex:none;min-width:20px;padding:0 5px;background:var(--amber);color:var(--ink);font-size:12px;font-weight:700;line-height:18px;text-align:center}
+.fl-main{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;margin-left:4px;background:var(--cream);border:2px solid;border-color:var(--in)}
+.fl-head{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#F1EDE4;border-bottom:1px solid #C9C2D3}.fl-ht{flex:1;min-width:0}
+.fl .fl-head :is(h2,.fl-h2){color:var(--petrol);font:700 17px/1.3 'Inter',sans-serif}.fl-ht p:not(.fl-h2){color:var(--ink2);font-size:13px;line-height:1.35}
+.fl .fl-back{display:none;place-items:center;flex:none;width:40px;height:38px;padding:0;background:var(--grey);border:2px solid;border-color:var(--up);color:var(--petrol)}
+.fl-mini{display:flex;flex:none}.fl-mini>*{margin-left:-5px!important;outline:1px solid var(--cream)}
+.fl-body{position:relative;overflow:auto;padding:10px 12px 14px}
+.fl .fl-foot{display:flex;align-items:center;gap:8px;min-height:24px;padding:2px 6px 0;color:var(--ink2);font-size:12px}.fl-end{margin-left:auto}.fl-plug{width:9px;height:9px;background:#2F9B62;border:1px solid var(--ink)}
+/* messages */
+.fl .fl-face{flex:none;object-fit:cover;object-position:50% 20%;background:var(--lilac);border:1px solid var(--ink)}.fl-face.is-out{color:var(--ink);display:grid;place-items:center;background:#F3D9A4;font-size:12px;font-weight:700;line-height:1}
+.fl .fl-msg{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:0 10px;padding:8px 2px 3px}.fl .fl-msg.is-more{padding-top:1px}
+.fl-by{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.fl time{color:#645D70;font-size:12px;font-variant-numeric:tabular-nums}.fl-when{padding-top:2px;text-align:right;opacity:0}.fl-msg:hover>.fl-when{opacity:1}
+.fl-t{overflow-wrap:anywhere}.fl-at{color:#5A25A0;background:var(--lilac);padding:0 3px}
+.fl .fl-chan{display:inline;padding:0 3px;background:var(--lilac);border:0;color:#5A25A0;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+.fl-ext,.fl-tag{padding:0 6px;background:var(--amber);color:var(--ink);font-size:12px;font-weight:700;line-height:18px}.fl-tag{background:var(--grey)}
+.fl-card{display:flex;gap:10px;max-width:420px;margin:6px 0 2px;padding:8px 10px;background:#F1EDE4;border:1px solid #B9B2C6;border-left:4px solid var(--turq)}.fl-card .fl-i{width:22px;height:22px;margin-top:2px;color:var(--petrol)}.fl-card :is(b,small,span){display:block}.fl .fl-card small{color:var(--ink2);font-size:12px}.fl-card span{font-size:14px}
+.fl .fl-re{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.fl-re>span{position:relative;display:flex;gap:5px;padding:1px 7px;background:var(--lilac);border:1px solid var(--lav);font-size:13px;line-height:20px}
+.fl .fl-replies{display:flex;align-items:center;gap:9px;min-height:30px;margin-top:4px;padding:2px 8px 2px 9px;background:none;border:1px solid transparent;color:#0F5A60;font-size:13px;font-weight:700}.fl .fl-replies:hover{background:var(--cream);border-color:#B9B2C6}.fl-replies::after{content:'▾'}.fl-replies[aria-expanded=true]::after{content:'▴'}
+.fl .fl-thread{margin:2px 0 4px;padding-left:10px;border-left:3px solid var(--lav)}.fl-thread .fl-msg{grid-template-columns:26px minmax(0,1fr) auto}.fl-thread .fl-face{width:26px;height:26px}
+.fl .fl-dots{align-self:start;grid-column:3;grid-row:1;min-width:32px;height:26px;padding:0 6px;background:none;border:1px solid transparent;color:#645D70;font-size:10px;letter-spacing:1px;text-align:center}.fl .fl-dots:hover,.fl .fl-dots[aria-expanded=true]{background:var(--grey);border-color:#8A8498;color:var(--ink)}
+.fl-acts{margin:6px 0 4px}.fl-row{display:flex;flex-wrap:wrap;gap:5px}
+.fl .fl-b{min-height:30px;padding:3px 10px;background:var(--grey);border:2px solid;border-color:var(--up);font-size:13px;font-weight:600}.fl .fl-b:active{border-color:var(--in)}.fl-b.is-sec{color:#7A1F1A}
+.fl .fl-note{margin-top:7px;padding:8px 11px;background:#E3F1EF;border-left:4px solid var(--turq);font-size:14px}.fl-note ul{margin:5px 0!important}.fl-note li{position:relative;padding:2px 0 2px 16px!important}.fl-note li::before{content:''!important;position:absolute;left:2px;top:10px;width:6px;height:6px;background:var(--petrol)}.fl .fl-note small{color:var(--ink2);font-size:12px}
+.fl-dl{display:grid;gap:3px}.fl-dl>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px}.fl dt{color:var(--ink2);font-weight:400}.fl dd{font-weight:600}
+.fl .fl-sys{display:flex;align-items:center;gap:9px;padding:5px 2px 5px 9px;color:var(--ink2);font-size:14px}.fl-sys p{min-width:0}
+.fl .fl-day,.fl .fl-new{display:flex;align-items:center;gap:10px;margin:8px 0 2px!important;color:var(--ink2);font-size:12px;font-weight:600}.fl-day::before,.fl-day::after,.fl-new::after{content:''!important;flex:1;height:1px;background:#C9C2D3}.fl-day span{padding:1px 9px;border:1px solid #C9C2D3}
+.fl-new::after{background:var(--amber)}.fl-new span{padding:0 7px;background:var(--amber);color:var(--ink);line-height:18px}
+.fl .fl-typing{display:flex;align-items:center;gap:10px;padding:8px 2px 4px 5px;color:var(--ink2);font-size:13px;font-style:italic}.fl-wave{display:flex;gap:3px}.fl-wave i{width:6px;height:6px;background:var(--turq);animation:fl-wave 1.2s infinite}.fl-wave i:nth-child(2){animation-delay:.15s}.fl-wave i:nth-child(3){animation-delay:.3s}
+@keyframes fl-wave{30%{transform:translateY(-4px)}60%{transform:none}}
+.fl .is-hit{animation:fl-hit 2.4s ease-out}@keyframes fl-hit{0%,40%{background:#FBE7BE}}
+.fl .fl-pin{display:flex;align-items:flex-start;gap:8px;width:100%;margin-bottom:4px;padding:6px 10px;background:#FBF0D8;border:1px solid #D9BE83;font-size:13px}.fl .fl-pin:hover{background:#FBE7BE}.fl-pin .fl-i{margin-top:3px}
+.fl .fl-drill{padding:8px 11px;background:#FBE7BE;border:2px dashed #A06A0C;font-size:14px}
+.fl .fl-warn{padding:8px 12px;background:#7A1F1A;color:#fff;font-size:14px}
+/* drawn reactions, on their own and in a sentence */
+.fl-emote{display:inline-block;flex:none;width:18px;height:18px;vertical-align:-4px}
+/* people, search, settings */
+.fl-light{display:inline-block;flex:none;width:11px;height:11px;border:1px solid var(--ink);background:#A9A3B8}.fl-light.is-online{background:#3FCB84;box-shadow:inset 1px 1px #C4F5DC}.fl-light.is-away{background:var(--amber);box-shadow:inset 1px 1px #FBE7BE}.fl-light.is-busy{background:#C0453D;box-shadow:inset 1px 1px #F0B2AD}
+.fl-st{display:inline-flex;align-items:baseline;gap:7px}.fl-st:not(:last-child){margin-right:12px}
+.fl .fl-person{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:12px;width:100%;padding:7px 6px;background:none;border:0;border-bottom:1px solid #E3DDE9}.fl .fl-person:hover,.fl .fl-hit:hover{background:var(--lilac)}.fl-person :is(b,small){display:block}.fl .fl-person small{color:var(--ink2);font-size:13px}.fl-person .fl-st{font-size:14px}
+.fl-prof{display:flex;gap:14px;margin-bottom:12px}.fl-prof .fl-dl{flex:1;align-content:start}
+.fl .fl-h3{margin:16px 0 4px;color:var(--petrol);font:400 12px/1.3 var(--px)}
+.fl .fl-hit{display:block;width:100%;padding:7px 8px;background:none;border:0;border-bottom:1px solid #E3DDE9}.fl-hit :is(b,span){display:block}.fl .fl-hit b{color:#0F5A60;font-size:13px}.fl .fl-none{padding:18px 6px;color:var(--ink2)}
+.fl-prefs legend{padding:0;font-weight:700}.fl .fl-prefs label{display:flex;align-items:center;gap:10px;min-height:36px;margin:0;font-weight:400;cursor:pointer}.fl-prefs input{width:18px;height:18px;margin:0;accent-color:var(--petrol)}
+.fl .fl-small{margin-top:12px;color:var(--ink2);font-size:13px}
+.fl-about{display:flex;align-items:center;gap:16px;margin-bottom:14px}.fl .fl-logo{color:var(--petrol);font:400 26px/1.2 var(--px)}.fl .fl-quote{margin-top:14px;font-weight:600}
+/* a notification */
+.fl-toast{width:min(330px,calc(100% - 16px))}.fl-toast .fl-bar{min-height:26px;font-size:11px}.fl-toast .fl-x{width:24px;height:22px}
+.fl .fl-tb{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;width:100%;padding:9px 10px;background:var(--cream);border:2px solid;border-color:var(--in);font-size:14px;line-height:1.35}.fl-tb :is(b,span span){display:block}.fl button.fl-tb:hover{background:var(--lilac)}
+/* in an episode, and in a post */
+.fl-scene{display:flex;flex-direction:column;width:min(100%,460px);height:100%;max-height:440px}.fl-scene>*{flex:none}.fl-scene .fl-body{flex:1;min-height:0;background:var(--cream);border:2px solid;border-color:var(--in)}.fl-scene .fl-head{border:0}
+.fl-quote{max-width:640px;margin:1.6em auto}.fl-quote .fl-body{background:var(--cream);border:2px solid;border-color:var(--in)}
+/* a post's own styles for text would otherwise win in there */
+.flack-chat .fl-quote :is(p,li,b,h2,h3){margin:0;color:inherit}.flack-chat .fl-quote .fl-m p{font-size:15px;line-height:1.45}.flack-chat .fl-quote .fl-re{margin-top:4px}.flack-chat .fl-quote .fl-h2{color:var(--petrol)}.flack-chat .fl-quote :is(.fl-at){color:#5A25A0}
+/* small windows: the list and the conversation take turns */
+@container (max-width:600px){
+  .fl-tool{flex:none}.fl-tool[data-page] span{font-size:13px}.fl-dl>div{grid-template-columns:96px minmax(0,1fr)}
+  .fl-person .fl-st{grid-column:2/-1}.fl .fl-person{grid-template-columns:40px minmax(0,1fr);gap:2px 12px}.fl-person>.fl-face{grid-row:1/3}
+}
+@media (max-width:700px),(max-height:520px){
+  .fl-app{inset:0;width:auto;height:auto;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);border-width:0;box-shadow:none}.fl-app>.fl-bar{cursor:default;min-height:40px}.fl-app .fl-x{width:40px;height:34px}
+  .fl-app .fl-nav,.fl-app .fl-main{grid-area:3/1;margin:0}.fl-app[data-pane=nav] .fl-main,.fl-app[data-pane=main] .fl-nav{display:none}.fl-app .fl-back{display:grid}
+  .fl-tools{flex-wrap:wrap}.fl .fl-tool{flex:1;justify-content:center;min-height:40px}.fl-look{flex:1 0 100%;min-height:40px;margin:0}.fl .fl-find{font-size:16px}
+  .fl .fl-chat{min-height:42px;font-size:16px}.fl .fl-dots{min-width:40px;height:36px}.fl-app .fl-b,.fl .fl-replies{min-height:38px}
+}
+@media (prefers-reduced-motion:reduce){.fl *{animation:none!important}.fl .is-hit{background:#FBE7BE}}
+@media print{.fl{box-shadow:none}}

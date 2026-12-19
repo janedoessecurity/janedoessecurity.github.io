@@ -118,6 +118,12 @@ Nothing in an episode touches the lab. It plays in its own copy of the building,
 
 The player adds no third-party code and uses no outside services. The AwareByte wordmark was drawn from Inter ExtraBold (SIL Open Font License 1.1, which allows this), and the artwork was made for this site. Write any other font, sound or picture you add here, with its licence.
 
+## Add to Flack
+
+Flack 98 is Doe Corp's messaging app, opened from the building on the lab page. Its conversations are in `_data/flack.yml`. To add one, copy a block from `_templates/flack.yml`.
+
+`FLACK_GUIDE.md` covers channels, reactions, notifications, security exercises, using it in an episode and showing a conversation in a post.
+
 ## Update the staff files
 
 Clicking someone in Doe Corp HQ opens their file in Personnel Manager 98. It all comes from `_data/staff.yml`.
@@ -211,6 +217,7 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 | Departments map | `_data/departments.yml` |
 | Doe Corp HQ, the building on the lab page | `_data/hq.yml` |
 | AwareByte episodes | `_awarebyte/` |
+| Flack conversations and statuses | `_data/flack.yml` |
 | AwareByte wording, floor marks and object states | `_data/awarebyte.yml` |
 | Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml` |

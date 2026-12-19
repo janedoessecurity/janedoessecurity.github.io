@@ -7,6 +7,11 @@
 {%- elsif l.show == "chat" -%}<p class="ab-dir">Messages on screen. {% for m in l.lines %}{%- assign sp = site.data.staff.people | where: "id", m.from | first -%}{{ sp.name | default: include.episode.guests[m.from].name | split: " " | first }}: &ldquo;{{ m.text }}&rdquo; {% endfor %}</p>
 {%- elsif l.show == "email" -%}<p class="ab-dir">An email from {{ l.from }}: &ldquo;{{ l.subject }}&rdquo;. {{ l.body | join: " " }}</p>
 {%- elsif l.show and l.show != "none" -%}<p class="ab-dir">{{ l.alt }}</p>
+{%- elsif l.flack -%}{%- assign sp = site.data.staff.people | where: "id", l.from | first -%}{%- assign guest = include.episode.guests[l.from] -%}{%- assign fname = sp.name | split: " " | first | default: guest.name | default: site.data.flack.guests[l.from].name | default: "Flackbot" -%}{%- unless sp -%}{%- if l.from != "flackbot" -%}{%- assign fname = fname | append: " (external)" -%}{%- endif -%}{%- endunless -%}
+{%- case l.flack -%}{%- when "message", "reply", "notify" -%}<p><b>{{ fname }}, on Flack:</b> {{ l.text }}{% if l.file %} <em>Attached: {{ l.file.name }}</em>{% endif %}{% if l.link %} <em>Link: {{ l.link.title }}</em>{% endif %}</p>
+{%- when "system", "report", "warning" -%}<p class="ab-dir">On Flack: {{ l.text | default: "This conversation has been reported to Security." }}</p>
+{%- when "join" -%}<p class="ab-dir">{{ fname }} joins the conversation on Flack.</p>
+{%- endcase -%}
 {%- elsif l.decision -%}{%- assign dc = include.episode.decisions[l.decision] -%}
 <p><b>Question:</b> {{ dc.ask }}</p><ul>{% for a in dc.answers %}<li>{{ a.text }} <em>{% if a.correct %}Right answer. {% endif %}{{ a.feedback }}</em></li>{% endfor %}</ul>
 {%- endif -%}

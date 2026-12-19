@@ -25,7 +25,7 @@ layout: default
   {{ content }}
 </article>
 <script type="application/json" id="ab-data">{
-"id": {{ page.slug | jsonify }}, "title": {{ page.title | jsonify }}, "status": {{ page.status | jsonify }}, "duration": {{ page.duration | jsonify }}, "cast": {{ page.cast | jsonify }}, "guests": {{ page.guests | jsonify }},
+"id": {{ page.slug | jsonify }}, "title": {{ page.title | jsonify }}, "status": {{ page.status | jsonify }}, "duration": {{ page.duration | jsonify }}, "cast": {{ page.cast | jsonify }}, "guests": {{ page.guests | jsonify }}, "chats": {{ page.chats | jsonify | replace: "</", "<\/" }},
 "reviewed": {{ page.reviewed | jsonify }}, "sitemap": {{ page.sitemap | jsonify }}, "topic": {{ page.topic | jsonify }}, "objective": {{ page.objective | jsonify }}, "remember": {{ page.remember | jsonify }},
 "scenes": {{ page.scenes | jsonify | replace: "</", "<\/" }},
 "decisions": {{ page.decisions | jsonify | replace: "</", "<\/" }},
@@ -34,4 +34,8 @@ layout: default
 "objects": {{ site.data.awarebyte.objects | jsonify }},
 "people": { {% for p in site.data.staff.people %}{{ p.id | jsonify }}: { "name": {{ p.name | split: " " | first | jsonify }}, "role": {{ p.role | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %} }
 }</script>
+{%- assign ep_steps = page.scenes | jsonify | append: page.decisions -%}{%- if ep_steps contains 'flack' %}
+<link rel="stylesheet" href="{{ '/flack/flack.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<script type="application/json" id="ab-flack">{% include flack/data.html %}</script>
+<script src="{{ '/flack/flack.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 <script src="{{ '/awarebyte.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

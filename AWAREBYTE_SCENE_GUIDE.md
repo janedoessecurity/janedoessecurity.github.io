@@ -33,6 +33,7 @@ Every scene starts fresh: people at their own desks and objects in their normal 
 | `{ object: telephone, state: ringing }` | Changes an object |
 | `{ camera: close, of: [kay, jane] }` | `close`, `medium`, `wide` or `building`. `room: kitchen` looks at a room, and `follow: viktor` goes with somebody |
 | `{ show: email, ... }` | A pretend screen over the picture. `show: none` takes it away |
+| `{ flack: message, from: kay, text: "..." }` | Something happens in Flack, the staff messaging app. `FLACK_GUIDE.md` lists the steps |
 | `{ decision: next-step }` | Asks the question with that name under `decisions:` |
 | `{ effects: { alert: true } }` | The building's own effects: `alert`, `logHot`, `lunch`, `street` and `defended` |
 
@@ -140,7 +141,7 @@ All made up, and all pictures: the buttons do nothing, and there's nowhere to ty
 | Kind | Settings | Use it for |
 | --- | --- | --- |
 | `email` | `from`, `subject`, `body`, `window` | Email |
-| `chat` | `title`, `me`, `lines: [{ from: kay, text: "..." }]` | Instant messages, or an AI assistant as a guest |
+| `chat` | `title`, `me`, `lines: [{ from: kay, text: "..." }]` | An AI assistant as a guest, or messages outside work. For staff messages, use Flack |
 | `phone` | `app`, `title`, `body`, `buttons` | Notifications, sign-in requests, incoming calls, app permissions |
 | `notice` | `title`, `heading`, `body`, `rows: [[When, Friday]]`, `buttons`, `tone: warning` | Announcements, calendar invitations, shared files, updates, security warnings, a password manager |
 | `document` | `title`, `body` | Anything printed |
