@@ -143,11 +143,29 @@ class Page(html.parser.HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("title", "script"): self._in = None
 
+def floor_plan(site):
+    """Doe Corp HQ's plan: every link, room and piece of kit it names has to exist."""
+    try: plan = json.loads((site / "doe-corp-hq/plan.json").read_text())
+    except (OSError, ValueError) as e: yield None, f"the floor plan is missing or broken ({e})"; return
+    hq = plan["hq"]; places = hq["rooms"] + hq["equipment"]; ids = {p["id"] for p in places}
+    for p in [hq["overview"], *places, *hq["views"]]:
+        for l in p.get("links") or []: yield l["url"], None
+        if p.get("label") and p["label"] not in plan["labels"]: yield None, f"{p['name']} has label {p['label']}, which isn't in _data/labels.yml"
+        if p.get("network") and p["network"] not in hq["networks"]: yield None, f"{p['name']} is on {p['network']}, which isn't a network"
+        for k in p.get("kit") or []:
+            if k not in plan["kit"]: yield None, f"{p['name']} uses kit {k}, which isn't in _data/hardware.yml"
+    steps = [s for v in hq["views"] for s in v.get("steps") or []]
+    for i in [i for beat in hq["tour"] for i in beat] + [i for r in hq["rules"] for i in r["draw"]] + [s[k] for s in steps for k in ("from", "to", "via") if s.get(k)]:
+        if i not in ids: yield None, f"nothing in the building is called {i}"
+
 def built(site):
     pages = {}
     for f in sorted(site.rglob("*.html")):
         pages[f] = page = Page(); page.feed(f.read_text(encoding="utf-8"))
     if len(pages) < 10: yield f"only {len(pages)} pages were built"; return
+    for link, wrong in floor_plan(site):
+        if wrong: yield f"_data/hq.yml: {wrong}"
+        elif site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
     for f, page in pages.items():
         here = "/" + f.relative_to(site).as_posix().removesuffix("index.html")
         if not page.title.strip(): yield f"{here}: no title"

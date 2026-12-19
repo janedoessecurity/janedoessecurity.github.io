@@ -4,7 +4,7 @@ Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
 
 Written by Jane, documenting the journey along the way.
 
-**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
+**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [change the building](#change-the-building) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
 
 **Look up:** [post settings](#post-settings) · [formatting](#formatting) · [where things live](#where-things-live) · [design system](#design-system) · [brand](#brand) · [yearly jobs](#yearly-jobs)
 
@@ -82,6 +82,19 @@ The map on the departments page draws itself from `_data/departments.yml`. A roo
 
 For a new room, copy an entry and give it an `at:` and `size:` that don't overlap another room. `state: planned` keeps it off the page until you're ready.
 
+## Change the building
+
+Doe Corp HQ on the lab page reads its rooms, people, equipment and map views from `_data/hq.yml`. Keep the technical details the same as the architecture page, and only add a view once the lab has something real to show in it.
+
+- **Update a room:** change its `about:`, `label:`, `kit:` or `links:`. Kit status comes from `_data/hardware.yml`.
+- **Add a room:** copy an entry and give it an `area:` in free space, plus `floor:`, `walls:` and `furniture:`. It's added to the list and the inspector, and the map grows to fit.
+- **Add a building or a floor:** put its rooms on an empty plot. Each room away from the main site gets its own ground, so an upstairs is drawn beside the building, not on top of it.
+- **Add a person:** copy an entry under `people:` and give them a route through the doorways.
+- **Add a view:** `shows: path` draws numbered steps between rooms, and `shows: rules` draws the firewall policy.
+- **If the firewall policy changes,** change `rules:` as well as the architecture page and EV-002.
+
+New kinds of furniture and floor patterns go in the explorer script, with the rest of the building's drawing code in `~/janedoessecurity/doe-corp-hq/`. Run the embed build script there afterwards, and don't edit `doe-corp-hq/index.html` by hand.
+
 ## Add a book result
 
 1. Pick: give the book `status: next` in `_data/library.yml`, and check its `year:` against your copy.
@@ -158,6 +171,7 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 | Attack ward, attack table, outpatients | `_data/ward.yml` |
 | Evidence Locker | `_data/evidence.yml` and `evidence/files/` |
 | Departments map | `_data/departments.yml` |
+| Doe Corp HQ, the building on the lab page | `_data/hq.yml` |
 | Library shelf | `_data/library.yml` |
 | Book verdicts and the typewriter | `_data/verdicts.yml` |
 | Kay's announcements | `_data/kay.yml`. Add `?kay` to the address to hear one straight away |

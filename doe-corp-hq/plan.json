@@ -1,0 +1,13 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%} The floor plan for /doe-corp-hq/. Change _data/hq.yml, not this file. Kit names and status come from _data/hardware.yml. {%- endcomment -%}
+{
+  "hq": {{ site.data.hq | jsonify }},
+  "labels": {{ site.data.labels | jsonify }},
+  "kit": { {%- assign sep = "" -%}
+    {%- for i in site.data.hardware.items -%}{%- assign state = i.status_label | default: i.status -%}{%- unless state -%}{%- assign state = i.phase | downcase | prepend: "phase " | replace: "phase later", "later" -%}{%- endunless -%}
+    {{ sep }}{{ i.id | jsonify }}: { "name": {{ i.name | default: i.kit | jsonify }}, "status": {{ i.status | jsonify }}, "state": {{ state | jsonify }} }{%- assign sep = "," -%}
+    {%- endfor -%} }
+}

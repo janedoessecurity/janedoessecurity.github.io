@@ -1,0 +1,302 @@
+# Doe Corp HQ: the building on /lab/. This is the floor plan, the department inspector and the map views.
+# Everything here is public. Technical details must match /lab/architecture/ and EV-002, and links must go to real pages.
+# How to add a room, a person, equipment or a view is in the README, under "Change the building".
+#
+# Places are measured in floor tiles: x runs down to the right, y runs down to the left, and z is height in pixels.
+
+overview:
+  name: Doe Corp HQ
+  about: "One building, five networks. Each room is a network or something on it, and each wall is a firewall rule."
+  aside: "Visitors must sign in. So must everybody else."
+  links:
+    - { title: "How the lab is designed", url: /lab/architecture/ }
+    - { title: "The real rack behind the pixels", url: /lab/#behind-the-pixels }
+    - { title: "The security department", url: /departments/ }
+
+# The lab's networks. `role` is said in one line
+networks:
+  outside:  { vlan: 66, name: Outside, color: "#ef5a4f" }
+  servers:  { vlan: 20, name: Doe Corp Servers, color: "#4f8fe6" }
+  staff:    { vlan: 30, name: Doe Corp Staff, color: "#3fc28f" }
+  security: { vlan: 40, name: Security, color: "#a47cf0" }
+  home:     { vlan: 1, name: Home, color: "#f2b84b" }
+
+# The firewall policy, the same as EV-002. Anything not listed here is denied
+rules:
+  - { from: outside, to: servers, ports: "8443", draw: [street, reception] }
+  - { from: staff, to: servers, ports: "443 · 8443", draw: [staff-office, reception] }
+  - { from: servers, to: security, ports: "3100, push only", draw: [server-room, evidence-locker] }
+  - { from: home, to: servers, ports: admin, draw: [home, server-room] }
+  - { from: home, to: security, ports: admin, draw: [home, security] }
+  - { from: home, to: staff, ports: admin, draw: [home, staff-office] }
+  - { from: home, to: outside, ports: admin, draw: [home, street] }
+admin_ports: "22, 443, 8443 and 3000"
+
+# The rooms, in the order they're listed beside the map.
+#   area:      [x, y, x, y], two opposite corners. A small area inside a bigger one wins when you point at it
+#   label:     how real it is, from _data/labels.yml
+#   kit:       ids from _data/hardware.yml. Their status comes from there, so it's only kept in one place
+#   aside:     one dry line, for flavour. Everything else has to be accurate
+#   pattern:   floor detail: vents, planks, carpet, slabs, inlay, hatch or tape
+#   furniture: extra pieces. The catalogue is HQ_KIT in explore.js
+#   floor:     two tile colours. Only for a new room: the first rooms are drawn by the engine
+#   walls:     only for a new room. { side: x or y, at, from, to, height, gaps: [[from, to]] }
+#   outdoors:  true keeps a place out of the opening view
+rooms:
+  - id: reception
+    name: Reception
+    sub: the login page
+    network: servers
+    area: [0, 4, 3, 9]
+    spot: [1.55, 5.9, 18]
+    label: tested
+    about: "Every sign-in starts here. Kay on the front desk is Keycloak, the login system. Once the firewall rules are in, it's the only thing the street will reach."
+    aside: "Kay remembers every face, and every wrong password."
+    kit: [pi-1]
+    pattern: slabs
+    links:
+      - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+      - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
+  - id: server-room
+    name: Server room
+    sub: "Pi 1 · Keycloak"
+    network: servers
+    area: [0, 0, 4, 4]
+    spot: [1.9, 0.7, 16]
+    label: tested
+    about: "Three racks in here, one small Raspberry Pi in real life. Pi 1 runs Keycloak, which the first attacks were tested on."
+    aside: "Please don't turn it off and on again. It's being attacked on purpose."
+    kit: [pi-1, canary]
+    pattern: vents
+    furniture:
+      - { is: air-con, at: [3.35, 2.45] }
+      - { is: robot, at: [1.9, 0.65], lift: 30 }
+    links:
+      - { title: "The rack, piece by piece", url: /lab/#behind-the-pixels }
+      - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/ }
+  - id: comms
+    name: Comms cupboard
+    sub: "gateway and switch"
+    area: [0, 1, 1.1, 2.1]
+    spot: [0.5, 1.5, 20]
+    label: designed
+    about: "The gateway decides which rooms may talk to each other, and the switch keeps every device on its own network. The gateway is online. The rules are still to come."
+    aside: "It says no for a living."
+    kit: [gateway, switch]
+    furniture:
+      - { is: comms-cabinet, at: [0.16, 1.15] }
+    links:
+      - { title: "The firewall policy", url: /lab/architecture/#firewall-policy }
+      - { title: "EV-002, the policy as a file", url: /evidence/#EV-002 }
+  - id: hr
+    name: HR portal
+    sub: one of the staff apps
+    network: servers
+    area: [4, 0, 7, 4]
+    spot: [5.2, 1.9, 14]
+    label: planned
+    about: "A pretend staff app that signs people in through Keycloak. Staff will reach it on port 443, and the street won't reach it at all."
+    aside: "Starters, movers and leavers. Mostly leavers who still have accounts."
+    kit: [pi-1]
+    pattern: planks
+    furniture:
+      - { is: filing-cabinet, at: [6.2, 1] }
+      - { is: chair, at: [5, 2.45] }
+    links:
+      - { title: "Phantom Account Disorder, in the ward", url: /ward/ }
+      - { title: "Who can reach what", url: /lab/architecture/#firewall-policy }
+  - id: wiki
+    name: Staff wiki
+    sub: and the library
+    network: servers
+    area: [7, 0, 9, 4]
+    spot: [8, 0.9, 14]
+    label: planned
+    about: "The other staff app, with a reading corner. The book glowing on the shelf is the one being tested in the lab."
+    aside: "Last edited by someone who left in 2019."
+    kit: [pi-1]
+    pattern: carpet
+    links:
+      - { title: "The library", url: /library/ }
+  - id: staff-office
+    name: Staff office
+    sub: "Staff Wi-Fi · IT help desk"
+    network: staff
+    area: [3, 4, 9, 9]
+    spot: [6.5, 6.8, 14]
+    label: designed
+    about: "The fictional employees and their devices. From here they'll be able to sign in and use the staff apps, and nothing else."
+    aside: "Everyone here is called Doe. The help desk finds this harder than you'd think."
+    kit: [u6]
+    pattern: carpet
+    furniture:
+      - { is: printer, at: [3.15, 4.75] }
+    links:
+      - { title: "The attack ward: MFA fatigue and friends", url: /ward/ }
+      - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/ }
+  - id: security
+    name: Security
+    sub: "Pi 2 · Grafana alerts"
+    network: security
+    area: [9, 0, 13, 6]
+    spot: [11.5, 1.8, 22]
+    label: designed
+    about: "Jane Doe watches the wall so nobody else has to. Grafana's alert rules will run here, on a second Pi that Doe Corp can't reach."
+    aside: "If it's quiet, either all is well or the logging is broken."
+    kit: [pi-2]
+    pattern: inlay
+    furniture:
+      - { is: chair, at: [9.6, 1.1] }
+    links:
+      - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+      - { title: "EV-001, the detection rule", url: /evidence/#EV-001 }
+      - { title: "The rest of the department", url: /departments/ }
+  - id: evidence-locker
+    name: Evidence locker
+    sub: "Loki · push only"
+    network: security
+    area: [9, 3.5, 11.5, 6]
+    spot: [10.2, 4.7, 16]
+    label: designed
+    about: "Logs go in and don't come out. Doe Corp will be able to add to them but never read or delete them, so whoever breaks in can't tidy up."
+    aside: "Like a suggestion box, but somebody reads it."
+    kit: [pi-2]
+    pattern: hatch
+    furniture:
+      - { is: file-boxes, at: [9.35, 5.2] }
+    links:
+      - { title: "The Evidence Locker", url: /evidence/ }
+      - { title: "EV-003, a real sign-in log", url: /evidence/#EV-003 }
+  - id: annex
+    name: Annex
+    sub: room to grow
+    network: servers
+    area: [9, 6, 13, 9]
+    spot: [11, 7.5, 8]
+    label: planned
+    about: "Empty on purpose. The lab is built in phases, and each step gets checked before the next piece goes in."
+    aside: "The cones have been here longer than some of the staff."
+    pattern: tape
+    furniture:
+      - { is: ladder, at: [10.6, 6.2] }
+      - { is: paint-pots, at: [11.2, 8] }
+    links:
+      - { title: "What's still to come", url: /lab/architecture/#the-stack }
+      - { title: "Where the build is up to", url: /lab/#where-its-at }
+  - id: street
+    name: The street
+    sub: "Kali · plays the internet"
+    network: outside
+    outdoors: true
+    area: [-1, 9.3, 14.2, 13.2]
+    spot: [4.35, 11.4, 16]
+    label: designed
+    about: "A spare laptop running Kali Linux, pretending to be the internet. It should only ever see the login page."
+    aside: "The van has been there all week. The plumber is not expected."
+    kit: [kali]
+    links:
+      - { title: "Attacks, tested and planned", url: /lab/#planned-attacks }
+      - { title: "Rules of engagement", url: /lab/#rules-of-engagement }
+  - id: home
+    name: My home
+    sub: off limits to the lab
+    network: home
+    outdoors: true
+    area: [14.2, -1, 18, 13.2]
+    spot: [16.3, 2.3, 24]
+    label: designed
+    about: "My own devices, behind a fence. The lab is managed from here, and nothing in the lab may reach it."
+    aside: "Beware of the default deny."
+    links:
+      - { title: "Why the lab sits behind my router", url: /lab/architecture/#decisions }
+
+# Things worth pointing at inside the rooms. Same fields as a room, without an area
+#   line:  one or more [x, y, z] points. Pointing near any of them picks it up
+#   drill: true means it's only there when the AZ-5 button is
+equipment:
+  - id: log-pipe
+    name: One-way log pipe
+    sub: "Grafana Alloy → Loki"
+    line: [[2.9, 0.36, 26], [9.25, 0.36, 26], [9.25, 3.83, 26], [9.25, 3.83, 4]]
+    label: designed
+    about: "Grafana Alloy on Pi 1 will send the logs to Loki on port 3100. Loki answers questions on that port too, so a small proxy will accept new logs and refuse everything else."
+    aside: "The red valve is the important bit."
+    kit: [pi-1, pi-2]
+    links:
+      - { title: "Why one port needs a proxy", url: /building-my-home-security-lab/#the-networks }
+  - id: alert-wall
+    name: The alert wall
+    sub: what Security looks at
+    line: [[9.9, 0.3, 18], [12.6, 0.3, 18]]
+    label: simulated
+    about: "The graphs here are drawn, not live. The real version is a small screen on the rack that follows Keycloak's sign-in log."
+    aside: "Green is good. So is knowing why it's green."
+    kit: [screen]
+    links:
+      - { title: "See it in the rack", url: /lab/#behind-the-pixels }
+  - id: az5
+    name: AZ-5
+    sub: emergency shutdown
+    line: [[0.2, 2.65, 18]]
+    drill: true
+    label: simulated
+    about: "Hold the red button under the map for two seconds to run the drill. It only changes this picture."
+    aside: "It is not a doorbell."
+    kit: [az5]
+    links:
+      - { title: "Is Your Kill Switch Safe to Press?", url: /is-your-kill-switch-safe-to-press/ }
+
+  - id: robot
+    name: Orange robot
+    sub: on lookout
+    line: [[1.9, 0.65, 33]]
+    about: "It's real. It sits on top of the actual rack, and that's the whole job."
+    aside: "It isn't on the network, which makes it the hardest thing here to hack."
+    kit: [robot]
+    links:
+      - { title: "See it on the rack", url: /lab/#behind-the-pixels }
+
+# People who wander about, besides the cast in the scenes. route: [x, y, seconds to stop there]
+#   hair: short, long or hood. start: how many seconds into their round they begin
+#   carries: parcel or clipboard
+people:
+  - { id: analyst, name: Night shift analyst, hair: short, colours: { h: "#22252f", s: "#c98d5f", t: "#a47cf0" }, carries: clipboard, start: 2, route: [[11.9, 3.15, 7], [12.05, 5, 0], [11, 5, 5], [12.05, 5, 0]] }
+  - { id: sysadmin, name: Sysadmin, hair: short, colours: { h: "#b5622e", s: "#f0c6a0", t: "#38506a" }, start: 6, route: [[2.9, 1.5, 6], [1.9, 1.5, 5], [1.45, 3, 0], [1.45, 4.75, 5], [1.45, 3, 0]] }
+  - { id: courier, name: Courier, hair: long, colours: { h: "#2a2230", s: "#8d5a3b", t: "#ee7a2c" }, carries: parcel, start: 0, route: [[0.2, 9.75, 9], [1.5, 9.75, 0], [1.5, 7.1, 6], [1.5, 9.75, 0]] }
+
+# Which rooms the building tour lights up, one line per beat. Leave a beat as [] to light nothing
+tour:
+  - []
+  - [comms]
+  - [reception]
+  - [log-pipe]
+  - [evidence-locker]
+  - [street]
+  - [home]
+
+# Ways of looking at the building. Add one here when the lab has something real to show in it.
+#   shows: rules = the firewall policy above. path = the numbered steps listed here
+#   tint:  true colours the floors by network
+views:
+  - id: network
+    name: Network
+    shows: rules
+    tint: true
+    label: designed
+    about: "Who may talk to whom. Anything not shown is denied. Pick a room to see what its network can't reach."
+    links:
+      - { title: "The full firewall policy", url: /lab/architecture/#firewall-policy }
+      - { title: "EV-002, the policy as a file", url: /evidence/#EV-002 }
+  - id: logs
+    name: Log trail
+    shows: path
+    label: designed
+    about: "What happens to one sign-in, from the street to an alert."
+    steps:
+      - { from: street, to: reception, text: "Someone signs in to Keycloak on port 8443" }
+      - { from: reception, to: server-room, text: "Keycloak writes it to the log on Pi 1" }
+      - { from: server-room, to: evidence-locker, via: log-pipe, text: "Alloy pushes it to Loki on port 3100" }
+      - { from: evidence-locker, to: security, text: "Grafana's alert rules check it" }
+    links:
+      - { title: "The first version, on one Pi", url: /watching-sign-ins-password-spray/ }
+      - { title: "How the networks fit together", url: /lab/architecture/#network-topology }
