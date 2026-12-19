@@ -36,7 +36,7 @@ Written by Jane, documenting the journey along the way.
 
 The rack and the stack table on `/lab/` both come from `_data/hardware.yml`, so each piece of hardware is described once. The architecture sections of `lab.md` stay the place for technical detail.
 
-- **Add hardware:** add an entry under `items` with `rack: main` and an `at:`. `{ unit: 5.5, height: 1 }` screws it in, counting down from the top; `{ on: tray, x: 60 }` or `{ on: top, x: 60 }` stands it somewhere (`x` is % across). Give it a `phase`, `kit` and `job` too if it belongs in the stack table.
+- **Add hardware:** add an entry under `items` with `rack: main` and an `at:`. `{ unit: 5.5, height: 1 }` screws it in, counting down from the top; `{ place: tray, x: 60 }` or `{ place: top, x: 60 }` stands it somewhere (`x` is % across). Give it a `phase`, `kit` and `job` too if it belongs in the stack table.
 - **Move or remove it:** change `at:`. Delete `at:` and it moves to the "Planned for this rack" list; delete the entry and it goes from the table too. Empty space becomes "reserved" by itself.
 - **Status:** `status:` is `online`, `fitted` or `planned`, and `note:` says more. Update the status list in `lab.md` at the same time.
 - **Posts and experiments:** add `{ title: "...", url: /post-name/ }` under the item's `links:`.

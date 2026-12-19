@@ -159,8 +159,8 @@
     var items = data.items.filter(function (o) { if (!ART[o.art]) console.warn('No rack drawing called ' + o.art + ' (' + o.id + '), using a plain one'); return true; });
     items.forEach(function (o) {
       var a = o.at, art = o.draw = ART[o.art] || ART.panel, s = art.size || [40, 20];
-      if (a.on === 'side') o.box = { x: IN1 - 16, y: TOP, w: 14, h: units * U };
-      else if (a.on) o.box = { x: Math.round(L + (R - L) * a.x / 100 - s[0] / 2), y: a.on === 'top' ? TOP - s[1] : BOT - s[1] - (a.back ? 20 : 0), w: s[0], h: s[1] };
+      if (a.place === 'side') o.box = { x: IN1 - 16, y: TOP, w: 14, h: units * U };
+      else if (a.place) o.box = { x: Math.round(L + (R - L) * a.x / 100 - s[0] / 2), y: a.place === 'top' ? TOP - s[1] : BOT - s[1] - (a.back ? 20 : 0), w: s[0], h: s[1] };
       else {
         o.unit = a.unit; o.height = a.height || 1; o.box = { x: PX, y: TOP + (o.unit - 1) * U, w: PW, h: o.height * U };
         if (o.unit < 1 || o.unit - 1 + o.height > units) console.warn(o.id + ' does not fit in this rack');
@@ -168,7 +168,7 @@
       o.hit = o.box;
     });
     var fitted = items.filter(function (o) { return o.unit; }).sort(function (a, b) { return a.unit - b.unit; });
-    var tray = items.filter(function (o) { return o.at.on === 'tray'; }).sort(function (a, b) { return (b.at.back ? 1 : 0) - (a.at.back ? 1 : 0); });
+    var tray = items.filter(function (o) { return o.at.place === 'tray'; }).sort(function (a, b) { return (b.at.back ? 1 : 0) - (a.at.back ? 1 : 0); });
     fitted.forEach(function (o, i) { var n = fitted[i + 1]; if (n && o.unit + o.height > n.unit) console.warn(o.id + ' overlaps ' + n.id); });
     // Whatever no one has claimed is reserved. Space taken up by things standing on the tray isn't offered
     var gaps = [], at = 1, floor = units + 1;
@@ -178,7 +178,7 @@
       if (end - at >= .5) gaps.push({ y: TOP + (at - 1) * U, h: (end - at) * U });
       at = Math.max(at, o.unit + o.height);
     });
-    var lights = items.filter(function (o) { return o.at.on === 'side'; })[0];
+    var lights = items.filter(function (o) { return o.at.place === 'side'; })[0];
     if (lights) {   // only the part of the strip you can see is clickable: the biggest opening
       var open = [], from = TOP;
       fitted.forEach(function (o) { open.push([from, o.box.y]); from = o.box.y + o.box.h; });
@@ -214,7 +214,7 @@
     [[L + 5, TOP - 14], [L + 10, TOP - 8], [R - 9, TOP - 14], [R - 14, TOP - 8]].forEach(function (p) { r(p[0], p[1], 3, 3, '#6f6b7d'); r(p[0] + 1, p[1] + 1, 1, 1, OUT); });
     [[L + 4, 1], [R - 4, -1]].forEach(function (p) { poly([[p[0], TOP - 20], [p[0], TOP - 28], [p[0] + p[1] * 9, TOP - 28], [p[0] + p[1] * 14, TOP - 20]], '#8d8998'); r(p[0] + (p[1] > 0 ? 2 : -7), TOP - 26, 5, 3, '#c9c6d2'); });
     fitted.slice().reverse().forEach(function (o) { o.draw.draw(o.box, o, items); });
-    items.forEach(function (o) { if (o.at.on === 'top') o.draw.draw(o.box, o); });
+    items.forEach(function (o) { if (o.at.place === 'top') o.draw.draw(o.box, o); });
 
     // The lights are drawn first, then anything in front of them goes back on top
     function frame(t) {
@@ -230,7 +230,7 @@
     // ---- one real button per piece of hardware ----
     var spots = root.querySelector('.rk-spots'), say = root.querySelector('.rk-say'), live = root.querySelector('.rk-live'), panel = root.querySelector('.rk-panel');
     var infos = [].slice.call(root.querySelectorAll('.rk-info')), rest = 'Pick a part to inspect it.', current = null;
-    var list = items.filter(function (o) { return o.hit.h > 0; }).map(function (o) { return { id: o.id, name: o.name, b: o.hit, z: o.at.on === 'tray' ? 2 : 1 }; });
+    var list = items.filter(function (o) { return o.hit.h > 0; }).map(function (o) { return { id: o.id, name: o.name, b: o.hit, z: o.at.place === 'tray' ? 2 : 1 }; });
     gaps.forEach(function (g) { list.push({ id: 'reserved', name: 'Reserved for expansion', gap: true, z: 0, b: { x: IN0 + 3, y: g.y + 3, w: (lights ? IN1 - 18 : IN1 - 3) - IN0 - 3, h: g.h - 6 } }); });
     list.sort(function (a, b) { return a.b.y - b.b.y; }).forEach(function (s) {
       var e = s.el = document.createElement('button');

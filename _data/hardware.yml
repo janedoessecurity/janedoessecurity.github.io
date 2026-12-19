@@ -20,9 +20,10 @@ racks:
 
 # For the stack table:  phase, kit, job (leave out phase to keep something off the table)
 # For the rack:         rack, name, art, at, status, note, purpose, doe_corp, concepts, links, blueprint
+#   (YAML reads a bare on, off, yes or no as true or false, so don't use those as names)
 #   at:      { unit: 1, height: 2 } = screwed in, counting down from the top; halves are fine
-#            { on: top, x: 33 } or { on: tray, x: 47 } = standing on the top or the bottom tray, x is % across
-#            { on: tray, x: 25, back: true } = at the back of the tray.   { on: side } = the lighting strip
+#            { place: top, x: 33 } or { place: tray, x: 47 } = standing on the top or the bottom tray, x is % across
+#            { place: tray, x: 25, back: true } = at the back of the tray.   { place: side } = the lighting strip
 #            no `at` = planned for this rack, so it's listed under the reserved space
 #   art:     screen, patch-panel, switch-shelf, vent, gateway, pi, robot, leds, panel (a plain one). Drawn in rack.js
 #   status:  online, fitted or planned. `status_label` changes the word shown
@@ -85,7 +86,7 @@ items:
     rack: main
     name: Raspberry Pi 5 8GB (Pi 1)
     art: pi
-    at: { on: tray, x: 26, back: true }
+    at: { place: tray, x: 26, back: true }
     status: online
     note: "Running Keycloak on its own for the early experiments, until the networks are up."
     purpose: "Runs Keycloak, the sign-in system that the first attacks and detections are tested on."
@@ -104,7 +105,7 @@ items:
     rack: main
     name: UniFi Gateway Lite
     art: gateway
-    at: { on: tray, x: 47 }
+    at: { place: tray, x: 47 }
     status: online
     note: "Online behind my home router. The firewall rules come next."
     purpose: "Routes traffic between the lab's networks, and will enforce the firewall rules that keep them apart."
@@ -122,7 +123,7 @@ items:
     rack: main
     name: Orange robot
     art: robot
-    at: { on: top, x: 33 }
+    at: { place: top, x: 33 }
     status: online
     status_label: On duty
     purpose: "Sits on top of the rack. That's the whole job."
@@ -132,7 +133,7 @@ items:
     rack: main
     name: Purple LED strip
     art: leds
-    at: { on: side }
+    at: { place: side }
     status: online
     purpose: "Lights the inside of the rack, which helps when you're looking for the right cable."
     doe_corp: "The night lighting. It adds no security whatsoever."
