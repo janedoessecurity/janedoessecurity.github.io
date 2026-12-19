@@ -1215,6 +1215,55 @@ function hud(t,b,p){
 }
 function nameTag(c){ const [x,y]=seen(...P(c.x,c.y,c.sit?4:0)), w=Math.ceil(tw(c.name,5.5,FP))+6; panel(x-w/2,y+1,w,10,'rgba(24)','#0f0e14'); hpText(c.name,x,y+3,5.5,FP,c.bad?'#a8261c':INK,'center'); }
 
+/* ---------------- repainting only what changed (new art) ----------------
+   Most of the building stands still, so each frame is first drawn into `note`, which paints nothing: it only notes where each thing would go and what it looks like.
+   Anything that differs from the last frame marks a patch, and only the patches are painted, with everything that overlaps them, in the usual order.
+   `scene2` keeps the finished building between frames; words and cards go on top of it on the real canvas. ?art=full repaints everything every time, to compare. */
+const note=(()=>{
+  let h=0, x0=0, y0=0, x1=0, y1=0, px0=0, py0=0, px1=0, py1=0, split=null; const ids=new Map(); let imgs=0;
+  const id=s=>{ if(typeof s!=='string') s=s&&s.sig||'?'; let n=ids.get(s); if(n===undefined){ if(ids.size>6000) ids.clear(); ids.set(s,n=ids.size*7919+1); } return n; };
+  const m=v=>{ h=Math.imul(h^(v|0),16777619); h^=h>>>15; }, f=v=>m(v*256);
+  const start=()=>{ h=-2128831035; x0=y0=1e9; x1=y1=-1e9; }, grow=(a,b,c,d)=>{ if(a<x0) x0=a; if(b<y0) y0=b; if(c>x1) x1=c; if(d>y1) y1=d; };
+  const done=()=>{ if(split){ if(x1>x0) split.push({h,x0,y0,x1,y1}); start(); } }, path=()=>{ px0=py0=1e9; px1=py1=-1e9; };
+  const to=(k,x,y)=>{ m(k); f(x); f(y); if(x<px0) px0=x; if(y<py0) py0=y; if(x>px1) px1=x; if(y>py1) py1=y; };
+  const R={globalAlpha:1,fillStyle:'#000',strokeStyle:'#000',lineWidth:1,lineJoin:'miter',lineCap:'butt',
+    fillRect(x,y,w,d){ m(1); m(id(R.fillStyle)); m(R.globalAlpha*1e6); f(x); f(y); f(w); f(d); grow(Math.min(x,x+w),Math.min(y,y+d),Math.max(x,x+w),Math.max(y,y+d)); done(); },
+    drawImage(i,...a){ m(2); m(i.noted||(i.noted=++imgs)); m(R.globalAlpha*1e6); for(const v of a) f(v); const n=a.length===8?4:0, x=a[n], y=a[n+1], w=a[n+2]??i.width, d=a[n+3]??i.height; grow(x,y,x+w,y+d); done(); },
+    beginPath:path, moveTo(x,y){ to(3,x,y); }, lineTo(x,y){ to(4,x,y); }, closePath(){ m(5); },
+    fill(){ m(6); m(id(R.fillStyle)); m(R.globalAlpha*1e6); grow(px0,py0,px1,py1); done(); },
+    stroke(){ const w=R.lineWidth; m(7); m(id(R.strokeStyle)); m(R.globalAlpha*1e6); f(w); grow(px0-w,py0-w,px1+w,py1+w); done(); },
+    clip(){ m(8); }, save(){ m(9); }, restore(){ m(10); },
+    createRadialGradient(...a){ return {sig:'g'+a.map(v=>v.toFixed(2)),addColorStop(o,c){ this.sig+=o+c; }}; } };
+  return { ctx:R, one(fn,t){ split=null; start(); fn(t); return {h,x0,y0,x1,y1}; }, each(fn){ const out=split=[]; start(); fn(); split=null; return out; } };
+})();
+const scene2=document.createElement('canvas'), bctx=scene2.getContext('2d',{alpha:false}), FULL=qs.get('art')==='full';
+let shown=null, shownKey='';   // the last frame's notes, and the view they belong to
+function patches(was,now){   // the parts of the screen where two frames differ
+  const old=new Map(), out=[], W=cv.width, H=cv.height; let last=-1;
+  was.forEach((e,i)=>{ const q=old.get(e.h); if(q) q.push(i); else old.set(e.h,[i]); });
+  const mark=e=>{ let a=Math.max(0,Math.floor(e.x0*Z-ox)-2), b=Math.max(0,Math.floor(e.y0*Z-oy)-2), c=Math.min(W,Math.ceil(e.x1*Z-ox)+2), d=Math.min(H,Math.ceil(e.y1*Z-oy)+2); if(!(c>a&&d>b)) return;
+    for(let i=0;i<out.length;i++){ const r=out[i], A=Math.min(a,r[0]), B=Math.min(b,r[1]), C=Math.max(c,r[2]), E=Math.max(d,r[3]);   // join patches when that's no more work than keeping them apart
+      if((C-A)*(E-B)<=(c-a)*(d-b)+(r[2]-r[0])*(r[3]-r[1])+2500){ a=A; b=B; c=C; d=E; out.splice(i,1); i=-1; } }
+    out.push([a,b,c,d]); };
+  for(const e of now){ const q=old.get(e.h); if(q&&q.length){ const i=q.shift(); if(i<last) mark(e); else last=i; } else mark(e); }   // new, changed, or now behind something it was in front of
+  for(const q of old.values()) for(const i of q) mark(was[i]);   // gone
+  return out;
+}
+function paintPatch([a,b,c,d],items,t,over,pat){
+  bctx.save(); bctx.setTransform(1,0,0,1,0,0); bctx.beginPath(); bctx.rect(a,b,c-a,d-b); bctx.clip(); bctx.setTransform(Z,0,0,Z,-ox,-oy); G=bctx;
+  const l=(a+ox)/Z, u=(b+oy)/Z, r=(c+ox)/Z, w=(d+oy)/Z, hit=e=>!e||(e.x1>=l&&e.x0<=r&&e.y1>=u&&e.y0<=w);
+  bctx.fillStyle=pat; bctx.fillRect(l-1,u-1,r-l+2,w-u+2); const X=Math.max(0,Math.floor(l)-1), Y=Math.max(0,Math.floor(u)-1), X2=Math.min(LW,Math.ceil(r)+1), Y2=Math.min(LH,Math.ceil(w)+1); if(X2>X&&Y2>Y) bctx.drawImage(st,X,Y,X2-X,Y2-Y,X,Y,X2-X,Y2-Y);
+  D.forEach((o,i)=>{ if(hit(items&&items[i])) o.fn(t); }); if(!items||over.some(hit)) overlayLow(t,paintPatch.beat); bctx.restore();
+}
+function paintScene(t,b,pat,fresh){   // D is this frame's list, already in order
+  if(scene2.width!==cv.width||scene2.height!==cv.height){ scene2.width=cv.width; scene2.height=cv.height; fresh=true; } bctx.imageSmoothingEnabled=false; paintPatch.beat=b;
+  const key=[Z,ox,oy,opts.network].join(), all=[0,0,cv.width,cv.height];
+  if(fresh||key!==shownKey){ shownKey=key; shown=null; return paintPatch(all,null,t,null,pat); }   // the view moved: no point taking notes yet
+  G=note.ctx; const items=D.map(o=>note.one(o.fn,t)), over=note.each(()=>overlayLow(t,b)), now=items.concat(over);
+  let ps=!shown||FULL?[all]:patches(shown,now); if(ps.reduce((s,[a,b,c,d])=>s+(c-a)*(d-b),0)>all[2]*all[3]*.7) ps=[all]; shown=now;
+  for(const q of ps) paintPatch(q,items,t,over,pat);
+}
+
 /* ---------------- drawing a frame ---------------- */
 const xRender=render, checks=document.createElement('canvas'); checks.width=checks.height=24;
 render=function(t,b,p){
@@ -1223,16 +1272,16 @@ render=function(t,b,p){
   if(reduce&&!playing) t=0;   // nothing blinks or flows until you press play
   if(view) b={...b,flows:[],say:[],buzz:null,card:null,pipeGlow:view.shows==='path'};
   const dx=goal.x-cam.x, dy=goal.y-cam.y; moving=Math.hypot(dx,dy)>.4; if(moving){ cam.x+=dx*.16; cam.y+=dy*.16; } else { cam.x=goal.x; cam.y=goal.y; }
-  if(staticDirty) drawStatic();
+  const fresh=staticDirty; if(staticDirty) drawStatic();
   ox=Math.round(cam.x*Z-cv.width/2); oy=Math.round(cam.y*Z-cv.height/2); ctx.imageSmoothingEnabled=false;
   // the checked backdrop carries on past the edge of the drawing
   const g=checks.getContext('2d'); g.drawImage(st,0,0,24,24,0,0,24,24); const pat=ctx.createPattern(checks,'repeat');
-  ctx.setTransform(Z,0,0,Z,-ox,-oy); ctx.fillStyle=pat; ctx.fillRect(ox/Z-1,oy/Z-1,cv.width/Z+2,cv.height/Z+2);
-  G=HIRES?ctx:lctx; G.drawImage(st,0,0); D.length=0; world(t);
+  if(!HIRES){ ctx.setTransform(Z,0,0,Z,-ox,-oy); ctx.fillStyle=pat; ctx.fillRect(ox/Z-1,oy/Z-1,cv.width/Z+2,cv.height/Z+2); }
+  G=HIRES?note.ctx:lctx; G.drawImage(st,0,0); D.length=0; world(t);
   for(const c of Object.values(chars)) if(!c.hidden) add(c.x+c.y,()=>drawChar(c,t));
-  D.sort((a,c)=>a.k-c.k); for(const d of D) d.fn(t);
-  overlayLow(t,b);
-  if(!HIRES) ctx.drawImage(lo,0,0); G=lctx; ctx.setTransform(1,0,0,1,0,0);
+  D.sort((a,c)=>a.k-c.k);
+  if(HIRES){ paintScene(t,b,bctx.createPattern(checks,'repeat'),fresh); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(scene2,0,0); }
+  else { for(const d of D) d.fn(t); overlayLow(t,b); ctx.drawImage(lo,0,0); } G=lctx; ctx.setTransform(1,0,0,1,0,0);
   hud(t,b,p); dirty=false;
 };
 
@@ -1341,7 +1390,7 @@ beat();
    A room switches over when it has an entry in ART_ROOMS. Everything else keeps its original drawing, so rooms can move across one at a time.
    Depth, routes, highlights, views and the drill don't know the difference. build-embed.sh puts this inside explore.js. */
 if(qs.has('art')){
-const ART={k:6,s:null,img:null,z:0,made:new Map()};
+const ART={k:6,s:null,img:null,q:1,z:0,made:new Map()};   // q: the size of the loaded sheet against the numbers in sprites.json
 const ART_ROOMS=[
   { id:'server-room', shell:'server-shell',
     walls:[{is:'server-wall-front',side:'x',at:4,from:3,to:4},{is:'server-wall-side',side:'y',at:4,from:0,to:4}],
@@ -1374,7 +1423,7 @@ const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&ART_ROO
 function sized(n){
   if(ART.z!==Z){ ART.made.clear(); ART.z=Z; } let c=ART.made.get(n); if(c) return c;
   if(n[0]==='!'){ const a=sized(n.slice(1)); c=document.createElement('canvas'); c.width=a.width; c.height=a.height; const g=c.getContext('2d'); g.drawImage(a,0,0); g.globalCompositeOperation='source-in'; g.fillStyle='#d8433a'; g.fillRect(0,0,c.width,c.height); ART.made.set(n,c); return c; }   // the same shape in red
-  let [x,y,w,h]=ART.s[n], from=ART.img; const W=w/ART.k*Z, H=h/ART.k*Z;
+  let [x,y,w,h]=ART.s[n], from=ART.img; const W=w/ART.k*Z, H=h/ART.k*Z; x*=ART.q; y*=ART.q; w*=ART.q; h*=ART.q; if(Z>ART.k*ART.q) wantFull();
   for(;;){ const last=w/2<W, a=last?W:w>>1, b=last?H:h>>1; c=document.createElement('canvas'); c.width=a; c.height=b; const g=c.getContext('2d'); g.imageSmoothingEnabled=w!==a; g.imageSmoothingQuality='high'; g.drawImage(from,x,y,w,h,0,0,a,b); if(last) break; from=c; x=y=0; w=a; h=b; }
   ART.made.set(n,c); return c;
 }
@@ -1517,8 +1566,10 @@ const aWorld=world; world=function(t){
 /* the switch, for comparing the two */
 const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
 const corner=document.createElement('div'); corner.className='xtools'; corner.style.cssText='top:54px;left:8px;right:auto;bottom:auto'; corner.append(bArt); tools.after(corner);
-const sheet=new Image(); sheet.src='/doe-corp-hq/art/sprites.webp';
-Promise.all([fetch('/doe-corp-hq/art/sprites.json').then(r=>r.json()),sheet.decode()]).then(([d])=>{ const go=()=>{ if(!HQ.rooms.length) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+// two copies of the sheet: half size is all a normal zoom can show, and the full one is only fetched for a closer look or a sharper screen
+const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp'; return i.decode().then(()=>i); };
+let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
+Promise.all([fetch('/doe-corp-hq/art/sprites.json').then(r=>r.json()),sheetOf('sprites-half')]).then(([d,sheet])=>{ const go=()=>{ if(!HQ.rooms.length) return setTimeout(go,50); ART.k=d.k; ART.s=d.sprites; ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 
 }
