@@ -525,7 +525,7 @@ function world(t){
   wallsY(13,0,9,4,null,LOWF);
   // doors
   if(!HIRES) add(9+2.5, ()=>{ box(8.96,2.05,0,.08,.9,13,DOORF); onR(9.04,2.15,2.3,7,9.5,flags.alert?'#ef6a5f':'#55c995'); });
-  add(11.5+5, ()=>{ box(11.46,4.55,0,.08,.9,13,STEELF); onR(9e-9+11.54,4.88,5.12,5,8,'#f2b84b'); onR(11.54,4.93,5.07,8,10,'#c9cdd6'); onR(11.54,4.97,5.03,8,9.2,'#7d8594'); onR(11.54,4.98,5.02,6,7,'#5a4a20'); });
+  if(!HIRES) add(11.5+5, ()=>{ box(11.46,4.55,0,.08,.9,13,STEELF); onR(9e-9+11.54,4.88,5.12,5,8,'#f2b84b'); onR(11.54,4.93,5.07,8,10,'#c9cdd6'); onR(11.54,4.97,5.03,8,9.2,'#7d8594'); onR(11.54,4.98,5.02,6,7,'#5a4a20'); });
   if(!HIRES) add(9+7.6, ()=>{ for(let i=0;i<8;i++) onR(9.0,7+i*.125,7+(i+1)*.125,6,7.6,i%2?OUT:'#f2c230'); });
 
   // server room: Pi 1
@@ -1176,7 +1176,7 @@ const xWorld=world; world=function(t){
     (r.walls||[]).forEach(w=>(w.side==='x'?wallsX:wallsY)(w.at,w.from,w.to,w.height||14,w.gaps,WALLF));
     (r.furniture||[]).forEach(o=>{ if(HQ_KIT[o.is]) HQ_KIT[o.is](...o.at,o); });
   }
-  for(const c of HPWALK) if(CARRY[c.carries]&&!(HIRES&&c.carries==='parcel')) add(c.x+c.y+.02,()=>{ const [x,y]=P(c.x,c.y); CARRY[c.carries](Math.round(x),Math.round(y)); });
+  for(const c of HPWALK) if(CARRY[c.carries]&&!(HIRES&&c.redrawn)) add(c.x+c.y+.02,()=>{ const [x,y]=P(c.x,c.y); CARRY[c.carries](Math.round(x),Math.round(y)); });
   for(const [p,k] of lit()) add(-98,()=>edge(p,k,t));
 };
 const xLow=overlayLow; overlayLow=function(t,b){ xLow(t,b); drawTraffic(t); if(sel&&there(sel)) brackets(sel,t); };
@@ -1356,10 +1356,14 @@ const ART_ROOMS=[
     pieces:[{is:'cooler',at:[8.4,4.35],depth:.35},{is:'staff-tape',at:[9,7],depth:.6}] },
   { id:'hr', shell:'hr-shell', walls:[{is:'hr-wall-side',side:'y',at:7,from:0,to:4}], pieces:[{is:'filing-0',at:[6.2,.3],depth:.55}] },
   { id:'wiki', shell:'wiki-shell', walls:[{is:'wiki-wall-side',side:'y',at:9,from:0,to:4}],
-    pieces:[{is:'wiki-table',at:[7.2,2],depth:.4},{is:'wiki-lamp',at:[7.2,1.05],depth:.2}] } ];
+    pieces:[{is:'wiki-table',at:[7.2,2],depth:.4},{is:'wiki-lamp',at:[7.2,1.05],depth:.2}] },
+  // floor: for a room that isn't a plain rectangle. The evidence locker takes a corner out of this one
+  { id:'security', shell:'sec-shell', floor:[[9.1,.1],[13,.1],[13,6],[11.5,6],[11.5,3.5],[9.1,3.5]],
+    walls:[{is:'sec-wall-back',side:'x',at:3.5,from:9,to:11.5},{is:'sec-wall-side',side:'y',at:11.5,from:3.5,to:6},{is:'sec-wall-front',side:'x',at:6,from:11.5,to:13},{is:'sec-wall-low',side:'y',at:13,from:0,to:6}],
+    pieces:[{is:'sec-unit',at:[9.1,.32],depth:.5},{is:'sec-door',at:[11.5,4.5],depth:.5}] } ];
 // who has been redrawn, whichever room they're in
-const FIGURES=Object.fromEntries(['kay','sysadmin','courier','coffee','hr','impostor','jim','john','jack','joan','jenny'].map(n=>[n,n]));
-const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });
+const FIGURES=Object.fromEntries(['kay','jane','analyst','sysadmin','courier','coffee','hr','impostor','jim','john','jack','joan','jenny'].map(n=>[n,n]));
+const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&!(x>=9&&x<11.5&&y>=3.5&&y<6)&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });   // the evidence locker sits inside Security's area, and isn't done yet
 
 // a sprite at the size this zoom needs, reduced in halves so no detail is skipped
 function sized(n){
@@ -1382,9 +1386,10 @@ const aX=wallsX, aY=wallsY, aDesk=desk, aPlant=plant, aVend=hpVending, aBin=hpBi
 wallsX=(y,a,b,h,gaps,c,f)=>aX(y,a,b,h,HIRES&&f==null?gapsFor('x',y,gaps):gaps,c,f); wallsY=(x,a,b,h,gaps,c,f)=>aY(x,a,b,h,HIRES&&f==null?gapsFor('y',x,gaps):gaps,c,f);
 // something that stands on the floor: its shadow first, then the thing itself
 const stand=(n,x,y,depth)=>{ add(-97.6,()=>shadowIn(areaAt(x,y),n,x,y)); add(x+y+depth,()=>put(n,x,y)); };
-plant=(x,y)=>redone(x,y)?stand('plant',x+.15,y+.15,.1):aPlant(x,y);
+plant=(x,y)=>redone(x,y)?stand(x>12&&y<1?'plant-small':'plant',x+.15,y+.15,.1):aPlant(x,y);
 // desks: DESK n has its own clutter. The screen goes red in a drill, like the originals, and an empty seat keeps its chair
 desk=o=>{ const {x,y}=o; if(!redone(x,y)) return aDesk(o); if(o.cols===RECEPF) return;
+  if(o.cols===DARKDESKF) return console04(x,y);
   if(o.cols===WOODF){ add(-97.6,()=>shadowIn(areaAt(x,y),'hr-desk',x,y)); add(x+y+.925,()=>{ put('hr-desk',x,y); put('hr-monitor-'+(SCRAM.on?1:0),x,y); }); return; }   // used from the near side, so it brings its own chair
   const k=((Math.round((x-3.8)/1.8)+(y>6.5?3:0))%6+6)%6, sx=x+.55, sy=y-.25;
   add(-97.6,()=>shadowIn(areaAt(x,y),'staff-desk-0',x,y));
@@ -1417,6 +1422,53 @@ nook=()=>{ if(!redone(8,2)) return aNook();
   add(-97.6,()=>shadowIn(areaAt(8,2),'wiki-armchair-0',7.75,1.75)); add(10.2,t=>{ const u=reduce?0:t/1000%7; put('wiki-armchair-'+(u>6.8||(u>2.6&&u<2.75)?2:u>3.6&&u<5.4?1:0),7.75,1.75); }); };
 const doorLight=()=>add(11.5,()=>{ put('wiki-door',9,2); led('y',9.054,2.15,7.4,flags.alert?'#ff6a58':'#5be08e',.1,1.8); });
 
+/* ---- central control. The old instruments only answer to what the stories and the drill already do: flags.logHot, flags.alert and SCRAM.on.
+   None of it is live data. The mimic board draws its lines from the firewall rules in the rooms file, the same as the Network view ---- */
+const C_ON=['#ffb84d','#5be08e','#ff6a58'], C_OFF=['#9a6a2a','#2f7a55','#8f3a34'];
+const trouble=()=>flags.alert||SCRAM.on, flash=t=>reduce||Math.floor(t/420)%2===0;   // just over one flash a second
+const path=(pts,c,w)=>{ G.strokeStyle=c; G.lineWidth=w; G.lineJoin=G.lineCap='round'; G.beginPath(); pts.forEach((p,i)=>i?G.lineTo(...p):G.moveTo(...p)); G.stroke(); };
+const glowAt=([x,y],r,c)=>{ const g=G.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,c); g.addColorStop(1,'rgba(255,90,70,0)'); G.fillStyle=g; G.fillRect(x-r,y-r,r*2,r*2); };
+// a needle. at(a, b) gives a point a tiles across and b tiles up from the middle of the dial
+function needle(at,r,v,w=.34){ const a=Math.PI*(1.12-1.0*Math.max(0,Math.min(1,v))); path([at(-Math.cos(a)*r*.18,-Math.sin(a)*r*.18),at(Math.cos(a)*r*.78,Math.sin(a)*r*.78)],'#1d1626',w); }
+const sway=(i,t)=>(flags.logHot||flags.alert?.74:.34)+(reduce?0:.07*Math.sin(t/(900+i*210)+i*2)+.03*Math.sin(t/(310+i*70)));
+const TILE=19.6;   // the building's pixels in one tile of height
+const MIMIC={ at:{home:[.5,.9],outside:[.11,.47],servers:[.5,.47],security:[.89,.47],staff:[.7,.12]}, stub:.7,
+  // the corners each line turns on its way. A rule that isn't here goes straight there
+  via:{'staff>servers':[[.5,.12]],'home>outside':[[.5,.7],[.11,.7]],'home>security':[[.5,.7],[.89,.7]],'home>staff':[[.5,.7],[.7,.7]]} };
+function mimicBoard(t){
+  const pt=([u,v])=>P(10.14+1.32*u,.275,15.9+11.8*v), cut=SCRAM.on;
+  HQ.rules.forEach((r,i)=>{ const a=MIMIC.at[r.from], b=MIMIC.at[r.to]; if(!a||!b) return; const pts=[a,...(MIMIC.via[r.from+'>'+r.to]||[]),b], hot=r.to==='security'&&r.from==='servers'&&flags.logHot, c=cut?'#7a3a3a':hot?'#ff8a5c':r.ports==='admin'?'#e8b45a':'#6fe0a4', q=pts.map(pt);
+    if(!cut){ G.globalAlpha=.22; path(q,c,1.5); G.globalAlpha=1; } path(q,c,.5);
+    const n=pts.length, e=pts[n-2], m=[(e[0]+b[0])/2,(e[1]+b[1])/2], [x,y]=pt(m), on=!cut&&(reduce||(t/(1500+i*260)+i*.37)%1<.8); G.fillStyle='#14292c'; G.fillRect(x-.85,y-.85,1.7,1.7); G.fillStyle=cut?'#8f3a34':on?c:'#3d5a55'; G.fillRect(x-.5,y-.5,1,1); });
+  for(const [id,[u,v]] of Object.entries(MIMIC.at)){ const n=HQ.networks[id]; if(!n) continue; const x=10.14+1.32*u-.085, z=15.9+11.8*v-1.05, warn=id==='security'&&flags.alert&&flash(t); led('x',x-.016,.276,z-.3,warn?'#ff6a58':'#f1e6cc',.202,2.7); led('x',x,.277,z,n.color,.17,2.1); led('x',x+.04,.278,z+.75,'rgba(255,255,255,.75)',.09,.6); }
+}
+function wallScreen(t){   // the modern half: the same drawn graphs as before, on a slimmer screen
+  const f=.357, al=flags.alert, bad=al&&flash(t), x0=11.66; led('x',11.64,f,15,bad?'#4a1820':'#1d2340',1.18,12.8); led('x',11.64,f,26.5,al?'#c9483f':'#7753b8',1.18,1.3); for(let i=0;i<3;i++) led('x',x0+.03+i*.06,f,26.95,'#f1e9ff',.03,.45);
+  for(let i=1;i<4;i++) led('x',x0,f,20.6+i*1.4,'rgba(170,180,230,.16)',1.14,.12);
+  const g=[]; for(let u=0;u<=1.1;u+=1/24) g.push(P(x0+.02+u,f,23+1.5*Math.sin(u*9+(reduce?0:t/500))+(al&&u>.75?2:0))); path(g,al?'#ff8a7c':'#6fe0a4',.45);
+  for(let i=0;i<6;i++){ const hot=al&&i===5, h=.8+hash(i,reduce?1:Math.floor(t/900))*2.6+(hot?1.2:0); led('x',x0+.03+i*.085,f,15.7,hot?'#ff6b5e':'#8fb8f0',.06,h); }
+  for(let i=0;i<4;i++) led('x',x0+.64,f,19.2-i*1.1,al&&i===0?'#ffb3a8':'#7f8cc4',.2+hash(i,3)*.28,.5);
+}
+function lampBank(side,x,y,z,n,rows,step,pitch,w,h,pick,t,seed){ for(let r=0;r<rows;r++) for(let i=0;i<n;i++){ const k=pick(i,r), s=hash(i*7+seed,r*3+Math.floor((t+i*370)/(1700+((i+r)%4)*600))), on=SCRAM.on?k===2:k===2?flags.alert&&flash(t):k===0?s>(flags.logHot?.35:.72):s>.22; if(on) led(side,side==='x'?x+i*step:x,side==='x'?y:y+i*step,z+r*pitch,C_ON[k],w,h); } }
+const aScreens=socScreens; socScreens=t=>{ if(!redone(10,1)) return aScreens(t);
+  add(-99,t=>{ put('sec-board-'+(trouble()?1:0),0,0); mimicBoard(t); wallScreen(t);
+    for(let i=0;i<4;i++){ const gx=10.235+i*.205; needle((a,b)=>P(gx+a,.335,11.5+b*TILE),.077,sway(i,t)); }
+    lampBank('x',11.004,.318,9.3,5,3,.1,1.7,.067,1,(i,r)=>(i+r*2)%3,t,3); });
+  const hot=()=>trouble()&&flash(t); add(-98.9,t=>{ put('sec-beacon-'+(hot()?1:0),11.2,.22,null,34); if(hot()) glowAt(P(11.2,.22,36.4),11,'rgba(255,90,70,.5)'); });
+  add(9.92+.001,t=>{ lampBank('y',9.517,.405,12.35,5,3,.096,1.5,.055,.85,(i,r)=>(i*2+r)%3,t,11); for(let i=0;i<2;i++){ const gy=.505+i*.25; needle((a,b)=>P(9.527,gy-a,9.3+b*TILE),.088,sway(i+4,t)); } }); };
+// the console. Its CRT has always had a face
+const CALM=[[0,4],[4,4],[0,2],[1,1],[2,1],[3,1],[4,2]], WORRY=[[0,4],[0,3],[4,4],[4,3],[1,0],[2,1],[3,0],[2,0]];
+function console04(x,y){
+  add(-97.6,()=>shadowIn(areaAt(x,y),'sec-console',x,y));
+  add(x+y+1.35,t=>{ put('sec-console',x,y); const al=flags.alert||SCRAM.on;
+    const at=(a,z)=>P(x+.271+.287*a,y+.380-.958*a,17.15+z), box4=(a,z,w,h,c)=>{ G.fillStyle=c; G.beginPath(); [at(a,z),at(a+w,z),at(a+w,z+h),at(a,z+h)].forEach((p,i)=>i?G.lineTo(...p):G.moveTo(...p)); G.fill(); }, c=al?'#ff8a7c':'#74f2a6';
+    if(!al&&!reduce&&t/1000%13>9){ const s=Math.floor(t/420); for(let i=0;i<4;i++) box4(-.11,1.15-i*.85,.07+.13*hash(i+s,5),.38,c); }   // now and then it does some work
+    else { for(const [i,j] of al?WORRY:CALM) box4(-.085+i*.036,-.95+j*.55,.034,.52,c); if(reduce||Math.floor(t/600)%2) box4(-.11,-1.85,.05,.3,c); }
+    const z=11.72; for(let i=0;i<8;i++){ const k=i%3, on=SCRAM.on?k===2:k===2?flags.alert&&flash(t):hash(i+29,Math.floor((t+i*410)/(2100+i%3*500)))>(k?.2:.6); if(!on) continue; const a=x+.774+i*.075, b=y+.524; G.fillStyle=C_ON[k]; G.beginPath(); [P(a,b,z-.1),P(a+.047,b,z-.1),P(a+.047,b+.047,z+.16),P(a,b+.047,z+.16)].forEach((p,n)=>n?G.lineTo(...p):G.moveTo(...p)); G.fill(); }
+    for(let i=0;i<3;i++){ const gx=x+.822+i*.17, gy=y+.395; needle((a,b)=>P(gx+a,gy-b,10.95-b*5.7),.06,sway(i+7,t),.3); }
+    const hot=al&&flash(t); put('sec-beacon-'+(hot?1:0),x+.56,y+.50,null,11.1); if(hot) glowAt(P(x+.56,y+.5,13.4),8,'rgba(255,90,70,.5)'); });
+}
+
 /* furniture from the rooms file that has new art. Anything else still uses its original drawing, even in a redone room */
 const areaAt=(x,y)=>areaOf(ART_ROOMS.find(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; }));
 const KIT_ART={
@@ -1446,11 +1498,11 @@ drawChar=(c,t)=>{ if(!HIRES||!FIGURES[c.id]) return aChar(c,t); const n=frameOfP
 const aWorld=world; world=function(t){
   aWorld(t); if(!HIRES) return;
   for(const r of ART_ROOMS){ const area=areaOf(r), [a,b,c,d]=area, room=HQ.rooms.find(q=>q.id===r.id);
-    add(-99.4,()=>put(r.shell,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly([P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
+    add(-99.4,()=>put(r.shell,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly(r.floor?r.floor.map(q=>P(...q)):[P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
     for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at,()=>put(w.is,0,0,s)); }
     for(const o of r.pieces){ const [x,y]=o.at; add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
   if(redone(8,2)) doorLight();
-  for(const c of [...Object.values(chars),...HPWALK]){ const n=FIGURES[c.id]; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
+  for(const c of [...Object.values(chars),...HPWALK]){ const n=FIGURES[c.id]; c.redrawn=!!n; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
 };
 
 /* the switch, for comparing the two */
