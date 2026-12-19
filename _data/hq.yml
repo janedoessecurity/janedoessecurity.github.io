@@ -96,11 +96,10 @@ rooms:
     spot: [5.2, 1.9, 14]
     label: planned
     about: "A pretend staff app that signs people in through Keycloak. Staff will reach it on port 443, and the street won't reach it at all."
-    aside: "Starters, movers and leavers. Mostly leavers who still have accounts."
+    aside: "Alan Doe borrowed the desk for a week. That was years ago."
     kit: [pi-1]
     pattern: planks
     furniture:
-      - { is: filing-cabinet, at: [6.2, 1] }
       - { is: chair, at: [5, 2.45] }
     links:
       - { title: "Phantom Account Disorder, in the ward", url: /ward/ }
@@ -145,8 +144,6 @@ rooms:
     aside: "If it's quiet, either all is well or the logging is broken."
     kit: [pi-2]
     pattern: inlay
-    furniture:
-      - { is: chair, at: [9.6, 1.1] }
     links:
       - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
       - { title: "EV-001, the detection rule", url: /evidence/#EV-001 }
@@ -175,11 +172,8 @@ rooms:
     spot: [11, 7.5, 8]
     label: planned
     about: "Empty on purpose. The lab is built in phases, and each step gets checked before the next piece goes in."
-    aside: "The cones have been here longer than some of the staff."
+    aside: "The cone has been here longer than some of the staff."
     pattern: tape
-    furniture:
-      - { is: ladder, at: [10.6, 6.2] }
-      - { is: paint-pots, at: [11.2, 8] }
     links:
       - { title: "What's still to come", url: /lab/architecture/#the-stack }
       - { title: "Where the build is up to", url: /lab/#where-its-at }
@@ -192,7 +186,7 @@ rooms:
     spot: [4.35, 11.4, 16]
     label: designed
     about: "A spare laptop running Kali Linux, pretending to be the internet. It should only ever see the login page."
-    aside: "The van has been there all week. The plumber is not expected."
+    aside: "Quiet, most days. If a plumber's van turns up, nobody called one."
     kit: [kali]
     links:
       - { title: "Attacks, tested and planned", url: /lab/#planned-attacks }
@@ -256,13 +250,12 @@ equipment:
     links:
       - { title: "See it on the rack", url: /lab/#behind-the-pixels }
 
-# People who wander about, besides the cast in the scenes. route: [x, y, seconds to stop there]
-#   hair: short, long or hood. start: how many seconds into their round they begin
-#   carries: parcel or clipboard
+# People who walk about. Kay, Jane, Viktor, Barbara and Alan sit at desks, so they're in the building's own script.
+# Doe Corp is six people. Visitors should only come for a scene: give them scenes: [mfa-fatigue] and they stay away until it plays.
+#   route: [x, y, seconds to stop there]. start: how many seconds into their round they begin. hair: short, long or hood. carries: parcel or clipboard
+#   looks: a finished drawing. Spare ones: analyst (clipboard), courier (parcel), coffee, hr and facilities
 people:
-  - { id: analyst, name: Night shift analyst, hair: short, colours: { h: "#22252f", s: "#c98d5f", t: "#a47cf0" }, carries: clipboard, start: 2, route: [[11.9, 3.15, 7], [12.05, 5, 0], [11, 5, 5], [12.05, 5, 0]] }
-  - { id: sysadmin, name: Sysadmin, hair: short, colours: { h: "#b5622e", s: "#f0c6a0", t: "#38506a" }, start: 6, route: [[2.9, 1.5, 6], [1.9, 1.5, 5], [1.45, 3, 0], [1.45, 4.75, 5], [1.45, 3, 0]] }
-  - { id: courier, name: Courier, hair: long, colours: { h: "#2a2230", s: "#8d5a3b", t: "#ee7a2c" }, carries: parcel, start: 0, route: [[0.2, 9.75, 9], [1.5, 9.75, 0], [1.5, 7.1, 6], [1.5, 9.75, 0]] }
+  - { id: clive, name: "Clive Doe · IT administrator", looks: sysadmin, hair: short, colours: { h: "#b5622e", s: "#f0c6a0", t: "#38506a" }, start: 4, route: [[2.9, 1.5, 26], [1.5, 1.55, 18], [2.9, 1.5, 22], [1.45, 3, 0], [1.45, 4.75, 8], [1.45, 3, 0]] }
 
 # Which rooms the building tour lights up, one line per beat. Leave a beat as [] to light nothing
 tour:

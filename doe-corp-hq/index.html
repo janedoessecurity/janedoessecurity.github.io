@@ -239,12 +239,12 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
     <div class="shots" id="shots"><div class="empty" id="noShots">Pause on a moment and press Take snapshot. Images are 1680 × 1116.</div></div>
     <details>
       <summary>Add your own scene</summary>
-      <p>Scenes live in the <code>SCENES</code> list in the script. Each beat sets a caption, who speaks, what moves and which alerts fire. People: kay, jim, john, jack, joan, jenny, jane, attacker, impostor.</p>
+      <p>Scenes live in the <code>SCENES</code> list in the script. Each beat sets a caption, who speaks, what moves and which alerts fire. People: kay, jane, viktor, barbara, alan, attacker, impostor. Add <code>set:{ street:true }</code> to bring the van and the attacker.</p>
 <pre>{ phase:'attack', clock:'TUE 09:14', dur:5000,
-  caption:"A friendly call to the IT help desk.",
-  flows:[{ from:'van', to:'jack', color:'#ef6a5f' }],
-  say:[{ who:'attacker', text:"Hi, it's Jim. I'm locked out.", at:0 },
-       { who:'jack', text:'No problem, Jim!', at:.5 }] }</pre>
+  caption:"A friendly call to the managing director.", set:{ street:true },
+  flows:[{ from:'van', to:'alan', color:'#ef6a5f' }],
+  say:[{ who:'attacker', text:"Hi, it's IT. What's your password?", at:0 },
+       { who:'alan', text:'Nice try.', at:.5 }] }</pre>
     </details>
   </section>
 </div>
@@ -257,69 +257,71 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
    phase: tour | setup | attack | detect | defend
    dur: ms. say.at / say.until: 0..1 through the beat.
    flows: dots travelling between people or named points (van, reception, locker, soc, office, home, fence).
-   set: flags that stay on for later beats (lunch, logHot, alert, defended).
+   set: flags that stay on for later beats (lunch, logHot, alert, defended, street: the van and the attacker are outside).
    show / hide: people. move: walk a path, optionally sit at the end.
    card: the box in the top-right corner. */
 const SCENES = [
   { id:'mfa-fatigue', title:'MFA fatigue', short:'MFA FATIGUE', loop:false, beats:[
-    { phase:'setup', clock:'MON 12:31', dur:4200, caption:"Jim Doe is eating lunch at his desk.",
-      set:{lunch:true}, say:[{who:'jim', text:'Lunch at last.', at:.15}] },
-    { phase:'attack', clock:'MON 12:32', dur:5200, caption:"Outside, an attacker has Jim's password from an old breach. They sign in as him.",
-      flows:[{from:'van', to:'reception', color:'#ef6a5f'}], say:[{who:'attacker', text:'jim.doe / Summer2026!', at:.1}] },
-    { phase:'attack', clock:'MON 12:32', dur:5000, caption:"The password works, so Keycloak sends a push prompt to Jim's phone.",
-      flows:[{from:'reception', to:'jim', color:'#f2b84b'}], buzz:{who:'jim', from:1, to:1},
-      say:[{who:'kay', text:'Approve sign-in?', at:0, until:.5}, {who:'jim', text:"Huh? I didn't sign in.", at:.42}] },
-    { phase:'attack', clock:'MON 12:33', dur:6600, caption:"The attacker keeps trying, and Jim keeps getting prompts.",
-      set:{logHot:true}, flows:[{from:'van', to:'reception', color:'#ef6a5f'}, {from:'reception', to:'jim', color:'#f2b84b'}],
-      buzz:{who:'jim', from:2, to:11},
-      say:[{who:'jim', text:'Deny.', at:0}, {who:'jim', text:'Deny!', at:.3}, {who:'jim', text:'Seriously??', at:.62}, {who:'attacker', text:'Again.', at:.15, until:.75}] },
-    { phase:'attack', clock:'MON 12:42', dur:4600, caption:"On the twelfth prompt, Jim taps Approve just to make it stop.",
-      buzz:{who:'jim', from:12, to:12}, flows:[{from:'jim', to:'reception', color:'#55c995'}], say:[{who:'jim', text:'FINE. Approve.', at:.1}] },
-    { phase:'attack', clock:'MON 12:42', dur:7200, caption:"The attacker is in. As far as Doe Corp can tell, they are Jim.",
+    { phase:'setup', clock:'MON 12:31', dur:4200, caption:"Viktor Doe is eating lunch at their desk.",
+      set:{lunch:true, street:true}, say:[{who:'viktor', text:'Lunch at last.', at:.15}] },
+    { phase:'attack', clock:'MON 12:32', dur:5200, caption:"Outside, an attacker has Viktor's password from an old breach. They sign in as Viktor.",
+      flows:[{from:'van', to:'reception', color:'#ef6a5f'}], say:[{who:'attacker', text:'viktor.doe / Summer2026!', at:.1}] },
+    { phase:'attack', clock:'MON 12:32', dur:5000, caption:"The password works, so Keycloak sends a push prompt to Viktor's phone.",
+      flows:[{from:'reception', to:'viktor', color:'#f2b84b'}], buzz:{who:'viktor', from:1, to:1},
+      say:[{who:'kay', text:'Approve sign-in?', at:0, until:.5}, {who:'viktor', text:"Huh? I didn't sign in.", at:.42}] },
+    { phase:'attack', clock:'MON 12:33', dur:6600, caption:"The attacker keeps trying, and Viktor keeps getting prompts.",
+      set:{logHot:true}, flows:[{from:'van', to:'reception', color:'#ef6a5f'}, {from:'reception', to:'viktor', color:'#f2b84b'}],
+      buzz:{who:'viktor', from:2, to:11},
+      say:[{who:'viktor', text:'Deny.', at:0}, {who:'viktor', text:'Deny!', at:.3}, {who:'viktor', text:'Seriously??', at:.62}, {who:'attacker', text:'Again.', at:.15, until:.75}] },
+    { phase:'attack', clock:'MON 12:42', dur:4600, caption:"On the twelfth prompt, Viktor taps Approve just to make it stop.",
+      buzz:{who:'viktor', from:12, to:12}, flows:[{from:'viktor', to:'reception', color:'#55c995'}], say:[{who:'viktor', text:'FINE. Approve.', at:.1}] },
+    { phase:'attack', clock:'MON 12:42', dur:7200, caption:"The attacker is in. As far as Doe Corp can tell, they are Viktor.",
       show:['impostor'], move:[{who:'impostor', delay:700, sit:true, path:[[1.5,7.6],[2.6,6.6],[3.5,6.6],[3.45,4.95],[4.35,5.15]]}],
-      say:[{who:'attacker', text:"I'm in.", at:0, until:.45}, {who:'impostor', text:"Hi, I'm Jim.", at:.72}] },
+      say:[{who:'attacker', text:"I'm in.", at:0, until:.45}, {who:'impostor', text:"Hi, I'm Viktor.", at:.72}] },
     { phase:'detect', clock:'MON 12:43', dur:5800, caption:"Security spots it: 12 push prompts for one account in 11 minutes, then a sign-in from a new device.",
       set:{alert:true}, say:[{who:'jane', text:"That's not normal.", at:.2}],
-      card:{tone:'attack', title:'ALERT · MFA FATIGUE', lines:['jim.doe: 12 push prompts in 11 min', 'then a sign-in from a new device']} },
-    { phase:'defend', clock:'MON 12:50', dur:6800, caption:"Fix: end the session, reset Jim's password, and turn on number matching with a limit on prompts.",
+      card:{tone:'attack', title:'ALERT · MFA FATIGUE', lines:['viktor.doe: 12 push prompts in 11 min', 'then a sign-in from a new device']} },
+    { phase:'defend', clock:'MON 12:50', dur:6800, caption:"Fix: end the session, reset Viktor's password, and turn on number matching with a limit on prompts.",
       set:{alert:false, defended:true, logHot:false}, hide:['impostor'],
-      say:[{who:'kay', text:'Type the number on screen.', at:.1}, {who:'jim', text:"Wait, that wasn't me?", at:.45}],
+      say:[{who:'kay', text:'Type the number on screen.', at:.1}, {who:'viktor', text:"Wait, that wasn't me?", at:.45}],
       card:{tone:'defend', title:'FIXED', lines:['Session ended, password reset', 'Number matching + push limits on']} }
   ],
   // "After the fix": the same attack with the defences already switched on
   fixed:{ beats:[
     { phase:'setup', clock:'MON 12:31', dur:4800, caption:"Same lunch, same stolen password. This time Doe Corp has number matching and a limit on push prompts.",
-      set:{lunch:true, defended:true}, say:[{who:'jim', text:'Lunch at last.', at:.2}] },
-    { phase:'attack', clock:'MON 12:32', dur:5200, caption:"The attacker signs in with Jim's password, just like before.",
-      flows:[{from:'van', to:'reception', color:'#ef6a5f'}], say:[{who:'attacker', text:'jim.doe / Summer2026!', at:.1}] },
-    { phase:'attack', clock:'MON 12:32', dur:6400, caption:"Now the login page shows a number that Jim has to type into his phone. He can't see it, so he can't approve by accident.",
-      flows:[{from:'reception', to:'van', color:'#f2b84b'}, {from:'reception', to:'jim', color:'#f2b84b'}], buzz:{who:'jim', from:1, to:1},
-      say:[{who:'attacker', text:'It says 47.', at:.05, until:.6}, {who:'kay', text:'Enter the number on your screen.', at:.15, until:.55}, {who:'jim', text:'What number? Deny.', at:.55}] },
+      set:{lunch:true, defended:true, street:true}, say:[{who:'viktor', text:'Lunch at last.', at:.2}] },
+    { phase:'attack', clock:'MON 12:32', dur:5200, caption:"The attacker signs in with Viktor's password, just like before.",
+      flows:[{from:'van', to:'reception', color:'#ef6a5f'}], say:[{who:'attacker', text:'viktor.doe / Summer2026!', at:.1}] },
+    { phase:'attack', clock:'MON 12:32', dur:6400, caption:"Now the login page shows a number that Viktor has to type into the app. Only the attacker can see it, so there's no approving by accident.",
+      flows:[{from:'reception', to:'van', color:'#f2b84b'}, {from:'reception', to:'viktor', color:'#f2b84b'}], buzz:{who:'viktor', from:1, to:1},
+      say:[{who:'attacker', text:'It says 47.', at:.05, until:.6}, {who:'kay', text:'Enter the number on your screen.', at:.15, until:.55}, {who:'viktor', text:'What number? Deny.', at:.55}] },
     { phase:'attack', clock:'MON 12:34', dur:6200, caption:"The attacker keeps trying. After three prompts in five minutes, Doe Corp stops sending them.",
-      set:{logHot:true}, flows:[{from:'van', to:'reception', color:'#ef6a5f'}, {from:'reception', to:'jim', color:'#f2b84b', blocked:true}],
-      buzz:{who:'jim', from:2, to:3},
-      say:[{who:'attacker', text:'Again.', at:0, until:.4}, {who:'kay', text:'No more prompts for jim.doe.', at:.45}, {who:'attacker', text:'Hmm.', at:.8}] },
-    { phase:'detect', clock:'MON 12:35', dur:5800, caption:"Security still gets an alert: the right password, three denied prompts and a new device. Someone has Jim's password.",
-      set:{alert:true}, say:[{who:'jane', text:"Someone has Jim's password.", at:.2}],
-      card:{tone:'attack', title:'ALERT · MFA DENIED', lines:['jim.doe: right password, 3 denials', 'push limit hit, new device']} },
-    { phase:'defend', clock:'MON 12:40', dur:6600, caption:"Nobody got in. Jim resets his password and the attacker's address is blocked.",
-      set:{alert:false, logHot:false}, say:[{who:'jim', text:'Glad I said no.', at:.15}, {who:'attacker', text:'Nothing. Next target.', at:.5}],
+      set:{logHot:true}, flows:[{from:'van', to:'reception', color:'#ef6a5f'}, {from:'reception', to:'viktor', color:'#f2b84b', blocked:true}],
+      buzz:{who:'viktor', from:2, to:3},
+      say:[{who:'attacker', text:'Again.', at:0, until:.4}, {who:'kay', text:'No more prompts for viktor.doe.', at:.45}, {who:'attacker', text:'Hmm.', at:.8}] },
+    { phase:'detect', clock:'MON 12:35', dur:5800, caption:"Security still gets an alert: the right password, three denied prompts and a new device. Someone has Viktor's password.",
+      set:{alert:true}, say:[{who:'jane', text:"Someone has Viktor's password.", at:.2}],
+      card:{tone:'attack', title:'ALERT · MFA DENIED', lines:['viktor.doe: right password, 3 denials', 'push limit hit, new device']} },
+    { phase:'defend', clock:'MON 12:40', dur:6600, caption:"Nobody got in. Viktor resets the password and the attacker's address is blocked.",
+      set:{alert:false, logHot:false}, say:[{who:'viktor', text:'Glad I said no.', at:.15}, {who:'attacker', text:'Nothing. Next target.', at:.5}],
       card:{tone:'defend', title:'ATTACK FAILED', lines:['No sign-in, password reset', 'Attacker IP blocked']} }
   ]}},
   { id:'building-tour', title:'Building tour', short:'BUILDING TOUR', loop:true, beats:[
     { phase:'tour', clock:'MON 09:00', dur:4800, caption:"Welcome to Doe Corp: one building, five networks and a lot of people called Doe." },
     { phase:'tour', clock:'MON 09:01', dur:5000, caption:"Every wall is a rule on the UniFi Gateway Lite in the comms cupboard. It decides who can talk to whom." },
     { phase:'tour', clock:'MON 09:02', dur:5400, caption:"Staff sign in at reception. Kay on the front desk is Keycloak, the login system.",
-      flows:[{from:'joan', to:'reception', color:'#55c995'}, {from:'jenny', to:'reception', color:'#55c995'}, {from:'john', to:'reception', color:'#55c995'}],
+      flows:[{from:'barbara', to:'reception', color:'#55c995'}, {from:'viktor', to:'reception', color:'#55c995'}, {from:'alan', to:'reception', color:'#55c995'}],
       say:[{who:'kay', text:'Morning! Passkey, please.', at:.1}] },
     { phase:'tour', clock:'MON 09:03', dur:5000, caption:"Every sign-in is logged. Grafana Alloy sends the logs down a one-way pipe to Loki in Security, where alert rules watch for trouble.",
       pipeGlow:true, say:[{who:'jane', text:'Logs are coming in.', at:.3}] },
     { phase:'tour', clock:'MON 09:05', dur:5600, caption:"Doe Corp can drop logs into the evidence locker but can't open it, so an attacker can't wipe their tracks.",
       flows:[{from:[2,2.2,18], to:[11.5,5,10], color:'#ef6a5f', blocked:true}] },
     { phase:'tour', clock:'MON 09:08', dur:5400, caption:"The street plays the internet. From out here you can reach the front desk and nothing else.",
+      set:{street:true},
       flows:[{from:'van', to:'reception', color:'#cfd3dc'}, {from:'van', to:[6.5,9,6], color:'#ef6a5f', blocked:true}],
       say:[{who:'attacker', text:'Just looking.', at:.25}] },
     { phase:'tour', clock:'MON 09:10', dur:5400, caption:"My home network is behind the fence. Nothing in the lab can reach it.",
+      set:{street:false},
       flows:[{from:'office', to:'fence', color:'#ef6a5f', blocked:true}, {from:'soc', to:[14.2,2.5,14], color:'#ef6a5f', blocked:true}] }
   ]}
 ];
@@ -541,9 +543,9 @@ function world(t){
   if(!HIRES) add(.42+7.3, ()=>box(.2,6.6,0,.45,1.4,5,WOODF));
   plant(.35,8.35);
   // staff office
-  [[3.8,5.4],[5.6,5.4],[7.4,5.4],[3.8,7.6,'jim'],[5.6,7.6],[7.4,7.6,'help']].forEach(([x,y,id])=>desk({x,y,extra:
-    id==='jim'?()=>{ if(flags.lunch) box(x+.12,y+.42,9,.28,.18,2,F('#e2b86c','#f3d498')); }:
-    id==='help'?()=>{ box(x+.12,y+.4,9,.22,.16,2,F('#d0605a','#e88a80')); }:null}));
+  // Viktor's desk, Barbara's, and one kept free for visitors
+  [[5.4,7.3,'viktor'],[7.4,5.4],[3.8,5.4]].forEach(([x,y,id])=>desk({x,y,art:id==='viktor'?3:undefined,extra:
+    id==='viktor'?()=>{ if(flags.lunch) box(x+.12,y+.42,9,.28,.18,2,F('#e2b86c','#f3d498')); }:null}));
   if(!HIRES) add(8.4+4.35+.35, ()=>{ box(8.4,4.35,0,.35,.35,10,F('#dfe6ec','#f4f7f9')); box(8.45,4.4,10,.25,.25,6,F('#79c4ec','#a8dcf5')); });
   plant(8.45,8.45);
   // security
@@ -552,10 +554,10 @@ function world(t){
   if(!HIRES) add(10.4+3.9, ()=>{ box(9.6,3.7,0,1.6,.4,12,STEELF); for(let r=0;r<2;r++) for(let i=0;i<6;i++) onL(4.1,9.66+i*.25,9.66+i*.25+.2,1.5+r*5.5,4.8+r*5.5,i%3?'#c9a66b':'#b18e57'); });
   // annex: Pi 3, coming soon
   if(!HIRES) add(12.3+6.8, ()=>{ box(11.9,6.4,0,.8,.8,8,CRATEF); onL(7.2,12.0,12.6,3.5,4.5,'#8a6440'); });
-  cone(9.5,6.6); cone(12.4,8.5);
+  cone(9.5,6.6);
 
   // street
-  if(!HIRES) add(2.3+11.4, t=>{
+  if(!HIRES&&HP.van()<.3) add(2.3+11.4, t=>{
     box(1.4,11.95,0,.45,.12,4,TYREF); box(2.9,11.95,0,.45,.12,4,TYREF);
     box(1.0,10.8,2,2.6,1.2,15,VANF);
     onL(12.0,2.75,3.45,9,14,'#38506a'); onL(12.0,1.15,2.55,9,14,'#38506a'); onR(3.6,10.95,11.85,9,14,'#4a6a8a');
@@ -587,15 +589,15 @@ const SPR={
 };
 const WALK=[[".op..po.",".bb..bb."],[".op.po..",".bb.bb.."]];
 const CHAR_DEFS={
-  kay:     {name:'Kay · Keycloak', x:1.55, y:5.35, sit:true, hair:'long',  pal:{h:'#5b3f8c', s:'#e9b98f', t:'#f2b84b'}},
-  jim:     {name:'Jim Doe · New starter', x:4.35, y:7.35, sit:true, hair:'short', pal:{h:'#6b4a2e', s:'#f0c6a0', t:'#4f7fd0'}},
-  john:    {name:'John Doe · IT admin', x:6.15, y:7.35, sit:true, hair:'short', pal:{h:'#2a2230', s:'#8d5a3b', t:'#d0605a'}},
-  jack:    {name:'Jack Doe · Help desk', x:7.95, y:7.35, sit:true, hair:'short', pal:{h:'#1e1b22', s:'#c98d5f', t:'#3fa27a'}},
-  joan:    {name:'Joan Doe · CEO', x:6.15, y:5.15, sit:true, hair:'long',  pal:{h:'#c2873e', s:'#f3d0b0', t:'#8a6fc8'}},
-  jenny:   {name:'Jenny Doe · Finance', x:7.95, y:5.15, sit:true, hair:'long', pal:{h:'#7a2f2a', s:'#a8744f', t:'#e0a43a'}},
-  jane:    {name:'Jane Doe · Security lead', x:11.55, y:1.75, sit:true, hair:'long', pal:{h:'#2b2033', s:'#f0c6a0', t:'#a47cf0'}},
-  attacker:{name:'Attacker', x:4.4, y:11.55, sit:false, hair:'hood', laptop:true, bad:true, pal:{h:'#34343f', s:'#6e5a50', t:'#34343f', p:'#22222b', b:'#111116', e:'#ff6b5e'}},
-  impostor:{name:'"Jim"', x:1.5, y:9.8, sit:false, hidden:true, hair:'short', bad:true, pal:{h:'#6b4a2e', s:'#f0c6a0', t:'#4f7fd0', o:'#d8433a'}}
+  // Doe Corp's permanent staff. looks: which finished drawing they use. Clive walks, so is under people: in the blog's _data/hq.yml
+  kay:     {name:'Kay Doe · Receptionist', x:1.55, y:5.35, sit:true, hair:'long',  pal:{h:'#5b3f8c', s:'#e9b98f', t:'#f2b84b'}},
+  viktor:  {name:'Viktor Doe · Software engineer', looks:'jim', x:5.95, y:7.05, sit:true, hair:'short', pal:{h:'#6b4a2e', s:'#f0c6a0', t:'#4f7fd0'}},
+  barbara: {name:'Barbara Doe · Finance manager', looks:'joan', x:7.95, y:5.15, sit:true, hair:'long', pal:{h:'#c2873e', s:'#f3d0b0', t:'#8a6fc8'}},
+  alan:    {name:'Alan Doe · Managing director', looks:'john', x:5.15, y:1.35, sit:true, hair:'short', pal:{h:'#2a2230', s:'#8d5a3b', t:'#d0605a'}},
+  jane:    {name:'Jane Doe · Security engineer', x:11.55, y:1.75, sit:true, hair:'long', pal:{h:'#2b2033', s:'#f0c6a0', t:'#a47cf0'}},
+  // only here when a scene needs them. The attacker comes and goes with the van: set:{street:true} in a beat brings both
+  attacker:{name:'Attacker', x:4.4, y:11.55, sit:false, hidden:true, hair:'hood', laptop:true, bad:true, pal:{h:'#34343f', s:'#6e5a50', t:'#34343f', p:'#22222b', b:'#111116', e:'#ff6b5e'}},
+  impostor:{name:'"Viktor"', x:1.5, y:9.8, sit:false, hidden:true, hair:'short', bad:true, pal:{h:'#6b4a2e', s:'#f0c6a0', t:'#4f7fd0', o:'#d8433a'}}
 };
 function buildPal(p){ const t=p.t, h=p.h; return {o:p.o||OUT, e:p.e||OUT, h, H:dk(h,.72), s:p.s, t, T:dk(t,.78), p:p.p||'#34384d', b:p.b||'#25222e'}; }
 function drawChar(c,t){
@@ -697,7 +699,7 @@ function legend(){
 }
 function overlayHi(t,b,p){
   if(opts.labels) drawLabels();
-  if(opts.names) for(const c of Object.values(chars)){ if(c.hidden) continue; const [x,y]=P(c.x,c.y,c.sit?4:0); const nm=c.name, w=Math.ceil(tw(nm,5,FP))+6; panel(x-w/2,y+1,w,9,'rgba(24,22,32,.85)','#0f0e14'); text(nm,x,y+2.5,5,FP,c.bad?'#ffb0a8':'#f4efe4','center'); }
+  if(opts.names) for(const c of [...Object.values(chars),...(typeof HPWALK==='undefined'?[]:HPWALK)]){ if(c.hidden||c.x==null) continue; const [x,y]=P(c.x,c.y,c.sit?4:0); const nm=c.name, w=Math.ceil(tw(nm,5,FP))+6; panel(x-w/2,y+1,w,9,'rgba(24,22,32,.85)','#0f0e14'); text(nm,x,y+2.5,5,FP,c.bad?'#ffb0a8':'#f4efe4','center'); }
   const cur={}; (b.say||[]).forEach(s=>{ if(p>=(s.at||0)&&p<(s.until??1.01)) cur[s.who]=s; });
   for(const [who,s] of Object.entries(cur)){ const c=chars[who]; if(!c||c.hidden) continue; const [x,y]=P(c.x,c.y,(c.sit?4:0)+16); bubble(x,y,s.text,c.bad); }
   if(b.buzz){ const bz=b.buzz, n=Math.min(bz.to,bz.from+Math.floor(p*(bz.to-bz.from+1))); const [x,y]=phonePos(bz,t); const s=String(n), w=Math.ceil(tw(s,6,FS))+6; panel(x+4,y-6,w,10,'#ef6a5f',OUT); text(s,x+7,y-4.5,6,FS,'#ffffff'); }
@@ -922,7 +924,9 @@ if(EMBED&&'IntersectionObserver' in window){
    nineties management games. All original art. build-embed.sh adds this to the blog's copy and build-kiosk.py to
    the rack screen's (where hospital-kiosk.js fits it around the real data); the snapshot tool keeps its own look. */
 // what the rack screen changes: who may be about, the tool in hand, where things stand, and when it's dark
-const HP={rack:false, night:()=>false, allow:()=>true, shovel:()=>false, vending:[.2,4.25], skip:()=>false};
+const HP={rack:false, night:()=>false, allow:()=>true, shovel:()=>false, vending:[.2,4.25], skip:()=>false,
+  // and for the new art: how dark it is, which copy of a sprite to use, who a figure is, which screens are off, and how far the van has gone, and where a piece stands (null to leave it out)
+  dark:()=>0, sprite:n=>n, figure:()=>null, screen:(o,k)=>k, van:()=>streetVan(), place:o=>o.at};
 const hpSet=(a,b)=>a.forEach((_,i)=>a[i]=b[i]);
 [[GRASS,['#93cf6e','#87c562']],[PAVE,['#dcd6e6','#cfc8dc']],[ROAD,['#777b98','#70748f']],
  [WALLF,['#ffffff','#f1eafb','#d5c8ec']],[LOWF,['#ffffff','#e6dcf6','#c8b8e4']],[DESKF,F('#e3dcf0','#ffffff')],[WOODF,F('#d08a4c','#eaac72')],
@@ -932,7 +936,7 @@ const hpSet=(a,b)=>a.forEach((_,i)=>a[i]=b[i]);
 
 // the checked backdrop follows the site's light or dark setting
 const hpDark=()=>{ let s=null; try{ s=localStorage.getItem('theme'); }catch(e){} return s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches); };
-function backdrop(){ const c=(HP.rack?HP.night():hpDark())?['#2a2140','#261d3a']:HP.shovel()?['#b4add8','#aaa2d0']:['#e6dff3','#dcd3ee']; for(let y=0;y<LH;y+=12) for(let x=0;x<LW;x+=12){ G.fillStyle=c[(x+y)/12%2]; G.fillRect(x,y,12,12); } }
+function backdrop(){ const c=(HP.rack?HP.night():hpDark())?['#282040','#261e3c']:HP.shovel()?['#b1aad6','#aca5d3']:['#e5ddf2','#dfd7ef']; for(let y=0;y<LH;y+=12) for(let x=0;x<LW;x+=12){ G.fillStyle=c[(x+y)/12%2]; G.fillRect(x,y,12,12); } }
 addEventListener('storage',()=>{ staticDirty=true; });
 
 // two-tone walls: a painted lower half with a stripe on top
@@ -956,25 +960,23 @@ function hpPoster(y,x,c,glyph){ add(-99.1, ()=>{ onL(y,x,x+.8,16,30,'#ffffff'); 
 function hpFurniture(){
   hpRadiatorL(.16,4.55,1.3); hpRadiatorL(4.09,3.3,1.2);
   hpVending(...HP.vending); if(!HP.rack){ hpExtinguisher(2.6,4.09); hpBin(2.6,4.5); } hpExtinguisher(6.3,4.09);
-  hpBin(8.5,6.2); if(!HP.skip('bin')) hpBin(12.45,3.1);
-  plant(6.4,3.35); plant(3.3,8.4); plant(12.3,5.35); plant(12.3,.5); if(!HP.skip('plant')) plant(2.35,8.4);
+  plant(6.4,3.35); plant(12.3,5.35);
   // a padlock poster over the server room
   hpPoster(.152,3.1,'#7536c4',x=>{ onL(.153,x+.22,x+.58,18.5,23.5,'#f2c230'); onL(.153,x+.28,x+.34,23.5,27,'#f2c230'); onL(.153,x+.46,x+.52,23.5,27,'#f2c230'); onL(.153,x+.28,x+.52,26,27.2,'#f2c230'); onL(.153,x+.37,x+.43,20,22,OUT); });
 }
 
 /* ---- people who wander ---- route: [x, y, seconds to stop there] */
-const HPWALK=[
-  {id:'facilities',name:'Facilities',hair:'short',pal:{h:'#8a5a2e',s:'#e9b98f',t:'#4f9fd8',p:'#2f5f96'},can:true,at:0,
-   path:[[3.4,9.75,4],[4.6,9.75,4],[7.5,9.75,4],[9.8,9.75,4],[12,9.75,4],[7.5,9.95,0]]},
-  {id:'coffee',name:'Coffee run',hair:'long',pal:{h:'#d8a13e',s:'#f3d0b0',t:'#ef6a5f'},at:9,path:[[8.3,4.95,4],[8.3,6.7,0],[3.6,6.75,3],[5.2,6.75,1],[8.3,6.7,0]]},
-  {id:'hr',name:'HR',hair:'short',pal:{h:'#3a2a50',s:'#a8744f',t:'#55c995'},at:3,path:[[5.7,1.45,6],[6.1,2.9,2],[4.5,3,3],[6.1,2.9,0]]}
-];
+// who they are comes from people: in the blog's _data/hq.yml. scenes: [ids] keeps someone away until one of those scenes plays
+const HPWALK=[];
 HPWALK.forEach(c=>{ c.palFull=buildPal(c.pal); let s=0; c.legs=c.path.map((p,i)=>{ const q=c.path[(i+1)%c.path.length], d=Math.hypot(q[0]-p[0],q[1]-p[1])/.95; const g={p,q,s,d}; s+=p[2]+d; return g; }); c.total=s; });
 let hpClock=0, hpLast=0;
+// the van and the attacker only come when a beat says street:true. 0 is parked, 9.6 is gone
+function streetVan(){ if(flags.parked) return 0; const s=(scene.beats[beatIdx].set||{}).street, u=reduce?1:Math.min(1,elapsed/1900); return s===true?9.6*(1-u)**2:s===false?9.6*u*u:flags.street?0:9.6; }
 function hpPeople(t){
+  if(!HP.rack) chars.attacker.hidden=HP.van()>.3;
   const stop=reduce||SCRAM.on; if(!stop) hpClock+=Math.min(100,Math.max(0,t-hpLast)); hpLast=t;
   for(const c of HPWALK){
-    if(!HP.allow(c)) continue;
+    c.hidden=!HP.allow(c)||!!(c.scenes&&!c.scenes.includes(scene.id)); if(c.hidden) continue;
     const now=(hpClock/1000+c.at)%c.total, g=c.legs.filter(l=>l.s<=now).pop(), u=Math.max(0,now-g.s-g.p[2])/g.d;
     c.x=g.p[0]+(g.q[0]-g.p[0])*Math.min(1,u); c.y=g.p[1]+(g.q[1]-g.p[1])*Math.min(1,u); c.moving=u>0&&!stop;
     const x=c.x, y=c.y, wet=c.can&&u===0&&g.p[2]>0;
@@ -987,10 +989,10 @@ function hpPeople(t){
 
 /* ---- what the staff are thinking, on quiet days only ---- */
 const HPICON={coffee:['.....','KKKK.','KKKKK','KKKKK','KKKK.'],fish:['..K..','KKK.K','KWKKK','KKK.K','..K..'],zzz:['KKKK.','..K..','.K...','KKKK.','.....'],heart:['.K.K.','KKKKK','KKKKK','.KKK.','..K..'],lock:['.KKK.','.K.K.','KKKKK','KKWKK','KKKKK']};
-const HPTHINK=[['jim','zzz','#4f7fd0'],['jenny','heart','#d8412b'],['john','lock','#7536c4'],['joan','coffee','#8a5a3a'],['jack','fish','#2f86c8'],['kay','lock','#12784a']];
+const HPTHINK=[['viktor','coffee','#8a5a3a'],['kay','lock','#12784a'],['alan','fish','#2f86c8'],['barbara','heart','#d8412b'],['viktor','zzz','#4f7fd0'],['alan','zzz','#4f7fd0']];
 function hpThought(b,p){
-  if(b.phase!=='tour'||SCRAM.on||reduce) return; const n=hpClock/3800, [who,icon,col]=HPTHINK[Math.floor(n)%HPTHINK.length], c=chars[who];
-  if(n%1<.2||!c||c.hidden||(b.say||[]).some(s=>s.who===who)) return;
+  if(b.phase!=='tour'||SCRAM.on||reduce) return; const n=hpClock/9000, [who,icon,col]=HPTHINK[Math.floor(n)%HPTHINK.length], c=chars[who];
+  if(n%1<.65||!c||c.hidden||(b.say||[]).some(s=>s.who===who)) return;
   const [sx,sy]=P(c.x,c.y,c.sit?4:0), x=Math.round(sx)+3, y=Math.round(sy)-29;
   G.fillStyle=OUT; G.fillRect(x,y,11,9); G.fillRect(x-1,y+1,13,7); G.fillRect(x+1,y+10,2,2); G.fillStyle='#ffffff'; G.fillRect(x,y+1,11,7); G.fillRect(x+1,y+10,1,1);
   sprite(HPICON[icon],x+3,y+2,{K:col,W:'#ffffff'});
@@ -1033,6 +1035,7 @@ drawLabels=function(){
    Everything about the lab itself comes from plan.json, which the blog builds from _data/hq.yml, so a new room, person,
    piece of equipment or view is added there. This file only knows how to draw and how to move around.
    build-embed.sh adds it to the blog's copy between hospital.js and drill.js. The rack screen doesn't use it. */
+let DRAW=null;   // the new art's own drawing functions, for the rack screen
 let HIRES=false;   // true once a room has new art: the building is then painted straight onto the screen at full detail
 {
 const HQ={rooms:[],equipment:[],people:[],tour:[],views:[],rules:[],networks:{},overview:null}, XLAB={labels:{},kit:{}};
@@ -1147,7 +1150,7 @@ const xWorld=world; world=function(t){
     (r.walls||[]).forEach(w=>(w.side==='x'?wallsX:wallsY)(w.at,w.from,w.to,w.height||14,w.gaps,WALLF));
     (r.furniture||[]).forEach(o=>{ if(HQ_KIT[o.is]) HQ_KIT[o.is](...o.at,o); });
   }
-  for(const c of HPWALK) if(CARRY[c.carries]&&!(HIRES&&c.redrawn)) add(c.x+c.y+.02,()=>{ const [x,y]=P(c.x,c.y); CARRY[c.carries](Math.round(x),Math.round(y)); });
+  for(const c of HPWALK) if(CARRY[c.carries]&&!c.hidden&&!(HIRES&&c.redrawn)) add(c.x+c.y+.02,()=>{ const [x,y]=P(c.x,c.y); CARRY[c.carries](Math.round(x),Math.round(y)); });
   for(const [p,k] of lit()) add(-98,()=>edge(p,k,t));
 };
 const xLow=overlayLow; overlayLow=function(t,b){ xLow(t,b); drawTraffic(t); if(sel&&there(sel)) brackets(sel,t); };
@@ -1277,7 +1280,7 @@ function hud(t,b,p){
     for(const [pts,c,no,s] of traffic()) if(s){ const [x,y]=along(pts,view.shows==='path'?.5:.42); chip(...seen(x,y),s,c,taken); }
     if(opts.labels&&!who) for(const [q,k] of on) plateFor(q,true,taken);
     if(opts.labels&&names) for(const r of HQ.rooms) if(!on.has(r)) plateFor(r,false,taken);
-    if(opts.names) for(const c of Object.values(chars)) if(!c.hidden) nameTag(c);
+    if(opts.names) for(const c of [...Object.values(chars),...HPWALK]) if(!c.hidden&&c.x!=null) nameTag(c);
     if(who&&opts.labels){ const [x,y]=P(who.x,who.y,who.sit?4:0), [n,s]=who.name.split(' · '); plate(...seen(x,y-18),n,s||'',who.bad?'#ef6a5f':'#7536c4'); }
     const cur={}; (b.say||[]).forEach(s=>{ if(p>=(s.at||0)&&p<(s.until??1.01)) cur[s.who]=s; });
     for(const id in cur){ const c=chars[id]; if(!c||c.hidden) continue; const [x,y]=P(c.x,c.y,(c.sit?4:0)+16), [vx,vy]=seen(x,y); if(vx>0&&vx<LW&&vy>0&&vy<cv.height/U+10) bubble(vx,vy,cur[id].text,c.bad); }
@@ -1409,7 +1412,7 @@ function load(d){
   // make the drawing bigger if the plan has outgrown it
   const m=EMBED?20:8, b=bounds([GROUND,...HQ.rooms.map(r=>r.area)]), l=Math.max(0,Math.ceil(m-b.x)), u=Math.max(0,Math.ceil(16-b.y));
   OX+=l; OY+=u; LW=Math.max(LW+l,Math.ceil(b.x+b.w+l+m)); LH=Math.max(LH+u,Math.ceil(b.y+b.h+u+m)); lo.width=st.width=LW; lo.height=st.height=LH; staticDirty=true;
-  for(const q of HQ.people||[]){ const c={id:q.id,name:q.name,hair:q.hair,carries:q.carries,at:q.start||0,path:q.route,palFull:buildPal(q.colours)}; let s=0;
+  for(const q of HQ.people||[]){ const c={id:q.id,name:q.name,hair:q.hair,carries:q.carries,looks:q.looks,scenes:q.scenes,at:q.start||0,path:q.route,palFull:buildPal(q.colours)}; let s=0;
     c.legs=c.path.map((p,i)=>{ const n=c.path[(i+1)%c.path.length], g={p,q:n,s,d:Math.max(.01,Math.hypot(n[0]-p[0],n[1]-p[1])/.95)}; s+=p[2]+g.d; return g; }); c.total=s; HPWALK.push(c); }
   onPlan();
 }
@@ -1445,23 +1448,31 @@ const ART_ROOMS=[
     pieces:[{is:'sec-unit',at:[9.1,.32],depth:.5},{is:'sec-door',at:[11.5,4.5],depth:.5}] },
   // the tube hangs over the wiki and Security, so it's cut up like a wall and drawn a little in front.
   { id:'evidence-locker', shell:'locker-shell', walls:[{is:'locker-wall-front',side:'x',at:6,from:9,to:11.5},{is:'locker-tube',side:'y',at:9.25,from:0,to:4,depth:.6}],
-    pieces:[{is:'locker-sign',at:[0,0],depth:14.4},{is:'locker-intake',at:[9.09,3.62],depth:.45},{is:'locker-shelf',at:[9.7,3.6],depth:1.5},{is:'locker-steps',at:[10.2,4.72],depth:.4}] },
+    pieces:[{is:'locker-sign',at:[0,0],depth:14.4},{is:'locker-intake',at:[9.09,3.62],depth:.45},{is:'locker-shelf',at:[9.7,3.6],depth:1.5}] },
   { id:'annex', shell:'annex-shell', walls:[{is:'annex-wall-front',side:'x',at:9,from:9,to:13},{is:'annex-wall-low',side:'y',at:13,from:6,to:9}],
-    pieces:[{is:'annex-sign',at:[0,0],depth:16.4},{is:'annex-swatch',at:[0,0],depth:17.9},{is:'annex-crate',at:[11.9,6.4],depth:.8},{is:'annex-table',at:[11.93,7.74],depth:.6}] } ];
+    pieces:[{is:'annex-sign',at:[0,0],depth:16.4},{is:'annex-crate',at:[11.9,6.4],depth:.8},{is:'annex-table',at:[11.93,7.74],depth:.6}] } ];
 // who has been redrawn, whichever room they're in
 const FIGURES=Object.fromEntries(['kay','jane','analyst','sysadmin','courier','coffee','hr','impostor','jim','john','jack','joan','jenny','facilities','attacker'].map(n=>[n,n]));
+const figure=c=>HP.figure(c)||c.looks||FIGURES[c.id];
 const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });
 
 // a sprite at the size this zoom needs, reduced in halves so no detail is skipped
 function sized(n){
-  if(ART.z!==Z){ ART.made.clear(); ART.z=Z; } let c=ART.made.get(n); if(c) return c;
+  const dark=HP.dark(); if(ART.z!==Z||ART.dark!==dark){ ART.made.clear(); ART.z=Z; ART.dark=dark; } let c=ART.made.get(n); if(c) return c;
   if(n[0]==='!'){ const a=sized(n.slice(1)); c=document.createElement('canvas'); c.width=a.width; c.height=a.height; const g=c.getContext('2d'); g.drawImage(a,0,0); g.globalCompositeOperation='source-in'; g.fillStyle='#d8433a'; g.fillRect(0,0,c.width,c.height); ART.made.set(n,c); return c; }   // the same shape in red
   let [x,y,w,h]=ART.s[n], from=ART.img; const W=w/ART.k*Z, H=h/ART.k*Z; x*=ART.q; y*=ART.q; w*=ART.q; h*=ART.q; if(Z>ART.k*ART.q) wantFull();
   for(;;){ const last=w/2<W, a=last?W:w>>1, b=last?H:h>>1; c=document.createElement('canvas'); c.width=a; c.height=b; const g=c.getContext('2d'); g.imageSmoothingEnabled=w!==a; g.imageSmoothingQuality='high'; g.drawImage(from,x,y,w,h,0,0,a,b); if(last) break; from=c; x=y=0; w=a; h=b; }
-  ART.made.set(n,c); return c;
+  if(dark&&!n.endsWith('~')) nightfall(c,n,dark); ART.made.set(n,c); return c;
+}
+// after dark: everything sinks towards navy, people and screens less so, and lit windows and lamps not at all
+function nightfall(c,n,k){
+  const g=c.getContext('2d'), lit=/house|lamp|beacon-1/.test(n)&&g.getImageData(0,0,c.width,c.height); if(/sec-board|beacon-1|rk-tree/.test(n)) k*=.25; else if(/-(stand|walk|type|talk|wave)-|staff-monitor|console|cage|robot/.test(n)) k*=.6;
+  g.globalCompositeOperation='source-atop'; g.fillStyle=`rgba(16,18,46,${k})`; g.fillRect(0,0,c.width,c.height); if(!lit) return;
+  const house=/house/.test(n), o=g.getImageData(0,0,c.width,c.height), a=lit.data, b=o.data; for(let i=0;i<a.length;i+=4) if(a[i]>212&&a[i+1]>(house?212:165)&&a[i+2]<205&&a[i]-a[i+2]>38){ b[i]=a[i]; b[i+1]=a[i+1]; b[i+2]=a[i+2]; } g.putImageData(o,0,0);
 }
 // cut: [from, to] across the sprite, in the building's pixels, for walls that people walk behind
 function put(n,x,y,cut,up){
+  n=HP.sprite(n);
   const q=ART.s[n[0]==='!'?n.slice(1):n]; if(!q) return; const c=sized(n), [sx,sy]=P(x,y,up||0), X=(Math.round(sx*Z-ox)+ox)/Z-q[4]/ART.k, Y=(Math.round(sy*Z-oy)+oy)/Z-q[5]/ART.k, w=q[2]/ART.k, h=q[3]/ART.k;
   if(!cut) return G.drawImage(c,X,Y,w,h); const a=Math.max(0,cut[0]+q[4]/ART.k), b=Math.min(w,cut[1]+q[4]/ART.k); if(b>a) G.drawImage(c,a*Z,0,(b-a)*Z,c.height,X+a,Y,b-a,h);
 }
@@ -1479,10 +1490,10 @@ plant=(x,y)=>redone(x,y)?stand(x>12&&y<1?'plant-small':'plant',x+.15,y+.15,.1):a
 // desks: DESK n has its own clutter. The screen goes red in a drill, like the originals, and an empty seat keeps its chair
 desk=o=>{ const {x,y}=o; if(!redone(x,y)) return aDesk(o); if(o.cols===RECEPF) return;
   if(o.cols===DARKDESKF) return console04(x,y);
-  if(o.cols===WOODF){ add(-97.6,()=>shadowIn(areaAt(x,y),'hr-desk',x,y)); add(x+y+.925,()=>{ put('hr-desk',x,y); put('hr-monitor-'+(SCRAM.on?1:0),x,y); }); return; }   // used from the near side, so it brings its own chair
-  const k=((Math.round((x-3.8)/1.8)+(y>6.5?3:0))%6+6)%6, sx=x+.55, sy=y-.25;
+  if(o.cols===WOODF){ add(-97.6,()=>shadowIn(areaAt(x,y),'hr-desk',x,y)); add(x+y+.925,()=>{ put('hr-desk',x,y); put('staff-monitor-'+(SCRAM.on?2:1),x+.1,y,null,.4); }); return; }   // Alan sits behind it
+  const k=o.art??((Math.round((x-3.8)/1.8)+(y>6.5?3:0))%6+6)%6, sx=x+.55, sy=y-.25;
   add(-97.6,()=>shadowIn(areaAt(x,y),'staff-desk-0',x,y));
-  add(x+y+.925,()=>{ put('staff-desk-'+k,x,y); put('staff-monitor-'+(SCRAM.on?2:k%2),x,y); if(k===3&&flags.lunch) put('staff-lunch',x+.86,y+.38,null,9); });
+  add(x+y+.925,()=>{ put('staff-desk-'+k,x,y); put(HP.screen(o,'staff-monitor-'+(SCRAM.on?2:k%2)),x,y); if(k===3&&flags.lunch) put('staff-lunch',x+.86,y+.38,null,9); });
   if(!Object.values(chars).some(c=>c.sit&&!c.hidden&&Math.hypot(c.x-sx,c.y-sy)<.4)) stand('chair',sx,sy,0); };
 const aRadiator=hpRadiatorL; hpRadiatorL=(y,x,w)=>redone(x,y)?add(x+w/2+y+.12,()=>put('radiator',x,y<1?y+.03:y)):aRadiator(y,x,w); hpVending=(x,y)=>redone(x,y)||aVend(x,y); hpBin=(x,y)=>redone(x,y)?stand('bin',x+.14,y+.14,0):aBin(x,y); hpExtinguisher=(x,y)=>!redone(x,y)?aExt(x,y):x<3||add(x+y+.2,()=>put('extinguisher',x+.085,y-.01));
 const aPoster=hpPoster, aRack=rack, aAz5=az5Button;
@@ -1574,18 +1585,19 @@ const KIT_ART={
 for(const [is,k] of Object.entries(KIT_ART)){ const was=HQ_KIT[is]; HQ_KIT[is]=(x,y,o)=>{ if(!redone(x,y)) return was(x,y,o); if(k.shadow) add(-97.6,()=>shadowIn(areaAt(x,y),k.shadow,x,y)); k.depth==null?k.draw(x,y):add(x+y+(o.lift||0)*.03+k.depth,t=>k.draw(x,y,o,t)); }; }
 
 /* people: walk frames follow the distance covered, so feet don't slide */
-const STAND=[0,0,0,0,3,0,0,1,1,1,1,0,0,0,2,2,2,0,3,0], TYPE=[0,1,2,3,0,1,2,3,5,1,2,3,0,1,4,4,4,4,0,1,2,3];
+const STAND=[0,0,0,0,3,0,0,1,1,1,1,0,0,0,2,2,2,0,3,0], rest=n=>Array(n).fill(0);
+const TYPE=[0,1,2,3,0,1,2,3,5,1,2,3,0,1,2,3,...rest(16),5,...rest(14),4,4,4,4,4,4,4,0,1,2,3,0,1,2,...rest(20),5,...rest(12)];   // a burst of typing, then a quiet moment
 function frameOfPerson(c,t){
-  const n=FIGURES[c.id]; if(c.sit){ const b=scene.beats[beatIdx], p=elapsed/b.dur, talks=!view&&(b.say||[]).some(s=>s.who===c.id&&p>=(s.at||0)&&p<(s.until??1.01)); const late=n.length*700+n.charCodeAt(1)*370;   // so they don't all move together
+  const n=figure(c); if(c.sit){ const b=scene.beats[beatIdx], p=elapsed/b.dur, talks=!view&&(b.say||[]).some(s=>s.who===c.id&&p>=(s.at||0)&&p<(s.until??1.01)); const late=n.length*700+n.charCodeAt(1)*370;   // so they don't all move together
     return talks?(n==='kay'?'kay-wave-'+Math.floor(t/130)%6:n+'-talk-'+Math.floor(t/190)%4):n+'-type-'+(t?TYPE[Math.floor((t+late)/170)%TYPE.length]:0); }
   const dx=c.x-(c.lx??c.x), dy=c.y-(c.ly??c.y), d=Math.hypot(dx,dy); c.lx=c.x; c.ly=c.y; if(d>.001&&d<1){ c.went=(c.went||0)+d; c.face=Math.abs(dx)>Math.abs(dy)?(dx>0?'se':'nw'):(dy>0?'sw':'ne'); }
   return c.moving?`${n}-walk-${c.face||'sw'}-${Math.floor((c.went||0)/.8*8)%8}`:still(`${n}-stand-${c.face||'sw'}-`,STAND[Math.floor(t/330)%STAND.length]);
 }
 const aChar=drawChar; const still=(n,f)=>ART.s[n+f]?n+f:n+0;
-drawChar=(c,t)=>{ if(!HIRES||!FIGURES[c.id]) return aChar(c,t); const n=frameOfPerson(c,t), e=.7;
+drawChar=(c,t)=>{ if(!HIRES||!figure(c)) return aChar(c,t); const n=frameOfPerson(c,t), e=.7;
   if(c.bad&&c.pal.o) for(const [a,b] of [[-e,0],[e,0],[0,-e],[0,e],[-e/2,-e/2],[e/2,-e/2],[-e/2,e/2],[e/2,e/2]]) put('!'+n,c.x+b/16+a/32,c.y+b/16-a/32);   // intruders keep their red outline
   put(n,c.x,c.y);
-  if(c.can&&!c.moving&&!reduce&&!SCRAM.on){ const f=c.face==='nw'?-1:1; for(let i=0;i<4;i++){ const u=(t/620+i/4)%1, [x,y]=P(c.x+f*(.36+.10*u),c.y-.14*f,8.2-8.2*u*u); G.fillStyle='#bfe9ff'; G.fillRect(x-.25,y-.4,.5,.9); } }   // watering
+  if(c.can&&!HP.shovel()&&!c.moving&&!reduce&&!SCRAM.on){ const f=c.face==='nw'?-1:1; for(let i=0;i<4;i++){ const u=(t/620+i/4)%1, [x,y]=P(c.x+f*(.36+.10*u),c.y-.14*f,8.2-8.2*u*u); G.fillStyle='#bfe9ff'; G.fillRect(x-.25,y-.4,.5,.9); } }   // watering
 };
 
 const aWorld=world; world=function(t){
@@ -1593,12 +1605,14 @@ const aWorld=world; world=function(t){
   for(const r of ART_ROOMS){ const area=areaOf(r), [a,b,c,d]=area, room=HQ.rooms.find(q=>q.id===r.id);
     for(const n of [].concat(r.shell)) add(-99.4,()=>put(n,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly(r.floor?r.floor.map(q=>P(...q)):[P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
     for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at+(w.depth||0),()=>put(w.is,0,0,s)); }
-    for(const o of r.pieces){ const [x,y]=o.at; add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
+    for(const o of r.pieces){ const spot=HP.place(o); if(!spot) continue; let [x,y]=spot; if(o.is==='out-van'){ const v=HP.van(); if(v>=9) continue; x+=v; add(-97.7,()=>put('out-van~',v,0)); } add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
   if(redone(8,2)) doorLight();
-  add(13.71,()=>led('x',2.02,11.33,24.5,Math.floor(t/400)%2?'#ff7a68':'#7a3030',.06,.9));   // the van is listening
+  if(HP.van()<9) add(13.71+HP.van(),()=>led('x',2.02+HP.van(),11.33,24.5,Math.floor(t/400)%2?'#ff7a68':'#7a3030',.06,.9));   // the van is listening
   if(redone(10,4)) add(13.17,t=>led('y',9.504,3.895,7.25,flags.logHot?(flash(t)?'#ffb84d':'#7a5424'):'#5be08e',.055,.8));   // the intake: amber when the story says logs are pouring in
-  for(const c of [...Object.values(chars),...HPWALK]){ const n=FIGURES[c.id]; c.redrawn=!!n; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
+  for(const c of [...Object.values(chars),...HPWALK]){ const n=figure(c); c.redrawn=!!n; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
 };
+
+DRAW={put,stand,led,redone};
 
 /* the switch, for comparing the two */
 const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ if(exporting) return; HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
@@ -1681,7 +1695,7 @@ const _world=world;
 world=function(t){ _world(t); if(!DRILL) return; az5Button(); if(shut(0)>0||shut(8)>0){ shutters(); add(-99.2,windowShutters); } };
 const _over=overlayLow;
 overlayLow=function(t,b){ _over(t,b); redLight(t); };
-const FROZEN=new Set(['jim','john','jack','joan','jenny']);
+const FROZEN=new Set(['viktor','barbara','alan']);
 const _person=drawChar;
 drawChar=function(c,t){ return _person(c,SCRAM.on&&FROZEN.has(c.id)?0:t); };
 const _poly=fillPoly;
@@ -1690,16 +1704,17 @@ fillPoly=function(pts,c){ return _poly(pts,SCRAM.on&&c==='#86cfee'?'#ff5a4a':c);
 const DRILL=!EMBED||(qs.has('drill')&&qs.get('drill')!=='0');
 const hhmm=()=>new Date().toTimeString().slice(0,5);
 function drillScene(){
+  const there=!!flags.street;   // the van may already be outside
   const base={phase:'scram',clock:hhmm(),set:{alert:true,logHot:true},card:{tone:'attack',title:'DRILL',lines:['Nothing real is cut off.','Press Reset to open up again.']}};
   return {id:'az5',title:'AZ-5 drill',short:'AZ-5 DRILL',loop:false,beats:[
-    {...base,dur:6500,caption:'AZ-5 pressed. Doe Corp is shutting itself in.',say:[{who:'kay',text:'Who pressed that?!',at:.35}]},
-    {...base,dur:7500,caption:'The front door is shut, so nobody outside can reach the login page.',
+    {...base,set:{...base.set,street:there,parked:there},dur:6500,caption:'AZ-5 pressed. Doe Corp is shutting itself in.',say:[{who:'kay',text:'Who pressed that?!',at:.35}]},
+    {...base,set:{...base.set,street:true},dur:7500,caption:'The front door is shut, so nobody outside can reach the login page.',
       flows:[{from:'van',to:'reception',color:'#ef6a5f',blocked:true}],say:[{who:'attacker',text:'Oh.',at:.4}]},
-    {...base,dur:7500,caption:'Every session is ended, for staff as well as the attacker.',say:[{who:'jim',text:'I was in the middle of that.',at:.25}]},
+    {...base,dur:7500,caption:'Every session is ended, for staff as well as the attacker.',say:[{who:'viktor',text:'I was in the middle of that.',at:.25}]},
     {...base,dur:8500,caption:'Pi 1 stays on and keeps sending its logs, so the evidence is safe.',pipeGlow:true,say:[{who:'jane',text:'Never pull the plug.',at:.25}]}]};
 }
 function reopenScene(){
-  return {id:'az5-reset',title:'AZ-5 reset',short:'AZ-5 RESET',loop:false,beats:[{phase:'defend',clock:hhmm(),dur:6500,set:{defended:true},
+  return {id:'az5-reset',title:'AZ-5 reset',short:'AZ-5 RESET',loop:false,beats:[{phase:'defend',clock:hhmm(),dur:6500,set:{defended:true,street:false},
     caption:'Reset. Doe Corp is open again.',say:[{who:'kay',text:'Doors are opening.',at:.1,until:.5},{who:'jane',text:'Now we write it up.',at:.5}]}]};
 }
 let before=null;

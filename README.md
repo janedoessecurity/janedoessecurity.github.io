@@ -89,7 +89,7 @@ Doe Corp HQ on the lab page reads its rooms, people, equipment and map views fro
 - **Update a room:** change its `about:`, `label:`, `kit:` or `links:`. Kit status comes from `_data/hardware.yml`.
 - **Add a room:** copy an entry and give it an `area:` in free space, plus `floor:`, `walls:` and `furniture:`. It's added to the list and the inspector, and the map grows to fit.
 - **Add a building or a floor:** put its rooms on an empty plot. Each room away from the main site gets its own ground, so an upstairs is drawn beside the building, not on top of it.
-- **Add a person:** copy an entry under `people:` and give them a route through the doorways.
+- **Add a person:** Doe Corp has six staff: Kay, Jane, Clive, Barbara, Alan and Viktor. For a visitor, copy an entry under `people:`, give them a route through the doorways, and add `scenes: [mfa-fatigue]` so they only appear while that scene plays.
 - **Add a view:** `shows: path` draws numbered steps between rooms, and `shows: rules` draws the firewall policy.
 - **If the firewall policy changes,** change `rules:` as well as the architecture page and EV-002.
 
