@@ -555,19 +555,19 @@ function world(t){
   cone(9.5,6.6); cone(12.4,8.5);
 
   // street
-  add(2.3+11.4, t=>{
+  if(!HIRES) add(2.3+11.4, t=>{
     box(1.4,11.95,0,.45,.12,4,TYREF); box(2.9,11.95,0,.45,.12,4,TYREF);
     box(1.0,10.8,2,2.6,1.2,15,VANF);
     onL(12.0,2.75,3.45,9,14,'#38506a'); onL(12.0,1.15,2.55,9,14,'#38506a'); onR(3.6,10.95,11.85,9,14,'#4a6a8a');
     box(1.9,11.15,17,.3,.3,1.5,GREYF); box(2.02,11.27,18.5,.06,.06,6,GREYF);
     pxW(2.05,11.3,25,Math.floor(t/400)%2?'#ef6a5f':'#5a2a2e');
   });
-  add(6.15+9.8, t=>{ box(6.1,9.75,0,.1,.1,30,GREYF); box(5.95,9.65,30,.35,.25,2,GREYF); pxW(6.1,9.8,29,'#ffe9a8'); });
+  if(!HIRES) add(6.15+9.8, t=>{ box(6.1,9.75,0,.1,.1,30,GREYF); box(5.95,9.65,30,.35,.25,2,GREYF); pxW(6.1,9.8,29,'#ffe9a8'); });
   [3.2,4.4,7.3,9.6,11.8].forEach(bush);
 
   // home: off limits
-  for(let y=-.8;y<13;y+=.55){ const yy=y; add(14.2+yy+.3, ()=>{ box(14.17,yy,3,.06,.55,1,FENCEF); box(14.17,yy,5.5,.06,.55,1,FENCEF); box(14.15,yy,0,.1,.1,7,FENCEF); }); }
-  add(16.3+2.3, ()=>{
+  for(let y=-.8;y<13;y+=.55){ const yy=y; if(!HIRES) add(14.2+yy+.3, ()=>{ box(14.17,yy,3,.06,.55,1,FENCEF); box(14.17,yy,5.5,.06,.55,1,FENCEF); box(14.15,yy,0,.1,.1,7,FENCEF); }); }
+  if(!HIRES) add(16.3+2.3, ()=>{
     box(15,.8,0,2.6,3,22,HOUSEF);
     onL(3.8,15.9,16.3,0,11,'#7c4f35'); onL(3.8,15.25,15.65,9,15,'#ffd98a'); onL(3.8,16.7,17.2,9,15,'#ffd98a');
     onR(17.6,1.4,2.0,9,15,'#ffd98a'); onR(17.6,2.6,3.2,9,15,'#ffd98a');
@@ -977,7 +977,7 @@ function hpPeople(t){
     const now=(hpClock/1000+c.at)%c.total, g=c.legs.filter(l=>l.s<=now).pop(), u=Math.max(0,now-g.s-g.p[2])/g.d;
     c.x=g.p[0]+(g.q[0]-g.p[0])*Math.min(1,u); c.y=g.p[1]+(g.q[1]-g.p[1])*Math.min(1,u); c.moving=u>0&&!stop;
     const x=c.x, y=c.y, wet=c.can&&u===0&&g.p[2]>0;
-    add(x+y+.01, ()=>{ drawChar(c,hpClock); if(!c.can) return;
+    add(x+y+.01, ()=>{ drawChar(c,hpClock); if(!c.can||(c.redrawn&&HIRES)) return;
       if(HP.shovel()){ const [a,b]=P(x,y), X=Math.round(a)+4, Y=Math.round(b)-10, dig=wet&&Math.floor(hpClock/400)%2; G.fillStyle='#8a5e3d'; for(let i=0;i<9;i++) G.fillRect(X+(i>>1),Y+i-dig,1,1); G.fillStyle=OUT; G.fillRect(X+3,Y+7-dig,6,4); G.fillStyle='#b4bac4'; G.fillRect(X+4,Y+8-dig,4,2); if(dig){ G.fillStyle='#ffffff'; G.fillRect(X+5,Y+6-dig,2,2); } return; }
       const [sx,sy]=P(x,y), L=Math.round(sx)+3, B=Math.round(sy)-7; G.fillStyle=OUT; G.fillRect(L-1,B-1,6,5); G.fillRect(L+5,B-2,2,2); G.fillStyle=HPCAN[0]; G.fillRect(L,B,4,3);
       if(wet) for(let i=0;i<3;i++){ G.fillStyle='#bfe9ff'; G.fillRect(L+6+i%2,B+Math.floor((hpClock/90+i*3)%8),1,1); } });
@@ -1391,7 +1391,11 @@ beat();
    Depth, routes, highlights, views and the drill don't know the difference. build-embed.sh puts this inside explore.js. */
 if(qs.has('art')){
 const ART={k:6,s:null,img:null,q:1,z:0,made:new Map()};   // q: the size of the loaded sheet against the numbers in sprites.json
+const FENCE=Array.from({length:14},(_,i)=>({is:'out-fence',at:[14.2,i-1],depth:.6}));
 const ART_ROOMS=[
+  // outside. The ground comes in three pieces, with the shadows already in it
+  { id:'street', shell:['out-left-shell','out-street-shell'], walls:[], pieces:[{is:'out-van',at:[1,10.8],depth:1.9},{is:'out-lamp',at:[6.15,9.8]}] },
+  { id:'home', shell:['out-home-shell'], walls:[], pieces:[...FENCE,{is:'out-house',at:[15,.8],depth:2.8},{is:'out-sign',at:[14.4,11],depth:.5},{is:'out-birdbath',at:[16.1,9.75]}] },
   { id:'server-room', shell:'server-shell',
     walls:[{is:'server-wall-front',side:'x',at:4,from:3,to:4},{is:'server-wall-side',side:'y',at:4,from:0,to:4}],
     pieces:[{is:'server-spares',at:[.17,2.22],depth:1.1}] },
@@ -1416,7 +1420,7 @@ const ART_ROOMS=[
   { id:'annex', shell:'annex-shell', walls:[{is:'annex-wall-front',side:'x',at:9,from:9,to:13},{is:'annex-wall-low',side:'y',at:13,from:6,to:9}],
     pieces:[{is:'annex-sign',at:[0,0],depth:16.4},{is:'annex-swatch',at:[0,0],depth:17.9},{is:'annex-crate',at:[11.9,6.4],depth:.8},{is:'annex-table',at:[11.93,7.74],depth:.6}] } ];
 // who has been redrawn, whichever room they're in
-const FIGURES=Object.fromEntries(['kay','jane','analyst','sysadmin','courier','coffee','hr','impostor','jim','john','jack','joan','jenny'].map(n=>[n,n]));
+const FIGURES=Object.fromEntries(['kay','jane','analyst','sysadmin','courier','coffee','hr','impostor','jim','john','jack','joan','jenny','facilities','attacker'].map(n=>[n,n]));
 const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });
 
 // a sprite at the size this zoom needs, reduced in halves so no detail is skipped
@@ -1436,7 +1440,8 @@ function shadowIn([a,b,c,d],n,x,y){ if(!ART.s[n+'~']) return; G.save(); G.beginP
 
 /* what the original drawing leaves out of a redone room */
 const gapsFor=(side,at,gaps)=>ART_ROOMS.flatMap(r=>r.walls).filter(w=>w.side===side&&w.at===at).map(w=>[w.from,w.to]).concat(gaps||[]);
-const aX=wallsX, aY=wallsY, aDesk=desk, aPlant=plant, aVend=hpVending, aBin=hpBin, aExt=hpExtinguisher, aCone=cone;
+const aX=wallsX, aY=wallsY, aDesk=desk, aPlant=plant, aVend=hpVending, aBin=hpBin, aExt=hpExtinguisher, aCone=cone, aBush=bush, aTree=tree;
+bush=x=>HIRES?add(x+.25+9.22,()=>put('out-hedge-'+Math.round(x*5)%2,x,9.12)):aBush(x); tree=(x,y)=>HIRES?add(x+y+.2,()=>put('out-tree-'+Math.round(y*10)%4/2%2,x+.1,y+.1)):aTree(x,y);
 wallsX=(y,a,b,h,gaps,c,f)=>aX(y,a,b,h,HIRES&&f==null?gapsFor('x',y,gaps):gaps,c,f); wallsY=(x,a,b,h,gaps,c,f)=>aY(x,a,b,h,HIRES&&f==null?gapsFor('y',x,gaps):gaps,c,f);
 // something that stands on the floor: its shadow first, then the thing itself
 const stand=(n,x,y,depth)=>{ add(-97.6,()=>shadowIn(areaAt(x,y),n,x,y)); add(x+y+depth,()=>put(n,x,y)); };
@@ -1549,16 +1554,19 @@ function frameOfPerson(c,t){
 }
 const aChar=drawChar; const still=(n,f)=>ART.s[n+f]?n+f:n+0;
 drawChar=(c,t)=>{ if(!HIRES||!FIGURES[c.id]) return aChar(c,t); const n=frameOfPerson(c,t), e=.7;
-  if(c.bad) for(const [a,b] of [[-e,0],[e,0],[0,-e],[0,e],[-e/2,-e/2],[e/2,-e/2],[-e/2,e/2],[e/2,e/2]]) put('!'+n,c.x+b/16+a/32,c.y+b/16-a/32);   // intruders keep their red outline
-  put(n,c.x,c.y); };
+  if(c.bad&&c.pal.o) for(const [a,b] of [[-e,0],[e,0],[0,-e],[0,e],[-e/2,-e/2],[e/2,-e/2],[-e/2,e/2],[e/2,e/2]]) put('!'+n,c.x+b/16+a/32,c.y+b/16-a/32);   // intruders keep their red outline
+  put(n,c.x,c.y);
+  if(c.can&&!c.moving&&!reduce&&!SCRAM.on){ const f=c.face==='nw'?-1:1; for(let i=0;i<4;i++){ const u=(t/620+i/4)%1, [x,y]=P(c.x+f*(.36+.10*u),c.y-.14*f,8.2-8.2*u*u); G.fillStyle='#bfe9ff'; G.fillRect(x-.25,y-.4,.5,.9); } }   // watering
+};
 
 const aWorld=world; world=function(t){
   aWorld(t); if(!HIRES) return;
   for(const r of ART_ROOMS){ const area=areaOf(r), [a,b,c,d]=area, room=HQ.rooms.find(q=>q.id===r.id);
-    add(-99.4,()=>put(r.shell,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly(r.floor?r.floor.map(q=>P(...q)):[P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
+    for(const n of [].concat(r.shell)) add(-99.4,()=>put(n,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly(r.floor?r.floor.map(q=>P(...q)):[P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
     for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at+(w.depth||0),()=>put(w.is,0,0,s)); }
     for(const o of r.pieces){ const [x,y]=o.at; add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
   if(redone(8,2)) doorLight();
+  add(13.71,()=>led('x',2.02,11.33,24.5,Math.floor(t/400)%2?'#ff7a68':'#7a3030',.06,.9));   // the van is listening
   if(redone(10,4)) add(13.17,t=>led('y',9.504,3.895,7.25,flags.logHot?(flash(t)?'#ffb84d':'#7a5424'):'#5be08e',.055,.8));   // the intake: amber when the story says logs are pouring in
   for(const c of [...Object.values(chars),...HPWALK]){ const n=FIGURES[c.id]; c.redrawn=!!n; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
 };
