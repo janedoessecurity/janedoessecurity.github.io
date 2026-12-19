@@ -524,7 +524,7 @@ function world(t){
   wallsX(9,0,13,4,[[1,2]],LOWF);
   wallsY(13,0,9,4,null,LOWF);
   // doors
-  add(9+2.5, ()=>{ box(8.96,2.05,0,.08,.9,13,DOORF); onR(9.04,2.15,2.3,7,9.5,flags.alert?'#ef6a5f':'#55c995'); });
+  if(!HIRES) add(9+2.5, ()=>{ box(8.96,2.05,0,.08,.9,13,DOORF); onR(9.04,2.15,2.3,7,9.5,flags.alert?'#ef6a5f':'#55c995'); });
   add(11.5+5, ()=>{ box(11.46,4.55,0,.08,.9,13,STEELF); onR(9e-9+11.54,4.88,5.12,5,8,'#f2b84b'); onR(11.54,4.93,5.07,8,10,'#c9cdd6'); onR(11.54,4.97,5.03,8,9.2,'#7d8594'); onR(11.54,4.98,5.02,6,7,'#5a4a20'); });
   if(!HIRES) add(9+7.6, ()=>{ for(let i=0;i<8;i++) onR(9.0,7+i*.125,7+(i+1)*.125,6,7.6,i%2?OUT:'#f2c230'); });
 
@@ -532,7 +532,7 @@ function world(t){
   [0.45,1.5,2.55].forEach((x,i)=>rack(x,.3,i));
   // HR portal
   desk({x:4.6,y:1.6,cols:WOODF});
-  add(6.5+.55, ()=>{ box(6.2,.3,0,.6,.5,16,GREYF); for(let z=4;z<16;z+=4) onL(.8,6.26,6.74,z,z+.8,'#6e7480'); });
+  if(!HIRES) add(6.5+.55, ()=>{ box(6.2,.3,0,.6,.5,16,GREYF); for(let z=4;z<16;z+=4) onL(.8,6.26,6.74,z,z+.8,'#6e7480'); });
   // staff wiki
   shelf(7.2,.3); shelf(8.05,.3);
   nook();
@@ -1353,9 +1353,12 @@ const ART_ROOMS=[
       {is:'extinguisher',at:[2.35,4.08],depth:.1},{is:'door-left',at:[1,9],depth:-.1},{is:'door-right',at:[2,9]},{is:'door-top',at:[1,9],depth:.5}] },
   { id:'staff-office', shell:'staff-shell',
     walls:[{is:'staff-wall-back',side:'x',at:4,from:4,to:9},{is:'staff-wall-side',side:'y',at:9,from:4,to:9},{is:'staff-wall-front',side:'x',at:9,from:3,to:9}],
-    pieces:[{is:'cooler',at:[8.4,4.35],depth:.35},{is:'staff-tape',at:[9,7],depth:.6}] } ];
+    pieces:[{is:'cooler',at:[8.4,4.35],depth:.35},{is:'staff-tape',at:[9,7],depth:.6}] },
+  { id:'hr', shell:'hr-shell', walls:[{is:'hr-wall-side',side:'y',at:7,from:0,to:4}], pieces:[{is:'filing-0',at:[6.2,.3],depth:.55}] },
+  { id:'wiki', shell:'wiki-shell', walls:[{is:'wiki-wall-side',side:'y',at:9,from:0,to:4}],
+    pieces:[{is:'wiki-table',at:[7.2,2],depth:.4},{is:'wiki-lamp',at:[7.2,1.05],depth:.2}] } ];
 // who has been redrawn, whichever room they're in
-const FIGURES=Object.fromEntries(['kay','sysadmin','courier','coffee','impostor','jim','john','jack','joan','jenny'].map(n=>[n,n]));
+const FIGURES=Object.fromEntries(['kay','sysadmin','courier','coffee','hr','impostor','jim','john','jack','joan','jenny'].map(n=>[n,n]));
 const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });
 
 // a sprite at the size this zoom needs, reduced in halves so no detail is skipped
@@ -1382,11 +1385,12 @@ const stand=(n,x,y,depth)=>{ add(-97.6,()=>shadowIn(areaAt(x,y),n,x,y)); add(x+y
 plant=(x,y)=>redone(x,y)?stand('plant',x+.15,y+.15,.1):aPlant(x,y);
 // desks: DESK n has its own clutter. The screen goes red in a drill, like the originals, and an empty seat keeps its chair
 desk=o=>{ const {x,y}=o; if(!redone(x,y)) return aDesk(o); if(o.cols===RECEPF) return;
+  if(o.cols===WOODF){ add(-97.6,()=>shadowIn(areaAt(x,y),'hr-desk',x,y)); add(x+y+.925,()=>{ put('hr-desk',x,y); put('hr-monitor-'+(SCRAM.on?1:0),x,y); }); return; }   // used from the near side, so it brings its own chair
   const k=((Math.round((x-3.8)/1.8)+(y>6.5?3:0))%6+6)%6, sx=x+.55, sy=y-.25;
   add(-97.6,()=>shadowIn(areaAt(x,y),'staff-desk-0',x,y));
   add(x+y+.925,()=>{ put('staff-desk-'+k,x,y); put('staff-monitor-'+(SCRAM.on?2:k%2),x,y); if(k===3&&flags.lunch) put('staff-lunch',x+.86,y+.38,null,9); });
   if(!Object.values(chars).some(c=>c.sit&&!c.hidden&&Math.hypot(c.x-sx,c.y-sy)<.4)) stand('chair',sx,sy,0); };
-const aRadiator=hpRadiatorL; hpRadiatorL=(y,x,w)=>redone(x,y)?add(x+w/2+y+.12,()=>put('radiator',x,y)):aRadiator(y,x,w); hpVending=(x,y)=>redone(x,y)||aVend(x,y); hpBin=(x,y)=>redone(x,y)?stand('bin',x+.14,y+.14,0):aBin(x,y); hpExtinguisher=(x,y)=>!redone(x,y)?aExt(x,y):x<3||add(x+y+.2,()=>put('extinguisher',x+.085,y-.01));
+const aRadiator=hpRadiatorL; hpRadiatorL=(y,x,w)=>redone(x,y)?add(x+w/2+y+.12,()=>put('radiator',x,y<1?y+.03:y)):aRadiator(y,x,w); hpVending=(x,y)=>redone(x,y)||aVend(x,y); hpBin=(x,y)=>redone(x,y)?stand('bin',x+.14,y+.14,0):aBin(x,y); hpExtinguisher=(x,y)=>!redone(x,y)?aExt(x,y):x<3||add(x+y+.2,()=>put('extinguisher',x+.085,y-.01));
 const aPoster=hpPoster, aRack=rack, aAz5=az5Button;
 hpPoster=(y,x,...a)=>redone(x,y)||aPoster(y,x,...a);
 
@@ -1405,6 +1409,14 @@ function rackArt(x,y,i,t){
 rack=(x,y,i)=>redone(x,y)?add(x+y+.75,t=>rackArt(x,y,i,t)):aRack(x,y,i);
 az5Button=()=>HIRES&&ART.s['server-az5-0']?add(-99.35,()=>put('server-az5-'+(SCRAM.on?1:0),0,0)):aAz5();
 
+const aShelf=shelf, aNook=nook;
+shelf=(x,y)=>redone(x,y)?add(x+y+.625,()=>put('bookcase-'+Math.round((x-7.2)/.85)%2,x,y)):aShelf(x,y);
+// the reading corner. The book being tested in the lab still glows, with its green bookmark
+nook=()=>{ if(!redone(8,2)) return aNook();
+  add(8.984,t=>{ const a=reduce?.5:.5+.5*Math.sin(t/420), f=.752; G.globalAlpha=.10+.16*a; led('x',8.385,f,8.6,'#c99bff',.2,7); G.globalAlpha=.25+.45*a; led('x',8.425,f,9.2,'#ead2ff',.118,5); G.globalAlpha=1; led('x',8.465,f+.004,12.4,'#3fc98a',.045,3); });
+  add(-97.6,()=>shadowIn(areaAt(8,2),'wiki-armchair-0',7.75,1.75)); add(10.2,t=>{ const u=reduce?0:t/1000%7; put('wiki-armchair-'+(u>6.8||(u>2.6&&u<2.75)?2:u>3.6&&u<5.4?1:0),7.75,1.75); }); };
+const doorLight=()=>add(11.5,()=>{ put('wiki-door',9,2); led('y',9.054,2.15,7.4,flags.alert?'#ff6a58':'#5be08e',.1,1.8); });
+
 /* furniture from the rooms file that has new art. Anything else still uses its original drawing, even in a redone room */
 const areaAt=(x,y)=>areaOf(ART_ROOMS.find(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; }));
 const KIT_ART={
@@ -1413,6 +1425,8 @@ const KIT_ART={
   'comms-cabinet':{shadow:'server-cabinet',depth:.6,draw:(x,y,o,t)=>{ put('server-cabinet',x,y); const f=x+.474; led('y',f,y+.25,18.1,Math.floor(t/900)%2?'#4f8fe6':'#b9d4ff',.05,1); for(let i=0;i<8;i++) led('y',f,y+.14+i*.07,12.6,hash(i,Math.floor(t/(170+i*40)))>.35?'#3fc46c':'#8b92a3',.03,.5); }},
   printer:{shadow:'printer',depth:.5,draw:(x,y,o,t)=>{ put('printer',x,y); const u=reduce?0:t/1000%11, l=Math.min(1,u/3)*.3; led('y',x+.562,y+.5,12.4,u<3?'#f2b84b':'#55c995',.04,.8);
     if(u<6&&l>.01){ G.fillStyle='#fffefa'; G.beginPath(); [P(x+.37,y+.16,9.55),P(x+.37+l,y+.16,9.55),P(x+.37+l,y+.44,9.55),P(x+.37,y+.44,9.55)].forEach((p,i)=>i?G.lineTo(...p):G.moveTo(...p)); G.fill(); } }},
+  'filing-cabinet':{shadow:'filing-0',depth:.55,draw:(x,y)=>put('filing-1',x,y)},
+  chair:{draw:(x,y)=>stand('chair-back',x+.21,y+.21,0)},
   robot:{depth:.3,draw:(x,y,o,t)=>{ put('server-robot-0~',x,y,null,o.lift); put('server-robot-'+(!reduce&&Math.floor(t/2300)%3===0?1:0),x,y,null,o.lift); }} };
 for(const [is,k] of Object.entries(KIT_ART)){ const was=HQ_KIT[is]; HQ_KIT[is]=(x,y,o)=>{ if(!redone(x,y)) return was(x,y,o); if(k.shadow) add(-97.6,()=>shadowIn(areaAt(x,y),k.shadow,x,y)); k.depth==null?k.draw(x,y):add(x+y+(o.lift||0)*.03+k.depth,t=>k.draw(x,y,o,t)); }; }
 
@@ -1435,6 +1449,7 @@ const aWorld=world; world=function(t){
     add(-99.4,()=>put(r.shell,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly([P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
     for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at,()=>put(w.is,0,0,s)); }
     for(const o of r.pieces){ const [x,y]=o.at; add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
+  if(redone(8,2)) doorLight();
   for(const c of [...Object.values(chars),...HPWALK]){ const n=FIGURES[c.id]; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
 };
 
