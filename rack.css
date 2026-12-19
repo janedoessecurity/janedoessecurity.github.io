@@ -1,6 +1,7 @@
 /* Behind the Pixels on /lab/ (_includes/rack.html). The window itself comes from _sass/_retro.scss. */
-.rk{--rk-a:#E4DCF3;--rk-b:#DACFEE;width:min(1100px,calc(100vw - 40px));margin:28px 0 32px 50%;transform:translateX(-50%);font:15px/1.5 'JetBrains Mono',monospace}
-:root[data-theme=dark] .rk{--rk-a:#231B35;--rk-b:#1F182F}
+.rk,.rk-mini{--rk-a:#E4DCF3;--rk-b:#DACFEE}
+.rk{width:min(1100px,calc(100vw - 40px));margin:28px 0 32px 50%;transform:translateX(-50%);font:15px/1.5 'JetBrains Mono',monospace}
+:root[data-theme=dark] .rk,:root[data-theme=dark] .rk-mini{--rk-a:#231B35;--rk-b:#1F182F}
 .rk *{box-sizing:border-box;min-width:0}
 .rk [hidden]{display:none!important}
 .rk button{font-family:'JetBrains Mono',monospace;font-weight:600;cursor:pointer}

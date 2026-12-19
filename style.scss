@@ -570,6 +570,84 @@ button.cursor {
   }
 }
 
+// ————— Homepage: the lab, and selected research —————
+
+.home-lab-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+
+  @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); }
+  @include mobile { padding: 8px; gap: 10px; }
+}
+
+.home-lab-pics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+  color: var(--w-ink);
+  text-decoration: none;
+
+  img, .rk-mini { @include retro-sunken; box-sizing: border-box; width: 100%; aspect-ratio: 640 / 968; }
+  img { display: block; height: auto; object-fit: cover; }
+  .rk-mini { display: flex; align-items: flex-end; overflow: hidden; }
+  .rk-mini[hidden] { display: none; }
+  canvas { width: 100%; height: auto; }
+  &:hover .home-lab-cap { text-decoration: underline; text-underline-offset: 3px; }
+  &:focus-visible { outline: 3px solid var(--w-focus); outline-offset: 3px; }
+}
+.home-lab-cap { grid-column: 1 / -1; font: 14px/1.5 $mono; color: var(--w-ink); }
+
+.home-lab-text {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+
+  h3 { margin: 16px 0 4px; font: 700 15px/1.4 $mono; color: var(--w-brand); &:first-child { margin-top: 0; } }
+  p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--w-ink); }
+  ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+  li { margin: 0; padding: 1px 8px; background: var(--w-hover); color: var(--w-ink); font: 14px/1.6 $mono; }
+  .home-lab-go { margin-top: auto; padding-top: 20px; }
+}
+:root .home-lab-go .retro-btn {
+  padding: 9px 20px;
+  background: var(--w-brand);
+  color: #fff;
+  border-color: #B58BE8 #2E1057 #2E1057 #B58BE8;
+  font-size: 16px;
+
+  &:hover { background: var(--w-focus); color: #fff; }
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 6px;
+  box-shadow: var(--card-shadow);
+  color: $textSecondary;
+  font-size: 16px;
+  line-height: 1.55;
+  text-decoration: none;
+
+  b { font-size: 19px; line-height: 1.3; color: $text; }
+  &:hover, &:focus-visible { border-color: $accent; color: $textSecondary; b { color: $accent; } }
+  &:focus-visible { outline: 2px solid $accent; outline-offset: 3px; }
+}
+.pick-phase { font: 600 13px/1.4 $mono; color: $green; }
+
 // ————— Section heading (pixel label with a rule) —————
 
 .section-heading {

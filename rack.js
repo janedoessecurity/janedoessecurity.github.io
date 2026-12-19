@@ -227,6 +227,8 @@
       items.forEach(function (o) { if (o !== lights && o.draw.live) o.draw.live(o.box, o, t, items); });
     }
 
+    if (root.classList.contains('rk-mini')) { root.hidden = false; frame(0); return; }   // the homepage preview: just the picture
+
     // ---- one real button per piece of hardware ----
     var spots = root.querySelector('.rk-spots'), say = root.querySelector('.rk-say'), live = root.querySelector('.rk-live'), panel = root.querySelector('.rk-panel');
     var infos = [].slice.call(root.querySelectorAll('.rk-info')), rest = 'Pick a part to inspect it.', current = null;
@@ -281,5 +283,5 @@
     say.textContent = rest; frame(0); sync();
     if (list.length) pick(list.filter(function (s) { return items[0] && s.id === items[0].id; })[0] || list[0]);
   }
-  document.querySelectorAll('.rk:not(.is-live)').forEach(setup);
+  document.querySelectorAll('.rk:not(.is-live), .rk-mini').forEach(setup);
 })();

@@ -1,0 +1,12 @@
+# The words and choices on the homepage.
+# lab: the big lab section. Keep `built` true to what's really running.
+# selected: up to three posts under "selected research", in this order
+lab:
+  rack: main
+  built: "A real 10-inch rack with a UniFi gateway and switch, and a Raspberry Pi running Keycloak, the sign-in system for a fictional company called Doe Corp. The five separate networks come next."
+  why: "So I can attack a company, spot the attack in its logs and then stop it, without putting a real one at risk."
+  ideas: [Identity and access, Detection rules, Incident response, Network segmentation, Firewall policy]
+selected:
+  - /watching-sign-ins-password-spray/
+  - /what-account-lockout-stops/
+  - /is-your-kill-switch-safe-to-press/

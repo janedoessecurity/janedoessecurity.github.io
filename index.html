@@ -2,7 +2,9 @@
 layout: default
 ---
 {% assign pinned_posts = site.posts | where: "pinned", true %}
-{% assign latest_posts = site.posts | where_exp: "p", "p.pinned != true" %}
+{% comment %} Posts already shown under "selected" aren't repeated {% endcomment %}
+{% assign latest_posts = "" | split: "" %}
+{% for p in site.posts %}{% unless p.pinned or site.data.home.selected contains p.url %}{% assign latest_posts = latest_posts | push: p %}{% endunless %}{% endfor %}
 
 <section class="intro" aria-labelledby="intro-title">
   <div class="intro-main">
@@ -27,6 +29,45 @@ layout: default
     <img src="{{ '/images/doe-corp-hq-thumb.png' | relative_url }}" alt="Doe Corp HQ in pixel art: a cutaway of the fictional company&rsquo;s offices, server room and security room, with the street outside and my house behind a fence. Opens the interactive building on the lab page." width="280" height="160" />
     <span class="intro-hq-cap"><span class="intro-hq-go">explore Doe Corp <span aria-hidden="true">&rarr;</span></span></span>
   </a>
+  </div>
+</section>
+
+{% assign home = site.data.home %}
+{% assign home_rack = site.data.hardware.racks | where: "id", home.lab.rack | first %}
+<link rel="stylesheet" href="{{ '/rack.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<section class="home-section home-lab" aria-labelledby="home-lab-title">
+  <h2 class="section-heading" id="home-lab-title"><span class="prompt-sign" aria-hidden="true">$</span> ./lab --tour</h2>
+  <div class="retro-win">
+    <div class="retro-bar"><span>The lab behind Doe Corp</span></div>
+    <div class="home-lab-body">
+      <a class="home-lab-pics" href="{{ '/lab/' | relative_url }}#behind-the-pixels">
+        <img src="{{ home_rack.photo.small | relative_url }}" width="640" height="968" alt="My real homelab rack, lit purple, with an orange robot sitting on top. Opens the rack inspector." />
+        <span class="rk-mini rk-stage" hidden><canvas aria-hidden="true"></canvas>{% include rack-data.html id=home.lab.rack %}</span>
+        <span class="home-lab-cap">The real rack, and the one you can click on</span>
+      </a>
+      <div class="home-lab-text retro-well">
+        <h3>What I&rsquo;ve built</h3>
+        <p>{{ home.lab.built }}</p>
+        <h3>Why</h3>
+        <p>{{ home.lab.why }}</p>
+        <h3>Security ideas it explores</h3>
+        <ul>{% for i in home.lab.ideas %}<li>{{ i }}</li>{% endfor %}</ul>
+        <p class="home-lab-go"><a class="retro-btn" href="{{ '/lab/' | relative_url }}">Open the lab</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ '/rack.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
+<section class="home-section" aria-labelledby="selected">
+  <h2 class="section-heading" id="selected"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --selected</h2>
+  <div class="picks">
+    {% for url in home.selected %}{% assign post = site.posts | where: "url", url | first %}{% if post %}<a class="pick" href="{{ post.url | relative_url }}">
+      <span class="pick-phase">{{ post.phase }}</span>
+      <b>{{ post.title }}</b>
+      <span>{{ post.result | default: post.subtitle }}</span>
+    </a>
+    {% endif %}{% endfor %}
   </div>
 </section>
 
@@ -68,8 +109,8 @@ layout: default
 
   {% if latest_posts.size > 0 %}
   <section class="home-section" aria-labelledby="latest">
-    <h2 class="section-heading" id="latest"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --recent</h2>
-    {% for post in latest_posts limit: 10 %}
+    <h2 class="section-heading" id="latest"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --more</h2>
+    {% for post in latest_posts limit: 5 %}
       {% include post-card.html post=post %}
     {% endfor %}
     <p class="posts-more"><a href="{{ '/posts/' | relative_url }}" class="read-more">Search all posts &rarr;</a></p>

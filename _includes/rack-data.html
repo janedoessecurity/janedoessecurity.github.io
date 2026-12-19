@@ -1,0 +1,4 @@
+{%- comment -%} What rack.js needs to draw a rack. Used by rack.html and the homepage. Usage: {% raw %}{% include rack-data.html id="main" %}{% endraw %} {%- endcomment -%}
+{%- assign rk = site.data.hardware.racks | where: "id", include.id | first -%}
+{%- assign rk_items = site.data.hardware.items | where: "rack", include.id -%}
+<script type="application/json" class="rk-data">{"units":{{ rk.units }},"cables":{{ rk.cables | default: false }},"items":[{% assign rk_first = true %}{% for i in rk_items %}{% if i.at %}{% unless rk_first %},{% endunless %}{% assign rk_first = false %}{"id":{{ i.id | jsonify }},"name":{{ i.name | jsonify }},"art":{{ i.art | jsonify }},"at":{{ i.at | jsonify }},"patched":{{ i.patched | jsonify }}}{% endif %}{% endfor %}]}</script>

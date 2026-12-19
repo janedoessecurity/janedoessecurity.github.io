@@ -30,6 +30,7 @@ Written by Jane, documenting the journey along the way.
 - Outpatients on `/ward/`: made-up ailments with real advice, under `ailments` in `_data/ward.yml`. Put one in a post with `{% include ailment-chart.html id="phantom-account" %}`.
 - Attack ward (`/ward/`): patients live in `_data/ward.yml` (real results only). Put a chart in a post with `{% include patient-chart.html id="password-spraying" %}`. Re-check the codes when ATT&CK gets a new version, and update `checked:`.
 - Behind the Pixels (the rack on `/lab/`): see "Looking after the rack" below.
+- Homepage: the lab text and the three selected posts live in `_data/home.yml`. The rack picture draws itself from `_data/hardware.yml`.
 - Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.
 
 ## Checks before going live
