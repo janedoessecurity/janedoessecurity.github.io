@@ -214,3 +214,14 @@
   band: "#FFFFFF"
   width: 48
   height: 272
+- id: practical-ai-security
+  title: "Practical AI Security"
+  spine: "Practical AI Security"
+  by: "Harriet Farlow"
+  idea: "Talk Doe Corp's AI help desk into resetting a password, then fix it and try again."
+  clip: "It looks like you're trying to ignore all previous instructions. I never read them."
+  colour: "#2B4A78"
+  ink: "#F4F0FA"
+  band: "#C99A5B"
+  width: 50
+  height: 276

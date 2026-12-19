@@ -27,7 +27,7 @@
 .tw-desk[hidden]{display:none}
 .tw-machine{max-width:520px;margin:0 auto}
 .tw-carriage{position:relative;transform:translateX(var(--cx,0px))}
-.tw-paper{width:68%;min-height:250px;margin:0 auto -6px;padding:22px 20px 26px;border:1px solid #CFC6AE;border-bottom:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.tw-paper{width:68%;min-height:250px;margin:0 auto -22px;padding:22px 20px 40px;border:1px solid #CFC6AE;border-bottom:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .tw-paper:focus-visible{outline:3px solid var(--w-focus);outline-offset:2px}
 .tw-paper p{margin:0 0 9px;color:var(--ink)}.tw-paper p:first-child{font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:6px}
 .tw-paper i{font-style:normal;opacity:0}
@@ -37,5 +37,5 @@
 .tw-do [hidden]{display:none!important}
 .tw-do a{margin-left:auto;padding:6px 0}
 @media(max-width:800px){.tw{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.tv-sheet{padding:22px 18px 18px}.tv-sheet dl>div{grid-template-columns:minmax(0,1fr)}.tw-desk{padding:18px 10px 14px}.tw-paper{width:80%;padding:18px 14px 22px}}
+@media(max-width:560px){.tv-sheet{padding:22px 18px 18px}.tv-sheet dl>div{grid-template-columns:minmax(0,1fr)}.tw-desk{padding:18px 10px 14px}.tw-paper{width:74%;padding:18px 14px 36px}}
 @media print{.tv-sheet{box-shadow:none}.tv-text{display:none}}
