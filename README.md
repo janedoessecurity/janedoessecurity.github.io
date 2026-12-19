@@ -78,7 +78,7 @@ The map on the departments page draws itself from `_data/departments.yml`. A roo
 
 1. Find the room and change `state:` from `building` to `open`.
 2. Swap `opens:` for `links:`, with at least one post, chart or file.
-3. Replace the cones, crates and builders under `furniture:`. The catalogue is `FURNITURE` in `departments.js`.
+3. Replace the cones, crates and builders under `furniture:`. The catalogue is `FURNITURE` in `departments.js`. The room also needs `tiles:`. Its walls get painted once it's open.
 
 For a new room, copy an entry and give it an `at:` and `size:` that don't overlap another room. `state: planned` keeps it off the page until you're ready.
 

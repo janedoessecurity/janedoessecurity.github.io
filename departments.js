@@ -1,4 +1,4 @@
-// The floor plan on /departments/. Original pixel art, drawn with the same isometric helpers as Doe Corp HQ.
+// The floor plan on /departments/. Original pixel art, drawn to match Doe Corp HQ and the rooms on /ward/.
 // Everything is laid out from _data/departments.yml: to add a room, edit that file. New kinds of furniture go in FURNITURE below.
 // Without JavaScript the map stays hidden and the list of rooms does the job.
 (function () {
@@ -22,8 +22,8 @@
   // What a tile belongs to: a room, the corridor, or an empty plot
   function owner(x, y) { var r = roomOn(x, y); return r ? r.id : hall(x, y) ? 'hall' : ''; }
 
-  var OX = 10 + (Y1 - X0) * T, OY = 40 - (X0 + Y0) * T / 2;
-  cv.width = (X1 - X0 + Y1 - Y0) * T + 20; cv.height = (X1 - X0 + Y1 - Y0) * T / 2 + 56;
+  var OX = 10 + (Y1 - X0) * T, OY = 44 - (X0 + Y0) * T / 2;
+  cv.width = (X1 - X0 + Y1 - Y0) * T + 20; cv.height = (X1 - X0 + Y1 - Y0) * T / 2 + 60;
   var out = cv.getContext('2d'), base = document.createElement('canvas');
   base.width = cv.width; base.height = cv.height;
   var G = base.getContext('2d');
@@ -65,9 +65,9 @@
   }
 
   // ---- furniture: x, y is where it stands. `live` pieces also draw on every frame, on top ----
-  var WHITE = F('#e4e0ec', '#ffffff'), WOOD = F('#9b6b45', '#c08e60'), DARK = F('#2c2e3b', '#454858'), STEEL = F('#8b92a3', '#b7bdca'), PURPLE = F('#7536c4', '#9a63dd'), CRATE = F('#b98a52', '#d4a56c'), GREEN = F('#4f8a45', '#6aa65a');
-  var COLOURS = { white: WHITE, wood: WOOD, purple: PURPLE, steel: STEEL }, BLANKETS = { green: '#7fb89a', blue: '#8fb4dc' };
-  var TILES = { lavender: ['#dccdf3', '#d2c0ee'], mint: ['#cbe8df', '#bfe0d6'], blue: ['#d3e4f3', '#c7dbed'], peach: ['#f5dfcb', '#efd5bd'], concrete: ['#c9c5cf', '#c0bbc7'] };
+  var WHITE = F('#e4e0ec', '#ffffff'), WOOD = F('#b87440', '#d8965e'), DARK = F('#2c2e3b', '#454858'), STEEL = F('#8b92a3', '#b7bdca'), PURPLE = F('#7536c4', '#9a63dd'), CRATE = F('#b98a52', '#d4a56c'), GREEN = F('#3f9c4c', '#63c060'), RED = F('#d8412b', '#f07a66');
+  var COLOURS = { white: WHITE, wood: WOOD, purple: PURPLE, steel: STEEL }, BLANKETS = { green: '#3fb57a', blue: '#6f9fe0' };
+  var TILES = { lavender: ['#e2d4f7', '#d6c5f1'], mint: ['#c9ece2', '#b9e2d6'], blue: ['#cbe3fa', '#b9d6f4'], peach: ['#fbdcc0', '#f5cda9'], concrete: ['#c9c5cf', '#c0bbc7'] };
   var LOOKS = {   // hair style, hair, skin, top
     'kay-twin': [LONG, '#5b3f8c', '#e9b98f', '#ffffff'], analyst: [LONG, '#2b2033', '#f0c6a0', '#a47cf0'], archivist: [BODY, '#6b4a2e', '#f0c6a0', '#e0a43a'], medic: [BODY, '#2a2230', '#8d5a3b', '#7fb89a'], receptionist: [BODY, '#c2873e', '#f3d0b0', '#4f7fd0'],
     'builder-orange': [HAT, '#6b4a2e', '#c98d5f', '#ee7a2c'], 'builder-yellow': [HAT, '#2a2230', '#8d5a3b', '#f2b84b'], porter: [BODY, '#7a2f2a', '#a8744f', '#8f55d6']
@@ -77,11 +77,17 @@
     server: [['kkkkkkkk', 'kggggggk', 'kWEggWEk', 'kggggggk', 'kgrrrrgk', 'kggggggk', 'kkkkkkkk'], { k: OUT, g: '#8b92a3', W: '#ffffff', E: OUT, r: '#d8433a' }]
   };
   var WALLED = -1e6, BEHIND = -1e7;   // things hung on the back walls go behind everything else
-  function pane(on, at, a) { on(at + .02, a, a + 2, 12, 24, '#8d82a6'); on(at + .03, a + .1, a + 1.9, 13.5, 22.5, '#a9dcf0'); }
+  function pane(on, at, a, w) { on(at + .02, a, a + w, 14, 27, '#8d82a6'); on(at + .03, a + .1, a + w - .1, 15.5, 25.5, '#a9dcf0'); on(at + .04, a + w / 2 - .03, a + w / 2 + .03, 15.5, 25.5, '#8d82a6'); }
+  function heater(on, at, a, w) { on(at + .02, a, a + w, 2, 9, '#ffffff'); for (var i = .06; i < w - .05; i += .14) on(at + .03, a + i, a + i + .06, 2.5, 8.5, '#b9b1a2'); }
   var FURNITURE = {
-    window: function (x, y) { add(BEHIND, 0, function () { onL(y + .02, x, x + 2.6, 12, 24, '#8d82a6'); onL(y + .03, x + .1, x + 2.5, 13.5, 22.5, '#a9dcf0'); }); },
-    'window-left': function (x, y) { add(BEHIND, 0, function () { pane(onR, x, y); }); },
-    'lock-poster': function (x, y) { add(WALLED, 0, function () { onL(y + .08, x, x + 1.6, 11, 25, '#fffefa'); onL(y + .09, x + .4, x + 1.2, 13, 18, '#e0a43a'); onL(y + .09, x + .5, x + .65, 18, 22, '#9c94ae'); onL(y + .09, x + .95, x + 1.1, 18, 22, '#9c94ae'); onL(y + .09, x + .5, x + 1.1, 21, 23, '#9c94ae'); }); },
+    window: function (x, y) { add(BEHIND, 0, function () { pane(onL, y, x, 2.6); }); },
+    'window-left': function (x, y) { add(BEHIND, 0, function () { pane(onR, x, y, 2); }); },
+    radiator: function (x, y, o) { add(BEHIND, 1, function () { heater(onL, y, x, o.w || 1.4); }); },
+    'radiator-left': function (x, y, o) { add(BEHIND, 1, function () { heater(onR, x, y, o.w || 1.2); }); },
+    cross: function (x, y) { add(WALLED, 0, function () { onL(y + .03, x, x + .9, 16, 29, '#ffffff'); onL(y + .04, x + .36, x + .54, 18, 27, '#d8412b'); onL(y + .04, x + .17, x + .73, 21, 24, '#d8412b'); }); },
+    bin: function (x, y) { add(x + .2, y + .2, function () { box(x, y, 0, .4, .4, 8, STEEL); flat(x + .08, y + .08, .24, .24, 8, '#2c2e3b'); }); },
+    'drinks-machine': function (x, y) { add(x + .35, y + .35, function () { box(x, y, 0, .7, .7, 22, RED); onL(y + .7, x + .07, x + .47, 8, 20, '#dff4ff'); ['#f2b84b', '#55c995', '#7536c4', '#4f7fd0', '#ef6a5f', '#f2b84b'].forEach(function (c, i) { onL(y + .7, x + .11 + i % 2 * .18, x + .23 + i % 2 * .18, 9 + (i >> 1) * 3.6, 11.5 + (i >> 1) * 3.6, c); }); onL(y + .7, x + .54, x + .63, 12, 16, '#70e5a5'); }); },
+    'lock-poster': function (x, y) { add(WALLED, 0, function () { onL(y + .08, x, x + 1.4, 14, 30, '#7536c4'); onL(y + .09, x + .25, x + 1.15, 16, 22, '#f2b84b'); onL(y + .09, x + .62, x + .78, 17.5, 20.5, OUT); onL(y + .09, x + .34, x + 1.06, 22, 28, '#ffffff'); onL(y + .1, x + .5, x + .9, 22, 26.5, '#7536c4'); }); },
     person: function (x, y, o) { add(x, y - .05, function () { person.apply(0, [x, y, o.seated ? 3 : 0].concat(LOOKS[o.look])); }); },
     desk: function (x, y, o) { var w = o.w || 1.8; add(x + w / 2, y + .35, function () { box(x, y, 0, w, .7, 9, COLOURS[o.colour] || WHITE); box(x + w - .6, y + .15, 9, .4, .3, 7, DARK); onL(y + .45, x + w - .55, x + w - .25, 10.5, 15, '#86cfee'); flat(x + .25, y + .2, .5, .25, 9, '#fffefa'); }); },
     plant: function (x, y) { add(x + .2, y + .2, function () { box(x, y, 0, .4, .4, 5, F('#b5673e')); box(x - .08, y - .08, 5, .56, .56, 8, GREEN); }); },
@@ -89,9 +95,10 @@
     crate: function (x, y, o) { var s = o.size || .8; add(x + s / 2, y + s / 2, function () { box(x, y, 0, s, s, s * 14, CRATE); onL(y + s, x + s * .42, x + s * .58, 0, s * 14, '#8f6738'); }); },
     bed: function (x, y, o) {
       add(x + .6, y + 1, function () {
-        box(x, y, 0, 1.2, 2.1, 6, WHITE); box(x, y - .1, 0, 1.2, .12, 13, WOOD); flat(x + .2, y + .12, .8, .55, 6.5, '#d9c8f2');
-        if (PATIENTS[o.patient]) { var p = P(x + .6, y + .5, 8); sprite(PATIENTS[o.patient][0], Math.round(p[0]) - 4, Math.round(p[1]) - 7, PATIENTS[o.patient][1]); }
-        box(x, y + .85, 6, 1.2, 1.25, 2, F(BLANKETS[o.blanket] || BLANKETS.blue));
+        box(x, y, 0, 1.2, 2.1, 6, WHITE); box(x, y - .1, 0, 1.2, .12, 14, WOOD); flat(x + .2, y + .12, .8, .55, 6.5, '#d9c8f2');
+        if (PATIENTS[o.patient]) { var p = P(x + .6, y + .5, 10); sprite(PATIENTS[o.patient][0], Math.round(p[0]) - 4, Math.round(p[1]) - 7, PATIENTS[o.patient][1]); }
+        box(x, y + .85, 6, 1.2, 1.25, 3, F(BLANKETS[o.blanket] || BLANKETS.blue)); flat(x, y + .85, 1.2, .22, 9.1, '#ffffff');
+        box(x, y + 2.1, 0, 1.2, .1, 8, WOOD); onL(y + 2.21, x + .4, x + .8, 2, 7, '#fffefa');
       });
     },
     rack: function (x, y) { add(x + .4, y + .35, function () { box(x, y, 0, .9, .7, 28, F('#3a3d4b', '#555a6c')); for (var z = 4; z < 26; z += 4) onL(y + .7, x + .1, x + .8, z, z + 2.5, '#20232f'); }); },
@@ -115,7 +122,7 @@
     inbox: function (x, y) { add(x + .4, y + .4, function () { box(x, y, 0, .9, .8, 8, STEEL); [0, 1, 2].forEach(function (i) { box(x + .1 + i * .04, y + .1, 8 + i * 1.5, .6, .5, 1.5, ['#fffefa', '#cfc8bb', '#b8b0a2']); }); flat(x + .35, y + .25, .25, .2, 12.5, '#d8433a'); }); },
     'microscope-bench': function (x, y) { add(x + 1.2, y + .4, function () { box(x, y, 0, 2.6, .8, 9, STEEL); box(x + .9, y + .1, 9, .7, .6, 5, WHITE); box(x + 1.1, y + .2, 14, .3, .3, 5, WHITE); }); },
     'stacked-chairs': function (x, y) { [0, 1, 2].forEach(function (i) { add(x + .4, y + .2 + i * .01, function () { box(x, y, i * 4, .8, .8, 2, F('#8f55d6')); box(x, y, i * 4 + 2, .8, .12, 6, F('#8f55d6')); }); }); },
-    seats: function (x, y, o) { for (var i = 0; i < (o.count || 3); i++) (function (a) { add(a + .4, y + .3, function () { box(a, y + .1, 0, .8, .7, 5, F('#7fb89a')); box(a, y, 5, .8, .12, 8, F('#7fb89a')); }); })(x + i); },
+    seats: function (x, y, o) { for (var i = 0; i < (o.count || 3); i++) (function (a) { add(a + .4, y + .3, function () { box(a, y + .1, 0, .8, .7, 5, F('#3fa98a')); box(a, y, 5, .8, .12, 8, F('#3fa98a')); }); })(x + i); },
     'evidence-shelf': function (x, y) { add(x + .8, y + .3, function () {
       box(x, y, 0, 1.7, .5, 24, STEEL);
       for (var r = 0; r < 3; r++) { onL(y + .5, x + .06, x + 1.64, 2 + r * 7.5, 8 + r * 7.5, '#3a3d4b'); for (var i = 0; i < 3; i++) { var a = x + .12 + i * .51; onL(y + .5, a, a + .42, 2 + r * 7.5, 6.5 + r * 7.5, ['#d4a56c', '#b98af0', '#c9b48c'][(r + i) % 3]); onL(y + .51, a + .12, a + .3, 3.5 + r * 7.5, 5 + r * 7.5, '#fffefa'); } }
@@ -135,9 +142,9 @@
   });
 
   // ---- the still picture, drawn once ----
-  var WALL = ['#f6f1fb', '#e2d8ef', '#c9bcdc'], LOW = ['#fffefa', '#d9cfe6', '#bfb1d2'], live = [], x, y;
+  var WALL = ['#ffffff', '#e9e0f7', '#d5c8ec'], LOW = ['#ffffff', '#e6dcf6', '#c8b8e4'], live = [], x, y;
   box(X0 - .15, Y0 - .15, -7, X1 - X0 + .3, Y1 - Y0 + .3, 7, ['#8d84a0', '#6d6480', '#585068']);
-  for (x = X0; x < X1; x++) for (y = Y0; y < Y1; y++) if (hall(x, y)) flat(x, y, 1, 1, 0, (x + y) & 1 ? '#f1ead8' : '#e6dcc4');
+  for (x = X0; x < X1; x++) for (y = Y0; y < Y1; y++) if (hall(x, y)) flat(x, y, 1, 1, 0, (x + y) & 1 ? '#f6ecd2' : '#eadcb8'); else if (!owner(x, y) && (x + y) & 1) flat(x, y, 1, 1, 0, '#857b99');
   rooms.forEach(function (r) {
     var c = r.built && TILES[r.tiles] || TILES.concrete;
     for (var i = 0; i < r.w; i++) for (var j = 0; j < r.d; j++) flat(r.x + i, r.y + j, 1, 1, 0, c[(i + j) % 2]);
@@ -150,8 +157,12 @@
     });
   });
   // Tall walls along the back, except beside an empty plot
-  for (x = X0; x < X1; x++) if (owner(x, Y0)) box(x - (x === X0 ? .15 : 0), Y0 - .15, 0, x === X0 ? 1.15 : 1, .15, 30, WALL);
-  for (y = Y0; y < Y1; y++) if (owner(X0, y)) box(X0 - .15, y, 0, .15, 1, 30, WALL);
+  for (x = X0; x < X1; x++) if (owner(x, Y0)) box(x - (x === X0 ? .15 : 0), Y0 - .15, 0, x === X0 ? 1.15 : 1, .15, 34, WALL);
+  for (y = Y0; y < Y1; y++) if (owner(X0, y)) box(X0 - .15, y, 0, .15, 1, 34, WALL);
+  // Two-tone paint along the bottom. An unfinished room only has bare plaster
+  function painted(x, y) { var r = roomOn(x, y); return r ? r.built : hall(x, y); }
+  for (x = X0; x < X1; x++) if (painted(x, Y0)) { onL(Y0 + .005, x, x + 1, 0, 11, '#a9dccb'); onL(Y0 + .005, x, x + 1, 11, 12, '#ffffff'); }
+  for (y = Y0; y < Y1; y++) if (painted(X0, y)) { onR(X0 + .005, y, y + 1, 0, 11, '#8ccab6'); onR(X0 + .005, y, y + 1, 11, 12, '#e9e0f7'); }
   // Low walls wherever two different spaces meet, with one door from each room into the corridor
   function wall(x, y, w, d) { add(x + w / 2, y + d / 2, function () { box(x, y, 0, w, d, 9, LOW); }); }
   var doors = {};
@@ -162,6 +173,9 @@
   });
   for (x = X0; x < X1; x++) for (y = Y0 + 1; y < Y1; y++) if (owner(x, y) !== owner(x, y - 1) && !doors[['h', x, y]]) wall(x, y - .07, 1, .14);
   for (x = X0 + 1; x < X1; x++) for (y = Y0; y < Y1; y++) if (owner(x, y) !== owner(x - 1, y) && !doors[['v', x, y]]) wall(x - .07, y, .14, 1);
+  // The long corridor gets a drinks machine and a bin, whatever the rooms are
+  var main = Y0; while (main < Y1 && !hallRow(main)) main++;
+  if (main < Y1) { FURNITURE['drinks-machine'](X0 + .2, main + .15); FURNITURE.bin(X0 + 1.1, main + .15); }
   things.sort(function (a, b) { return a.k - b.k; }).forEach(function (o) { o.fn(); });
 
   // ---- every frame: the picture, what moves, and the porter doing the rounds ----

@@ -23,6 +23,7 @@
   tiles: lavender
   furniture:
     - { is: window-left, at: [0, 1] }
+    - { is: radiator-left, at: [0, 1.4] }
     - { is: lock-poster, at: [1.2, 0] }
     - { is: person, at: [1.5, 1.1], look: kay-twin, seated: true }
     - { is: desk, at: [0.9, 1.4], w: 1.7, colour: wood }
@@ -74,6 +75,8 @@
   size: [5, 4]
   tiles: blue
   furniture:
+    - { is: cross, at: [3.6, 0] }
+    - { is: radiator, at: [3.3, 0] }
     - { is: bed, at: [0.9, 0.7], blanket: blue, patient: server }
     - { is: heart-monitor, at: [2.1, 0.3] }
     - { is: person, at: [2.8, 2.1], look: medic }
@@ -92,6 +95,7 @@
   tiles: peach
   furniture:
     - { is: window-left, at: [0, 1] }
+    - { is: radiator-left, at: [0, 1.4] }
     - { is: fish-tank, at: [0.5, 0.4] }
     - { is: person, at: [2, 2.2], look: receptionist, seated: true }
     - { is: desk, at: [1.1, 2.5], w: 1.9, colour: purple }

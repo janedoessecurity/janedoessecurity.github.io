@@ -18,7 +18,7 @@ description: "A floor plan of Doe Corp's fictional security department. Each roo
 <div class="dept-map retro-win" id="dept-map" hidden>
   <div class="dept-bar retro-bar"><span>Doe Corp: ground floor</span><button type="button" class="retro-btn" id="dept-pause">Pause</button></div>
   <nav class="dept-floor" aria-label="Floor plan">
-    <canvas id="dept-cv" width="500" height="296" aria-hidden="true"></canvas>
+    <canvas id="dept-cv" width="500" height="300" aria-hidden="true"></canvas>
     {% for r in rooms %}{% if r.floor == 0 %}<a class="dept-pin is-{{ r.state }}" href="#dept-{{ r.id }}" data-id="{{ r.id }}"><i aria-hidden="true">{{ forloop.index }}</i><span>{{ r.name }}{% if r.state == "building" %}<em>, under construction</em>{% elsif r.state != "open" %}<em>, {{ r.state }}</em>{% endif %}</span></a>{% endif %}
     {% endfor %}
   </nav>
