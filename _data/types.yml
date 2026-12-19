@@ -1,0 +1,7 @@
+# The kinds of article. A post picks one with `type:`, and its name shows beside the date.
+# Each has a starter file in _templates/. Headings there are suggestions: drop any that don't fit.
+experiment:    { name: Lab experiment, about: "Something tested in the lab, with what happened and what it means for defenders." }
+case-file:     { name: Incident case file, about: "One incident, from the first symptom to the fix." }
+research:      { name: Research, about: "AI security, emerging threats, past incidents and how things work." }
+human-risk:    { name: Human risk, about: "Social engineering, awareness and behaviour." }
+build-journal: { name: Build journal, about: "How the rack and its networks are coming together." }

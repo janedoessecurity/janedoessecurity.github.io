@@ -1,0 +1,47 @@
+{%- comment -%}
+  Everything after an article. Each block only shows when there's something to put in it.
+  takeaways: ["...", "..."]                                 -> Key takeaways
+  references: [{ title: "...", url: "https://...", by: "NIST" }] -> References
+  Evidence comes from _data/evidence.yml, when an item lists this post.
+  Related posts are worked out from shared tags and ATT&CK codes. To choose them yourself: related: [/post-name/]
+{%- endcomment -%}
+{%- if page.takeaways.size > 0 %}
+<section class="post-extra post-takeaways" aria-labelledby="takeaways">
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>{% for t in page.takeaways %}<li>{{ t | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
+</section>
+{%- endif %}
+{%- assign files = "" | split: "" -%}
+{%- for e in site.data.evidence -%}{%- if e.approved -%}{%- for p in e.posts -%}{%- if p.url == page.url -%}{%- assign files = files | push: e -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
+{%- if files.size > 0 %}
+<section class="post-extra" aria-labelledby="evidence">
+  <h2 id="evidence">Evidence</h2>
+  <ul>{% for e in files %}<li><a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a> <b class="retro-tag {% if e.label == "LAB" %}is-ok{% else %}is-warn{% endif %}">{{ e.label }}</b></li>{% endfor %}</ul>
+</section>
+{%- endif %}
+{%- if page.references.size > 0 %}
+<section class="post-extra" aria-labelledby="references">
+  <h2 id="references">References</h2>
+  <ol>{% for r in page.references %}<li><a href="{{ r.url }}">{{ r.title }}</a>{% if r.by %}, {{ r.by }}{% endif %}</li>{% endfor %}</ol>
+</section>
+{%- endif %}
+{%- assign picks = "" | split: "" -%}
+{%- if page.related -%}
+  {%- for u in page.related -%}{%- assign hit = site.posts | where: "url", u | first -%}{%- if hit -%}{%- assign picks = picks | push: hit -%}{%- endif -%}{%- endfor -%}
+{%- else -%}
+  {%- assign scored = "" | split: "" -%}
+  {%- for p in site.posts -%}{%- if p.url != page.url -%}
+    {%- assign score = 100 -%}
+    {%- for t in page.tags -%}{%- unless t == "doe-corp" or t == "homelab" -%}{%- if p.tags contains t -%}{%- assign score = score | plus: 1 -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
+    {%- for a in page.attack -%}{%- if p.attack contains a -%}{%- assign score = score | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if score > 100 -%}{%- assign day = p.date | date: "%Y%m%d" -%}{%- assign entry = score | append: "~" | append: day | append: "~" | append: p.url -%}{%- assign scored = scored | push: entry -%}{%- endif -%}
+  {%- endif -%}{%- endfor -%}
+  {%- assign scored = scored | sort | reverse -%}
+  {%- for s in scored limit: 3 -%}{%- assign u = s | split: "~" | last -%}{%- assign hit = site.posts | where: "url", u | first -%}{%- assign picks = picks | push: hit -%}{%- endfor -%}
+{%- endif -%}
+{%- if picks.size > 0 %}
+<section class="post-extra post-related" aria-labelledby="related">
+  <h2 id="related">Related posts</h2>
+  <ul>{% for p in picks %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% if p.subtitle %} <span>{{ p.subtitle }}</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+{%- endif %}

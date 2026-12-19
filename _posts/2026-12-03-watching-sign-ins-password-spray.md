@@ -3,6 +3,7 @@ layout: post
 title: "Catching a Password Spray"
 subtitle: "I was counting the wrong thing."
 date: 2026-12-03
+type: experiment
 phase: Detect
 result: "A per-account rule missed a spray across all six accounts; counting distinct accounts failing together caught it."
 attack: [T1110.003, T1110.001]

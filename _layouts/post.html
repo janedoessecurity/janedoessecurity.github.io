@@ -26,8 +26,12 @@ layout: default
     {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
 
     <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
+      {% assign kind = site.data.types[page.type] %}{% if kind %}<span class="post-type" title="{{ kind.about }}">{{ kind.name }}</span>
       <span class="meta-sep" aria-hidden="true">&middot;</span>
+      {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
+      {% if page.updated %}<span class="meta-sep" aria-hidden="true">&middot;</span>
+      <span>updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%d %B %Y" }}</time></span>
+      {% endif %}      <span class="meta-sep" aria-hidden="true">&middot;</span>
       <span>{{ read_time }} min read</span>
       {% if is_lab_post and page.case == nil %}
       <span class="meta-sep" aria-hidden="true">&middot;</span>
@@ -44,6 +48,7 @@ layout: default
     {% endif %}
   </header>
 
+  {% if page.summary %}<div class="post-summary">{{ page.summary | markdownify }}</div>{% endif %}
   {% include case-file.html post=page %}
   {% include series-nav.html post=page %}
   {% include post-toc.html html=content %}
@@ -52,6 +57,8 @@ layout: default
     {{ content }}
   </div>
   {% if page.dosimeter %}{% include dosimeter.html %}{% endif %}
+
+  {% include article-end.html %}
 
   {% if is_lab_post %}
   <aside class="series-note" aria-label="About the Doe Corp lab">

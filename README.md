@@ -6,6 +6,24 @@ Written by Jane, documenting the journey along the way.
 
 ## Writing posts
 
+Start one with `python3 _tools/new-post.py experiment "My title"`. It copies the starter from `_templates/` into the private drafts folder. When it's finished, move it to `_posts/` as `YYYY-MM-DD-name.md`. The site check fails while any TODO is left.
+
+| `type:` | For |
+|---|---|
+| `experiment` | something tested in the lab |
+| `case-file` | one incident, from first symptom to fix |
+| `research` | AI security, threats, past incidents, how things work |
+| `human-risk` | social engineering, awareness, behaviour |
+| `build-journal` | the rack and its networks |
+
+Every type uses the same layout. The headings in the starters are suggestions, so delete any that don't fit. All of these are optional, and only show when they're filled in:
+
+- `updated: 2027-01-31` after a real change, and `summary:` for a short introduction in larger text.
+- `takeaways:` and `references:` are lists that show after the article.
+- Evidence shows by itself when an item in `_data/evidence.yml` lists the post. Related posts are picked from shared tags and ATT&CK codes; `related: [/post-name/]` overrides them.
+
+More front matter and formatting:
+
 - Front matter: `title`, `date`, `tags`, and an optional `description` (one or two full sentences) used on the homepage card and in link previews. `pinned: true` puts a post under "Start here".
 - Tag a post `doe-corp` and it joins the lab's build log at `/lab/` and gets the Doe Corp note at the end.
 - Terminal commands: use a ` ```console ` block with `$ ` prompts. The prompt shows in green and the block gets a small "terminal" label.

@@ -3,6 +3,7 @@ layout: post
 title: "What Account Lockout Really Stops"
 subtitle: "It kills the guessing. The spray walks straight past it."
 date: 2026-12-03
+type: experiment
 phase: Defend
 result: "Lockout ended guessing after five tries but never fired on a spray; the cross-account rule caught it at four accounts."
 attack: [T1110.001, T1110.003, M1036, M1032]

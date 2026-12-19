@@ -22,7 +22,7 @@
   approved: true
   collected: 2026-12-18
   about: "Which lab network may talk to which, and on what ports. The networks aren't built yet, so this is the plan the real thing will be tested against."
-  handling: "Taken from the table on the lab page. Nothing removed."
+  handling: "Taken from the table on the architecture page. Nothing removed."
   posts:
     - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/ }
   sha256: 0402440b377a5a2ea1534159864011d7e7699510998c1d7838c0c97d13af10d8

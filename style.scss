@@ -1427,6 +1427,27 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
   }
 }
 
+// After an article: takeaways, evidence, references and related posts (_includes/article-end.html)
+.post-type { color: $green; font-weight: 600; }
+.post-summary { margin: 24px 0; font-size: 19px; line-height: 1.6; color: $textSecondary; p { margin: 0; } }
+.post-extra {
+  margin-top: 40px;
+
+  h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; }
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { margin: 0 0 8px; line-height: 1.6; }
+  li span { display: block; font-size: 16px; color: $textSecondary; }
+  a { color: $accent; text-decoration: underline; text-decoration-color: var(--accent-underline); text-underline-offset: 3px; &:hover { color: $accentHover; } }
+}
+.post-takeaways {
+  padding: 20px 24px;
+  background: $surface;
+  border: 1px solid $border;
+  border-left: 3px solid $green;
+  border-radius: 6px;
+  box-shadow: var(--card-shadow);
+}
+
 .post-tags-footer {
   margin-top: 32px;
   padding-top: 24px;
@@ -2273,7 +2294,7 @@ footer.site-footer {
   body { font-size: 11pt; }
 
   .skip-link, .accent-bar, .wrapper-masthead, .wrapper-footer,
-  .post-back, .post-tags-footer, .series-note, .doe-corp-hq,
+  .post-back, .post-tags-footer, .series-note, .post-related, .doe-corp-hq,
   .read-more, .cursor, .post-toc, .lab-scan, .lab-prompt, .term { display: none !important; }
 
   .container { max-width: none; padding: 0; }

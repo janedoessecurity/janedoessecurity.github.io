@@ -37,6 +37,7 @@ def photo_metadata(data):
 
 def source():
     volumes = set(re.findall(r'(?m)^- num: "(\d+)"', (ROOT / "_data/volumes.yml").read_text()))
+    types = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/types.yml").read_text()))
     for p in tracked():
         data = (ROOT / p).read_bytes()
         if p.suffix.lower() in BINARY:
@@ -62,6 +63,12 @@ def source():
                 if not meta.get(key): yield f"{p}: no `{key}:`"
             if meta.get("volume") and meta["volume"] not in volumes: yield f"{p}: volume {meta['volume']} isn't in _data/volumes.yml"
             if meta.get("image") and not (ROOT / meta["image"].lstrip("/")).is_file(): yield f"{p}: image {meta['image']} doesn't exist"
+            kind = meta.get("type")
+            if kind and kind not in types: yield f"{p}: type {kind} isn't in _data/types.yml"
+            if not kind and not meta.get("series"): yield f"Note: {p} has no `type:`"
+            if meta.get("updated") and meta["updated"] < meta.get("date", "")[:10]: yield f"{p}: `updated:` is earlier than `date:`"
+            for n, line in enumerate(text.splitlines(), 1):
+                if re.search(r"\bTODO\b|https://example\.com", line): yield f"{p}:{n}: still has something from the template to fill in"
             if "doe-corp" in meta.get("tags", ""):
                 if not meta.get("phase"): yield f"{p}: lab posts need `phase:`"
                 if not meta.get("result"): yield f"Note: {p} has no `result:` yet. Add it when there is one"
