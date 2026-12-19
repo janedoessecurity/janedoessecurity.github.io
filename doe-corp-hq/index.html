@@ -510,7 +510,7 @@ function world(t){
   add(-99.6, ()=>{ windowL(.151,4.5,5.9,13,28); windowR(.151,6.6,8.4,13,28); });
   // one-way log pipe: server room → valve at the Security wall → evidence locker
   add(-99.5, ()=>{ box(2.6,.17,24,6.75,.18,4,PIPEF); box(9.17,.17,24,.18,3.66,4,PIPEF); box(8.88,.13,22.5,.26,.28,7,F('#c94a45','#e5675f')); });
-  add(9.26+3.74, ()=>box(9.17,3.65,0,.18,.18,26,PIPEF));
+  if(!HIRES) add(9.26+3.74, ()=>box(9.17,3.65,0,.18,.18,26,PIPEF));
   socScreens(t);
   // partitions and low front walls
   wallsX(4,0,9,14,[[1,2],[5,6],[7.5,8.5]],WALLF);
@@ -549,7 +549,7 @@ function world(t){
   // security
   desk({x:10.4,y:2.0,w:2.0,d:.7,cols:DARKDESKF,kb:1.0,screen:'#b9a3f7',extra:socDeskExtra});
   // evidence locker
-  add(10.4+3.9, ()=>{ box(9.6,3.7,0,1.6,.4,12,STEELF); for(let r=0;r<2;r++) for(let i=0;i<6;i++) onL(4.1,9.66+i*.25,9.66+i*.25+.2,1.5+r*5.5,4.8+r*5.5,i%3?'#c9a66b':'#b18e57'); });
+  if(!HIRES) add(10.4+3.9, ()=>{ box(9.6,3.7,0,1.6,.4,12,STEELF); for(let r=0;r<2;r++) for(let i=0;i<6;i++) onL(4.1,9.66+i*.25,9.66+i*.25+.2,1.5+r*5.5,4.8+r*5.5,i%3?'#c9a66b':'#b18e57'); });
   // annex: Pi 3, coming soon
   add(12.3+6.8, ()=>{ box(11.9,6.4,0,.8,.8,8,CRATEF); onL(7.2,12.0,12.6,3.5,4.5,'#8a6440'); });
   cone(9.5,6.6); cone(12.4,8.5);
@@ -1360,10 +1360,13 @@ const ART_ROOMS=[
   // floor: for a room that isn't a plain rectangle. The evidence locker takes a corner out of this one
   { id:'security', shell:'sec-shell', floor:[[9.1,.1],[13,.1],[13,6],[11.5,6],[11.5,3.5],[9.1,3.5]],
     walls:[{is:'sec-wall-back',side:'x',at:3.5,from:9,to:11.5},{is:'sec-wall-side',side:'y',at:11.5,from:3.5,to:6},{is:'sec-wall-front',side:'x',at:6,from:11.5,to:13},{is:'sec-wall-low',side:'y',at:13,from:0,to:6}],
-    pieces:[{is:'sec-unit',at:[9.1,.32],depth:.5},{is:'sec-door',at:[11.5,4.5],depth:.5}] } ];
+    pieces:[{is:'sec-unit',at:[9.1,.32],depth:.5},{is:'sec-door',at:[11.5,4.5],depth:.5}] },
+  // the tube hangs over the wiki and Security, so it's cut up like a wall and drawn a little in front.
+  { id:'evidence-locker', shell:'locker-shell', walls:[{is:'locker-wall-front',side:'x',at:6,from:9,to:11.5},{is:'locker-tube',side:'y',at:9.25,from:0,to:4,depth:.6}],
+    pieces:[{is:'locker-sign',at:[0,0],depth:14.4},{is:'locker-intake',at:[9.09,3.62],depth:.45},{is:'locker-shelf',at:[9.7,3.6],depth:1.5},{is:'locker-steps',at:[10.2,4.72],depth:.4}] } ];
 // who has been redrawn, whichever room they're in
 const FIGURES=Object.fromEntries(['kay','jane','analyst','sysadmin','courier','coffee','hr','impostor','jim','john','jack','joan','jenny'].map(n=>[n,n]));
-const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&!(x>=9&&x<11.5&&y>=3.5&&y<6)&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });   // the evidence locker sits inside Security's area, and isn't done yet
+const areaOf=r=>HQ.rooms.find(q=>q.id===r.id).area, redone=(x,y)=>HIRES&&ART_ROOMS.some(r=>{ const [a,b,c,d]=areaOf(r); return x>=a&&x<c&&y>=b&&y<d; });
 
 // a sprite at the size this zoom needs, reduced in halves so no detail is skipped
 function sized(n){
@@ -1478,6 +1481,7 @@ const KIT_ART={
   printer:{shadow:'printer',depth:.5,draw:(x,y,o,t)=>{ put('printer',x,y); const u=reduce?0:t/1000%11, l=Math.min(1,u/3)*.3; led('y',x+.562,y+.5,12.4,u<3?'#f2b84b':'#55c995',.04,.8);
     if(u<6&&l>.01){ G.fillStyle='#fffefa'; G.beginPath(); [P(x+.37,y+.16,9.55),P(x+.37+l,y+.16,9.55),P(x+.37+l,y+.44,9.55),P(x+.37,y+.44,9.55)].forEach((p,i)=>i?G.lineTo(...p):G.moveTo(...p)); G.fill(); } }},
   'filing-cabinet':{shadow:'filing-0',depth:.55,draw:(x,y)=>put('filing-1',x,y)},
+  'file-boxes':{shadow:'locker-boxes',depth:.5,draw:(x,y)=>put('locker-boxes',x,y)},
   chair:{draw:(x,y)=>stand('chair-back',x+.21,y+.21,0)},
   robot:{depth:.3,draw:(x,y,o,t)=>{ put('server-robot-0~',x,y,null,o.lift); put('server-robot-'+(!reduce&&Math.floor(t/2300)%3===0?1:0),x,y,null,o.lift); }} };
 for(const [is,k] of Object.entries(KIT_ART)){ const was=HQ_KIT[is]; HQ_KIT[is]=(x,y,o)=>{ if(!redone(x,y)) return was(x,y,o); if(k.shadow) add(-97.6,()=>shadowIn(areaAt(x,y),k.shadow,x,y)); k.depth==null?k.draw(x,y):add(x+y+(o.lift||0)*.03+k.depth,t=>k.draw(x,y,o,t)); }; }
@@ -1499,9 +1503,10 @@ const aWorld=world; world=function(t){
   aWorld(t); if(!HIRES) return;
   for(const r of ART_ROOMS){ const area=areaOf(r), [a,b,c,d]=area, room=HQ.rooms.find(q=>q.id===r.id);
     add(-99.4,()=>put(r.shell,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly(r.floor?r.floor.map(q=>P(...q)):[P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
-    for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at,()=>put(w.is,0,0,s)); }
+    for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at+(w.depth||0),()=>put(w.is,0,0,s)); }
     for(const o of r.pieces){ const [x,y]=o.at; add(-97.6,()=>shadowIn(area,o.is,x,y)); add(x+y+(o.depth||0),()=>put(o.is,x,y)); } }
   if(redone(8,2)) doorLight();
+  if(redone(10,4)) add(13.17,t=>led('y',9.504,3.895,7.25,flags.logHot?(flash(t)?'#ffb84d':'#7a5424'):'#5be08e',.055,.8));   // the intake: amber when the story says logs are pouring in
   for(const c of [...Object.values(chars),...HPWALK]){ const n=FIGURES[c.id]; c.redrawn=!!n; if(n&&!c.hidden) add(-97.5,()=>put((c.sit?'kay-type-0':'sysadmin-stand-sw-0')+'~',c.x,c.y)); }
 };
 
