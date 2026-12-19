@@ -4,10 +4,12 @@ layout: default
 
 <article class="page">
   <header class="page-header">
+    {% if page.parent %}<a href="{{ page.parent | relative_url }}" class="post-back" aria-label="Back to the lab">cd ..</a>{% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.lede %}<p class="page-lede">{{ page.lede }}</p>{% endif %}
   </header>
 
+  {% if page.toc %}{% include post-toc.html html=content %}{% endif %}
   <div class="entry">
     {{ content }}
   </div>

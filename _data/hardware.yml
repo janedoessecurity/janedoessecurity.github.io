@@ -1,4 +1,4 @@
-# The lab's hardware. One list feeds both the interactive rack ("Behind the Pixels") and the stack table on /lab/.
+# The lab's hardware. One list feeds both the interactive rack ("Behind the Pixels") and the stack table on /lab/architecture/.
 # Public file: no IP addresses, serial numbers, passwords or locations. How to add or move things is in the README.
 
 racks:
@@ -41,7 +41,7 @@ items:
     links:
       - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
       - { title: "Is Your Kill Switch Safe to Press?", url: /is-your-kill-switch-safe-to-press/ }
-    blueprint: architecture
+    blueprint: network-topology
 
   - id: patch-panel
     rack: main
@@ -54,7 +54,7 @@ items:
     purpose: "Brings network cables to the front of the rack, so connections are easy to see, label and change."
     doe_corp: "The wall sockets. Every device starts here before the switch decides which network it belongs to."
     concepts: [Physical access, Knowing what's plugged in]
-    blueprint: architecture
+    blueprint: network-topology
 
   - id: switch
     rack: main
@@ -68,7 +68,7 @@ items:
     concepts: [Network segmentation, VLANs, Limiting lateral movement]
     links:
       - { title: "Building My Home Security Lab: the networks", url: "/building-my-home-security-lab/#the-networks" }
-    blueprint: architecture
+    blueprint: network-topology
     phase: One
     kit: UniFi Switch Lite 8 PoE
     job: Carries the VLANs to each device

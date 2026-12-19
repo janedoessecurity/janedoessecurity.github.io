@@ -29,7 +29,7 @@
           </a>
           <nav class="site-nav" aria-label="Main">
             <a href="{{ '/posts/' | relative_url }}"{% if page.url == "/posts/" %} aria-current="page"{% endif %}>posts</a>
-            <a href="{{ '/lab/' | relative_url }}"{% if page.url == "/lab/" %} aria-current="page"{% endif %}>lab</a>
+            <a href="{{ '/lab/' | relative_url }}"{% if page.url == "/lab/" %} aria-current="page"{% elsif page.parent == "/lab/" %} aria-current="true"{% endif %}>lab</a>
             <a href="{{ '/library/' | relative_url }}"{% if page.url == "/library/" %} aria-current="page"{% endif %}>library</a>
             <a href="{{ '/tags/' | relative_url }}"{% if page.url == "/tags/" %} aria-current="page"{% endif %}>tags</a>
             <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>about</a>

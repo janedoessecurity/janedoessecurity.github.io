@@ -44,13 +44,13 @@ The first half also runs here without Jekyll: `python3 _tools/check-site.py sour
 
 ## Looking after the rack
 
-The rack and the stack table on `/lab/` both come from `_data/hardware.yml`, so each piece of hardware is described once. The architecture sections of `lab.md` stay the place for technical detail.
+The rack on `/lab/` and the stack table on `/lab/architecture/` both come from `_data/hardware.yml`, so each piece of hardware is described once. `architecture.md` is the place for technical detail: the diagram, networks, firewall policy, stack and decisions.
 
 - **Add hardware:** add an entry under `items` with `rack: main` and an `at:`. `{ unit: 5.5, height: 1 }` screws it in, counting down from the top; `{ place: tray, x: 60 }` or `{ place: top, x: 60 }` stands it somewhere (`x` is % across). Give it a `phase`, `kit` and `job` too if it belongs in the stack table.
 - **Move or remove it:** change `at:`. Delete `at:` and it moves to the "Planned for this rack" list; delete the entry and it goes from the table too. Empty space becomes "reserved" by itself.
 - **Status:** `status:` is `online`, `fitted` or `planned`, and `note:` says more. Update the status list in `lab.md` at the same time.
 - **Posts and experiments:** add `{ title: "...", url: /post-name/ }` under the item's `links:`.
-- **View Blueprints:** `blueprint:` is the heading to jump to on `/lab/`, such as `architecture`, `firewall-policy` or `the-stack`.
+- **View Blueprints:** `blueprint:` is the heading to jump to on `/lab/architecture/`: `network-topology`, `firewall-policy`, `the-stack` or `decisions`. Leave it out for no link.
 - **New photo:** strip the metadata, check the background and what's on the screen, save it about 1200 and 640 pixels wide in `images/`, then update everything under `photo:`, including `alt`.
 - **Another rack or expansion unit:** add an entry under `racks` (`photo` is optional), give its hardware that `rack:`, and put `{% include rack.html id="its-id" %}` in `lab.md`.
 - **New drawing:** add it to `ART` in `rack.js`. Until then, an unknown `art:` shows a plain panel. Things that overlap or don't fit are reported in the browser console.

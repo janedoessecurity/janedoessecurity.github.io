@@ -28,7 +28,7 @@
           {% if i.concepts %}<dt>Security ideas it supports</dt><dd><ul class="rk-tags">{% for c in i.concepts %}<li>{{ c }}</li>{% endfor %}</ul></dd>{% endif %}
           {% if i.links %}<dt>Read more</dt><dd><ul class="rk-links">{% for l in i.links %}<li><a href="{{ l.url | relative_url }}">{{ l.title }}</a></li>{% endfor %}</ul></dd>{% endif %}
         </dl>
-        {% if i.blueprint %}<p class="rk-go"><a class="retro-btn" href="{{ '/lab/' | relative_url }}#{{ i.blueprint }}">View Blueprints</a></p>{% endif %}
+        {% if i.blueprint %}<p class="rk-go"><a class="retro-btn" href="{{ '/lab/architecture/' | relative_url }}#{{ i.blueprint }}">View Blueprints</a></p>{% endif %}
       </section>
       {% endif %}{% endfor %}<section class="rk-info" data-id="reserved" aria-labelledby="rk-h-{{ rk.id }}-reserved">
         <h3 id="rk-h-{{ rk.id }}-reserved" class="rk-name">Reserved for expansion</h3>
@@ -37,7 +37,7 @@
           <dt>Why it's empty</dt><dd>{{ rk.reserved }}</dd>
           <dt>Planned for this rack</dt><dd><ul class="rk-links">{% for i in rk_items %}{% unless i.at %}<li>{{ i.name }}</li>{% endunless %}{% endfor %}</ul></dd>
         </dl>
-        <p class="rk-go"><a class="retro-btn" href="{{ '/lab/' | relative_url }}#the-stack">View Blueprints</a></p>
+        <p class="rk-go"><a class="retro-btn" href="{{ '/lab/architecture/' | relative_url }}#the-stack">View Blueprints</a></p>
       </section>
       <div class="rk-step" hidden><button type="button" class="retro-btn" data-step="-1">‹ Up</button><button type="button" class="retro-btn" data-step="1">Down ›</button></div>
     </div>

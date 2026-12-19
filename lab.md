@@ -45,55 +45,23 @@ Doe Corp may be fictional, but its infrastructure is very real. Explore the phys
 
 {% include rack.html id="main" %}
 
-## Architecture
-
-[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a spare laptop running Kali Linux that plays the internet. Doe Corp Servers (VLAN 20): Pi 1 running Keycloak and the HR portal and staff wiki, plus a Pi Zero 2 W canary running OpenCanary as a decoy, with Active Directory on another spare laptop later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices and the only admin access to the lab. Logs flow one way from Pi 1 to Loki on Pi 2. Traffic between networks is denied by default.](/images/doe-corp-lab-v2-light.png){: .diagram-wide .show-light width="2200" height="2048"}](/images/doe-corp-lab-v2-light.png)
-[![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a spare laptop running Kali Linux that plays the internet. Doe Corp Servers (VLAN 20): Pi 1 running Keycloak and the HR portal and staff wiki, plus a Pi Zero 2 W canary running OpenCanary as a decoy, with Active Directory on another spare laptop later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices and the only admin access to the lab. Logs flow one way from Pi 1 to Loki on Pi 2. Traffic between networks is denied by default.](/images/doe-corp-lab-v2.png){: .diagram-wide .show-dark width="2200" height="2048"}](/images/doe-corp-lab-v2.png)
-
-Five networks, each a VLAN, with traffic between them **denied by default**:
-
-| VLAN | Network | Role |
-|---|---|---|
-| 66 | <span class="vlan vlan-outside">Outside</span> | The attacker: a Kali Linux laptop playing the internet. It only sees the login page. |
-| 20 | <span class="vlan vlan-servers">Doe Corp Servers</span> | Keycloak (login, MFA, passkeys), plus an HR portal and staff wiki that sign in through it, and a canary that should never be touched |
-| 40 | <span class="vlan vlan-security">Security</span> | Where the evidence ends up: Grafana and Loki, detection rules and a dashboard screen |
-| 30 | <span class="vlan vlan-staff">Doe Corp Staff</span> | The fictional employees' devices and Wi-Fi |
-| 1 | <span class="vlan vlan-home">Home</span> | My own devices, and the only place the lab is managed from |
-
-### Firewall policy
-
-<div class="fw-matrix-wrap">
-<table class="fw-matrix">
-  <caption>TCP ports allowed from one network (rows) to another (columns). <strong>admin</strong> means ports 22, 443, 8443 and 3000. Everything else is denied by default.</caption>
-  <thead>
-    <tr><th scope="col"><span class="fw-corner">from ↓ to →</span></th><th scope="col"><span class="vlan vlan-outside">Outside</span></th><th scope="col"><span class="vlan vlan-servers">Servers</span></th><th scope="col"><span class="vlan vlan-security">Security</span></th><th scope="col"><span class="vlan vlan-staff">Staff</span></th><th scope="col"><span class="vlan vlan-home">Home</span></th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row"><span class="vlan vlan-outside">Outside</span></th><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td><td class="fw-allow">8443</td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td></tr>
-    <tr><th scope="row"><span class="vlan vlan-servers">Servers</span></th><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td><td class="fw-allow">3100<br><small>push only</small></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td></tr>
-    <tr><th scope="row"><span class="vlan vlan-security">Security</span></th><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td></tr>
-    <tr><th scope="row"><span class="vlan vlan-staff">Staff</span></th><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-allow">443 · 8443</td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td><td class="fw-deny"><span aria-hidden="true">✗</span><span class="sr-only">denied</span></td></tr>
-    <tr><th scope="row"><span class="vlan vlan-home">Home</span></th><td class="fw-allow fw-admin">admin</td><td class="fw-allow fw-admin">admin</td><td class="fw-allow fw-admin">admin</td><td class="fw-allow fw-admin">admin</td><td class="fw-same"><span aria-hidden="true">·</span><span class="sr-only">same network</span></td></tr>
-  </tbody>
-</table>
-</div>
-
-Staff and Outside can only reach Pi 1 inside Servers, and the push into Security can only reach Loki. That means only someone already inside Servers can find the canary. Two rules matter more than the rest: **nothing in the lab can reach my home network**, and **Doe Corp can send logs to Security but can't read or delete them**. The reasoning behind each rule is in [Building My Home Security Lab]({% post_url 2026-12-01-building-my-home-security-lab %}#the-networks).
+## Doe Corp HQ
 
 The same lab, drawn as a building. Each room is a network and each wall is a firewall rule. The staff wiki room has a reading nook, which is where [the library]({{ '/library/' | relative_url }}) lives. Hold the AZ-5 button for two seconds to run an emergency shutdown drill. The people who look after it all are down the hall, in the [security department]({{ '/departments/' | relative_url }}):
-{: #doe-corp-hq}
 
 {% include doe-corp-hq.html scene="building-tour" drill=true wide=true autoplay=false title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
 {% include kay.html page="lab" %}
 
-## The stack
+## Architecture
 
-The planned kit and software. It joins in phases, so each step can be checked before the next one is added.
+The design: five networks, with traffic between them denied by default. Nothing in the lab will be able to reach my home network, and Doe Corp will send its logs to Security without being able to read or delete them.
 
-| Phase | Kit | Job |
-|---|---|---|
-{% for i in site.data.hardware.items %}{% if i.phase %}| {{ i.phase }} | {{ i.kit }} | {{ i.job }} |
-{% endif %}{% endfor %}
+<nav class="lab-doors" aria-label="Lab architecture">
+  <a href="{{ '/lab/architecture/' | relative_url }}#network-topology"><b>Network topology</b> <span>the diagram</span></a>
+  <a id="firewall-policy" href="{{ '/lab/architecture/' | relative_url }}#firewall-policy"><b>Firewall policy</b> <span>who can reach what</span></a>
+  <a id="the-stack" href="{{ '/lab/architecture/' | relative_url }}#the-stack"><b>The stack</b> <span>kit and software</span></a>
+</nav>
+
 ## Planned attacks
 
 Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique, and gets a bed and a chart in [the attack ward]({{ '/ward/' | relative_url }}). The rules and logs behind them are in the [Evidence Locker]({{ '/evidence/' | relative_url }}).
