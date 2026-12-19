@@ -14,6 +14,7 @@ image: /images/og-what-account-lockout-stops.png
 image_alt: "What Account Lockout Really Stops. It kills the guessing. The spray walks straight past it."
 volume: "01"
 tags: [doe-corp, homelab, identity, defence, keycloak]
+staff: [jane]
 ---
 
 [Last time](/watching-sign-ins-password-spray/) I built a front desk for the lab — a screen that watches Keycloak's sign-ins and calls out a password spray. But watching is only half the job. A receptionist who notices a break-in and does nothing is just a very reliable witness. So this time I turned on an actual defence and leaned on it to find out where it holds.

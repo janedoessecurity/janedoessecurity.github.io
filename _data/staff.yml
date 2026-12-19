@@ -1,0 +1,227 @@
+# Doe Corp's staff directory: what Personnel Manager 98 shows when you click someone in the building (doe-corp-hq/plan.json passes it on).
+# Everybody here is fictional. Keep jokes in the biography and the meter, and real things honest: anything about the lab carries a label from _data/labels.yml.
+# Nothing has been tested unless it says so. An empty record is fine, and the window has words for it.
+#
+# Posts and evidence add themselves: put  staff: [jane, clive]  in a post's front matter, or on an item in _data/evidence.yml.
+# Portraits are doe-corp-hq/staff/<id>.webp and <id>-small.webp. Show one in a post with:  {% include staff.html id="clive" %}
+
+people:
+  - id: kay            # the same id as in the building
+    number: DC-001
+    name: Kay Doe
+    role: Receptionist
+    department: Reception and Administration
+    room: reception    # from _data/hq.yml
+    biography:         # the first is shown first. The others are behind "Another entry"
+      - "Knows more about company affairs than senior management. Has never forgotten a birthday or forgiven a printer."
+      - "Maintains an extensive informal intelligence network. Refers to it as having a chat."
+      - "Has suggested changing the Wi-Fi password to something easier to remember and keeping it confidential."
+    meter: { name: Gossip acquisition, value: 99, icon: phone, tip: "Information travels faster than the corporate network." }
+    belongings: [Purple telephone, Purple mug, Purple stationery, Visitor registration book, Small desk mirror, An unnecessarily extensive selection of pens]
+    activities: [Answering the telephone, Reviewing the visitor register, Investigating a delivery, Making a cup of tea, Gathering unofficial intelligence, "Listening to something she probably shouldn't", Reorganising the purple stationery, Offering unsolicited security advice]
+    dialogue: ["I did mention this on Tuesday.", "I'm not supposed to tell you this.", "Between you and me...", "Can't we just block the hackers?", "Have you tried putting the internet on private?", "What if we made the password a secret?", "Couldn't we just turn the internet off overnight?", "I've had another idea about cybersecurity."]
+    kay_says: ["Yes, that's me.", "Anything else you'd like to know?", "I probably shouldn't tell you this."]
+    colleagues:
+      - { id: jane, text: "Tells Jane things nobody asked about. Several have turned out to be evidence." }
+      - { id: barbara, text: "Kay knows what happened. Barbara has the paperwork." }
+    access:
+      devices: [Reception computer, Purple telephone, Visitor badge printer]
+      apps: [keycloak, hr-portal, wiki]
+      groups: [All staff, Reception]
+      privileged: "None. Has asked."
+      controls: [lockout, number-matching, staff-network]
+    empty: "Nothing on file. Kay has heard otherwise."
+
+  - id: jane
+    number: DC-002
+    name: Jane Doe
+    role: Security Engineer
+    department: Security Operations
+    room: security
+    biography:
+      - "Prefers books to meetings. Collects floppy disks despite having considerably more efficient means of storing information."
+      - "Collects obsolete technology. Has successfully argued that this constitutes research."
+      - "Enjoys investigating unusual behaviour. Less enthusiastic about participating in it."
+    meter: { name: Research curiosity, value: 98, icon: floppy, tip: "Has opened another seventeen browser tabs." }
+    belongings: [Cybersecurity books, Labelled floppy disks, A miniature version of the physical homelab, Purple accessories, Retro computing equipment, Research notebooks]
+    activities: [Investigating something interesting, Correlating security events, Reading an obscure security paper, Organising floppy disks, Reviewing authentication logs, Writing a technical article, Testing a security control, Enjoying a suspiciously meeting-free afternoon, Justifying another Raspberry Pi]
+    dialogue: ["Well, that's interesting.", "I've got a book about that.", "Could you send it to me in writing?", "I was only going to look at one thing.", "Technically, I do need another floppy disk.", "Has anyone checked the logs?", "I think I've found the problem."]
+    kay_says: ["She's brought another computer in.", "She's found another book.", "She's asked me to tell people she's unavailable unless it's interesting."]
+    colleagues:
+      - { id: clive, text: "Shares his love of old technology. Often rescues the things he is made to throw away." }
+      - { id: viktor, text: "They check each other's work, and both prefer it that way." }
+      - { id: alan, text: "He suggests team-building. She suggests logging." }
+    access:
+      devices: [Vintage control console, Security workstation, A quantity of floppy disks]
+      apps: [keycloak, grafana, loki]
+      groups: [All staff, Security Operations]
+      privileged: "Reads every log. Can't delete any of them."
+      controls: [lockout, spray-rule, one-way-logs, canary]
+    empty: "Nothing on file. She has checked."
+
+  - id: clive
+    number: DC-003
+    name: Clive Doe
+    role: IT Administrator
+    department: Infrastructure and IT
+    room: server-room
+    biography:
+      - "Has worked in IT since it was called Data Processing. Maintains a server nobody understands, including Clive."
+      - "Owns an adapter for a device that ceased production in 1987. Confident it will come in handy."
+      - "Has been planning to decommission the same server since 2004."
+    meter: { name: Attachment to legacy infrastructure, value: 100, icon: cable, tip: "Extended support has been extended." }
+    belongings: ["A box of cables labelled 'Might Need'", Old adapters, Printed technical manuals, A screwdriver, Spare computer components, An ancient but functioning keyboard]
+    activities: [Investigating a noise, Looking for an adapter, Checking the backup of the backup, Postponing a decommission, Labelling something, Looking for the original manual, Testing an obsolete peripheral, Explaining why something cannot be switched off]
+    dialogue: ["There's a reason we haven't switched that off.", "They don't make them like they used to.", "I've got an adapter for that.", "We had something similar in 1996.", "What's wrong with the existing one?", "That's not a fault. It does that.", "Nobody touch anything.", "It was perfectly secure before we connected it to anything."]
+    kay_says: ["He's looking for a cable. This may take some time.", "He's asked that nobody touch the beige computer."]
+    colleagues:
+      - { id: viktor, text: "Disagree about everything except that the other one is good at it. Neither has said so." }
+      - { id: jane, text: "The only person who has ever asked to see the adapters." }
+    access:
+      devices: [Admin workstation, Server room console, Beige computer (do not touch)]
+      apps: [keycloak, hr-portal, wiki, gateway]
+      groups: [All staff, Infrastructure, Server administrators]
+      privileged: "Server administrator. A good reason to watch this account closely."
+      controls: [lockout, network-rules, one-way-logs, canary]
+    empty: "Nothing on file. The filing system predates the file."
+
+  - id: barbara
+    number: DC-004
+    name: Barbara Doe
+    role: Finance Manager
+    department: Finance
+    room: staff-office
+    biography:
+      - "Once rejected her own expense claim due to insufficient supporting documentation. Resubmitted it correctly the following morning."
+      - "Has never knowingly rounded down. Considers three pence a perfectly valid reason to reopen an investigation."
+      - "Remembers the reference number of every invoice issued since joining the company."
+    meter: { name: Procedural compliance, value: 100, icon: stamp, tip: "All supporting documentation received." }
+    belongings: [Calculator, Labelled folders, Reading glasses, Date stamp, Immaculate filing trays, Printed financial procedures]
+    activities: [Reconciling accounts, Reviewing an invoice, Requesting supporting documentation, Questioning an expense, Verifying payment instructions, Rejecting a purchase request, Investigating a discrepancy of three pence, Consulting the original procedure]
+    dialogue: ["I'll need that in writing.", "That's not the correct form.", "Have you obtained approval?", "There's a discrepancy of three pence.", "We have a procedure for this.", "Urgency does not constitute authorisation.", "Who authorised this?"]
+    kay_says: ["She'll need that in writing.", "Have you kept the receipt?"]
+    colleagues:
+      - { id: alan, text: "He finds savings. She finds out what they would have cost." }
+      - { id: kay, text: "Kay knows what happened. Barbara has the paperwork." }
+    access:
+      devices: [Finance workstation, Calculator (not networked)]
+      apps: [keycloak, hr-portal, wiki]
+      groups: [All staff, Finance]
+      privileged: "None. Considers this correct."
+      controls: [lockout, number-matching, staff-network]
+    empty: "Nothing on file. Barbara has confirmed this in writing."
+
+  - id: alan
+    number: DC-005
+    name: Alan Doe
+    role: Managing Director
+    department: Executive Management
+    room: hr
+    biography:
+      - "Has identified several opportunities to reduce costs, including the removal of processes he didn't know existed. Considers himself a people person."
+      - "Reduced the staff wellbeing budget by 40% and introduced a weekly morale meeting."
+      - "Recently discovered artificial intelligence. The staff have yet to recover."
+      - "Describes the company as a family. Has recently been exploring opportunities to automate several relatives."
+      - "Believes his door is always open. It is usually closed because he is in a meeting."
+    meter: { name: Corporate enthusiasm, value: 99, icon: briefcase, tip: "Employee enthusiasm measured separately." }
+    belongings: [Oversized executive chair, Large computer monitor, Framed motivational poster, Expensive pen, Business strategy books, "A mug reading 'World's Best Boss'", A colourful productivity graph with unclear axes]
+    activities: [Attending a meeting about meetings, Discovering another AI tool, Identifying efficiency savings, Reviewing headcount projections, Organising compulsory fun, Preparing a motivational speech, Asking AI how to increase productivity, Exploring synergies, Requesting administrator access, Scheduling an optional mandatory meeting, Calculating the return on investment of the kettle, Drafting an email to the dream team]
+    dialogue: ["Morning, dream team!", "How are we all doing, superstars?", "Remember, my door is always open.", "Can we do more with less?", "Could AI do this?", "Have we explored the AI angle?", "Let's work smarter, not harder.", "I think we need a bit of organised fun.", "We're more than colleagues. We're a family.", "Fantastic energy in here today.", "I don't want to micromanage, but...", "Can we automate that?", "I've had a little think over the weekend.", "Let's get everyone together to discuss reducing the number of meetings."]
+    kay_says: ["He's had another idea.", "He's discovered another AI tool.", "He's in a meeting about improving staff morale. Attendance is compulsory."]
+    colleagues:
+      - { id: viktor, text: "Takes his deadpan remarks as support for the AI strategy." }
+      - { id: barbara, text: "Has never got round her approval process. Secretly rather glad of it." }
+      - { id: jane, text: "Would like less security friction. Listens when she explains what the friction is for." }
+    access:
+      devices: [Executive laptop, Large computer monitor, Company phone]
+      apps: [keycloak, hr-portal, wiki]
+      groups: [All staff, Executive Management]
+      privileged: "None. Administrator access requested. Request under review."
+      controls: [lockout, number-matching, staff-network]
+    empty: "Nothing on file. Alan would like this recognised as a team achievement."
+
+  - id: viktor
+    number: DC-006
+    name: Viktor Doe
+    role: Software Engineer
+    department: Software Development
+    room: staff-office
+    biography:
+      - "Has automated several aspects of his job. Declines to specify which ones."
+      - "Spent six weeks automating a four-minute task. Considers the matter closed."
+      - "Has read the documentation. Remains unconvinced."
+      - "Recently replaced fourteen dependencies with seventeen more appropriate dependencies."
+    meter: { name: Tolerance for unnecessary complexity, value: 4, icon: mug, tip: "Critically low. Within normal operating parameters." }
+    belongings: [Mechanical keyboard, Multiple monitors, Black coffee, Development documentation, Handwritten architecture diagrams, Experimental AI tools]
+    activities: [Reading the documentation, Questioning an architectural decision, Investigating something that works in production, Removing an unnecessary dependency, Reproducing an unreproducible issue, Automating something, Evaluating an AI model, Explaining the limitations of artificial intelligence to management, "Reviewing Clive's infrastructure diagram"]
+    dialogue: ["Technically possible. Unfortunately.", "That's certainly one way of doing it.", "I admire the optimism.", "Well, that was almost a good idea.", "I've asked the AI. We're both concerned.", "Interesting definition of production-ready.", "Excellent. We've automated the problem.", "Have we considered reading the documentation?", "We could also just not do that.", "Bold assumption."]
+    kay_says: ["He has asked me to clarify that it was working before the meeting.", "I think he was joking."]
+    colleagues:
+      - { id: clive, text: "A friendly rivalry, conducted mainly through infrastructure diagrams." }
+      - { id: jane, text: "Argue about the design, then build the better version together." }
+      - { id: alan, text: "Explains what AI can't do. Is thanked for his enthusiasm." }
+    access:
+      devices: [Development workstation, Company phone, Mechanical keyboard]
+      apps: [keycloak, hr-portal, wiki]
+      groups: [All staff, Software Development]
+      privileged: "None in production. He insisted."
+      controls: [lockout, number-matching, staff-network]
+    empty: "Nothing on file. Viktor finds that statistically interesting."
+
+# How everyone signs in. label says how real it is in the lab, from _data/labels.yml
+sign_in:
+  - { name: Password, label: tested, about: "Checked by Keycloak." }
+  - { name: Phone prompt, label: simulated, about: "Acted out in the MFA fatigue scene." }
+  - { name: Passkey, label: planned, about: "The one that can't be phished." }
+
+apps:
+  keycloak: { name: Keycloak, about: "Sign-in for everything else.", label: tested }
+  hr-portal: { name: HR portal, about: "Signs in through Keycloak.", label: planned }
+  wiki: { name: Staff wiki, about: "Signs in through Keycloak.", label: planned }
+  grafana: { name: Grafana, about: "Dashboards and alert rules.", label: designed }
+  loki: { name: Loki, about: "Where the logs are kept.", label: designed }
+  gateway: { name: UniFi gateway, about: "Manages the five networks.", label: designed }
+
+controls:
+  lockout: { name: Account lockout, label: tested, about: "Five wrong passwords and the account locks.", url: /what-account-lockout-stops/ }
+  spray-rule: { name: Password spray rule, label: tested, about: "Counts how many accounts are failing together.", url: /watching-sign-ins-password-spray/ }
+  number-matching: { name: Number matching, label: simulated, about: "Type the number on the sign-in screen, so nobody approves by accident." }
+  staff-network: { name: Staff network, label: designed, about: "Staff devices can reach the sign-in page and the staff apps, and nothing else.", url: /lab/architecture/#firewall-policy }
+  network-rules: { name: Default-deny firewall, label: designed, about: "Five networks. Anything not on the list is refused.", url: /lab/architecture/#firewall-policy }
+  one-way-logs: { name: One-way logs, label: designed, about: "Logs go to Security and can't be read or deleted from the servers.", url: /lab/architecture/#firewall-policy }
+  canary: { name: Canary, label: planned, about: "A decoy nobody should ever touch." }
+
+# Scenes and exercises someone took part in. staff: who, and what they did. Only add what really exists on the site
+incidents:
+  - title: The twelve prompts
+    kind: MFA fatigue scene
+    label: simulated
+    url: /doe-corp-hq/?embed=1&scene=mfa-fatigue
+    staff:
+      viktor: "Approved the twelfth sign-in prompt to make it stop. In the second run he refused all three, which told Security someone had his password."
+      jane: "Noticed twelve prompts for one account in eleven minutes, then a sign-in from a new device."
+      kay: "Ran the front desk throughout. In the second run, she asked for the number on the screen."
+  - title: The AZ-5 button
+    kind: Emergency shutdown drill
+    label: simulated
+    url: /lab/#doe-corp-hq
+    staff:
+      jane: "Wrote the shutdown plan, including the part about whether the button is safe to press."
+
+# Overheard in the office now and then, while nothing else is happening. [who, what they say]
+conversations:
+  - [[viktor, "We should migrate this to the cloud."], [clive, "It's perfectly happy where it is."]]
+  - [[viktor, "This entire process could be automated."], [clive, "It was. We switched it off."]]
+  - [[jane, "Is anyone using those floppy disks?"], [clive, "I've been waiting twenty years for someone to ask me that."]]
+  - [[kay, "I've had an idea about cybersecurity."], [jane, "Oh."]]
+  - [[alan, "Could we get AI to do this?"], [viktor, "I've only just persuaded it to stop."]]
+  - [[alan, "Morning, dream team!"], [viktor, "Morning, Alan."]]
+  - [[alan, "How can we improve productivity?"], [jane, "Fewer meetings."], [alan, "Excellent. Let's get something in the diary."]]
+  - [[alan, "Can we bypass the approval process?"], [barbara, "Certainly. There's a form for that."]]
+  - [[alan, "I think Jane would benefit from more opportunities to socialise."], [jane, "I wouldn't."]]
+  - [[kay, "Apparently somebody's been accessing accounts they shouldn't."], [jane, "How do you know?"], [kay, "I have my own monitoring system."]]
+  - [[alan, "I've asked AI to develop our AI policy."], [viktor, "I'm sure it's been very impartial."]]
+  - [[jane, "I've found something interesting."], [viktor, "How unfortunate."]]
+  - [[alan, "Can we reduce the security budget without increasing risk?"], [jane, "Which part of the budget?"], [alan, "Ideally all of it."]]
+  - [[barbara, "Who authorised this?"], [alan, "I did."], [barbara, "That's what I was afraid of."]]
+  - [[clive, "You'll never guess what I've found."], [jane, "Does it take floppy disks?"], [clive, "Two of them."]]

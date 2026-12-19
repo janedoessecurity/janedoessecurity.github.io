@@ -13,6 +13,7 @@ volume: "01"
 dosimeter: "36-roentgen"
 image: /images/og-is-your-kill-switch-safe-to-press.png
 image_alt: "The pixel-art Doe Corp office during an emergency shutdown drill, under a red banner reading: AZ-5 pressed, Doe Corp isolated."
+staff: [jane]
 ---
 
 > "3.6 roentgen. Not great, not terrible."

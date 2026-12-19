@@ -2,7 +2,7 @@
 .kay{display:flex;align-items:center;gap:12px;min-height:60px;margin:5px 0 0;padding:6px 8px;background:var(--w-face);color:var(--w-ink);border:2px solid;border-color:var(--w-shade) var(--w-light) var(--w-light) var(--w-shade)}
 .kay[hidden],.kay [hidden]{display:none}
 .kay:focus{outline:0}
-.kay canvas{flex:none;width:40px;height:44px;background:#EDE7F6;border:1px solid var(--w-shade);image-rendering:pixelated}
+.kay img{flex:none;width:46px;height:54px;margin:0;border:2px solid;border-color:var(--w-shade) var(--w-light) var(--w-light) var(--w-shade);border-radius:0}
 .kay.is-waiting button{visibility:hidden}
 div.kay p{display:grid;flex:1;min-width:0;margin:0;font:15px/1.45 'JetBrains Mono',monospace;line-height:1.45!important;color:var(--w-ink-2)}
 .kay p span,.kay p i{grid-area:2/1;font-style:normal}

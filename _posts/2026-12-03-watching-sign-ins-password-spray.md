@@ -14,6 +14,7 @@ image: /images/og-watching-sign-ins-password-spray.png
 image_alt: "Catching a Password Spray. I was counting the wrong thing."
 volume: "03"
 tags: [doe-corp, homelab, identity, detection, keycloak]
+staff: [jane]
 ---
 
 The networking kit for the [Doe Corp lab](/building-my-home-security-lab/) — the gateway and the switch — is still in transit. Rather than wait, I set up the first piece that doesn't need the network at all: the login system. One Raspberry Pi, [Keycloak](https://www.keycloak.org/) on it, and six fictional staff accounts.

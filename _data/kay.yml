@@ -17,3 +17,10 @@
 - { text: "Visitors are reminded that the red button is not a doorbell.", page: lab }
 - { text: "The night shift is reminded that the logs can see you too.", when: night }
 - { text: "It is Friday afternoon. Please put the firewall down and step away.", when: friday }
+- { text: "Staff are reminded that acknowledging an alarm does not resolve the incident." }
+- { text: "The printer is once again experiencing difficulties." }
+- { text: "Management would like to remind everyone that the optional team-building event is compulsory." }
+- { text: "Clive has requested that nobody unplug anything." }
+- { text: "Security are investigating. I've already got a theory." }
+- { text: "It's quiet. I'm sure that's fine." }
+- { text: "Alan has called a brief meeting. Lunch arrangements may need to be reconsidered." }

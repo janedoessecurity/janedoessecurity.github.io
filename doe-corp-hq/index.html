@@ -177,6 +177,84 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
   .xlist{display:flex;overflow-x:auto}.xroom{flex:none;width:auto;min-height:40px;white-space:nowrap}
   .xinfo{display:block}.xblock{margin-top:12px}
 }
+/* Personnel Manager 98: personnel.js */
+.embed .stage{position:relative}
+.pm{--up:#fff #6f6880 #6f6880 #fff;--in:#6f6880 #fff #fff #6f6880;position:absolute;z-index:5;top:8px;right:8px;display:grid;grid-template:auto auto minmax(0,1fr) auto/60px minmax(0,1fr);width:min(540px,56%);height:min(620px,calc(100% - 70px));padding:3px;background:#C9C6D3;border:2px solid;border-color:var(--up);box-shadow:0 0 0 1px #1D1626,5px 6px 0 rgba(29,22,38,.35);color:var(--w-ink);font:13px/1.4 var(--body);text-align:left}
+.pm[hidden]{display:none}.pm:focus{outline:0}
+.pm *{box-sizing:border-box;border-radius:0}
+.pm p,.pm h3,.pm h4,.pm ul,.pm dl,.pm dd{margin:0;padding:0}.pm ul{list-style:none}
+.pm button{font:inherit;color:inherit;cursor:pointer}
+.pm :focus-visible{outline:3px solid #5A25A0;outline-offset:-1px}
+.pmbar,.pmtools,.pmfoot{grid-column:1/-1}
+.pmbar{display:flex;align-items:center;gap:6px;min-height:28px;padding:2px 3px 2px 9px;color:#fff;background:linear-gradient(90deg,#4A1F8C,#8E62CF 60%,#C9B2EC);font:400 12px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:move;touch-action:none;user-select:none}
+.pmbar span{flex:1;text-shadow:1px 1px #2c0f55}
+.pm .pmx{width:24px;height:22px;padding:0;background:#C9C6D3;border:2px solid;border-color:var(--up);color:#1D1626;font:700 17px/1 var(--body)}
+.pm .pmx:active{border-color:var(--in)}
+.pmtools{display:flex;gap:4px;padding:5px 3px;border-bottom:1px solid #8B839C;box-shadow:0 1px #fff}
+.pmb{position:relative;display:grid;place-items:center;width:48px;height:42px;padding:0;background:#D8D5E0;border:2px solid;border-color:var(--up)}
+.pmb:hover{background:#E6E0F0}.pmb:last-child{margin-left:auto}
+.pmb:active,.pmb[aria-pressed=true]{border-color:var(--in);background:#BDE3DA}
+.pmb:active .pmi,.pmb[aria-pressed=true] .pmi{transform:translate(1px,1px)}
+.pmi{display:block;flex:none;width:34px;height:34px;background:url(/doe-corp-hq/staff/icons.webp) calc(var(--n)*-34px) 0/408px 34px no-repeat}
+.pm [data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;z-index:3;top:calc(100% + 3px);left:0;padding:3px 8px;color:#1D1626;background:#FFFBD6;border:1px solid #1D1626;font:500 12px/1.35 var(--body);letter-spacing:0;text-transform:none;white-space:nowrap;pointer-events:none}
+.pmb:last-child[data-tip]::after{left:auto!important;right:0}
+.pmstrip{display:flex;flex-direction:column;gap:3px;padding:6px 3px;overflow-y:auto;overflow-x:hidden}
+.pmwho{position:relative;flex:none;width:52px;height:60px;padding:0;background:#D8D5E0;border:2px solid;border-color:var(--up);overflow:hidden}
+.pmwho img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.9)}
+.pmwho:hover img{filter:none}
+.pmwho[aria-pressed=true]{border-color:#2c0f55 #E2CCFF #E2CCFF #2c0f55;box-shadow:0 0 0 2px #F2C230}
+.pmwho[aria-pressed=true] img{filter:brightness(1.06)}
+.pm .pmwho::after{display:none}
+.pmbody{position:relative;display:grid;align-content:start;gap:7px;margin:6px 3px 3px;padding:8px;overflow:auto;background:#EFEBF5;border:2px solid;border-color:var(--in)}
+.pmpage{display:flex;justify-content:space-between;gap:8px;color:#5A25A0;font:400 11px/1.3 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.pmpage b{font-weight:400;color:var(--w-ink)}
+.pmtop{display:grid;grid-template-columns:136px minmax(0,1fr);gap:10px}
+.pmpic{align-self:start;border:3px solid;border-color:#6f6880 #fff #fff #6f6880;background:#1D1626}
+.pmpic img{display:block;width:100%;height:auto}
+.pm h3{font:600 27px/1 var(--pixel);margin-bottom:5px}
+.pm dl{display:grid;gap:3px}.pm dl div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:baseline;gap:6px}
+.pm dt{color:#4B4057;font-size:12px}
+.pm dd{padding:1px 6px;background:#FFFEFA;border:1px solid;border-color:#8B839C #fff #fff #8B839C;font-weight:600}
+.pm .pmlcd{margin-top:6px;padding:5px 8px;min-height:48px;background:#13261F;border:2px solid;border-color:#3a3548 #fff #fff #3a3548;color:#8CF0BE;font-weight:500}
+.pmlcd small{display:block;color:#6CB998;font:400 10px/1.4 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.pmwell{position:relative;padding:6px 9px 8px;background:#FBFAFD;border:2px solid;border-color:#fff #A79FB8 #A79FB8 #fff}
+.pmwell.mint{background:#DDF1EA}.pmwell.lav{background:#E4D9F5}
+.pm h4{margin-bottom:3px;color:#4A1F8C;font:400 11px/1.4 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.pmwell.mint p{font-size:14px;line-height:1.45}
+.pm .pmmore,.pm .pmmute{padding:3px 9px;background:#D8D5E0;border:2px solid;border-color:var(--up);font-size:12px;font-weight:600}
+.pm .pmmore{margin-top:6px}.pm .pmmore:active,.pm .pmmute:active{border-color:var(--in)}
+.pmdial{position:relative;display:flex;align-items:center;gap:9px;padding:4px 9px;background:#1B1430;border:2px solid;border-color:#3a3548 #fff #fff #3a3548}
+.pmsegs{display:flex;flex:1;gap:2px;height:16px}
+.pmsegs i{flex:1;background:#35294f}
+.pmsegs .on{background:linear-gradient(#E9D6FF,#A66BF0 45%,#7E3FD6);box-shadow:0 0 5px rgba(183,124,255,.65);animation:pmlit .12s calc(var(--i)*18ms) both}
+@keyframes pmlit{from{background:#35294f;box-shadow:none}}
+.pmdial output{min-width:44px;color:#E9D6FF;font:400 14px/1 var(--display);text-align:right}
+.pm .pmdial[data-tip]::after{top:auto!important;bottom:calc(100% + 3px)}
+.pm-file .pmlist{display:flex;flex-wrap:wrap;gap:4px}
+.pm-file .pmlist li{padding:1px 7px;background:#F1ECF8;border:1px solid #B9AECB}
+.pmpals{display:grid;gap:5px}.pmpals li{display:flex;align-items:center;gap:8px}
+.pm .pmpal{flex:none;width:40px;height:46px;padding:0;border:2px solid;border-color:var(--up);overflow:hidden}.pmpal img{display:block;width:100%;height:100%;object-fit:cover}
+.pm-access .pmlist li,.pm-incidents .pmlist li{padding:5px 0;border-top:1px solid rgba(74,31,140,.18)}.pmlist li:first-child{border-top:0!important}
+.pmnote{display:block;color:#3E3450}.pmkind{display:block;color:#5B5068;font-size:12px}
+.pm a{color:#5A1FA8;font-weight:600}
+.pm .xtag{display:inline-block;margin-left:2px;padding:0 6px;font-size:11px;line-height:1.5}
+.pmsmall{color:#4B4057;font-size:12px}
+.pmempty{display:flex;align-items:center;gap:12px;padding:16px 12px}.pmempty h4{display:none}
+.pmfoot{display:flex;align-items:center;gap:8px;min-height:42px;padding:3px}
+.pmsay{display:flex;flex:1;align-items:center;gap:8px;min-width:0;min-height:36px;padding:1px 6px!important;background:#FFFEFA;border:2px solid;border-color:var(--in);line-height:1.25}
+.pmsay img{flex:none;width:25px;height:30px}
+@media (prefers-reduced-motion:reduce){.pmsegs .on{animation:none}}
+@media (max-width:860px) and (min-width:701px){.pm{width:min(500px,64%)}}
+/* phones: the file covers the bottom of the screen, with the building still in view above it */
+@media (max-width:700px){
+  .pm{inset:auto 0 0 0;width:auto;height:74%;grid-template:auto auto auto minmax(0,1fr) auto/minmax(0,1fr);border-width:2px 0 0;box-shadow:0 -1px #1D1626}
+  .pmbar{cursor:default}.pm .pmx{width:34px;height:30px}
+  .pmtools{justify-content:space-between}.pmb{flex:1;max-width:64px}.pmb:last-child{margin-left:0}
+  .pmstrip{flex-direction:row;justify-content:space-between;overflow:visible;padding:5px 3px 0}.pmwho{flex:1 1 0;width:auto;max-width:64px;height:52px}
+  .pmtop{grid-template-columns:112px minmax(0,1fr)}.pm dl div{grid-template-columns:minmax(0,1fr);gap:0}.pm-file dt{display:none}
+  .pm .pmmore,.pm .pmmute{min-height:36px}
+}
+@media (max-height:520px) and (min-width:560px){.pm{top:0;right:0;width:min(470px,62%);height:100%;box-shadow:-1px 0 #1D1626}.pmb{height:36px}.pmbar{cursor:default}}
 </style>
 
 <div class="wrap">
@@ -591,13 +669,13 @@ const WALK=[[".op..po.",".bb..bb."],[".op.po..",".bb.bb.."]];
 const CHAR_DEFS={
   // Doe Corp's permanent staff. looks: which finished drawing they use. Clive walks, so is under people: in the blog's _data/hq.yml
   kay:     {name:'Kay Doe · Receptionist', x:1.55, y:5.35, sit:true, hair:'long',  pal:{h:'#5b3f8c', s:'#e9b98f', t:'#f2b84b'}},
-  viktor:  {name:'Viktor Doe · Software engineer', looks:'jim', x:5.95, y:7.05, sit:true, hair:'short', pal:{h:'#6b4a2e', s:'#f0c6a0', t:'#4f7fd0'}},
-  barbara: {name:'Barbara Doe · Finance manager', looks:'joan', x:7.95, y:5.15, sit:true, hair:'long', pal:{h:'#c2873e', s:'#f3d0b0', t:'#8a6fc8'}},
-  alan:    {name:'Alan Doe · Managing director', looks:'john', x:5.15, y:1.35, sit:true, hair:'short', pal:{h:'#2a2230', s:'#8d5a3b', t:'#d0605a'}},
+  viktor:  {name:'Viktor Doe · Software engineer', looks:'viktor', x:5.95, y:7.05, sit:true, hair:'short', pal:{h:'#2c232b', s:'#eec5a6', t:'#46669e'}},
+  barbara: {name:'Barbara Doe · Finance manager', looks:'barbara', x:7.95, y:5.15, sit:true, hair:'long', pal:{h:'#c9c7d4', s:'#f3cbb0', t:'#6b3f72'}},
+  alan:    {name:'Alan Doe · Managing director', looks:'alan', x:5.15, y:1.35, sit:true, hair:'short', pal:{h:'#2a1f25', s:'#9c6845', t:'#34416e'}},
   jane:    {name:'Jane Doe · Security engineer', x:11.55, y:1.75, sit:true, hair:'long', pal:{h:'#2b2033', s:'#f0c6a0', t:'#a47cf0'}},
   // only here when a scene needs them. The attacker comes and goes with the van: set:{street:true} in a beat brings both
   attacker:{name:'Attacker', x:4.4, y:11.55, sit:false, hidden:true, hair:'hood', laptop:true, bad:true, pal:{h:'#34343f', s:'#6e5a50', t:'#34343f', p:'#22222b', b:'#111116', e:'#ff6b5e'}},
-  impostor:{name:'"Viktor"', x:1.5, y:9.8, sit:false, hidden:true, hair:'short', bad:true, pal:{h:'#6b4a2e', s:'#f0c6a0', t:'#4f7fd0', o:'#d8433a'}}
+  impostor:{name:'"Viktor"', looks:'fakeviktor', x:1.5, y:9.8, sit:false, hidden:true, hair:'short', bad:true, pal:{h:'#2c232b', s:'#eec5a6', t:'#46669e', o:'#d8433a'}}
 };
 function buildPal(p){ const t=p.t, h=p.h; return {o:p.o||OUT, e:p.e||OUT, h, H:dk(h,.72), s:p.s, t, T:dk(t,.78), p:p.p||'#34384d', b:p.b||'#25222e'}; }
 function drawChar(c,t){
@@ -1038,7 +1116,7 @@ drawLabels=function(){
 let DRAW=null;   // the new art's own drawing functions, for the rack screen
 let HIRES=false;   // true once a room has new art: the building is then painted straight onto the screen at full detail
 {
-const HQ={rooms:[],equipment:[],people:[],tour:[],views:[],rules:[],networks:{},overview:null}, XLAB={labels:{},kit:{}};
+const HQ={rooms:[],equipment:[],people:[],tour:[],views:[],rules:[],networks:{},overview:null}, XLAB={labels:{},kit:{},staff:null,files:[]};
 const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
 const btn=(cls,txt,label,fn)=>{ const b=el('button',cls,txt); b.type='button'; if(label){ b.setAttribute('aria-label',label); b.title=label; } b.addEventListener('click',fn); return b; };
 const TOPLEVEL=(()=>{ try{ return window.self===window.top; }catch(e){ return false; } })();
@@ -1056,7 +1134,7 @@ let Z=2, ZFIT=2, ZMIN=1, ZMAX=6, U=2, moving=false;
 function bounds(areas){ const c=areas.flatMap(([a,b,x,y])=>[P(a,b,36),P(x,b),P(a,y),P(x,y)]), X=c.map(p=>p[0]), Y=c.map(p=>p[1]);
   return {x:Math.min(...X),y:Math.min(...Y),w:Math.max(...X)-Math.min(...X),h:Math.max(...Y)-Math.min(...Y)}; }
 let ox=0, oy=0;   // where the view starts, in screen pixels
-let onPlan=()=>{}, noPlan=()=>{}, placeArtButton=b=>{};   // the embed and the snapshot page each fill these in
+let onPlan=()=>{}, noPlan=()=>{}, placeArtButton=b=>{}, sayMore=()=>{};   // the embed and the snapshot page each fill these in
 const size=r=>(r.area[2]-r.area[0])*(r.area[3]-r.area[1]);
 
 /* ---------------- extra furniture: add(depth, draw), like the rest of the building ---------------- */
@@ -1255,7 +1333,7 @@ function pick(wx,wy){
   for(const z of [0,12,24,36]){ const [x,y]=floorAt(wx,wy,z), r=bySize.find(({area:[a,b,c,d]})=>x>=a&&x<c&&y>=b&&y<d); if(r) return r; }   // higher up for the back walls
   return null;
 }
-function personAt(wx,wy){ return [...Object.values(chars),...HPWALK].filter(c=>!c.hidden&&c.x!=null).find(c=>{ const [x,y]=P(c.x,c.y,c.sit?4:0); return Math.abs(wx-x)<=5&&wy<=y&&wy>=y-16; })||null; }
+function personAt(wx,wy){ return [...Object.values(chars),...HPWALK].filter(c=>!c.hidden&&c.x!=null).find(c=>{ const [x,y]=P(c.x,c.y,c.sit?4:0); return Math.abs(wx-x)<=(HIRES?7:5)&&wy<=y+(HIRES?3:0)&&wy>=y-(HIRES?22:16); })||null; }
 
 /* ---------------- words on the map. U is the size of one unit of text, so it stays readable at any zoom ---------------- */
 const seen=(x,y)=>[(x*Z-ox)/U,(y*Z-oy)/U];
@@ -1284,6 +1362,7 @@ function hud(t,b,p){
     if(who&&opts.labels){ const [x,y]=P(who.x,who.y,who.sit?4:0), [n,s]=who.name.split(' · '); plate(...seen(x,y-18),n,s||'',who.bad?'#ef6a5f':'#7536c4'); }
     const cur={}; (b.say||[]).forEach(s=>{ if(p>=(s.at||0)&&p<(s.until??1.01)) cur[s.who]=s; });
     for(const id in cur){ const c=chars[id]; if(!c||c.hidden) continue; const [x,y]=P(c.x,c.y,(c.sit?4:0)+16), [vx,vy]=seen(x,y); if(vx>0&&vx<LW&&vy>0&&vy<cv.height/U+10) bubble(vx,vy,cur[id].text,c.bad); }
+    sayMore(t,b,cur);
     if(b.buzz){ const z=b.buzz, n=String(Math.min(z.to,z.from+Math.floor(p*(z.to-z.from+1)))), f=phonePos(z,t), [x,y]=seen(f[0]+5,f[1]-2), w=Math.ceil(tw(n,6,FS))+6; panel(x,y-4,w,10,'#ef6a5f',OUT); hpText(n,x+3,y-2.5,6,FS,OUT); }
   });
   if(b.card) words(()=>card(b.card,t),Math.min(U,cv.width/230));
@@ -1344,14 +1423,14 @@ const spread=()=>{ const [a,b]=[...down.values()]; return {d:Math.hypot(a[0]-b[0
 cv.addEventListener('pointerdown',e=>{ if(e.button) return; down.set(e.pointerId,at(e)); try{ cv.setPointerCapture(e.pointerId); }catch(_){}
   start={p:at(e),x:cam.x,y:cam.y,drag:down.size>1,z:Z}; if(down.size===2) Object.assign(start,spread(),{wx:(spread().x+ox)/Z,wy:(spread().y+oy)/Z}); });
 cv.addEventListener('pointermove',e=>{
-  const q=at(e); if(!down.has(e.pointerId)){ if(e.pointerType==='mouse'){ const w=worldAt(q), h=pick(...w), c=personAt(...w); if(h!==hover||c!==who){ hover=h; who=c; dirty=true; cv.style.cursor=h?'pointer':''; } } return; }
+  const q=at(e); if(!down.has(e.pointerId)){ if(e.pointerType==='mouse'){ const w=worldAt(q), h=pick(...w), c=personAt(...w); if(h!==hover||c!==who){ hover=h; who=c; dirty=true; cv.style.cursor=h||c?'pointer':''; } } return; }
   down.set(e.pointerId,q); if(!start) return;
   if(down.size===2){ const n=spread(); follow=false; Z=Math.max(ZMIN,Math.min(ZMAX,Math.round(start.z*n.d/(start.d||1)))); aim(start.wx-(n.x-cv.width/2)/Z,start.wy-(n.y-cv.height/2)/Z,true); syncTools(); return; }
   const dx=q[0]-start.p[0], dy=q[1]-start.p[1]; if(!start.drag&&Math.hypot(dx,dy)<6*density()) return;
   if(!start.drag){ start.drag=true; hover=who=null; follow=false; cv.classList.add('drag'); } aim(start.x-dx/Z,start.y-dy/Z,true);
 });
 function up(e){ const had=down.delete(e.pointerId); cv.classList.remove('drag'); if(!had||!start) return;
-  if(e.type==='pointerup'&&!start.drag&&!down.size) choose(pick(...worldAt(at(e)))); if(!down.size) start=null; else start={p:[...down.values()][0],x:cam.x,y:cam.y,drag:true,z:Z}; }
+  if(e.type==='pointerup'&&!start.drag&&!down.size) { const w=worldAt(at(e)), c=personAt(...w); if(c&&staffOf(c.id)) pmOpen(c.id); else choose(pick(...w)); } if(!down.size) start=null; else start={p:[...down.values()][0],x:cam.x,y:cam.y,drag:true,z:Z}; }
 cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{ hover=who=null; dirty=true; });
 cv.addEventListener('dblclick',e=>{ follow=false; zoomTo(Z+Math.max(1,Math.round(Z*.25)),...at(e)); });
@@ -1399,16 +1478,108 @@ onPlan=()=>{
   list.append(...HQ.rooms.map(r=>{ const b=btn('xroom','','',()=>choose(r,r!==sel)); const i=el('i'); i.style.background=colour(r); i.setAttribute('aria-hidden','true'); b.append(i,r.name); b.dataset.id=r.id; b.setAttribute('aria-pressed','false'); return b; }));
   if(HQ.views.length) views.append(...[{id:'',name:'Office'},...HQ.views].map(v=>{ const b=btn('eb',v.name,'',()=>setView(v.id?v:null)); b.dataset.id=v.id; b.setAttribute('aria-pressed',String(!v.id)); return b; }));
   if(dims){ refit=true; resize(...dims); }
-  inspect(); const r=place(qs.get('room')); if(r) choose(r,true); const v=HQ.views.find(v=>v.id===(qs.get('view')||(opts.network?'network':''))); if(v) setView(v); else beat();
+  inspect(); const r=place(qs.get('room')); if(r) choose(r,true); const v=HQ.views.find(v=>v.id===(qs.get('view')||(opts.network?'network':''))); if(v) setView(v); else beat(); pmReady();
 };
 noPlan=()=>{ panel1.hidden=true; };
 placeArtButton=b=>{ const corner=el('div','xtools'); corner.style.cssText='top:54px;left:8px;right:auto;bottom:auto'; corner.append(b); tools.after(corner); };
+
+/* ================= PERSONNEL MANAGER 98 =================
+   Click one of the staff and their file opens over the building. Everything in it comes from _data/staff.yml in the blog, through plan.json:
+   this file only knows how to lay it out. A new employee needs an entry there, a portrait, and someone in the building with the same id.
+   build-embed.sh puts it inside the embed's part of explore.js. */
+const PM={on:null, tab:'file', turn:{}, saved:null, quiet:false, from:null};
+const PM_PICS='/doe-corp-hq/staff/', PM_ICONS=['phone','floppy','cable','stamp','briefcase','mug','prev','next','file','access','incidents','leave'];
+try{ PM.quiet=localStorage.getItem('doe-commentary')==='off'; }catch(e){}
+const staffOf=id=>XLAB.staff&&XLAB.staff.people.find(p=>p.id===id);
+const figureOf=id=>chars[id]||HPWALK.find(c=>c.id===id);
+const turn=(id,what,list)=>{ if(!list||!list.length) return ''; const k=id+what, n=PM.turn[k]=PM.turn[k]===undefined?(what==='bio'?0:Math.floor(Math.random()*list.length)):(PM.turn[k]+1)%list.length; return list[n]; };   // works through a list, so nothing repeats until it has all been seen
+const picture=(id,small,w,h)=>{ const i=el('img'); i.src=PM_PICS+id+(small?'-small':'')+'.webp'; i.alt=''; i.width=w; i.height=h; i.draggable=false; return i; };
+const icon=n=>{ const i=el('i','pmi'); i.style.setProperty('--n',PM_ICONS.indexOf(n)); i.setAttribute('aria-hidden','true'); return i; };
+const well=(title,cls,...kids)=>{ const s=el('section','pmwell '+cls); s.append(el('h4','',title),...kids); return s; };
+const pm=el('section','pm'), pmBar=el('div','pmbar'), pmTools=el('div','pmtools'), pmStrip=el('div','pmstrip'), pmBody=el('div','pmbody'), pmFoot=el('div','pmfoot'), pmSay=el('p','pmsay');
+pm.hidden=true; pm.tabIndex=-1; pm.setAttribute('role','dialog'); pm.setAttribute('aria-label','Doe Corp Personnel Manager 98'); pmBody.tabIndex=0; pmBody.setAttribute('role','region');
+const pmTool=(n,tip,fn)=>{ const b=btn('pmb','','',fn); b.setAttribute('aria-label',tip); b.dataset.tip=tip; b.append(icon(n)); return b; };
+const PM_TABS={file:pmTool('file','Open personnel file',()=>pmTab('file')),access:pmTool('access','Inspect access privileges',()=>pmTab('access')),incidents:pmTool('incidents','Review incident history',()=>pmTab('incidents'))};
+pmTools.setAttribute('role','toolbar'); pmTools.setAttribute('aria-label','Personnel file'); pmTools.append(pmTool('prev','View previous employee',()=>pmStep(-1)),...Object.values(PM_TABS),pmTool('next','View next employee',()=>pmStep(1)),pmTool('leave','Return to office',()=>pmClose()));
+const pmX=btn('pmx','×','',()=>pmClose()); pmX.setAttribute('aria-label','Close'); pmBar.append(el('span','','Doe Corp Personnel Manager 98'),pmX);
+const pmMute=btn('pmmute','','',()=>{ PM.quiet=!PM.quiet; try{ localStorage.setItem('doe-commentary',PM.quiet?'off':'on'); }catch(e){} pmMuted(); pmRemark(); });
+const pmMuted=()=>{ pmMute.textContent='Chatter: '+(PM.quiet?'off':'on'); pmMute.setAttribute('aria-label','Office chatter'); pmMute.setAttribute('aria-pressed',String(!PM.quiet)); }; pmMuted();
+pmStrip.setAttribute('role','group'); pmStrip.setAttribute('aria-label','Employees'); pmFoot.append(pmSay,pmMute); pm.append(pmBar,pmTools,pmStrip,pmBody,pmFoot); stage.append(pm);
+const pmOpenBtn=btn('eb xstaff','Staff','Open the staff files',()=>PM.on?pmClose():pmOpen('kay'));
+
+function pmTab(t){ PM.tab=t; pmFill(); }
+function pmStep(d){ const l=XLAB.staff.people, n=l.findIndex(p=>p.id===PM.on); pmOpen(l[(n+d+l.length)%l.length].id); }
+function pmOpen(id){
+  const p=staffOf(id); if(!p) return; const first=!PM.on, same=PM.on===id;
+  if(first){ PM.from=document.activeElement; PM.saved={x:goal.x,y:goal.y,z:Z,follow}; pm.hidden=false; pm.style.left=pm.style.top=''; pmOpenBtn.setAttribute('aria-pressed','true'); }
+  if(!same) PM.tab=first?'file':PM.tab; PM.on=id; hover=who=null; if(sel) choose(null); follow=false; pmLook(); pmFill(true); if(!same) pmRemark();
+  pmStrip.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id))); if(first) pm.focus({preventScroll:true}); else told.textContent=`${p.name}, ${p.role}`; dirty=true;
+}
+function pmClose(){ if(!PM.on) return; const s=PM.saved; PM.on=null; pm.hidden=true; pmOpenBtn.setAttribute('aria-pressed','false'); follow=s.follow; if(Z===s.z) aim(s.x,s.y); else aim(goal.x,goal.y); dirty=true; (PM.from&&PM.from!==document.body&&PM.from.isConnected?PM.from:box1).focus({preventScroll:true}); }
+// bring them into the part of the map the window leaves clear
+function pmLook(){ const c=figureOf(PM.on); if(!c||c.hidden||c.x==null) return; const k=density(), [x,y]=P(c.x,c.y,10), v=box1.getBoundingClientRect(), w=pm.getBoundingClientRect(), narrow=w.width>v.width*.8;
+  goal.x=x+(narrow?0:(v.right-Math.max(v.left,w.left))*k/2/Z); goal.y=y+(narrow?Math.max(0,v.bottom-w.top)*k/2/Z:0); if(reduce){ cam.x=goal.x; cam.y=goal.y; } dirty=true; }
+function pmRemark(){   // Kay usually has something to say. Otherwise they speak for themselves
+  const p=staffOf(PM.on); pmSay.textContent=''; if(!p) return; if(PM.quiet){ pmSay.append(el('span','',`File ${p.number}`)); return; }
+  const kay=Math.random()<.55, who=kay?staffOf('kay'):p; pmSay.append(picture(who.id,true,27,32)); const s=el('span'); s.append(el('b','',who.name.split(' ')[0]+': '),'“'+turn(p.id,kay?'kay':'say',kay?p.kay_says:p.dialogue)+'”'); pmSay.append(s); }
+
+const field=(k,v)=>{ const d=el('div'); d.append(el('dt','',k),el('dd','',v)); return d; };
+const listed=(items,fn)=>{ const u=el('ul','pmlist'); items.forEach(x=>{ const li=el('li'); li.append(...fn(x)); u.append(li); }); return u; };
+const named=(x,url)=>{ if(!url) return el('b','',x); const a=linkTo({title:x,url}); return a; };
+const rated=x=>[named(x.name||x.title,x.url),' ',tag(x.label),el('span','pmnote',x.about||'')];
+const PM_PAGES={
+  file(p){
+    const top=el('div','pmtop'), pic=el('div','pmpic'), id=el('div','pmid'), dl=el('dl'), lcd=el('p','pmlcd'), bio=el('p','',turn(p.id,'bio',p.biography)), m=p.meter;
+    pic.append(picture(p.id,false,162,192)); dl.append(field('File',p.number),field('Position',p.role),field('Department',p.department)); lcd.append(el('small','','Current activity'),turn(p.id,'now',p.activities)); id.append(el('h3','',p.name),dl,lcd); top.append(pic,id);
+    const more=btn('pmmore','Another entry','',()=>{ bio.textContent=turn(p.id,'bio',p.biography); told.textContent=bio.textContent; }), notes=well('Biography','mint',bio); if(p.biography.length>1) notes.append(more);
+    const dial=el('div','pmdial'), bar=el('div','pmsegs'), on=Math.max(1,Math.round(m.value/5)); for(let i=0;i<20;i++){ const s=el('i',i<on?'on':''); s.style.setProperty('--i',i); bar.append(s); }
+    dial.tabIndex=0; dial.setAttribute('role','meter'); dial.setAttribute('aria-label',m.name); dial.setAttribute('aria-valuemin','0'); dial.setAttribute('aria-valuemax','100'); dial.setAttribute('aria-valuenow',m.value); dial.setAttribute('aria-valuetext',`${m.value}%. ${m.tip}`); dial.dataset.tip=m.tip; dial.append(icon(m.icon),bar,el('output','',m.value+'%'));
+    const pals=el('ul','pmpals'); (p.colleagues||[]).forEach(c=>{ const q=staffOf(c.id), li=el('li'), b=btn('pmpal','','',()=>{ pmOpen(q.id); pmBody.scrollTop=0; pmBody.focus({preventScroll:true}); }); b.setAttribute('aria-label',`Open ${q.name}'s file`); b.append(picture(q.id,true,34,40)); li.append(b,el('span','',c.text)); pals.append(li); });
+    return [top,notes,well(m.name,'lav',dial),well('Belongings','',listed(p.belongings,x=>[x])),well('Works with','mint',pals)];
+  },
+  access(p){
+    const S=XLAB.staff, a=p.access, dl=el('dl'), room=place(p.room); dl.append(field('Account','Active'),field('Privileges',a.privileged),field('Groups',a.groups.join(', ')),field('Devices',a.devices.join(', '))); if(room) dl.append(field('Workstation',room.name));
+    return [well('Account','',dl),well('Signs in with','lav',listed(S.sign_in,rated)),well('Applications','mint',listed(a.apps.map(x=>S.apps[x]),rated)),well('Controls on this account','',listed(a.controls.map(x=>S.controls[x]),rated)),el('p','pmsmall','The staff and their accounts are fictional. The labels say how real each control is in the lab.')];
+  },
+  incidents(p){
+    const S=XLAB.staff, mine=S.incidents.filter(i=>i.staff[p.id]), files=(XLAB.files||[]).filter(f=>f.staff.includes(p.id));
+    const out=[]; if(mine.length) out.push(well('Incidents and exercises','',listed(mine,i=>[named(i.title,i.url),' ',tag(i.label),el('small','pmkind',i.kind),el('span','pmnote',i.staff[p.id])])));
+    if(files.length) out.push(well('Case files and articles','mint',listed(files,f=>[named(f.title,f.url),' ',tag(f.label),el('small','pmkind',f.kind),el('span','pmnote',f.about||'')])));
+    if(!out.length) out.push(well('Incident history','pmempty',icon('incidents'),el('p','',p.empty)));
+    return out; }
+};
+const PM_NAMES={file:'01 Personnel',access:'02 Identity and access',incidents:'03 Incident history'};
+function pmFill(){ const p=staffOf(PM.on); if(!p) return; for(const t in PM_TABS) PM_TABS[t].setAttribute('aria-pressed',String(t===PM.tab)); const h=el('p','pmpage',PM_NAMES[PM.tab]); if(PM.tab!=='file') h.append(el('b','',p.name));
+  pmBody.replaceChildren(h,...PM_PAGES[PM.tab](p)); pmBody.className='pmbody pm-'+PM.tab; pmBody.scrollTop=0; pmBody.setAttribute('aria-label',`${PM_NAMES[PM.tab]}, ${p.name}`); }
+
+pm.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==='Escape') pmClose(); else if(e.key==='ArrowRight') pmStep(1); else if(e.key==='ArrowLeft') pmStep(-1); else return; e.preventDefault(); e.stopPropagation(); });
+// drag it by the title bar, where there's room to
+pmBar.addEventListener('pointerdown',e=>{ if(e.button||e.target!==pmBar&&e.target.tagName!=='SPAN'||matchMedia('(max-width:700px),(max-height:520px)').matches) return; const r=pm.getBoundingClientRect(), s=stage.getBoundingClientRect(), dx=e.clientX-r.left, dy=e.clientY-r.top; pmBar.setPointerCapture(e.pointerId);
+  const move=q=>{ pm.style.left=Math.max(0,Math.min(s.width-r.width,q.clientX-s.left-dx))+'px'; pm.style.top=Math.max(0,Math.min(s.height-60,q.clientY-s.top-dy))+'px'; }, end=()=>{ pmBar.removeEventListener('pointermove',move); pmBar.removeEventListener('pointerup',end); pmBar.removeEventListener('pointercancel',end); }; pmBar.addEventListener('pointermove',move); pmBar.addEventListener('pointerup',end); pmBar.addEventListener('pointercancel',end); });
+
+// gold corners round them, and an arrow overhead, on top of the building so a wall can't hide them
+const pmLow=overlayLow; overlayLow=function(t,b){ pmLow(t,b); const c=PM.on&&figureOf(PM.on); if(!c||c.hidden||c.x==null) return; const [X,Y]=P(c.x,c.y,c.sit?4:0), x=Math.round(X), y=Math.round(Y), up=reduce?0:Math.floor(t/400)%2;
+  for(const [k,g] of [[OUT,1],['#f2c230',0]]){ G.fillStyle=k; for(const s of [-1,1]) for(const [v,d] of [[y-25,1],[y+4,-1]]){ G.fillRect(x+s*10-(s>0?4:0)-g,v-g,5+2*g,1+2*g); G.fillRect(x+s*10-g,v+(d>0?0:-4)-g,1+2*g,5+2*g); } for(let i=0;i<4;i++) G.fillRect(x-3+i-g,y-33+i-up-g,7-2*i+2*g,1+2*g); } };
+
+/* ---- overheard ----
+   Now and then two of them talk, when nothing else is going on. Never during a scene, a drill or a map view, with a file open, with chatter off, or for anyone who asked for less motion. */
+const CHAT={at:0, talk:null, line:0, until:0, bag:[]};
+sayMore=(t,b,busy)=>{
+  if(!XLAB.staff) return; const now=performance.now(), tour=scene.id==='building-tour'; if(!CHAT.at) CHAT.at=now+20000;
+  if(PM.quiet||PM.on||reduce||SCRAM.on||view||!opts.labels||(playing&&!tour)){ CHAT.talk=null; CHAT.at=Math.max(CHAT.at,now+8000); return; }
+  if(!CHAT.talk){ const next=scene.beats[(beatIdx+1)%scene.beats.length]; if(now<CHAT.at||!tour||(b.say||[]).length||(playing&&(next.say||[]).length)) return;
+    if(!CHAT.bag.length) CHAT.bag=XLAB.staff.conversations.map(c=>[Math.random(),c]).sort((a,c)=>a[0]-c[0]).map(c=>c[1]); const talk=CHAT.bag.pop(); if(talk.some(([id])=>{ const c=figureOf(id); return !c||c.hidden||c.x==null; })) return; CHAT.talk=talk; CHAT.line=-1; CHAT.until=0; }
+  if(now>=CHAT.until){ CHAT.line++; if(CHAT.line>=CHAT.talk.length){ CHAT.talk=null; CHAT.at=now+45000+Math.random()*45000; return; } CHAT.until=now+1600+CHAT.talk[CHAT.line][1].length*50; }
+  const [id,text]=CHAT.talk[CHAT.line]; if(busy[id]) return; const c=figureOf(id), [x,y]=seen(...P(c.x,c.y,(c.sit?4:0)+20)); if(x>0&&x<LW&&y>0&&y<cv.height/U+10) bubble(x,y,text);
+};
+const pmReady=()=>{ if(!XLAB.staff) return; pmStrip.append(...XLAB.staff.people.map(p=>{ const b=btn('pmwho','','',()=>pmOpen(p.id)); b.setAttribute('aria-label',`${p.name}, ${p.role}`); b.dataset.id=p.id; b.dataset.tip=p.name; b.append(picture(p.id,true,44,52)); return b; })); pmOpenBtn.setAttribute('aria-pressed','false'); tools.prepend(pmOpenBtn); if(staffOf(qs.get('staff'))) setTimeout(()=>pmOpen(qs.get('staff')),300); };
+
 beat();
 }
 
 /* ---------------- the plan ---------------- */
 function load(d){
-  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
+  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; XLAB.staff=d.staff; XLAB.files=d.files||[]; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
   // make the drawing bigger if the plan has outgrown it
   const m=EMBED?20:8, b=bounds([GROUND,...HQ.rooms.map(r=>r.area)]), l=Math.max(0,Math.ceil(m-b.x)), u=Math.max(0,Math.ceil(16-b.y));
   OX+=l; OY+=u; LW=Math.max(LW+l,Math.ceil(b.x+b.w+l+m)); LH=Math.max(LH+u,Math.ceil(b.y+b.h+u+m)); lo.width=st.width=LW; lo.height=st.height=LH; staticDirty=true;

@@ -16,6 +16,7 @@ image: /images/og-building-my-home-security-lab.png
 image_alt: "Building My Home Security Lab. I’m building a small company so that I can attack it."
 volume: "02"
 tags: [doe-corp, homelab, identity, unifi, network-segmentation, raspberry-pi]
+staff: [jane, clive]
 ---
 
 I'm building a small company so that I can attack it.

@@ -4,7 +4,7 @@
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/kay.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <div class="kay" id="kay" role="region" aria-label="Doe Corp reception" tabindex="-1" hidden>
-<canvas width="10" height="11" aria-hidden="true"></canvas>
+<img src="{{ '/doe-corp-hq/staff/kay-small.webp' | relative_url }}" width="54" height="64" alt="" />
 <p><b>Reception</b> <span role="status">Nothing to announce.</span><i aria-hidden="true"></i></p>
 <button type="button" class="retro-btn" hidden>OK</button>
 </div>
@@ -13,10 +13,6 @@
   'use strict';
   var LINES = [{% for k in site.data.kay %}{% assign ok = true %}{% if k.page and k.page != include.page %}{% assign ok = false %}{% endif %}{% if k.room %}{% assign rm = site.data.departments | where: "id", k.room | first %}{% if rm.state != k.state %}{% assign ok = false %}{% endif %}{% endif %}{% if ok %}[{{ k.text | jsonify }}, "{{ k.when }}"],{% endif %}{% endfor %}];
   var bar = document.getElementById('kay'), say = bar.querySelector('span'), btn = bar.querySelector('button'), quiet = say.textContent;
-  var g = bar.querySelector('canvas').getContext('2d'), C = { o: '#1d1b26', h: '#5b3f8c', s: '#e9b98f', e: '#1d1b26', t: '#f2b84b' };
-  ['..oooo..', '.ohhhho.', 'ohhhhhho', 'ohssssho', 'hsessesh', 'hhsssshh', 'hhossohh', '.otttto.', 'otttttto', 'otttttto'].forEach(function (r, y) {
-    for (var x = 0; x < 8; x++) if (C[r[x]]) { g.fillStyle = C[r[x]]; g.fillRect(x + 1, y + 1, 1, 1); }
-  });
   bar.hidden = false;
   var now = /[?&]kay\b/.test(location.search);
   function done() { try { return sessionStorage.getItem('kay'); } catch (e) { return 'x'; } }   // no storage, no announcements

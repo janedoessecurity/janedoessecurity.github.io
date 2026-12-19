@@ -1,0 +1,6 @@
+{%- comment -%}
+  A member of staff, with their portrait, linked to their file in Doe Corp HQ. People come from _data/staff.yml.
+  Usage:  {% raw %}{% include staff.html id="clive" %}{% endraw %}
+{%- endcomment -%}
+{%- assign sp = site.data.staff.people | where: "id", include.id | first -%}
+<a class="staff-card" href="{{ '/doe-corp-hq/' | relative_url }}?embed=1&amp;scene=building-tour&amp;autoplay=0&amp;staff={{ sp.id }}"><img src="{{ '/doe-corp-hq/staff/' | append: sp.id | append: '-small.webp' | relative_url }}" width="54" height="64" alt="" loading="lazy" /><span><b>{{ sp.name }}</b><br />{{ sp.role }}<br /><small>{{ sp.number }}, open the personnel file</small></span></a>

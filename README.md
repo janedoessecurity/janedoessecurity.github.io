@@ -4,7 +4,7 @@ Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
 
 Written by Jane, documenting the journey along the way.
 
-**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [change the building](#change-the-building) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
+**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [change the building](#change-the-building) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
 
 **Look up:** [post settings](#post-settings) · [formatting](#formatting) · [where things live](#where-things-live) · [design system](#design-system) · [brand](#brand) · [yearly jobs](#yearly-jobs)
 
@@ -97,6 +97,21 @@ New kinds of furniture and floor patterns go in the explorer script, with the re
 
 The rendered look is in `doe-corp-hq/art/`, made by `~/janedoessecurity/doe-corp-hq/art/build-art.sh`. A room uses it once it has an entry in `ART_ROOMS` in `~/janedoessecurity/doe-corp-hq/art.js`, and a new one shows in the original pixel art until then. `?art=0` opens the building in the original art.
 
+## Update the staff files
+
+Clicking someone in Doe Corp HQ opens their file in Personnel Manager 98. It all comes from `_data/staff.yml`.
+
+- **Change a file:** edit the person's entry. The biography, activities and quotes take turns, so add as many as you like.
+- **Link a post or evidence to someone:** put `staff: [jane, clive]` in the post's front matter, or on the item in `_data/evidence.yml`. It appears under their incident history.
+- **Add an incident:** add it under `incidents:`, with a label and what each person did. Only add what's really on the site.
+- **Add a conversation:** add lines under `conversations:`. Visitors can turn these off with the Chatter button.
+- **Show someone in a post:** `{% include staff.html id="clive" %}` adds a card that opens their file. To open a file inside the building, add `staff="clive"` to the Doe Corp HQ embed.
+- **Add a person:** they need an entry here, someone with the same `id` in the building, and two portraits in `doe-corp-hq/staff/`.
+
+The people are fictional, but the controls are real claims about the lab. When one is built or tested, change its `label:` under `controls:` or `apps:`.
+
+The window itself is the personnel script and stylesheet in `~/janedoessecurity/doe-corp-hq/`, and the portraits come from the portraits script in its `art` folder. Run the embed build script after changing the window.
+
 ## Add a book result
 
 1. Pick: give the book `status: next` in `_data/library.yml`, and check its `year:` against your copy.
@@ -174,6 +189,7 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 | Evidence Locker | `_data/evidence.yml` and `evidence/files/` |
 | Departments map | `_data/departments.yml` |
 | Doe Corp HQ, the building on the lab page | `_data/hq.yml` |
+| Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml` |
 | Book verdicts and the typewriter | `_data/verdicts.yml` |
 | Kay's announcements | `_data/kay.yml`. Add `?kay` to the address to hear one straight away |

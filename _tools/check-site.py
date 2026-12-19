@@ -157,6 +157,23 @@ def floor_plan(site):
     steps = [s for v in hq["views"] for s in v.get("steps") or []]
     for i in [i for beat in hq["tour"] for i in beat] + [i for r in hq["rules"] for i in r["draw"]] + [s[k] for s in steps for k in ("from", "to", "via") if s.get(k)]:
         if i not in ids: yield None, f"nothing in the building is called {i}"
+    # the staff files: everyone, everything and every label they name has to exist too
+    staff = plan["staff"]; who = {p["id"] for p in staff["people"]}; rows = [*staff["sign_in"], *staff["apps"].values(), *staff["controls"].values(), *staff["incidents"], *plan["files"]]
+    for r in rows:
+        name = r.get("name") or r["title"]
+        if r.get("url"): yield r["url"], None
+        if r.get("label") and r["label"] not in plan["labels"]: yield None, f"{name} (staff files) has label {r['label']}, which isn't in _data/labels.yml"
+        for i in r.get("staff") or []:
+            if i not in who: yield None, f"{name} (staff files) names {i}, who isn't in _data/staff.yml"
+    for i in [i for talk in staff["conversations"] for i, _ in talk] + [c["id"] for p in staff["people"] for c in p.get("colleagues") or []]:
+        if i not in who: yield None, f"{i} isn't in _data/staff.yml"
+    for p in staff["people"]:
+        if p["room"] not in ids: yield None, f"{p['name']} (staff files) works in {p['room']}, which isn't in the building"
+        for kind in ("apps", "controls"):
+            for i in p["access"][kind]:
+                if i not in staff[kind]: yield None, f"{p['name']} (staff files): {i} isn't under {kind}: in _data/staff.yml"
+        for size in ("", "-small"):
+            if not (site / f"doe-corp-hq/staff/{p['id']}{size}.webp").is_file(): yield None, f"{p['name']} has no portrait at doe-corp-hq/staff/{p['id']}{size}.webp"
 
 def built(site):
     pages = {}
@@ -164,7 +181,7 @@ def built(site):
         pages[f] = page = Page(); page.feed(f.read_text(encoding="utf-8"))
     if len(pages) < 10: yield f"only {len(pages)} pages were built"; return
     for link, wrong in floor_plan(site):
-        if wrong: yield f"_data/hq.yml: {wrong}"
+        if wrong: yield f"doe-corp-hq/plan.json: {wrong}"
         elif site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
     for f, page in pages.items():
         here = "/" + f.relative_to(site).as_posix().removesuffix("index.html")

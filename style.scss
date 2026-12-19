@@ -1167,6 +1167,30 @@ a.case-id:hover { color: $green; }
   > :last-child { margin-bottom: 0; }
 }
 
+// A member of Doe Corp staff (_includes/staff.html), linked to their file in the HQ
+:root .staff-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 1.5em;
+  padding: 6px 14px 6px 6px;
+  background: var(--w-face);
+  color: var(--w-ink);
+  @include retro-raised;
+  font: 14px/1.4 $mono;
+  text-decoration: none;
+
+  img { flex: none; width: 54px; height: 64px; margin: 0; @include retro-sunken; border-radius: 0; }
+  b { color: var(--w-brand); }
+  small { color: var(--w-ink-2); font-size: 12px; }
+  &:hover { background: var(--w-hover); color: var(--w-ink); }
+  &:active { @include retro-pressed; }
+  &:focus-visible { outline: 3px solid var(--w-focus); outline-offset: 2px; }
+}
+
 .entry .callout-terminal {
   border-left-color: $green;
   background: $greenSubtle;

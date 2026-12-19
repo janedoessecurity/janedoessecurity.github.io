@@ -2,10 +2,17 @@
 layout: null
 sitemap: false
 ---
-{%- comment -%} The floor plan for /doe-corp-hq/. Change _data/hq.yml, not this file. Kit names and status come from _data/hardware.yml. {%- endcomment -%}
+{%- comment -%} The floor plan and staff records for /doe-corp-hq/. Change _data/hq.yml and _data/staff.yml, not this file. Kit names and status come from _data/hardware.yml, and case files from any post or piece of evidence with staff: on it. {%- endcomment -%}
 {
   "hq": {{ site.data.hq | jsonify }},
   "labels": {{ site.data.labels | jsonify }},
+  "staff": {{ site.data.staff | jsonify }},
+  "files": [ {%- assign sep = "" -%}
+    {%- for p in site.posts -%}{%- if p.staff -%}{{ sep }}
+    { "staff": {{ p.staff | jsonify }}, "kind": {{ site.data.types[p.type].name | default: "Article" | jsonify }}, "title": {{ p.title | jsonify }}, "about": {{ p.result | default: p.subtitle | jsonify }}, "label": {{ p.label | jsonify }}, "url": {{ p.url | relative_url | jsonify }} }{%- assign sep = "," -%}{%- endif -%}{%- endfor -%}
+    {%- for e in site.data.evidence -%}{%- if e.staff and e.approved -%}{{ sep }}
+    { "staff": {{ e.staff | jsonify }}, "kind": {{ e.type | prepend: ", " | prepend: e.ref | jsonify }}, "title": {{ e.name | jsonify }}, "about": {{ e.about | jsonify }}, "label": {{ e.label | jsonify }}, "url": {{ e.ref | prepend: "/evidence/#" | relative_url | jsonify }} }{%- assign sep = "," -%}{%- endif -%}{%- endfor -%}
+  ],
   "kit": { {%- assign sep = "" -%}
     {%- for i in site.data.hardware.items -%}{%- assign state = i.status_label | default: i.status -%}{%- unless state -%}{%- assign state = i.phase | downcase | prepend: "phase " | replace: "phase later", "later" -%}{%- endunless -%}
     {{ sep }}{{ i.id | jsonify }}: { "name": {{ i.name | default: i.kit | jsonify }}, "status": {{ i.status | jsonify }}, "state": {{ state | jsonify }} }{%- assign sep = "," -%}
