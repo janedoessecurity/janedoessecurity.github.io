@@ -4,7 +4,7 @@ window.LibraryTypewriter = (function () {
   // ---- the drawing ----
   // STAND-IN: a plain portable, to be redrawn from Jane's photograph. Keep the same three parts and nothing else changes.
   var MACHINE = {
-    size: { w: 160, platen: 16, body: 78 },
+    size: { w: 160, platen: 14, body: 78 },
     rows: ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'],
     key: function (row, i, n) { return { x: 80 - n * 5.5 + i * 11 + [-2, 1, 1, 0][row] | 0, y: 29 + row * 10 }; },
     platen: function (r) {
