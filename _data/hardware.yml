@@ -1,0 +1,176 @@
+# The lab's hardware. One list feeds both the interactive rack ("Behind the Pixels") and the stack table on /lab/.
+# Public file: no IP addresses, serial numbers, passwords or locations. How to add or move things is in the README.
+
+racks:
+  # units: how many rack units the drawing has. Counted from the photo, so change it if it's wrong
+  # cables: true draws the loose cables at the bottom. Set it to false the day that stops being true
+  - id: main
+    name: Rack 1
+    units: 8
+    cables: true
+    photo:
+      src: /images/rack-2026-12-05-1200.jpg
+      small: /images/rack-2026-12-05-640.jpg
+      width: 1200
+      height: 1814
+      taken: 2026-12-05
+      stage: Early build
+      alt: "My real homelab rack on a wooden table: a small silver frame lit by purple LEDs, with an orange robot sitting on top. From the top down it holds a wide screen showing the pixel-art Doe Corp office, a white 12-port patch panel with two cables plugged in, a white network switch on a shelf and a black honeycomb vent panel. Below that is empty space with loose cables, a small black Raspberry Pi case at the back and a white UniFi gateway at the front."
+    reserved: "Empty on purpose. The lab is built in phases, and each step gets checked before the next piece goes in."
+
+# For the stack table:  phase, kit, job (leave out phase to keep something off the table)
+# For the rack:         rack, name, art, at, status, note, purpose, doe_corp, concepts, links, blueprint
+#   at:      { unit: 1, height: 2 } = screwed in, counting down from the top; halves are fine
+#            { on: top, x: 33 } or { on: tray, x: 47 } = standing on the top or the bottom tray, x is % across
+#            { on: tray, x: 25, back: true } = at the back of the tray.   { on: side } = the lighting strip
+#            no `at` = planned for this rack, so it's listed under the reserved space
+#   art:     screen, patch-panel, switch-shelf, vent, gateway, pi, robot, leds, panel (a plain one). Drawn in rack.js
+#   status:  online, fitted or planned. `status_label` changes the word shown
+items:
+  - id: screen
+    rack: main
+    name: Wide rack screen (1280×400)
+    art: screen
+    at: { unit: 1, height: 2 }
+    status: online
+    note: "Running Doe Corp HQ, driven by Pi 1."
+    purpose: "Shows what's happening in the lab at a glance. It follows Keycloak's sign-in log and changes when something does."
+    doe_corp: "The window into the office. Staff arrive when they sign in, and a red panel appears when a detection rule fires."
+    concepts: [Security monitoring, Alert design, Failed sign-in detection, Password spray detection]
+    links:
+      - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+      - { title: "Is Your Kill Switch Safe to Press?", url: /is-your-kill-switch-safe-to-press/ }
+    blueprint: architecture
+
+  - id: patch-panel
+    rack: main
+    name: 12-port patch panel
+    art: patch-panel
+    at: { unit: 3, height: 0.5 }
+    patched: [1, 2]
+    status: fitted
+    note: "Two ports were in use when the photo was taken."
+    purpose: "Brings network cables to the front of the rack, so connections are easy to see, label and change."
+    doe_corp: "The wall sockets. Every device starts here before the switch decides which network it belongs to."
+    concepts: [Physical access, Knowing what's plugged in]
+    blueprint: architecture
+
+  - id: switch
+    rack: main
+    name: UniFi Switch Lite 8 PoE
+    art: switch-shelf
+    at: { unit: 3.5, height: 1 }
+    status: fitted
+    note: "In the rack. The five networks still have to be set up on it."
+    purpose: "Connects everything in the lab, and keeps each device on the network it's meant to be on."
+    doe_corp: "The corridors between the rooms. Each network is a separate room, even though they all share one switch."
+    concepts: [Network segmentation, VLANs, Limiting lateral movement]
+    links:
+      - { title: "Building My Home Security Lab: the networks", url: "/building-my-home-security-lab/#the-networks" }
+    blueprint: architecture
+    phase: One
+    kit: UniFi Switch Lite 8 PoE
+    job: Carries the VLANs to each device
+
+  - id: vent
+    rack: main
+    name: Honeycomb vent panel
+    art: vent
+    at: { unit: 4.5, height: 1 }
+    status: fitted
+    purpose: "Covers a gap in the front while letting air through."
+    doe_corp: "The only wall at Doe Corp that's supposed to be full of holes."
+
+  - id: pi-1
+    rack: main
+    name: Raspberry Pi 5 8GB (Pi 1)
+    art: pi
+    at: { on: tray, x: 26, back: true }
+    status: online
+    note: "Running Keycloak on its own for the early experiments, until the networks are up."
+    purpose: "Runs Keycloak, the sign-in system that the first attacks and detections are tested on."
+    doe_corp: "The front door. Every member of staff signs in here, and so does anyone pretending to be one."
+    concepts: [Identity and access management, Password spraying, Account lockout, Passkeys and MFA]
+    links:
+      - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+      - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
+      - { title: "Password spraying: the patient chart", url: "/ward/#chart-password-spraying" }
+    blueprint: the-stack
+    phase: One
+    kit: "Raspberry Pi 5 8GB (Pi 1), 64GB microSD"
+    job: Keycloak and the Doe Corp apps
+
+  - id: gateway
+    rack: main
+    name: UniFi Gateway Lite
+    art: gateway
+    at: { on: tray, x: 47 }
+    status: online
+    note: "Online behind my home router. The firewall rules come next."
+    purpose: "Routes traffic between the lab's networks, and will enforce the firewall rules that keep them apart."
+    doe_corp: "Security on every door. If no rule says you can come in, you can't."
+    concepts: [Default deny, Firewall policy, Intrusion detection and prevention, Keeping the lab away from home]
+    links:
+      - { title: "The firewall policy, in the Evidence Locker", url: "/evidence/#EV-002" }
+      - { title: "Building My Home Security Lab: the networks", url: "/building-my-home-security-lab/#the-networks" }
+    blueprint: firewall-policy
+    phase: One
+    kit: UniFi Gateway Lite
+    job: "Inter-VLAN firewall rules, IDS/IPS"
+
+  - id: robot
+    rack: main
+    name: Orange robot
+    art: robot
+    at: { on: top, x: 33 }
+    status: online
+    status_label: On duty
+    purpose: "Sits on top of the rack. That's the whole job."
+    doe_corp: "Rooftop lookout. It isn't on the network, which makes it the hardest thing here to hack."
+
+  - id: leds
+    rack: main
+    name: Purple LED strip
+    art: leds
+    at: { on: side }
+    status: online
+    purpose: "Lights the inside of the rack, which helps when you're looking for the right cable."
+    doe_corp: "The night lighting. It adds no security whatsoever."
+
+  - id: rack-mount
+    rack: main
+    name: DeskPi RackMate 2U mount
+    status: planned
+    phase: One
+    kit: DeskPi RackMate 2U mount
+    job: "Holds the Pis in the 10-inch rack, with NVMe boards for later"
+
+  - { id: kali, phase: One, kit: Spare laptop, job: Kali Linux (the attacker) }
+  - { id: controller, phase: One, kit: My laptop, job: "The UniFi controller, for now" }
+
+  - id: pi-2
+    rack: main
+    name: Raspberry Pi 5 (Pi 2)
+    status: planned
+    phase: Two
+    kit: "Raspberry Pi 5 (Pi 2), 128GB high-endurance microSD"
+    job: "Grafana, Loki and the detection rules; later the UniFi controller"
+
+  - id: canary
+    phase: Two
+    kit: Raspberry Pi Zero 2 W
+    job: "A canary on the Servers network running OpenCanary: fake services no one has any reason to touch. If an attacker gets onto Pi 1 and starts looking around, connecting to it sends an alert to Loki"
+
+  - id: az5
+    rack: main
+    name: AZ-5 emergency shutdown button
+    status: planned
+    phase: Two
+    kit: "Replica Chernobyl AZ-5 button, 8BitDo Retro keyboard with two big programmable buttons"
+    job: "Doe Corp's emergency shutdown, on the front of the rack. The replica is for show and the keyboard's buttons do the work. It will start with a drill that only changes the rack screen; the plan is for it to end every Keycloak session and disable the account under attack, while Pi 1 stays on and keeps sending its logs"
+
+  - { id: u6, phase: Later, kit: UniFi U6+, job: Staff Wi-Fi }
+  - { id: ad, phase: Later, kit: Second spare laptop, job: Windows Server with Active Directory }
+  - { id: sensor, phase: Later, kit: Raspberry Pi 5 (network sensor), job: "Zeek and Suricata watching a copy of the traffic between networks, with alerts sent to Loki" }
+  - { id: sase, phase: Later, kit: Cloudflare Zero Trust, job: "A small SASE setup: zero trust access to the staff wiki, plus web filtering for staff devices" }
+  - { id: helpdesk, phase: Later, kit: AI help desk, job: "A chatbot that can reset staff passwords in Keycloak, to attack with prompt injection and then defend" }

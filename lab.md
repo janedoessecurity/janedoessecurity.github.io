@@ -39,6 +39,12 @@ All the main kit for the first two phases has arrived, and the gateway is online
 
 {% include defrag.html %}
 
+## Behind the Pixels
+
+Doe Corp may be fictional, but its infrastructure is very real. Explore the physical homelab behind the pixels.
+
+{% include rack.html id="main" %}
+
 ## Architecture
 
 [![Doe Corp lab diagram. The internet comes in through my home router to a UniFi Gateway Lite (firewall, IDS/IPS), then a UniFi Switch Lite 8 PoE, with a U6+ access point planned for later. The switch carries five VLANs. Outside (VLAN 66): a spare laptop running Kali Linux that plays the internet. Doe Corp Servers (VLAN 20): Pi 1 running Keycloak and the HR portal and staff wiki, plus a Pi Zero 2 W canary running OpenCanary as a decoy, with Active Directory on another spare laptop later. Security (VLAN 40): Pi 2 running Grafana and Loki with detection rules, and a dashboard screen. Doe Corp Staff (VLAN 30): staff Wi-Fi and test devices, planned for later. Home (VLAN 1): my devices and the only admin access to the lab. Logs flow one way from Pi 1 to Loki on Pi 2. Traffic between networks is denied by default.](/images/doe-corp-lab-v2-light.png){: .diagram-wide .show-light width="2200" height="2048"}](/images/doe-corp-lab-v2-light.png)
@@ -86,20 +92,8 @@ The planned kit and software. It joins in phases, so each step can be checked be
 
 | Phase | Kit | Job |
 |---|---|---|
-| One | UniFi Gateway Lite, UniFi Switch Lite 8 PoE | VLANs, inter-VLAN firewall rules, IDS/IPS |
-| One | Raspberry Pi 5 8GB (Pi 1), 64GB microSD | Keycloak and the Doe Corp apps |
-| One | DeskPi RackMate 2U mount | Holds the Pis in the 10-inch rack, with NVMe boards for later |
-| One | Spare laptop | Kali Linux (the attacker) |
-| One | My laptop | The UniFi controller, for now |
-| Two | Raspberry Pi 5 (Pi 2), 128GB high-endurance microSD | Grafana, Loki and the detection rules; later the UniFi controller |
-| Two | Raspberry Pi Zero 2 W | A canary on the Servers network running OpenCanary: fake services no one has any reason to touch. If an attacker gets onto Pi 1 and starts looking around, connecting to it sends an alert to Loki |
-| Two | Replica Chernobyl AZ-5 button, 8BitDo Retro keyboard with two big programmable buttons | Doe Corp's emergency shutdown, on the front of the rack. The replica is for show and the keyboard's buttons do the work. It will start with a drill that only changes the rack screen; the plan is for it to end every Keycloak session and disable the account under attack, while Pi 1 stays on and keeps sending its logs |
-| Later | UniFi U6+ | Staff Wi-Fi |
-| Later | Second spare laptop | Windows Server with Active Directory |
-| Later | Raspberry Pi 5 (network sensor) | Zeek and Suricata watching a copy of the traffic between networks, with alerts sent to Loki |
-| Later | Cloudflare Zero Trust | A small SASE setup: zero trust access to the staff wiki, plus web filtering for staff devices |
-| Later | AI help desk | A chatbot that can reset staff passwords in Keycloak, to attack with prompt injection and then defend |
-
+{% for i in site.data.hardware.items %}{% if i.phase %}| {{ i.phase }} | {{ i.kit }} | {{ i.job }} |
+{% endif %}{% endfor %}
 ## Planned attacks
 
 Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique, and gets a bed and a chart in [the attack ward]({{ '/ward/' | relative_url }}). The rules and logs behind them are in the [Evidence Locker]({{ '/evidence/' | relative_url }}).

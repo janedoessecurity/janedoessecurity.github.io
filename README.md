@@ -29,7 +29,22 @@ Written by Jane, documenting the journey along the way.
 - Security department map (`/departments/`): rooms, their size, position and furniture live in `_data/departments.yml`, and the map lays itself out from that. `departments.js` only changes for a new kind of furniture. A room only opens when there's something real to link to.
 - Outpatients on `/ward/`: made-up ailments with real advice, under `ailments` in `_data/ward.yml`. Put one in a post with `{% include ailment-chart.html id="phantom-account" %}`.
 - Attack ward (`/ward/`): patients live in `_data/ward.yml` (real results only). Put a chart in a post with `{% include patient-chart.html id="password-spraying" %}`. Re-check the codes when ATT&CK gets a new version, and update `checked:`.
+- Behind the Pixels (the rack on `/lab/`): see "Looking after the rack" below.
 - Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.
+
+## Looking after the rack
+
+The rack and the stack table on `/lab/` both come from `_data/hardware.yml`, so each piece of hardware is described once. The architecture sections of `lab.md` stay the place for technical detail.
+
+- **Add hardware:** add an entry under `items` with `rack: main` and an `at:`. `{ unit: 5.5, height: 1 }` screws it in, counting down from the top; `{ on: tray, x: 60 }` or `{ on: top, x: 60 }` stands it somewhere (`x` is % across). Give it a `phase`, `kit` and `job` too if it belongs in the stack table.
+- **Move or remove it:** change `at:`. Delete `at:` and it moves to the "Planned for this rack" list; delete the entry and it goes from the table too. Empty space becomes "reserved" by itself.
+- **Status:** `status:` is `online`, `fitted` or `planned`, and `note:` says more. Update the status list in `lab.md` at the same time.
+- **Posts and experiments:** add `{ title: "...", url: /post-name/ }` under the item's `links:`.
+- **View Blueprints:** `blueprint:` is the heading to jump to on `/lab/`, such as `architecture`, `firewall-policy` or `the-stack`.
+- **New photo:** strip the metadata, check the background and what's on the screen, save it about 1200 and 640 pixels wide in `images/`, then update everything under `photo:`, including `alt`.
+- **Another rack or expansion unit:** add an entry under `racks` (`photo` is optional), give its hardware that `rack:`, and put `{% include rack.html id="its-id" %}` in `lab.md`.
+- **New drawing:** add it to `ART` in `rack.js`. Until then, an unknown `art:` shows a plain panel. Things that overlap or don't fit are reported in the browser console.
+- This repo is public: no IP addresses, serial numbers or locations.
 
 ## Brand
 
