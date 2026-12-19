@@ -5,6 +5,7 @@ title: "TITLE"
 status: draft            # draft: only at its own address. published: in the catalogue
 number: 2
 topic: "TODO one or two words"
+# attacks: [phishing]    # links to this episode from the attack table on /lab/, once it's published. Ids are in _data/ward.yml
 duration: 2              # minutes. The site check works out the real length and says if this is out
 description: "TODO one line for the catalogue. A joke is allowed"
 objective: "TODO one thing somebody will understand afterwards. One, not three"

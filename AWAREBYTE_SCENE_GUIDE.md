@@ -34,6 +34,7 @@ Every scene starts fresh: people at their own desks and objects in their normal 
 | `{ camera: close, of: [kay, jane] }` | `close`, `medium`, `wide` or `building`. `room: kitchen` looks at a room, and `follow: viktor` goes with somebody |
 | `{ show: email, ... }` | A pretend screen over the picture. `show: none` takes it away |
 | `{ flack: message, from: kay, text: "..." }` | Something happens in Flack, the staff messaging app. `FLACK_GUIDE.md` lists the steps |
+| `{ authur: open, who: kay, alt: "..." }` | Somebody's account in AUTHur, the identity program. `AUTHUR_GUIDE.md` lists the steps |
 | `{ decision: next-step }` | Asks the question with that name under `decisions:` |
 | `{ effects: { alert: true } }` | The building's own effects: `alert`, `logHot`, `lunch`, `street` and `defended` |
 

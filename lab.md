@@ -74,7 +74,7 @@ Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack
 
 | Attack | ATT&CK technique | Status |
 |---|---|---|
-{% for a in site.data.ward.patients %}{% assign a_path = a.technique | replace: ".", "/" %}{% if a.state == "waiting" %}{% assign a_label = "planned" %}{% else %}{% assign a_label = "tested" %}{% endif %}| {{ a.full | default: a.name }} | [{{ a.technique }}](https://attack.mitre.org/techniques/{{ a_path }}/) {{ a.official | split: ": " | last }} | {% include label.html id=a_label %} {{ a.lab }} |
+{% for a in site.data.ward.patients %}{% assign a_path = a.technique | replace: ".", "/" %}{% if a.state == "waiting" %}{% assign a_label = "planned" %}{% else %}{% assign a_label = "tested" %}{% endif %}| {{ a.full | default: a.name }}{% for e in site.awarebyte %}{% if e.status == "published" and e.attacks contains a.id %}<a class="attack-episode" href="{{ e.url | relative_url }}">AwareByte: {{ e.title }}</a>{% endif %}{% endfor %} | [{{ a.technique }}](https://attack.mitre.org/techniques/{{ a_path }}/) {{ a.official | split: ": " | last }} | {% include label.html id=a_label %} {{ a.lab }} |
 {% endfor %}
 The same four labels are used across the site:
 

@@ -12,6 +12,8 @@
 {%- when "system", "report", "warning" -%}<p class="ab-dir">On Flack: {{ l.text | default: "This conversation has been reported to Security." }}</p>
 {%- when "join" -%}<p class="ab-dir">{{ fname }} joins the conversation on Flack.</p>
 {%- endcase -%}
+{%- elsif l.authur and l.authur != "close" -%}{%- assign sp = site.data.staff.people | where: "id", l.who | first -%}
+<p class="ab-dir">{{ l.alt }}{% if l.text %} {{ l.text }}{% endif %}</p>
 {%- elsif l.decision -%}{%- assign dc = include.episode.decisions[l.decision] -%}
 <p><b>Question:</b> {{ dc.ask }}</p><ul>{% for a in dc.answers %}<li>{{ a.text }} <em>{% if a.correct %}Right answer. {% endif %}{{ a.feedback }}</em></li>{% endfor %}</ul>
 {%- endif -%}

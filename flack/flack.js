@@ -188,7 +188,7 @@
       const move = q => { w.style.right = 'auto'; w.style.left = Math.max(0, Math.min(s.width - r.width, q.clientX - s.left - dx)) + 'px'; w.style.top = Math.max(0, Math.min(s.height - 60, q.clientY - s.top - dy)) + 'px'; }, end = () => ['pointermove', 'pointerup', 'pointercancel'].forEach((n, i) => w.bar.removeEventListener(n, i ? end : move)); w.bar.addEventListener('pointermove', move); w.bar.addEventListener('pointerup', end); w.bar.addEventListener('pointercancel', end);
     });
     live = false; const want = [o.start, keep(S, 'flack-chat'), 'general'].find(id => ws.chat(id)); go('chat', want); if (!o.start && narrow()) w.dataset.pane = 'nav'; live = true;
-    return { el: w, ws, chat: (id, m) => go('chat', id, m && ws.chat(id).messages.find(x => x.at === m.at && x.text === m.text)), person: id => go('person', id), title: () => on && ws.title(ws.chat(on)),
+    return { el: w, ws, chat: (id, m) => go('chat', id, m && ws.chat(id).messages.find(x => x.at === m.at && x.text === m.text)), person: id => go('person', id), title: () => page === 'person' ? head.querySelector('h2').textContent : ws.title(ws.chat(on)),
       status(id, s) { ws.now[id] = { ...ws.status(id), ...s }; if (page === 'people' || page === 'person') PAGES[page](id); } };
   }
 

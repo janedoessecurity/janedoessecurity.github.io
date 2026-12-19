@@ -8,7 +8,7 @@ Flack 98 is Doe Corp's messaging app. Visitors open it from the building on the 
 | Names, jobs and portraits | `_data/staff.yml`, so there's only one staff list |
 | Blank conversations to copy | `_templates/flack.yml` |
 | The program and how it looks | `flack/flack.js`, `flack/flack.css` |
-| The launcher in the building | `flack-hq.js` and `flack-hq.css` in `~/janedoessecurity/doe-corp-hq/`. Run `build-embed.sh` after changing them |
+| The launchers in the building, for AUTHur too | `apps-hq.js` and `apps-hq.css` in `~/janedoessecurity/doe-corp-hq/`. Run `build-embed.sh` after changing them |
 
 Changing words never needs a build step: edit `_data/flack.yml` and publish. The site check says if something doesn't add up.
 

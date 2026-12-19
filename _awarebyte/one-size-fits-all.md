@@ -4,6 +4,7 @@ status: published        # draft: only at its own address, marked as a preview. 
 sitemap: true
 number: 1
 topic: "Passwords"
+attacks: [password-spraying]   # links to this episode from the attack table on /lab/. Ids are in _data/ward.yml
 duration: 4              # minutes. The site check says if this is out
 description: "Kay's shopping account has been hacked. She isn't worried. It was a very good password."
 objective: "Understand why using one password for several accounts is risky, and what to do about it."

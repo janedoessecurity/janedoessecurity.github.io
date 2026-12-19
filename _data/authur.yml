@@ -1,0 +1,323 @@
+# AUTHur 98: Doe Corp's identity and access management. AUTHUR_GUIDE.md explains every setting.
+# This is a demonstration. Nobody here is real, and none of it is the lab's actual Keycloak setup, except `snapshots:` at the end.
+# Names, jobs, portraits, devices and group membership come from _data/staff.yml. What each group can use is here.
+# Never put a password, code, key, token, address or real account in this file.
+
+about:
+  name: AUTHur 98
+  product: "Identity & Access Management"
+  version: "2.1"
+  licensed_to: Doe Corp
+  tagline: "Who goes there?"
+  strapline: "Checking IDs since 1998."
+  copyright: "© 1998 Doe Corp Software Division. Unauthorised copying is, appropriately, unauthorised."
+  truth: "AUTHur is a made-up program showing made-up accounts. It isn't connected to the lab's Keycloak, and nothing here can be changed. The one exception is the lab snapshot under Activity, which is a real log with the private parts removed."
+loading: ["Establishing identity...", "Checking whether Alan really needs that...", "Reviewing questionable permissions...", "Consulting the directory...", "Verifying that you are, in fact, you.", "Please remain identifiable."]
+# Arthur, the commissionaire on the icon. He appears in empty spaces, and nowhere else
+arthur:
+  about: "Identification, please."
+  none: "Nobody here answers to that description."
+  portal: "Your identity has been established. Your authority is listed below."
+  compare: "A difference is not a discrepancy. Kindly ask what each of them does."
+  roles: "Being the Managing Director is not an authentication factor."
+  empty: "Nothing on file. That is an absence of records, not a commendation."
+# Kay, now and then, along the bottom. The visitor can send her away
+kay:
+  - "Why do we need an identity provider? I know everyone."
+  - "Apparently knowing someone's birthday doesn't count as authentication anymore."
+  - "Alan's forgotten his password again."
+  - "Clive says he remembers when we only had one login for the entire building."
+  - "Apparently I'm not a recognised authentication factor."
+
+# Short explanations, behind the "What's this?" buttons
+terms:
+  mfa: "Multi-factor authentication asks for two different kinds of proof, such as a password and a code from your phone. A stolen password isn't enough on its own."
+  enrolment: "Three different things. Enrolled means somebody has set up a second factor. Required means the sign-in rules insist on one. Used means it was actually asked for that time. You can have any one without the others."
+  privileged: "Privileged access can change systems or see other people's information. It should be rare, given for a reason, and checked often. Seniority isn't a reason."
+  least: "Least privilege means people get what their job needs, and no more. Then a stolen account can do less damage."
+  inherited: "Inherited access comes from a group, so it goes when the person leaves the group. Direct access was given to one person, so somebody has to remember to take it away."
+  review: "An access review asks one question about each permission: does this person still need it?"
+  authz: "Authentication is proving who you are. Authorisation is what you're then allowed to do."
+  separation: "Separation of duties means no single person can do every step of something risky, such as paying an invoice."
+  dormant: "Nobody has signed in for 90 days or more. Forgotten accounts are useful to an attacker, because nobody notices them being used."
+
+# The rules for signing in
+policies:
+  staff: { name: "Staff sign-in", needs: "A password and a second factor, or a passkey", enforced: true, about: "For everyday applications." }
+  sensitive: { name: "Sensitive sign-in", needs: "A passkey or a security key", enforced: true, about: "For applications that can change systems or see everybody's activity. A password and a code can both be typed into a fake page. A passkey can't." }
+methods:
+  password: { name: "Password", about: "Something you know. Can be guessed, reused or given away.", phishable: true }
+  authenticator: { name: "Authenticator app", about: "A prompt on your phone. You type in the number from the sign-in screen.", phishable: true }
+  security-key: { name: "Security key", about: "A small key you plug in or tap. It only works on the real site.", phishable: false }
+  passkey: { name: "Passkey", about: "Your own device proves it's you. Nothing to type, so nothing to steal.", phishable: false }
+
+# The applications. roles: what somebody can be given. privileged: true marks the ones to watch.
+# lab: the real thing it stands for, from `apps:` in _data/staff.yml. open: flack, personnel or a page, if visitors can open it
+applications:
+  flack:
+    name: FLACK 98
+    about: "Internal communications."
+    owner: alan
+    data: Internal
+    policy: staff
+    open: flack
+    consider: "Guests can be invited, and anyone can choose their own display name."
+    roles: { Member: { about: "Read and post in channels" } }
+  lookout:
+    name: LOOKOUT
+    about: "Corporate email."
+    owner: clive
+    data: Confidential
+    policy: staff
+    consider: "Whoever controls a mailbox can usually reset the passwords sent to it."
+    roles: { Mailbox: { about: "Their own email" } }
+  office-364:
+    name: OFFICE 364
+    about: "Documents and spreadsheets. Closed one day a year."
+    owner: clive
+    data: Confidential
+    policy: staff
+    consider: "Sharing links can outlive the reason for sharing."
+    roles: { User: { about: "Their own files, and files shared with them" } }
+  cleverclogs:
+    name: CLEVERCLOGS
+    about: "Artificial intelligence assistant, on trial."
+    owner: viktor
+    data: Public only
+    policy: staff
+    consider: "It can read whatever it's connected to, so it isn't connected to anything yet."
+    roles: { Trial user: { about: "Ask questions. No company files" } }
+  peoplestuff:
+    name: PEOPLESTUFF
+    about: "Leave, payslips and personal details."
+    owner: alan
+    data: Restricted
+    policy: staff
+    lab: hr-portal
+    consider: "Managers can see that somebody is on leave, and not why."
+    roles: { Employee: { about: "Their own record" }, Manager: { about: "Approve leave for the team" } }
+  expenseit:
+    name: EXPENSEIT
+    about: "Expenses, invoices and payments."
+    owner: barbara
+    data: Confidential
+    policy: staff
+    consider: "Preparing a payment and approving it are separate roles, and nobody holds both."
+    roles: { Claimant: { about: "Submit their own expenses" }, Processor: { about: "Check claims and prepare payments" }, Approver: { about: "Approve payments that somebody else prepared" } }
+  sourcebox:
+    name: SOURCEBOX
+    about: "Source code and development."
+    owner: viktor
+    data: Confidential
+    policy: staff
+    consider: "Passwords and keys don't belong in code, however private it is."
+    roles: { Reader: { about: "Read code" }, Developer: { about: "Change code, with somebody else's review" } }
+  resolve:
+    name: RESOLVE
+    about: "IT support and tickets."
+    owner: clive
+    data: Internal
+    policy: staff
+    consider: "A support ticket is a common way to ask for a password reset that isn't yours."
+    roles: { Requester: { about: "Raise a ticket" }, Agent: { about: "Work on everybody's tickets" } }
+  wiki:
+    name: DOE CORP WIKI
+    about: "Internal documentation."
+    owner: jane
+    data: Internal
+    policy: staff
+    lab: wiki
+    consider: "Old instructions can be as risky as missing ones."
+    roles: { Reader: { about: "Read pages" }, Editor: { about: "Write and correct pages" } }
+  signhere:
+    name: SIGNHERE
+    about: "The visitor register."
+    owner: kay
+    data: Confidential
+    policy: staff
+    consider: "It holds visitors' names and phone numbers, so it stays at reception."
+    roles: { Operator: { about: "Sign visitors in and print badges" } }
+  personnel:
+    name: PERSONNEL MANAGER 98
+    about: "Employee records."
+    owner: alan
+    data: Restricted
+    policy: staff
+    open: personnel
+    consider: "Knowing somebody's job and manager makes a convincing phone call much easier."
+    roles: { Directory: { about: "Names, jobs and departments" }, Records: { about: "Employment records" } }
+  bigpicture:
+    name: BIGPICTURE
+    about: "Executive reporting. Mostly graphs."
+    owner: alan
+    data: Confidential
+    policy: staff
+    consider: "Reports show totals. They don't need access to the systems underneath."
+    roles: { Viewer: { about: "Read reports" } }
+  central-control:
+    name: CENTRAL CONTROL
+    about: "Security monitoring."
+    owner: jane
+    data: Restricted
+    policy: sensitive
+    lab: grafana
+    page: /lab/architecture/
+    consider: "It can see everybody's activity, so reading it is privileged too. Nobody can delete from it."
+    roles: { Viewer: { about: "See one dashboard" }, Investigator: { about: "Search every log", privileged: true } }
+  cupboard:
+    name: THE CUPBOARD
+    about: "Servers and network."
+    owner: clive
+    data: Restricted
+    policy: sensitive
+    lab: gateway
+    consider: "An administrator here can switch off almost everything, so it needs its own sign-in and a second pair of eyes."
+    roles: { Operator: { about: "Check and restart services" }, Administrator: { about: "Change servers and the network", privileged: true } }
+  authur:
+    name: AUTHur 98
+    about: "Who has access to what. You're looking at it."
+    owner: jane
+    data: Restricted
+    policy: sensitive
+    lab: keycloak
+    consider: "Whoever controls this controls everything else, so changing access and checking it are different people's jobs."
+    roles: { Auditor: { about: "See all access, change none" }, Identity administrator: { about: "Create accounts and change access", privileged: true } }
+
+# What being in a group gives you. The names match `groups:` in _data/staff.yml, which says who is in them
+groups:
+  All staff: { about: "Everybody employed by Doe Corp.", grants: { flack: Member, lookout: Mailbox, office-364: User, peoplestuff: Employee, expenseit: Claimant, resolve: Requester, wiki: Reader } }
+  Reception: { about: "The front desk.", grants: { signhere: Operator, personnel: Directory } }
+  Security Operations: { about: "Watches, investigates and reviews.", grants: { central-control: Investigator, authur: Auditor, wiki: Editor } }
+  Infrastructure: { about: "Keeps things running.", grants: { cupboard: Operator, resolve: Agent, wiki: Editor } }
+  Server administrators: { about: "A small group on purpose.", grants: { cupboard: Administrator, authur: Identity administrator } }
+  Finance: { about: "Money in, money out, paperwork for both.", grants: { expenseit: Processor } }
+  Executive Management: { about: "Runs the company. Doesn't run the servers.", grants: { bigpicture: Viewer, expenseit: Approver, peoplestuff: Manager, personnel: Records, cleverclogs: Trial user } }
+  Software Development: { about: "Writes the software, and removes it.", grants: { sourcebox: Developer, cleverclogs: Trial user, wiki: Editor } }
+
+# Pairs of roles that one person shouldn't have. AUTHur works out whether anybody does
+separation:
+  - { name: "Paying an invoice", roles: [[expenseit, Processor], [expenseit, Approver]], about: "Barbara prepares payments and Alan approves them." }
+  - { name: "Changing access", roles: [[authur, Identity administrator], [authur, Auditor]], about: "Clive changes access and Jane reviews it." }
+
+# One entry per member of staff, with the id from _data/staff.yml.
+# status: active, suspended, disabled, pending or unknown. mfa: enrolled, not-enrolled or unknown.
+# review: reviewed, required, overdue or not-assessed. Leave out anything that isn't known, and AUTHur says "Unknown"
+identities:
+  kay:
+    username: kay.doe
+    employment: Employed
+    status: active
+    type: Employee
+    mfa: enrolled
+    methods: [password, authenticator]
+    policy: staff
+    last_sign_in: { when: "Tuesday, 08:51", days: 0, used: [password, authenticator] }
+    review: { state: reviewed, note: "Reception access only. Matches the job." }
+    notes:
+      - "Has independently identified every employee in the directory, including two who no longer work here."
+      - "Has suggested replacing identity verification with a system whereby she recognises everyone."
+    events:
+      - { when: "Tuesday, 08:51", kind: signed-in, text: "Signed in with a password and the authenticator app." }
+      - { when: "Monday, 10:20", kind: method, text: "Moved the authenticator app to a new phone. Checked in person." }
+  jane:
+    username: jane.doe
+    employment: Employed
+    status: active
+    type: Employee
+    mfa: enrolled
+    methods: [passkey, security-key]
+    policy: sensitive
+    direct: [{ app: sourcebox, role: Reader, why: "Reviews code for security problems." }]
+    last_sign_in: { when: "Tuesday, 07:58", days: 0, used: [passkey] }
+    review: { state: reviewed, note: "Reviewed by Clive, so that nobody reviews their own access." }
+    notes:
+      - "Has requested read-only access to everything. For research purposes."
+      - "Recently conducted an access review of her own access review permissions."
+    events:
+      - { when: "Tuesday, 07:58", kind: signed-in, text: "Signed in with a passkey." }
+      - { when: "Monday, 16:05", kind: access, text: "Given read access to SourceBox directly." }
+  clive:
+    username: clive.doe
+    employment: Employed
+    status: active
+    type: Employee
+    mfa: enrolled
+    methods: [password, security-key]
+    policy: sensitive
+    review: { state: required, note: "Holds administrator roles all the time. Should they be switched on only when he needs them?" }
+    unknown_sign_in: "His last sign-in was on a server that doesn't report here."
+    notes:
+      - "Account predates the current identity provider. Possibly also the previous one."
+      - "Has requested that his original account be retained in case the new one doesn't work."
+    events:
+      - { when: "Monday, 09:40", kind: method, text: "Registered a second security key, as a spare." }
+  barbara:
+    username: barbara.doe
+    employment: Employed
+    status: active
+    type: Employee
+    mfa: enrolled
+    methods: [password, authenticator]
+    policy: staff
+    last_sign_in: { when: "Tuesday, 08:30", days: 0, used: [password, authenticator] }
+    review: { state: reviewed, note: "Can prepare payments and can't approve them. Matches the job." }
+    notes:
+      - "Completed her access review three days before it was requested."
+      - "Has requested written confirmation that her written confirmation was received."
+    events:
+      - { when: "Tuesday, 08:30", kind: signed-in, text: "Signed in with a password and the authenticator app. Precisely on time." }
+  alan:
+    username: alan.doe
+    employment: Employed
+    status: active
+    type: Employee
+    mfa: not-enrolled
+    methods: [password]
+    policy: staff
+    grace: "He has until Friday to set up a second factor. After that, his password won't be enough to sign in."
+    last_sign_in: { when: "Tuesday, 08:58", days: 0, used: [password] }
+    review: { state: required, note: "No second factor yet, and one request waiting." }
+    requests:
+      - { id: AR-0042, role: "Global Administrator", why: "I'm the Managing Director.", state: "Waiting for review" }
+    notes:
+      - "User has requested an exemption from MFA on the grounds that he is already aware of his identity."
+      - "Has requested Global Administrator access to improve organisational efficiency."
+    events:
+      - { when: "Tuesday, 09:10", kind: access, text: "Asked for the Global Administrator role. Not granted." }
+      - { when: "Tuesday, 08:58", kind: signed-in, text: "Signed in with a password." }
+      - { when: "Tuesday, 08:56", kind: failed, text: "Wrong password, twice." }
+  viktor:
+    username: viktor.doe
+    employment: Employed
+    status: active
+    type: Employee
+    mfa: enrolled
+    methods: [password, authenticator, passkey]
+    policy: staff
+    direct: [{ app: central-control, role: Viewer, why: "To test an alert. The project has finished." }]
+    last_sign_in: { when: "Tuesday, 09:47", days: 0, used: [passkey] }
+    review: { state: overdue, note: "Still has direct access to Central Control from a project that has finished." }
+    notes:
+      - "Has suggested automating the access review process. Has already automated the access review process."
+      - "Has described his current permissions as both excessive and insufficient."
+    events:
+      - { when: "Tuesday, 09:47", kind: signed-in, text: "Signed in with a passkey." }
+      - { when: "Monday, 14:12", kind: failed, text: "Turned down a sign-in prompt he hadn't asked for, and told Security." }
+
+# Real results from the lab, already published, with the private parts removed. The site check compares each one with its evidence file.
+# Names are as they were recorded. The lab's accounts were renamed afterwards, so they don't match today's staff
+snapshots:
+  - evidence: EV-003
+    title: "Guessing at one account, then a spray across six"
+    date: "3 December 2026"
+    about: "Two attacks on the lab's own Keycloak. Five wrong passwords locked one account. One wrong password each, across six accounts, locked nobody."
+    posts:
+      - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+      - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
+    file: /evidence/files/EV-003-sign-in-log-sample.jsonl
+    runs:
+      - name: guessing
+        events: [[0, john.doe, invalid_user_credentials], [2, john.doe, invalid_user_credentials], [4, john.doe, invalid_user_credentials], [6, john.doe, invalid_user_credentials], [8, john.doe, invalid_user_credentials], [8, john.doe, USER_DISABLED_BY_TEMPORARY_LOCKOUT], [10, john.doe, user_temporarily_disabled], [53, john.doe, user_temporarily_disabled]]
+      - name: spray
+        events: [[0, jim.doe, invalid_user_credentials], [2, john.doe, invalid_user_credentials], [3, jack.doe, invalid_user_credentials], [5, joan.doe, invalid_user_credentials], [6, jenny.doe, invalid_user_credentials], [7, jane.doe, invalid_user_credentials]]
+    words: { invalid_user_credentials: "Wrong password", USER_DISABLED_BY_TEMPORARY_LOCKOUT: "Account locked after 5 failures", user_temporarily_disabled: "Refused, because the account is locked" }

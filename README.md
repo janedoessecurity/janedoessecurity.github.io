@@ -106,9 +106,10 @@ AwareByte is the animated series at `/awarebyte/`. Each episode is one file in `
 2. **Write the scenes.** `AWAREBYTE_SCENE_GUIDE.md` lists every place, mark, object, state and pretend screen.
 3. **Write the question** under `decisions:`. One answer has `correct: true`, and every answer has `feedback:`. Add `then:` to show what would have happened.
 4. **Link research** under `behind:`, if there's any. Only link posts that support the lesson, and say what they didn't test. Doe Corp's incidents are fictional, so never present one as a result.
-5. **Watch it** at its own address. `/awarebyte/preview/` shows the front page with every draft on it. Try it on a phone, and with the pace set to "My own".
-6. **Run the site checks.** They name anything that doesn't exist, and work out the real length.
-7. **Publish:** check the advice and set `reviewed:` to today's date, then `status: published` and `sitemap: true`. To take it down, undo the last two.
+5. **Link it to an attack**, if it goes with one: `attacks: [phishing]`, with the id from `_data/ward.yml`. The attack table on `/lab/` links to the episode once it's published.
+6. **Watch it** at its own address. `/awarebyte/preview/` shows the front page with every draft on it. Try it on a phone, and with the pace set to "My own".
+7. **Run the site checks.** They name anything that doesn't exist, and work out the real length.
+8. **Publish:** check the advice and set `reviewed:` to today's date, then `status: published` and `sitemap: true`. To take it down, undo the last two.
 
 A draft isn't listed on the site and asks search engines to stay away, but it isn't secret: once it's pushed, anyone can open its address or read the file in this repo.
 
@@ -123,6 +124,12 @@ The player adds no third-party code and uses no outside services. The AwareByte 
 Flack 98 is Doe Corp's messaging app, opened from the building on the lab page. Its conversations are in `_data/flack.yml`. To add one, copy a block from `_templates/flack.yml`.
 
 `FLACK_GUIDE.md` covers channels, reactions, notifications, security exercises, using it in an episode and showing a conversation in a post.
+
+## Change AUTHur
+
+AUTHur 98 is Doe Corp's identity program: accounts, sign-in methods and who can open what. The accounts are in `_data/authur.yml`, and all of them are made up.
+
+`AUTHUR_GUIDE.md` covers accounts, applications, groups, lab snapshots and using it in an episode. Never connect it to the real Keycloak.
 
 ## Update the staff files
 
@@ -218,6 +225,7 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 | Doe Corp HQ, the building on the lab page | `_data/hq.yml` |
 | AwareByte episodes | `_awarebyte/` |
 | Flack conversations and statuses | `_data/flack.yml` |
+| AUTHur accounts, applications and groups | `_data/authur.yml` |
 | AwareByte wording, floor marks and object states | `_data/awarebyte.yml` |
 | Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml` |

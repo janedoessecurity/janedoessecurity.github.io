@@ -4,11 +4,11 @@
     {% include doe-corp-hq.html scene="mfa-fatigue" %}
   Options: scene (mfa-fatigue | building-tour), beat (1-based start beat),
   fix=true (start on the "after the fix" version, where the scene has one),
-  autoplay=false, room="reception" (opens on that room), view="network" (opens in that map view), staff="clive" (opens that person's file), flack="general" (opens Flack at that conversation), labels=false, names=true,
+  autoplay=false, room="reception" (opens on that room), view="network" (opens in that map view), staff="clive" (opens that person's file), flack="general" (opens Flack at that conversation), authur="kay" (opens AUTHur at that person, or at a page like "directory"), labels=false, names=true,
   drill=true (adds the AZ-5 button), wide=true (break out of the text column like .diagram-wide), title="Accessible description of the scene".
 {%- endcomment -%}
 {%- assign dchq_scene = include.scene | default: "mfa-fatigue" -%}
-{%- capture dchq_q -%}embed=1&scene={{ dchq_scene }}{% if include.beat %}&beat={{ include.beat }}{% endif %}{% if include.autoplay == false %}&autoplay=0{% endif %}{% if include.room %}&room={{ include.room }}{% endif %}{% if include.view %}&view={{ include.view }}{% endif %}{% if include.staff %}&staff={{ include.staff }}{% endif %}{% if include.flack %}&flack={{ include.flack }}{% endif %}{% if include.labels == false %}&labels=0{% endif %}{% if include.names %}&names=1{% endif %}{% if include.fix %}&fix=1{% endif %}{% if include.drill %}&drill=1{% endif %}{%- endcapture -%}
+{%- capture dchq_q -%}embed=1&scene={{ dchq_scene }}{% if include.beat %}&beat={{ include.beat }}{% endif %}{% if include.autoplay == false %}&autoplay=0{% endif %}{% if include.room %}&room={{ include.room }}{% endif %}{% if include.view %}&view={{ include.view }}{% endif %}{% if include.staff %}&staff={{ include.staff }}{% endif %}{% if include.flack %}&flack={{ include.flack }}{% endif %}{% if include.authur %}&authur={{ include.authur }}{% endif %}{% if include.labels == false %}&labels=0{% endif %}{% if include.names %}&names=1{% endif %}{% if include.fix %}&fix=1{% endif %}{% if include.drill %}&drill=1{% endif %}{%- endcapture -%}
 <div class="doe-corp-hq{% if include.wide %} doe-corp-hq-wide{% endif %}">
     <iframe src="{{ '/doe-corp-hq/' | relative_url }}?{{ dchq_q }}" title="{{ include.title | default: 'Doe Corp HQ: an animated scene from the identity lab' }}" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
 </div>

@@ -255,12 +255,15 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
   .pm .pmmore,.pm .pmmute{min-height:36px}
 }
 @media (max-height:520px) and (min-width:560px){.pm{top:0;right:0;width:min(470px,62%);height:100%;box-shadow:-1px 0 #1D1626}.pmb{height:36px}.pmbar{cursor:default}}
-/* Flack's launcher, and the button it shrinks to: flack-hq.js */
-.xviews .xflack{gap:6px;margin-left:6px}.xflack img{display:block}
-.xfn{min-width:17px;padding:0 4px;background:#E8AB43;color:#1D1626;font:700 11px/16px var(--body);letter-spacing:0;text-align:center}
-.xv .xflchip{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:7px;max-width:46%;padding:0 10px;font:600 13px/1.2 var(--body);letter-spacing:0;text-transform:none;white-space:nowrap}.xflchip span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.xv .fl-toast{position:absolute;z-index:4;left:8px;bottom:48px}
-@media (max-width:700px){.xviews .xflack{margin-left:0}.xv .xflchip{bottom:56px;height:40px;max-width:70%}.xv .fl-toast{bottom:56px}}
+/* The launchers for Flack and AUTHur, and the buttons they shrink to: apps-hq.js */
+.xapps{display:flex;margin-left:6px}.xapps .xapp{flex:none;gap:6px}.xapp img{display:block}.xauth b{font-weight:700;color:var(--w-brand)}[aria-pressed=true] .xauth b{color:#D9C3FA}.xauth{text-transform:none;font:500 14px/1 var(--body);letter-spacing:0}
+.xfn{min-width:17px;padding:0 4px;background:#E8AB43;color:#1D1626;font:700 11px/16px var(--body);letter-spacing:0;text-align:center}.xfn[hidden]{display:none}
+.xdock{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:46%}
+.xdock .xchip{display:flex;align-items:center;gap:7px;max-width:100%;padding:0 10px;font:600 13px/1.2 var(--body);letter-spacing:0;text-transform:none;white-space:nowrap}.xdock .xchip[hidden]{display:none}.xchip>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.xchip .xauth{font-size:13px}
+.xv .fl-toast{position:absolute;z-index:4;left:8px;bottom:84px}.pmalso{display:flex;flex-wrap:wrap;gap:0 6px}
+/* phones: a second row, beside Original art */
+@media (max-width:700px){.xapps{position:absolute;left:113px;top:46px;margin:0}.xapps .xapp{height:40px;padding:0 8px}.xdock{bottom:56px;max-width:70%}.xdock .xchip{height:40px}.xv .fl-toast{bottom:56px}}
+@media (max-width:345px){.xapps .xapp>img{display:none}}
 /* the building as an episode's set: only the picture. The player around it has the controls */
 .staged .stage>:not(.xv){display:none!important}
 .staged .xv>:not(canvas){display:none!important}
@@ -1582,46 +1585,62 @@ sayMore=(t,b,busy)=>{
   if(now>=CHAT.until){ CHAT.line++; if(CHAT.line>=CHAT.talk.length){ CHAT.talk=null; CHAT.at=now+45000+Math.random()*45000; return; } CHAT.until=now+1600+CHAT.talk[CHAT.line][1].length*50; }
   const [id,text]=CHAT.talk[CHAT.line]; if(busy[id]) return; const c=figureOf(id), [x,y]=seen(...P(c.x,c.y,(c.sit?4:0)+20)); if(x>0&&x<LW&&y>0&&y<cv.height/U+10) bubble(x,y,text);
 };
-const pmReady=()=>{ if(!XLAB.staff) return; pmStrip.append(...XLAB.staff.people.map(p=>{ const b=btn('pmwho','','',()=>pmOpen(p.id)); b.setAttribute('aria-label',`${p.name}, ${p.role}`); b.dataset.id=p.id; b.dataset.tip=p.name; b.append(picture(p.id,true,44,52)); return b; })); pmOpenBtn.setAttribute('aria-pressed','false'); tools.prepend(pmOpenBtn); if(staffOf(qs.get('staff'))) setTimeout(()=>pmOpen(qs.get('staff')),300); fkReady(); };
-/* ================= FLACK IN THE BUILDING =================
-   The launcher beside Office, Network and Log trail, the window it opens over the building, and the occasional notification.
-   Flack itself is flack/flack.js in the blog, and every word is in _data/flack.yml there. Nothing is fetched until somebody opens it, or has asked for notifications.
+const pmReady=()=>{ if(!XLAB.staff) return; pmStrip.append(...XLAB.staff.people.map(p=>{ const b=btn('pmwho','','',()=>pmOpen(p.id)); b.setAttribute('aria-label',`${p.name}, ${p.role}`); b.dataset.id=p.id; b.dataset.tip=p.name; b.append(picture(p.id,true,44,52)); return b; })); pmOpenBtn.setAttribute('aria-pressed','false'); tools.prepend(pmOpenBtn); if(staffOf(qs.get('staff'))) setTimeout(()=>pmOpen(qs.get('staff')),300); appsReady(); };
+/* ================= DOE CORP'S OWN SOFTWARE, IN THE BUILDING =================
+   Flack 98 and AUTHur 98: their launchers beside Office, Network and Log trail, the windows they open, and Flack's occasional notification.
+   The programs are flack/ and authur/ in the blog, and their words are in _data/flack.yml and _data/authur.yml there. Neither is fetched until somebody opens it.
+   One window is in front at a time: opening another puts the first one away. Nothing here moves the map or touches the scene, unless a visitor asks to see somebody's desk.
    build-embed.sh puts this inside the embed's part of explore.js, after the personnel files. An episode's copy of the building leaves it out: there, the player has its own. */
-const FK={data:null, ui:null, ws:null, read:new Set(), pref:'nothing', toast:null, next:0, seen:new Set(), down:false}, FK_MODES={all:['all','direct','mention'],direct:['direct'],mention:['mention'],nothing:[]};
-const fkStore=(box,k,v)=>{ try{ if(v===undefined) return box.getItem(k); box.setItem(k,v); }catch(e){} return null; };
-const fkUnread=()=>Object.entries(XLAB.flack.unread).reduce((n,[id,u])=>n+(FK.read.has(id)?0:u),0);
-const fkBadge=el('span','xfn'), fkBtn=btn('eb xflack','','',()=>fkOpen()?fkHide():fkShow()), fkChip=btn('eb xflchip','','',()=>fkShow());
-const fkOpen=()=>!!FK.ui&&!FK.ui.el.hidden;
-const fkIcon=n=>{ const i=el('img'); i.src='/flack/icon.svg'; i.alt=''; i.width=i.height=n; return i; };
-function fkSync(){ const n=fkUnread(); fkBadge.textContent=n||''; fkBadge.hidden=!n; fkBtn.setAttribute('aria-label',`Flack, staff messages${n?`, ${n} unread`:''}`); fkBtn.setAttribute('aria-pressed',String(fkOpen())); fkChip.hidden=!FK.down; if(FK.down) fkChip.replaceChildren(fkIcon(16),el('span','','Flack: '+FK.ui.title())); }
-// the program and its words, the first time they're needed
-function fkLoad(){ return FK.data||(FK.data=new Promise((ok,no)=>{ const v='?v='+XLAB.flack.v, l=el('link'), s=el('script'); l.rel='stylesheet'; l.href='/flack/flack.css'+v; l.onload=()=>{ s.src='/flack/flack.js'+v; s.onload=()=>Flack.load().then(ok,no); s.onerror=no; document.head.append(s); }; l.onerror=no; document.head.append(l); }).then(d=>{ FK.words=d; return d; }).catch(e=>{ FK.data=null; throw e; })); }
-function fkShow(chat,person,message){
-  return fkLoad().then(d=>{
-    fkDrop(); if(PM.on) pmClose(); const first=!FK.ui;
-    if(first){ const wipe=f=>p=>{ fkHide(true); f(p); };
-      FK.ui=Flack.open(stage,d,{start:chat,onClose:()=>fkClose(),onMinimise:()=>fkHide(true),onRead:id=>{ FK.read.add(id); fkSync(); },pref:()=>FK.pref,onPref:v=>{ FK.pref=v; fkStore(localStorage,'flack-notify',v); FK.next=performance.now()+12000; },
-        person:[['Personnel record',wipe(p=>pmOpen(p.id)),p=>staffOf(p.id)],['Incident history',wipe(p=>{ pmOpen(p.id); pmTab('incidents'); }),p=>staffOf(p.id)],['View workstation',wipe(p=>{ const r=place(p.room); if(view) setView(null); if(r) choose(r,true); box1.focus({preventScroll:true}); }),p=>place(p.room)]]}); }
-    FK.ui.el.hidden=false; FK.down=false; if(!first&&chat) FK.ui.chat(chat); if(chat&&message) FK.ui.chat(chat,message); if(person) FK.ui.person(person); FK.ui.el.focus({preventScroll:true}); fkSync();
-  }).catch(e=>{ console.warn('Flack didn’t load:',e); told.textContent='Flack didn’t open. Please try again.'; });
+const APPS={}, appBox=el('div','xapps'), appDock=el('div','xdock'), appStore=(box,k,v)=>{ try{ if(v===undefined) return box.getItem(k); box.setItem(k,v); }catch(e){} return null; };
+appBox.setAttribute('role','group'); appBox.setAttribute('aria-label','Doe Corp software');
+const words1=(...kids)=>{ const s=el('span'); s.append(...kids); return s; };
+const pic=(src,n)=>{ const i=el('img'); i.src=src; i.alt=''; i.width=i.height=n; return i; };
+// o: { id, name (what the buttons show), label, icon, win (the program's name on the page), badge(), open(data, args, hooks) -> { el, title() }, again(ui, args) }
+function deskApp(o){
+  const A=APPS[o.id]={o, ui:null, down:false, got:null}, dir=`/${o.id}/`;
+  const btn1=btn('eb xapp','','',()=>A.isOpen()?A.hide():A.show()), badge=el('span','xfn'), chip=btn('eb xchip','','',()=>A.show()); btn1.append(pic(dir+'icon.svg',16),words1(...o.name()),badge); btn1.dataset.app=o.id; chip.dataset.app=o.id; appBox.append(btn1); appDock.append(chip);
+  A.isOpen=()=>!!A.ui&&!A.ui.el.hidden;
+  A.sync=()=>{ const n=o.badge?o.badge():0; badge.textContent=n||''; badge.hidden=!n; btn1.setAttribute('aria-label',o.label+(n?`, ${n} unread`:'')); btn1.setAttribute('aria-pressed',String(A.isOpen())); chip.hidden=!A.down; if(A.down){ chip.replaceChildren(pic(dir+'icon.svg',16),words1(...o.name(),': '+A.ui.title())); chip.setAttribute('aria-label',`Restore ${o.plain}, ${A.ui.title()}`); } };
+  // the program and its words, the first time they're needed
+  A.load=()=>A.got||(A.got=new Promise((ok,no)=>{ const v='?v='+XLAB.apps.v, l=el('link'), s=el('script'); l.rel='stylesheet'; l.href=`${dir}${o.id}.css${v}`; l.onload=()=>{ s.src=`${dir}${o.id}.js${v}`; s.onload=()=>window[o.win].load().then(ok,no); s.onerror=no; document.head.append(s); }; l.onerror=no; document.head.append(l); }).catch(e=>{ A.got=null; throw e; }));
+  A.show=(...args)=>A.load().then(d=>{ fkDrop(); if(PM.on) pmClose(); for(const B of Object.values(APPS)) if(B!==A&&B.isOpen()) B.hide(true,true);
+    const first=!A.ui; if(first) A.ui=o.open(d,args,{onClose:()=>A.close(),onMinimise:()=>A.hide()}); A.ui.el.hidden=false; A.down=false; o.again(A.ui,args,first); A.ui.el.focus({preventScroll:true}); A.sync(); }).catch(e=>{ console.warn(o.plain+' didn’t open:',e); told.textContent=o.plain+' didn’t open. Please try again.'; });
+  A.hide=(down=true,quiet)=>{ if(!A.ui) return; A.ui.el.hidden=true; A.down=down; A.sync(); if(!quiet) (down?chip:btn1).focus({preventScroll:true}); };   // put away, as it was
+  A.close=()=>{ if(!A.ui) return; A.ui.el.remove(); A.ui=null; A.down=false; A.sync(); btn1.focus({preventScroll:true}); };
+  return A;
 }
-function fkHide(down){ if(!FK.ui) return; FK.ui.el.hidden=true; FK.down=down!==false; fkSync(); (FK.down?fkChip:fkBtn).focus({preventScroll:true}); }   // put away, as it was
-function fkClose(){ if(!FK.ui) return; FK.ui.el.remove(); FK.ui=null; FK.down=false; fkSync(); fkBtn.focus({preventScroll:true}); }
+// from one program to another: put this one away first
+const toFile=(id,tab)=>{ for(const A of Object.values(APPS)) if(A.isOpen()) A.hide(true,true); pmOpen(id); if(tab) pmTab(tab); };
+const toDesk=p=>{ for(const A of Object.values(APPS)) if(A.isOpen()) A.hide(true,true); if(view) setView(null); const r=place(staffOf(p.id).room); if(r) choose(r,true); box1.focus({preventScroll:true}); };
 
-/* Now and then a message pops up, if the visitor has asked for it. Never over a scene, a drill, a map view, a staff file or Flack itself, and never the same one twice in a visit */
+/* Flack */
+const FK={read:new Set(), pref:'nothing', toast:null, next:0, seen:new Set(), ws:null}, FK_MODES={all:['all','direct','mention'],direct:['direct'],mention:['mention'],nothing:[]};
+const FLK=deskApp({id:'flack',win:'Flack',plain:'Flack',name:()=>['Flack'],label:'Flack, staff messages',badge:()=>XLAB.apps?Object.entries(XLAB.apps.unread).reduce((n,[id,u])=>n+(FK.read.has(id)?0:u),0):0,
+  open:(d,[chat],on)=>Flack.open(stage,d,{...on,start:chat,onRead:id=>{ FK.read.add(id); FLK.sync(); },pref:()=>FK.pref,onPref:v=>{ FK.pref=v; appStore(localStorage,'flack-notify',v); FK.next=performance.now()+12000; },
+    person:[['Personnel record',p=>toFile(p.id)],['Identity in AUTHur',p=>AUT.show(p.id)],['Incident history',p=>toFile(p.id,'incidents')],['View workstation',toDesk]]}),
+  again:(ui,[chat,person,message],first)=>{ if(chat&&(!first||message)) ui.chat(chat,message); if(person) ui.person(person); }});
+/* Now and then a message pops up, if the visitor has asked for it. Never over a scene, a drill, a map view, a staff file or a program, and never the same one twice in a visit */
 function fkDrop(){ if(FK.toast){ clearTimeout(FK.toast.timer); FK.toast.remove(); FK.toast=null; } }
+const anyApp=()=>Object.values(APPS).some(A=>A.isOpen());
 function fkAmbient(){
-  const kinds=FK_MODES[FK.pref]||[], now=performance.now(), busy=fkOpen()||PM.on||SCRAM.on||view||document.hidden||(playing&&scene.id!=='building-tour');
+  const kinds=FK_MODES[FK.pref]||[], now=performance.now(), busy=anyApp()||PM.on||SCRAM.on||view||document.hidden||(playing&&scene.id!=='building-tour');
   if(busy||!kinds.length){ if(FK.toast) fkDrop(); FK.next=Math.max(FK.next,now+8000); return; } if(FK.toast||now<FK.next) return; FK.next=now+60000+Math.random()*60000;
-  fkLoad().then(d=>{ if(FK.toast||fkOpen()) return; FK.ws=FK.ws||Flack.workspace(d); const list=[]; for(const c of FK.ws.chats) for(const m of c.messages) if(m.notify&&kinds.includes(m.notify)&&!FK.seen.has(c.id+m.at+m.text)) list.push([c,m]); if(!list.length) return; const [c,m]=list[Math.floor(Math.random()*list.length)]; FK.seen.add(c.id+m.at+m.text);
-    const t=FK.toast=Flack.toast(box1,FK.ws,{from:m.from,text:m.text,chat:c.id},{onOpen:()=>fkShow(c.id,null,m),onClose:()=>{ fkDrop(); box1.focus({preventScroll:true}); }}); const later=()=>{ t.timer=setTimeout(()=>{ if(t.matches(':hover,:focus-within')) later(); else if(FK.toast===t) fkDrop(); },12000); }; later(); },()=>{}); }
+  FLK.load().then(d=>{ if(FK.toast||anyApp()) return; FK.ws=FK.ws||Flack.workspace(d); const list=[]; for(const c of FK.ws.chats) for(const m of c.messages) if(m.notify&&kinds.includes(m.notify)&&!FK.seen.has(c.id+m.at+m.text)) list.push([c,m]); if(!list.length) return; const [c,m]=list[Math.floor(Math.random()*list.length)]; FK.seen.add(c.id+m.at+m.text);
+    const t=FK.toast=Flack.toast(box1,FK.ws,{from:m.from,text:m.text,chat:c.id},{onOpen:()=>FLK.show(c.id,null,m),onClose:()=>{ fkDrop(); box1.focus({preventScroll:true}); }}); const later=()=>{ t.timer=setTimeout(()=>{ if(t.matches(':hover,:focus-within')) later(); else if(FK.toast===t) fkDrop(); },12000); }; later(); },()=>{}); }
 
-const fkReady=()=>{
-  if(!XLAB.flack||qs.get('stage')==='1') return; (fkStore(sessionStorage,'flack-read')||'').split(',').filter(Boolean).forEach(id=>FK.read.add(id)); const p=fkStore(localStorage,'flack-notify'); if(FK_MODES[p]) FK.pref=p; FK.next=performance.now()+20000;
-  fkBtn.append(fkIcon(16),el('span','','Flack'),fkBadge); views.append(fkBtn); fkChip.setAttribute('aria-label','Restore Flack'); box1.append(fkChip); fkSync(); setInterval(fkAmbient,2000);
-  const sv=setView; setView=v=>{ sv(v); fkSync(); };
-  const file=PM_PAGES.file; PM_PAGES.file=q=>{ const out=file(q); out.splice(2,0,well('On Flack','lav',btn('pmmore',`${q.name.split(' ')[0]}’s conversations`,'',()=>fkShow(null,q.id)))); return out; };   // and from their personnel file
-  const want=qs.get('flack'); if(want) fkShow(want==='1'?null:want);
+/* AUTHur */
+const AUT=deskApp({id:'authur',win:'Authur',plain:'AUTHur',name:()=>{ const n=el('span','xauth'); n.append(el('b','','AUTH'),'ur'); return [n]; },label:'AUTHur, identity and access',
+  open:(d,[who,page],on)=>Authur.open(stage,d,{...on,who,page,quiet:PM.quiet,person:[['Personnel record',p=>toFile(p.id)],['Flack conversations',p=>FLK.show(null,p.id)]],openApp:{flack:p=>FLK.show(null,p.id),personnel:p=>toFile(p.id)}}),
+  again:(ui,[who,page],first)=>{ if(!first&&(who||page)) ui.show(who,page); }});
+
+const appsReady=()=>{
+  if(!XLAB.apps||qs.get('stage')==='1') return; (appStore(sessionStorage,'flack-read')||'').split(',').filter(Boolean).forEach(id=>FK.read.add(id)); const p=appStore(localStorage,'flack-notify'); if(FK_MODES[p]) FK.pref=p; FK.next=performance.now()+20000;
+  views.append(appBox); box1.append(appDock); const sync=()=>Object.values(APPS).forEach(A=>A.sync()); sync(); setInterval(fkAmbient,2000);
+  const sv=setView; setView=v=>{ sv(v); sync(); };
+  // from somebody's personnel file
+  const also=q=>{ const r=el('div','pmalso'), n=q.name.split(' ')[0]; r.append(btn('pmmore',`${n} on Flack`,'',()=>FLK.show(null,q.id)),btn('pmmore',`${n}’s identity in AUTHur`,'',()=>AUT.show(q.id))); return well('Elsewhere','lav',r); };
+  const {file,access}=PM_PAGES; PM_PAGES.file=q=>{ const out=file(q); out.splice(2,0,also(q)); return out; }; PM_PAGES.access=q=>[also(q),...access(q)];
+  const f=qs.get('flack'), a=qs.get('authur'); if(f) FLK.show(f==='1'?null:f); else if(a) AUT.show(staffOf(a)?a:null,staffOf(a)?null:a==='1'?null:a);
 };
 /* ================= THE STAGE: the building as a set for AwareByte episodes =================
    Only wakes up with ?stage=1, in a frame of its own, so an episode can never disturb the building on the lab page.
@@ -1718,7 +1737,7 @@ beat();
 
 /* ---------------- the plan ---------------- */
 function load(d){
-  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; XLAB.staff=d.staff; XLAB.files=d.files||[]; XLAB.flack=d.flack; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
+  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; XLAB.staff=d.staff; XLAB.files=d.files||[]; XLAB.apps=d.apps; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
   // make the drawing bigger if the plan has outgrown it
   const m=EMBED?20:8, b=bounds([GROUND,...HQ.rooms.map(r=>r.area)]), l=Math.max(0,Math.ceil(m-b.x)), u=Math.max(0,Math.ceil(16-b.y));
   OX+=l; OY+=u; LW=Math.max(LW+l,Math.ceil(b.x+b.w+l+m)); LH=Math.max(LH+u,Math.ceil(b.y+b.h+u+m)); lo.width=st.width=LW; lo.height=st.height=LH; staticDirty=true;

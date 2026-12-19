@@ -81,6 +81,10 @@ def source():
         if state not in ("treated", "diagnosed", "waiting"): yield f"_data/ward.yml: {name} has state {state}, which should be treated, diagnosed or waiting"
         elif state == "waiting" and re.search(r"(?m)^    (symptoms|diagnosis|effects|posts|lab):|outcome:", who): yield f"_data/ward.yml: {name} is waiting, so it can't have results yet"
         elif state != "waiting" and not re.search(r"(?m)^    posts:", who): yield f"_data/ward.yml: {name} is {state}, so it needs the post that shows it"
+    beds = set(re.findall(r"(?m)^  - id: (\S+)", "  - id: " + "  - id: ".join(re.split(r"(?m)^  - id: ", patients)[1:])))
+    for f in sorted((ROOT / "_awarebyte").glob("*.md")):   # the attacks an episode goes with
+        for a in re.findall(r"[\w-]+", (re.search(r"(?m)^attacks:([^#\n]*)", f.read_text()) or [0, ""])[1]):
+            if a not in beds: yield f"_awarebyte/{f.name}: attack {a} isn't under `patients:` in _data/ward.yml"
     yield from verdicts()
     for p in tracked():
         data = (ROOT / p).read_bytes()
@@ -226,7 +230,7 @@ def episodes(site):
         def steps(lines, where, pos, deep=False):
             total = 0
             for n, l in enumerate(lines or [], 1):
-                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack") if k in l]
+                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur") if k in l]
                 if len(kinds) != 1: wrong.append(f"{at}: {w} should do one thing, and does {' and '.join(kinds) or 'nothing the player knows'}"); continue
                 k = kinds[0]
                 if k == "speaker":
@@ -260,6 +264,13 @@ def episodes(site):
                     elif f not in ("notify", "status") and not deep and "flack" not in pos: wrong.append(f"{at}: {w} happens in Flack, so open it first with flack: open")
                     if re.search(r"https?://|www\.", json.dumps(l)): wrong.append(f"{at}: {w} has a web address in it. Links in Flack are made up")
                     total += (l.get("for") or 1800) if f == "typing" else 900 + len(t) * 60 if t else 2600 if f in ("join", "report") else 0; total += l.get("hold") or 0
+                if k == "authur":
+                    f = l["authur"]; t = l.get("text") or ""; total += (900 + len(t) * 60 if t else 0) + (l.get("hold") or 0)
+                    if f not in AUTHUR_STEPS: wrong.append(f"{at}: {w}: AUTHur can't {f}. It can {', '.join(AUTHUR_STEPS)}"); continue
+                    if f != "close" and l.get("who") not in ep["people"]: wrong.append(f"{at}: {w} looks up {l.get('who')}, who isn't in _data/staff.yml")
+                    if f != "close" and not l.get("alt"): wrong.append(f"{at}: {w} shows something, so it needs `alt:` for people who can't see it")
+                    if f in ("signin", "review", "request") and not t: wrong.append(f"{at}: {w} needs `text:`")
+                    if l.get("page") not in (None, "overview", "authentication", "applications", "groups"): wrong.append(f"{at}: {w}: page is overview, authentication, applications or groups")
                 if k == "decision":
                     used.append(l["decision"]); total += 15000
                     if deep or l["decision"] not in (ep["decisions"] or {}): wrong.append(f"{at}: {w} asks {l['decision']}, which isn't under `decisions:`")
@@ -343,6 +354,62 @@ def flack(site):
         for i in re.findall(r'data-flack="([^"]*)"', f.read_text()):
             if i not in ids: yield f"/{f.relative_to(site).parent}/: shows the Flack conversation {i}, which isn't in {at}"
 
+AUTHUR_STEPS = ("open", "portal", "signin", "review", "request", "close")
+
+def authur(site):
+    """AUTHur: every group, role, rule and person has to exist, nothing secret can be in it, and lab snapshots have to match their evidence."""
+    at = "_data/authur.yml"
+    try: d = json.loads((site / "authur/data.json").read_text())
+    except (OSError, ValueError) as e: yield f"authur/data.json is missing or broken ({e})"; return
+    w = d["iam"]; staff = {p["id"]: p for p in d["staff"]}; apps, groups = w["applications"], w["groups"]; guide = (ROOT / "AUTHUR_GUIDE.md").read_text()
+    def role(a, r, where):
+        if a not in apps: yield f"{at}: {where} uses the application {a}, which doesn't exist"
+        elif r not in apps[a]["roles"]: yield f"{at}: {where} gives {a} the role {r}. It can be {', '.join(apps[a]['roles'])}"
+    if set(w["identities"]) != set(staff): yield f"{at}: `identities:` should have each of the staff, and nobody else"
+    for p in d["staff"]:
+        for g in p["groups"]:
+            if g not in groups: yield f"_data/staff.yml: {p['name']} is in the group {g}, which isn't in {at}"
+    for g, v in groups.items():
+        for a, r in v["grants"].items(): yield from role(a, r, f"the group {g}")
+    for s in w["separation"]:
+        for a, r in s["roles"]: yield from role(a, r, s["name"])
+    for a, v in apps.items():
+        if v.get("owner") not in staff: yield f"{at}: {a} is owned by {v.get('owner')}, who isn't in _data/staff.yml"
+        if v.get("policy") not in w["policies"]: yield f"{at}: {a} has the sign-in rule {v.get('policy')}, which doesn't exist"
+        if v.get("lab") and v["lab"] not in d["lab"]["apps"]: yield f"{at}: {a} stands for {v['lab']}, which isn't under apps: in _data/staff.yml"
+        if v.get("open") not in (None, "flack", "personnel"): yield f"{at}: {a}: `open:` is flack or personnel"
+        if a not in ("flack", "authur") and not (site / f"authur/icons/{a}.svg").is_file(): yield f"{at}: {a} has no icon at authur/icons/{a}.svg"
+    for i, v in w["identities"].items():
+        name = f"{at}: {i}"
+        for key, ok in (("status", ("active", "suspended", "disabled", "pending", "unknown")), ("mfa", ("enrolled", "not-enrolled", "unknown"))):
+            if v.get(key) not in (None, *ok): yield f"{name}: `{key}:` is {', '.join(ok)}"
+        if v.get("review") and v["review"].get("state") not in ("reviewed", "required", "overdue", "not-assessed"): yield f"{name}: the review's `state:` is reviewed, required, overdue or not-assessed"
+        if v.get("policy") not in (None, *w["policies"]): yield f"{name} has the sign-in rule {v['policy']}, which doesn't exist"
+        methods, used = v.get("methods") or [], (v.get("last_sign_in") or {}).get("used") or []
+        for m in [*methods, *used]:
+            if m not in w["methods"]: yield f"{name} uses {m}, which isn't a way to sign in"
+        for m in used:
+            if m not in methods: yield f"{name} signed in with {m}, and isn't registered for it"
+        if v.get("mfa") == "not-enrolled" and set(methods) - {"password"}: yield f"{name} isn't enrolled, but has a second way to sign in"
+        if v.get("mfa") == "enrolled" and not set(methods) - {"password"}: yield f"{name} is enrolled, but only has a password"
+        for g in v.get("direct") or []:
+            yield from role(g.get("app"), g.get("role"), i)
+            if not g.get("why"): yield f"{name} was given {g.get('app')} directly, so it needs `why:`"
+        for e in v.get("events") or []:
+            if e.get("kind") not in ("signed-in", "failed", "status", "method", "access"): yield f"{name} has an event of the kind {e.get('kind')}"
+            if not re.fullmatch(r"(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, [0-2]\d:[0-5]\d", str(e.get("when"))): yield f'{name}: an event needs a day and a time, like "Tuesday, 08:51"'
+    text = json.dumps(w, ensure_ascii=False)
+    for what, rx in {"a token": r"eyJ[\w-]{10,}", "a hash or key": r"\b[0-9a-fA-F]{32,}\b", "a network address": r"\b\d{1,3}(?:\.\d{1,3}){3}\b", "an email address": r"[\w.]+@[\w-]+\.\w+", "a secret": r"(?i)(client_secret|recovery code|private key)\W*[:=]", "the name written wrongly": r"\b(?:Authur|AUTHUR|AuthUr)\b"}.items():
+        if m := re.search(rx, text): yield f"{at} looks like it contains {what}: {m[0][:20]}"
+    for s in w["snapshots"]:
+        f = site / s["file"].lstrip("/"); said = [(r["name"], *e) for r in s["runs"] for e in r["events"]]
+        if not f.is_file(): yield f"{at}: {s['evidence']} points at {s['file']}, which doesn't exist"; continue
+        real = [(e["run"], e["seconds"], e["user"], e.get("error") or e["type"]) for e in map(json.loads, f.read_text().splitlines())]
+        if said != real: yield f"{at}: the events for {s['evidence']} aren't the same as its evidence file"
+        for e in {e[3] for e in said} - set(s["words"]): yield f"{at}: {s['evidence']} has no words for {e}"
+    for s in AUTHUR_STEPS:
+        if f"authur: {s}" not in guide: yield f"AUTHUR_GUIDE.md doesn't mention {s}"
+
 def built(site):
     pages = {}
     for f in sorted(site.rglob("*.html")):
@@ -351,7 +418,7 @@ def built(site):
     for link, wrong in floor_plan(site):
         if wrong: yield f"doe-corp-hq/plan.json: {wrong}"
         elif site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
-    yield from flack(site)
+    yield from flack(site); yield from authur(site)
     if (site / "awarebyte").is_dir(): yield from episodes(site)
     art = site / "doe-corp-hq/art"; stamp = hashlib.sha256(b"".join((art / n).read_bytes() for n in ("cast.json", "cast.webp", "sprites-half.webp", "sprites.json", "sprites.webp"))).hexdigest()[:10]
     if (site / "doe-corp-hq/index.html").read_text().count(f"?v={stamp}'") != 3: yield "doe-corp-hq/index.html was built before its art changed, so returning visitors would see the wrong people. Run build-embed.sh again"

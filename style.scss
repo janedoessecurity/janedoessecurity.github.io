@@ -1324,6 +1324,9 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
   border-radius: 10px;
 }
 
+// The episode that goes with an attack, under its name in the table on /lab/
+.attack-episode { display: block; margin-top: 2px; font-size: 0.9em; }
+
 // Doe Corp HQ embed, same breakout as the diagram. The page inside lays itself out to fit this height
 .doe-corp-hq {
   height: clamp(760px, 90vh, 880px);
