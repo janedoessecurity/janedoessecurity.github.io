@@ -93,6 +93,16 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
 .elink:hover{text-decoration:underline}
 @media (max-width:620px){.elink{display:none}}
 @media (max-width:440px){.ephase{display:none}}
+
+/* Nineties hospital-sim look (blog copy only): chunky lilac controls */
+.embed .ebar{background:#d8d0e3;border-top:2px solid #fff;color:#4a4058}
+.embed .eb{color:#1d1626;background:#d8d0e3;border:2px solid;border-color:#fff #5a5166 #5a5166 #fff}
+.embed .eb:hover{background:#e8e2f0;border-color:#fff #5a5166 #5a5166 #fff}
+.embed .eb:active{border-color:#5a5166 #fff #fff #5a5166}
+.embed .eb.primary{color:#fff;background:#5a25a0;border-color:#a77be0 #2c0f55 #2c0f55 #a77be0}
+.embed .efix{color:#fff;background:#12784a;border-color:#6cc79b #07351f #07351f #6cc79b}
+.embed .elink{color:#5a25a0}
+.embed .ebar :focus-visible{outline-color:#5a25a0}
 /* AZ-5 drill button (blog copy only) */
 .stage{overflow:hidden}
 #az5{position:relative;overflow:hidden;color:#fff;background:#b3261e;border-color:#f2c230;white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -336,8 +346,7 @@ function floorRect(x0,y0,x1,y1,c,z){
 }
 function drawStatic(){
   G=sctx;
-  G.fillStyle='#242739'; G.fillRect(0,0,LW,LH);
-  for(let i=0;i<110;i++){ G.fillStyle=i%3?'#2c3046':'#3a3f5a'; G.fillRect(Math.floor(hash(i,1.3)*LW),Math.floor(hash(i,7.7)*LH),1,1); }
+  backdrop();
   box(-1,-1,-8,19,14.2,8,[GRASS[0],'#8a6446','#6f4f37']);
   onL(13.2,-1,18,-8,-5,'#5f4430'); onR(18,-1,13.2,-8,-5,'#4e3828');
   floorRect(-1,-1,14.2,9.3,GRASS,null);
@@ -627,7 +636,7 @@ function overlayHi(t,b,p){
   for(const [who,s] of Object.entries(cur)){ const c=chars[who]; if(!c||c.hidden) continue; const [x,y]=P(c.x,c.y,(c.sit?4:0)+16); bubble(x,y,s.text,c.bad); }
   if(b.buzz){ const bz=b.buzz, n=Math.min(bz.to,bz.from+Math.floor(p*(bz.to-bz.from+1))); const [x,y]=phonePos(bz,t); const s=String(n), w=Math.ceil(tw(s,6,FS))+6; panel(x+4,y-6,w,10,'#ef6a5f',OUT); text(s,x+7,y-4.5,6,FS,'#ffffff'); }
   if(opts.caption){
-    const x=8,y=8,w=338, lines=wrap(b.caption,8,FP,w-14), h=19+lines.length*10+3, ph=PHASE[b.phase];
+    const x=8,y=8,w=b.card||opts.network?326:338, lines=wrap(b.caption,8,FP,w-14), h=19+lines.length*10+3, ph=PHASE[b.phase];
     panel(x,y,w,h,'rgba(23,22,30,.95)','#0f0e14');
     const pw=Math.ceil(tw(ph[0],5,FS))+6; ctx.fillStyle=ph[1]; ctx.fillRect((x+5)*S,(y+4)*S,pw*S,8*S); text(ph[0],x+8,y+5,5,FS,'#15141c');
     text(b.clock,x+pw+10,y+3.5,7,FP,'#a9a2ba');
@@ -843,6 +852,113 @@ if(EMBED&&'IntersectionObserver' in window){
     else if(visible&&resumeOnShow&&!userPaused){ resumeOnShow=false; playing=true; syncPlay(); }
     else if(!visible&&playing){ resumeOnShow=true; playing=false; syncPlay(); } } },{threshold:.5}).observe(cv);
 }
+/* ================= HOSPITAL-SIM LOOK FOR THE BLOG =================
+   Brighter rooms, two-tone walls, name plates, more furniture and people who wander about, in the spirit of
+   nineties management games. All original art. build-embed.sh adds this to the blog's copy only, before the
+   AZ-5 drill, so the rack screen and the snapshot tool keep their own look. */
+const hpSet=(a,b)=>a.forEach((_,i)=>a[i]=b[i]);
+[[GRASS,['#93cf6e','#87c562']],[PAVE,['#dcd6e6','#cfc8dc']],[ROAD,['#777b98','#70748f']],
+ [WALLF,['#ffffff','#f1eafb','#d5c8ec']],[LOWF,['#ffffff','#e6dcf6','#c8b8e4']],[DESKF,F('#e3dcf0','#ffffff')],[WOODF,F('#d08a4c','#eaac72')],
+ [RECEPF,F('#7536c4','#9a63dd')],[DARKDESKF,F('#6a55a0','#8d78c4')],[DOORF,F('#e0a04e','#f2bd74')],[CHAIRF,F('#4b3f78','#6a5c9c')],
+ [RACKF,F('#4a4d6b','#6c7094')],[SHELFF,F('#b87440','#d8965e')],[GREENF,F('#3f9c4c','#63c060')],[BUSHF,F('#3f9c4c','#63c060')]].forEach(([a,b])=>hpSet(a,b));
+[['#a9cdec','#9bc2e6'],['#f6d3a2','#eec68f'],['#c3e6ac','#b5dc9c'],['#fbf1d8','#eedfba'],['#92e0cc','#80d4be'],['#cfbcf2','#c1abea'],['#dcd6e6','#cfc8dc'],['#e2dccb','#d6cfbc']].forEach((c,i)=>ROOMS[i].c=c);
+
+// the checked backdrop follows the site's light or dark setting
+const hpDark=()=>{ let s=null; try{ s=localStorage.getItem('theme'); }catch(e){} return s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches); };
+function backdrop(){ const c=hpDark()?['#2a2140','#261d3a']:['#e6dff3','#dcd3ee']; for(let y=0;y<LH;y+=12) for(let x=0;x<LW;x+=12){ G.fillStyle=c[(x+y)/12%2]; G.fillRect(x,y,12,12); } }
+addEventListener('storage',()=>{ staticDirty=true; });
+
+// two-tone walls: a painted lower half with a stripe on top
+const hpPaint=h=>h>20?[12,'#a9dccb','#8ccab6']:h>10?[6,'#b9a0e6','#a388d6']:null;
+wallsX=function(y,x0,x1,h,gaps,cols,force){ const p=hpPaint(h);
+  for(let x=x0;x<x1-1e-6;x+=.5){ const m=x+.25; if(gaps&&gaps.some(g=>m>g[0]&&m<g[1])) continue;
+    const xx=x, yy=y-.075; add(force!=null?force+(xx+yy)*.001:xx+.25+y, ()=>{ box(xx,yy,0,.5,.15,h,cols); if(p){ onL(yy+.15,xx,xx+.5,0,p[0],p[1]); onL(yy+.15,xx,xx+.5,p[0],p[0]+1,'#ffffff'); } }); } };
+wallsY=function(x,y0,y1,h,gaps,cols,force){ const p=hpPaint(h);
+  for(let y=y0;y<y1-1e-6;y+=.5){ const m=y+.25; if(gaps&&gaps.some(g=>m>g[0]&&m<g[1])) continue;
+    const yy=y, xx=x-.075; add(force!=null?force+(xx+yy)*.001:x+yy+.25, ()=>{ box(xx,yy,0,.15,.5,h,cols); if(p){ onR(xx+.15,yy,yy+.5,0,p[0],p[2]); onR(xx+.15,yy,yy+.5,p[0],p[0]+1,'#e9e0f7'); } }); } };
+
+/* ---- furniture ---- */
+const HPRAD=F('#e9e4da','#ffffff'), HPRED=F('#d8412b','#f07a66'), HPBIN=F('#5a7fd0','#86a6ea'), HPCAN=F('#4f9fd8','#8accf4');
+function hpRadiatorL(y,x,w){ add(x+w/2+y+.12, ()=>{ box(x,y,2,w,.1,7,HPRAD); for(let u=.1;u<w-.02;u+=.14) onL(y+.1,x+u,x+u+.06,2.5,8.5,'#b9b1a2'); }); }
+function hpVending(x,y){ add(x+.3+y+.3, t=>{ box(x,y,0,.6,.6,21,HPRED); const f=y+.6; onL(f,x+.06,x+.4,8,19,'#dff4ff');
+  ['#f2b84b','#55c995','#7536c4','#4f7fd0','#ef6a5f','#f2b84b'].forEach((c,i)=>onL(f,x+.1+(i%2)*.15,x+.2+(i%2)*.15,9+(i>>1)*3.4,11.4+(i>>1)*3.4,c));
+  onL(f,x+.46,x+.54,12,16,Math.floor(t/800)%2?'#70e5a5':'#2f7a55'); onL(f,x+.1,x+.5,2.5,5,'#5e1a10'); }); }
+function hpExtinguisher(x,y){ add(x+y+.2, ()=>{ onL(y,x,x+.17,3,9,'#d8412b'); onL(y,x+.04,x+.13,9,10.5,OUT); onL(y,x+.02,x+.15,5.5,7,'#ffffff'); }); }
+function hpBin(x,y){ add(x+y+.25, ()=>{ box(x,y,0,.28,.28,6,HPBIN); box(x+.04,y+.04,6,.2,.2,.6,F('#2d4274')); }); }
+function hpPoster(y,x,c,glyph){ add(-99.1, ()=>{ onL(y,x,x+.8,16,30,'#ffffff'); onL(y,x+.06,x+.74,17,29,c); glyph(x); }); }
+function hpFurniture(){
+  hpRadiatorL(.16,4.55,1.3); hpRadiatorL(4.09,3.3,1.2);
+  hpVending(.2,4.25); hpExtinguisher(2.6,4.09); hpExtinguisher(6.3,4.09);
+  hpBin(2.6,4.5); hpBin(8.5,6.2); hpBin(12.45,3.1);
+  plant(6.4,3.35); plant(3.3,8.4); plant(12.3,5.35); plant(12.3,.5); plant(2.35,8.4);
+  // a padlock poster over the server room
+  hpPoster(.152,3.1,'#7536c4',x=>{ onL(.153,x+.22,x+.58,18.5,23.5,'#f2c230'); onL(.153,x+.28,x+.34,23.5,27,'#f2c230'); onL(.153,x+.46,x+.52,23.5,27,'#f2c230'); onL(.153,x+.28,x+.52,26,27.2,'#f2c230'); onL(.153,x+.37,x+.43,20,22,OUT); });
+}
+
+/* ---- people who wander ---- route: [x, y, seconds to stop there] */
+const HPWALK=[
+  {id:'facilities',name:'Facilities',hair:'short',pal:{h:'#8a5a2e',s:'#e9b98f',t:'#4f9fd8',p:'#2f5f96'},can:true,at:0,
+   path:[[3.4,9.75,4],[4.6,9.75,4],[7.5,9.75,4],[9.8,9.75,4],[12,9.75,4],[7.5,9.95,0]]},
+  {id:'coffee',name:'Coffee run',hair:'long',pal:{h:'#d8a13e',s:'#f3d0b0',t:'#ef6a5f'},at:9,path:[[8.3,4.95,4],[8.3,6.7,0],[3.6,6.75,3],[5.2,6.75,1],[8.3,6.7,0]]},
+  {id:'hr',name:'HR',hair:'short',pal:{h:'#3a2a50',s:'#a8744f',t:'#55c995'},at:3,path:[[5.7,1.45,6],[6.1,2.9,2],[4.5,3,3],[6.1,2.9,0]]}
+];
+HPWALK.forEach(c=>{ c.palFull=buildPal(c.pal); let s=0; c.legs=c.path.map((p,i)=>{ const q=c.path[(i+1)%c.path.length], d=Math.hypot(q[0]-p[0],q[1]-p[1])/.95; const g={p,q,s,d}; s+=p[2]+d; return g; }); c.total=s; });
+let hpClock=0, hpLast=0;
+function hpPeople(t){
+  const stop=reduce||SCRAM.on; if(!stop) hpClock+=Math.min(100,Math.max(0,t-hpLast)); hpLast=t;
+  for(const c of HPWALK){
+    const now=(hpClock/1000+c.at)%c.total, g=c.legs.filter(l=>l.s<=now).pop(), u=Math.max(0,now-g.s-g.p[2])/g.d;
+    c.x=g.p[0]+(g.q[0]-g.p[0])*Math.min(1,u); c.y=g.p[1]+(g.q[1]-g.p[1])*Math.min(1,u); c.moving=u>0&&!stop;
+    const x=c.x, y=c.y, wet=c.can&&u===0&&g.p[2]>0;
+    add(x+y+.01, ()=>{ drawChar(c,hpClock); if(!c.can) return;
+      const [sx,sy]=P(x,y), L=Math.round(sx)+3, B=Math.round(sy)-7; G.fillStyle=OUT; G.fillRect(L-1,B-1,6,5); G.fillRect(L+5,B-2,2,2); G.fillStyle=HPCAN[0]; G.fillRect(L,B,4,3);
+      if(wet) for(let i=0;i<3;i++){ G.fillStyle='#bfe9ff'; G.fillRect(L+6+i%2,B+Math.floor((hpClock/90+i*3)%8),1,1); } });
+  }
+}
+
+/* ---- what the staff are thinking, on quiet days only ---- */
+const HPICON={coffee:['.....','KKKK.','KKKKK','KKKKK','KKKK.'],fish:['..K..','KKK.K','KWKKK','KKK.K','..K..'],zzz:['KKKK.','..K..','.K...','KKKK.','.....'],heart:['.K.K.','KKKKK','KKKKK','.KKK.','..K..'],lock:['.KKK.','.K.K.','KKKKK','KKWKK','KKKKK']};
+const HPTHINK=[['jim','zzz','#4f7fd0'],['jenny','heart','#d8412b'],['john','lock','#7536c4'],['joan','coffee','#8a5a3a'],['jack','fish','#2f86c8'],['kay','lock','#12784a']];
+function hpThought(b,p){
+  if(b.phase!=='tour'||SCRAM.on||reduce) return; const n=hpClock/3800, [who,icon,col]=HPTHINK[Math.floor(n)%HPTHINK.length], c=chars[who];
+  if(n%1<.2||!c||c.hidden||(b.say||[]).some(s=>s.who===who)) return;
+  const [sx,sy]=P(c.x,c.y,c.sit?4:0), x=Math.round(sx)+3, y=Math.round(sy)-29;
+  G.fillStyle=OUT; G.fillRect(x,y,11,9); G.fillRect(x-1,y+1,13,7); G.fillRect(x+1,y+10,2,2); G.fillStyle='#ffffff'; G.fillRect(x,y+1,11,7); G.fillRect(x+1,y+10,1,1);
+  sprite(HPICON[icon],x+3,y+2,{K:col,W:'#ffffff'});
+}
+const hpWorld=world; world=function(t){ hpWorld(t); hpFurniture(); hpPeople(t); };
+const hpOver=overlayLow; overlayLow=function(t,b){ hpOver(t,b); hpThought(b); };
+
+/* ---- panels: light with a chunky edge, instead of dark glass ---- */
+const HPINK={'#f4efe4':'#1d1626','#c3bcd2':'#4a4058','#a9a2ba':'#4a4058','#7d7690':'#5a5166','#ef6a5f':'#a8261c','#55c995':'#0f6b41'};
+const hpPanel=panel, hpText=text;
+let hpLight=false;
+panel=function(x,y,w,h,fill,edge){
+  hpLight=String(fill).startsWith('rgba(2'); if(!hpLight) return hpPanel(x,y,w,h,fill,edge);
+  x=Math.round(x); y=Math.round(y); w=Math.round(w); h=Math.round(h);
+  hpPanel(x,y,w,h,'#efe9f8',edge==='#0f0e14'?OUT:edge); ctx.fillStyle='#ffffff'; ctx.fillRect((x+1)*S,(y+1)*S,(w-2)*S,S); ctx.fillRect((x+1)*S,(y+1)*S,S,(h-2)*S);
+  ctx.fillStyle='#b3a5cc'; ctx.fillRect((x+1)*S,(y+h-2)*S,(w-2)*S,S); ctx.fillRect((x+w-2)*S,(y+1)*S,S,(h-2)*S);
+};
+text=function(s,x,y,size,fam,color,align){ return hpText(s,x,y,size,fam,hpLight&&HPINK[color]||color,align); };
+
+/* ---- name plates: the network number, then the room. Point at one for the details ---- */
+let hpMouse=null; const hpTouch=matchMedia('(hover: none)').matches;
+cv.addEventListener('pointermove',e=>{ const r=cv.getBoundingClientRect(); hpMouse=[(e.clientX-r.left)/r.width*LW,(e.clientY-r.top)/r.height*LH]; });
+cv.addEventListener('pointerleave',()=>{ hpMouse=null; });
+drawLabels=function(){
+  let open=null;
+  const plate=(L,full)=>{
+    const [x,y]=P(L.at[0],L.at[1],L.z||0), z=ZONES[L.zone], name=L.name, sub=full&&L.sub, num=z?String(z.vlan):'';
+    const chip=z?Math.ceil(tw(num,5,FS))+6:0, w=Math.ceil(Math.max(tw(name,7,FP)+chip,sub?tw(L.sub,6,FP)+chip:0))+9, h=sub?20:12, lx=Math.round(x-w/2), ly=Math.round(y-6);
+    panel(lx,ly,w,h,'rgba(24)','#0f0e14');
+    if(z){ ctx.fillStyle=z.color; ctx.fillRect((lx+2)*S,(ly+2)*S,chip*S,(h-4)*S); hpText(num,lx+5,ly+3.5,5,FS,'#15141c'); }
+    hpText(name,lx+chip+5,ly+2.5,7,FP,'#1d1626'); if(sub) hpText(L.sub,lx+chip+5,ly+11,6,FP,'#4a4058');
+    return hpMouse&&hpMouse[0]>=lx&&hpMouse[0]<=lx+w&&hpMouse[1]>=ly&&hpMouse[1]<=ly+h;
+  };
+  for(const L of LABELS) if(plate(L,hpTouch)) open=L;
+  if(open) plate(open,true); hpLight=false;
+};
+
 /* ================= AZ-5 DRILL FOR THE BLOG =================
    Hold the red button for two seconds. Nothing outside this animation changes.
    build-embed.sh adds this to the blog's copy only, along with the drawing code from scram.js
