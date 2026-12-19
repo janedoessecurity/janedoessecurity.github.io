@@ -3,7 +3,7 @@ layout: page
 title: "Doe Corp: the lab"
 permalink: /lab/
 lede: Where the Doe Corp build is up to, how it's designed, and every post in order.
-updated: 2026-12-18
+updated: 2026-12-19
 # Upcoming posts, shown dimmed at the end of the build log. Remove one when its post is published.
 planned:
   - The build
@@ -44,6 +44,11 @@ All the main kit for the first two phases has arrived, and the gateway is online
 Doe Corp may be fictional, but its infrastructure is very real. Explore the physical homelab behind the pixels.
 
 {% include rack.html id="main" %}
+
+<figure class="lab-photo">
+  <img src="{{ '/images/lab-buttons-1200.jpg' | relative_url }}" srcset="{{ '/images/lab-buttons-640.jpg' | relative_url }} 640w, {{ '/images/lab-buttons-1200.jpg' | relative_url }} 1200w" sizes="(max-width: 600px) 92vw, 520px" alt="Two big red 8BitDo buttons on a desk, one with a radiation symbol and one with a padlock. Their cable is coiled up and unplugged. Around them are a red joystick, a retro keyboard, a JaneDoesSecurity floppy disk and the corner of the rack" width="1200" height="1180" loading="lazy" />
+  <figcaption>{% include label.html id="planned" %} The buttons for Doe Corp&rsquo;s emergency shutdown have arrived, but they aren&rsquo;t wired up yet. First I want to know: <a href="{{ '/is-your-kill-switch-safe-to-press/' | relative_url }}">is your kill switch safe to press?</a></figcaption>
+</figure>
 
 ## Doe Corp HQ
 

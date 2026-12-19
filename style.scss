@@ -1275,6 +1275,14 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
   text-align: center;
 }
 
+// A photo on the lab page, smaller than the text column
+.entry .lab-photo {
+  max-width: 520px;
+  margin-inline: auto;
+
+  img { width: 100%; }
+}
+
 // Wide diagrams: break out of the text column on large screens
 .entry .diagram-wide {
   display: block;
