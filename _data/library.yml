@@ -31,7 +31,7 @@
   year: 2002
   by: "Kevin Mitnick and William Simon"
   status: next
-  idea: "Ring the Doe Corp help desk as a locked-out Jim Doe, and see if Jack resets the password."
+  idea: "Ring the Doe Corp help desk as a locked-out Viktor Doe, and see if Clive resets the password."
   clip: "It looks like you're trying to trust a caller. Would you like to ring them back?"
   colour: "#26222B"
   ink: "#F4F0FA"
@@ -108,7 +108,7 @@
   title: "The Security Culture Playbook"
   spine: "The Security Culture Playbook"
   by: "Perry Carpenter and Kai Roer"
-  idea: "Measure Doe Corp's culture: when Jim reports something odd, what happens next?"
+  idea: "Measure Doe Corp's culture: when Viktor reports something odd, what happens next?"
   clip: "It looks like you're trying to fix culture. This may take more than one click."
   colour: "#DCDDDC"
   ink: "#1F5F66"
@@ -196,7 +196,7 @@
   title: "Securely Yours"
   spine: "Securely Yours"
   by: "Amelia Hewitt and Rebecca Taylor"
-  idea: "Answer one of its questions from Jim Doe's point of view."
+  idea: "Answer one of its questions from Viktor Doe's point of view."
   clip: "Dear Paperclip, my colleague keeps sharing a password…"
   colour: "#E9EEF5"
   ink: "#1F4E79"
