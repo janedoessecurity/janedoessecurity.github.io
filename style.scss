@@ -11,6 +11,7 @@
 @import "reset";
 @import "variables";
 @import "highlights";   // first, so the dark theme below wins
+@import "retro";        // windows, buttons and status labels
 
 /**********/
 /* THEMES */
@@ -1394,19 +1395,18 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   a {
     padding: 12px 14px;
-    background: #D6D0E2;
-    color: #1D1626;
-    border: 2px solid;
-    border-color: #fff #5B5568 #5B5568 #fff;
-    outline: 1px solid #1D1626;
+    background: var(--w-face);
+    color: var(--w-ink);
+    @include retro-raised;
+    outline: 1px solid var(--w-ink);
     font: 14px/1.5 $mono;
     text-decoration: none;
 
-    &:hover { background: #E6DAF5; color: #1D1626; }
-    &:active { border-color: #5B5568 #fff #fff #5B5568; }
-    &:focus-visible { outline: 3px solid #7536C4; outline-offset: 2px; }
+    &:hover { background: var(--w-hover); color: var(--w-ink); }
+    &:active { @include retro-pressed; }
+    &:focus-visible { outline: 3px solid var(--w-focus); outline-offset: 2px; }
   }
-  b { display: block; font-size: 15px; color: #5B2A9D; }
+  b { display: block; font-size: 15px; color: var(--w-brand); }
 
   @media (max-width: 560px) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
@@ -2015,8 +2015,8 @@ footer.site-footer {
 // The floppy (see _includes/floppy.html): theme colours, padlock as the write-protect tab
 .floppy { flex: none; display: block; }
 .floppy-body { fill: $accent; }
-.floppy-shutter { fill: #C9C4D6; }
-.floppy-slot { fill: #5B5568; }
+.floppy-shutter { fill: var(--w-face); }
+.floppy-slot { fill: var(--w-dark); }
 .floppy-label { fill: #FFFFFF; }
 .floppy-stripe { fill: $green; }
 .floppy-lock { stroke: #70E5A5; }
@@ -2104,9 +2104,9 @@ footer.site-footer {
   position: relative;
   z-index: 1;
   height: 64px;
-  background: #C9C4D6;
-  border: 3px solid #1D1626;
-  box-shadow: inset 4px 4px #EAE6F2, inset -4px -4px #A29BB5;
+  background: var(--w-face);
+  border: 3px solid var(--w-ink);
+  box-shadow: inset 4px 4px var(--w-light), inset -4px -4px var(--w-shade);
 }
 
 .drive-slot {
@@ -2124,7 +2124,7 @@ footer.site-footer {
   top: 16px;
   width: 12px;
   height: 8px;
-  background: #5B5568;
+  background: var(--w-dark);
 }
 
 .drive-bay { height: 176px; overflow: hidden; }

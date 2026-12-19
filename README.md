@@ -56,6 +56,14 @@ The rack and the stack table on `/lab/` both come from `_data/hardware.yml`, so 
 - **New drawing:** add it to `ART` in `rack.js`. Until then, an unknown `art:` shows a plain panel. Things that overlap or don't fit are reported in the browser console.
 - This repo is public: no IP addresses, serial numbers or locations.
 
+## Design system
+
+- Site colours for light and dark live in `_sass/_variables.scss`. The parts for old-school windows live in `_sass/_retro.scss`, and look the same in both themes.
+- New window: `<div class="retro-win"><div class="retro-bar"><span>Title</span></div><div class="retro-well">…</div></div>`.
+- Buttons: `class="retro-btn"`, on a button or a link. Status labels: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
+- A feature's own stylesheet only covers its layout and artwork. Use the names from `_retro.scss`, such as `var(--w-face)`, and not colour codes.
+- `rack.js`, `departments.js` and the pixel patients keep their own palettes, because those are drawings.
+
 ## Brand
 
 - Logo: the floppy with `j_` on its label (`images/favicon.svg` dark, `images/logo-light.svg` light; app icons and `logo.png` are rendered from them).

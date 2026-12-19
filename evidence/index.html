@@ -13,13 +13,13 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
     <p class="page-lede">The files behind the write-ups: detection rules, sanitised logs and configuration from the lab. Read them here, or download them and check my working.</p>
   </header>
 
-<div class="ev-win">
-  <p class="ev-bar">Evidence Locker</p>
-  <div class="ev-list">
+<div class="ev-win retro-win">
+  <p class="retro-bar">Evidence Locker</p>
+  <div class="ev-list retro-well">
   <table>
     <thead><tr><th scope="col">Ref</th><th scope="col">Name</th><th scope="col" class="ev-wide">Type</th><th scope="col">Status</th><th scope="col" class="ev-wide">Collected</th></tr></thead>
     <tbody>
-    {% for i in items %}<tr data-ref="{{ i.ref }}"><td>{{ i.ref }}</td><td><a href="#{{ i.ref }}">{{ i.name }}</a></td><td class="ev-wide">{{ i.type }}</td><td><b class="ev-tag ev-{{ i.label | downcase }}">{{ i.label }}</b></td><td class="ev-wide">{{ i.collected | date: "%d %b %Y" }}</td></tr>
+    {% for i in items %}<tr data-ref="{{ i.ref }}"><td>{{ i.ref }}</td><td><a href="#{{ i.ref }}">{{ i.name }}</a></td><td class="ev-wide">{{ i.type }}</td><td><b class="retro-tag {% if i.label == "LAB" %}is-ok{% else %}is-warn{% endif %}">{{ i.label }}</b></td><td class="ev-wide">{{ i.collected | date: "%d %b %Y" }}</td></tr>
     {% endfor %}</tbody>
   </table>
   </div>
@@ -27,19 +27,19 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
 </div>
 
 <div id="ev-items">
-{% for i in items %}<section class="ev-win ev-item" id="{{ i.ref }}" aria-labelledby="{{ i.ref }}-h" data-file="{{ '/evidence/files/' | append: i.file | relative_url }}">
-  <h2 class="ev-bar" id="{{ i.ref }}-h">{{ i.ref }}: {{ i.name }}</h2>
-  <div class="ev-body">
+{% for i in items %}<section class="ev-win retro-win ev-item" id="{{ i.ref }}" aria-labelledby="{{ i.ref }}-h" data-file="{{ '/evidence/files/' | append: i.file | relative_url }}">
+  <h2 class="retro-bar" id="{{ i.ref }}-h">{{ i.ref }}: {{ i.name }}</h2>
+  <div class="ev-body retro-well">
     <p>{{ i.about }}</p>
     <dl>
-      <div><dt>Type</dt><dd>{{ i.type }} <b class="ev-tag ev-{{ i.label | downcase }}">{{ i.label }}</b></dd></div>
+      <div><dt>Type</dt><dd>{{ i.type }} <b class="retro-tag {% if i.label == "LAB" %}is-ok{% else %}is-warn{% endif %}">{{ i.label }}</b></dd></div>
       <div><dt>Collected</dt><dd>{{ i.collected | date: "%d %B %Y" }}</dd></div>
       <div><dt>Handling</dt><dd>{{ i.handling }}</dd></div>
       {% if i.attack %}<div><dt>ATT&amp;CK</dt><dd>{% for t in i.attack %}{% include attack-badge.html id=t %} {% endfor %}</dd></div>{% endif %}
       <div><dt>Used in</dt><dd>{% for p in i.posts %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
       <div><dt>SHA-256</dt><dd class="ev-hash">{{ i.sha256 }}</dd></div>
     </dl>
-    <p class="ev-do"><a class="ev-btn" href="{{ '/evidence/files/' | append: i.file | relative_url }}" download>Download</a> <span>{{ i.file }}</span></p>
+    <p class="ev-do"><a class="ev-btn retro-btn" href="{{ '/evidence/files/' | append: i.file | relative_url }}" download>Download</a> <span>{{ i.file }}</span></p>
     <pre class="ev-view" tabindex="0" aria-label="Contents of {{ i.file }}" hidden></pre>
   </div>
 </section>

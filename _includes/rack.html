@@ -6,9 +6,9 @@
 {%- assign rk = site.data.hardware.racks | where: "id", include.id | first -%}
 {%- assign rk_items = site.data.hardware.items | where: "rack", include.id -%}
 <link rel="stylesheet" href="{{ '/rack.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-<div class="rk" id="rk-{{ rk.id }}" data-view="rack" role="region" aria-label="{{ rk.name }}: hardware inspector">
-  <div class="rk-bar"><span>Rack inspector: {{ rk.name }}</span><button type="button" class="rk-pause" hidden>Pause</button></div>
-  {% if rk.photo %}<div class="rk-tabs" role="group" aria-label="Choose a view" hidden><button type="button" data-view="rack" aria-pressed="true">Pixel rack</button><button type="button" data-view="photo" aria-pressed="false">Photo</button></div>{% endif %}
+<div class="rk retro-win" id="rk-{{ rk.id }}" data-view="rack" role="region" aria-label="{{ rk.name }}: hardware inspector">
+  <div class="rk-bar retro-bar"><span>Rack inspector: {{ rk.name }}</span><button type="button" class="rk-pause retro-btn" hidden>Pause</button></div>
+  {% if rk.photo %}<div class="rk-tabs" role="group" aria-label="Choose a view" hidden><button type="button" class="retro-btn" data-view="rack" aria-pressed="true">Pixel rack</button><button type="button" class="retro-btn" data-view="photo" aria-pressed="false">Photo</button></div>{% endif %}
   <div class="rk-body{% unless rk.photo %} rk-no-photo{% endunless %}">
     {% if rk.photo %}<figure class="rk-photo">
       <a href="{{ rk.photo.src | relative_url }}"><img src="{{ rk.photo.src | relative_url }}"{% if rk.photo.small %} srcset="{{ rk.photo.small | relative_url }} 640w, {{ rk.photo.src | relative_url }} {{ rk.photo.width }}w" sizes="(max-width: 700px) 90vw, 350px"{% endif %} width="{{ rk.photo.width }}" height="{{ rk.photo.height }}" loading="lazy" alt="{{ rk.photo.alt | escape }}" /></a>
@@ -18,28 +18,28 @@
       <div class="rk-stage"><canvas aria-hidden="true"></canvas><div class="rk-spots" role="group" aria-label="Hardware in the rack, top to bottom"></div></div>
       <p class="rk-say" aria-hidden="true"></p>
     </div>
-    <div class="rk-panel">
+    <div class="rk-panel retro-well">
       {% for i in rk_items %}{% if i.at %}<section class="rk-info" data-id="{{ i.id }}" aria-labelledby="rk-h-{{ i.id }}">
         <h3 id="rk-h-{{ i.id }}" class="rk-name">{{ i.name }}</h3>
-        <p class="rk-state"><b class="is-{{ i.status }}">{{ i.status_label | default: i.status | capitalize }}</b> {{ i.note }}</p>
+        <p class="rk-state"><b class="retro-tag {% case i.status %}{% when "online" %}is-ok{% when "fitted" %}is-info{% else %}is-plan{% endcase %}">{{ i.status_label | default: i.status | capitalize }}</b> {{ i.note }}</p>
         <dl>
           <dt>In the lab</dt><dd>{{ i.purpose }}</dd>
           <dt>At Doe Corp</dt><dd>{{ i.doe_corp }}</dd>
           {% if i.concepts %}<dt>Security ideas it supports</dt><dd><ul class="rk-tags">{% for c in i.concepts %}<li>{{ c }}</li>{% endfor %}</ul></dd>{% endif %}
           {% if i.links %}<dt>Read more</dt><dd><ul class="rk-links">{% for l in i.links %}<li><a href="{{ l.url | relative_url }}">{{ l.title }}</a></li>{% endfor %}</ul></dd>{% endif %}
         </dl>
-        {% if i.blueprint %}<p class="rk-go"><a href="{{ '/lab/' | relative_url }}#{{ i.blueprint }}">View Blueprints</a></p>{% endif %}
+        {% if i.blueprint %}<p class="rk-go"><a class="retro-btn" href="{{ '/lab/' | relative_url }}#{{ i.blueprint }}">View Blueprints</a></p>{% endif %}
       </section>
       {% endif %}{% endfor %}<section class="rk-info" data-id="reserved" aria-labelledby="rk-h-{{ rk.id }}-reserved">
         <h3 id="rk-h-{{ rk.id }}-reserved" class="rk-name">Reserved for expansion</h3>
-        <p class="rk-state"><b class="is-planned">Reserved</b></p>
+        <p class="rk-state"><b class="retro-tag is-plan">Reserved</b></p>
         <dl>
           <dt>Why it's empty</dt><dd>{{ rk.reserved }}</dd>
           <dt>Planned for this rack</dt><dd><ul class="rk-links">{% for i in rk_items %}{% unless i.at %}<li>{{ i.name }}</li>{% endunless %}{% endfor %}</ul></dd>
         </dl>
-        <p class="rk-go"><a href="{{ '/lab/' | relative_url }}#the-stack">View Blueprints</a></p>
+        <p class="rk-go"><a class="retro-btn" href="{{ '/lab/' | relative_url }}#the-stack">View Blueprints</a></p>
       </section>
-      <div class="rk-step" hidden><button type="button" data-step="-1">‹ Up</button><button type="button" data-step="1">Down ›</button></div>
+      <div class="rk-step" hidden><button type="button" class="retro-btn" data-step="-1">‹ Up</button><button type="button" class="retro-btn" data-step="1">Down ›</button></div>
     </div>
   </div>
   <p class="sr-only rk-live" role="status"></p>

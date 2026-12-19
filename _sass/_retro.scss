@@ -1,0 +1,101 @@
+//
+// RETRO — the one set of parts every old-school window is built from.
+// Use the classes in the markup; a feature's own stylesheet only says how it's laid out.
+//
+//   .retro-win    a window: grey, ink outline, bevelled edge
+//   .retro-bar    its purple title bar (text on the left, buttons on the right)
+//   .retro-well   a sunken cream panel for content
+//   .retro-btn    a raised button or link
+//   .retro-tag    a small status label. Add is-ok, is-info, is-plan, is-warn or is-bad
+//
+// The windows look the same in light and dark, like a program running on top of the page.
+// In feature stylesheets use var(--w-…) rather than colour codes; _tools/check-site.py looks for strays.
+
+:root {
+  --w-face: #D6D0E2;      // window and button grey
+  --w-ink: #1D1626;       // text and outlines
+  --w-ink-2: #4B4057;     // quieter text
+  --w-paper: #FFFEFA;     // inside a window
+  --w-light: #FFFFFF;     // lit edge
+  --w-shade: #8B839C;     // soft shadow edge
+  --w-dark: #5B5568;      // hard shadow edge
+  --w-hover: #E6DAF5;     // lilac highlight
+  --w-line: #D9CFE6;      // rules between rows
+  --w-brand: #5A25A0;     // purple on grey or paper
+  --w-brand-2: #8A5CCB;   // far end of the title bar
+  --w-link: #6427B3;      // links on paper
+  --w-focus: #7536C4;     // keyboard focus on grey or paper
+
+  // What a status means, everywhere. All pass AA with white text
+  --s-ok: #0E7A46;        // online, open, tested, worked
+  --s-info: #5A25A0;      // fitted
+  --s-plan: #5B6780;      // planned, waiting
+  --s-warn: #8A5A00;      // design only, diagnosed
+  --s-bad: #B3261E;       // failed, isolated
+}
+
+@mixin retro-raised { border: 2px solid; border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light); }
+@mixin retro-pressed { border: 2px solid; border-color: var(--w-dark) var(--w-light) var(--w-light) var(--w-dark); }
+@mixin retro-sunken { border: 2px solid; border-color: var(--w-shade) var(--w-light) var(--w-light) var(--w-shade); }
+
+.retro-win {
+  box-sizing: border-box;
+  padding: 5px;
+  background: var(--w-face);
+  color: var(--w-ink);
+  border: 2px solid var(--w-ink);
+  box-shadow: inset 2px 2px var(--w-light), inset -2px -2px var(--w-shade);
+}
+
+// `:root` in front so these win over the article text styles
+:root .retro-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 5px 4px 12px;
+  background: linear-gradient(90deg, var(--w-brand), var(--w-brand-2));
+  color: #fff;
+  border: 0;
+  font: 600 15px/1.4 $mono;
+}
+
+.retro-well {
+  box-sizing: border-box;
+  background: var(--w-paper);
+  color: var(--w-ink);
+  @include retro-sunken;
+}
+
+:root .retro-btn {
+  display: inline-block;
+  min-height: 28px;
+  padding: 2px 12px;
+  background: var(--w-face);
+  color: var(--w-ink);
+  @include retro-raised;
+  border-radius: 0;
+  font: 600 14px/1.4 $mono;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover { background: var(--w-hover); color: var(--w-ink); }
+  &:active, &[aria-pressed="true"] { @include retro-pressed; }
+  &:focus-visible { outline: 3px solid var(--w-focus); outline-offset: 2px; }
+}
+:root .retro-bar .retro-btn:focus-visible { outline-color: #fff; }
+
+:root .retro-tag {
+  display: inline-block;
+  padding: 0 8px;
+  background: var(--s-plan);
+  color: #fff;
+  font: 600 13px/1.6 $mono;
+
+  &.is-ok { background: var(--s-ok); }
+  &.is-info { background: var(--s-info); }
+  &.is-warn { background: var(--s-warn); }
+  &.is-bad { background: var(--s-bad); }
+}

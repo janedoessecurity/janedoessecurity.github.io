@@ -4,17 +4,17 @@
   Planned things are pale and fill in when they're done. No dates or streaks, on purpose.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/defrag.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-<div class="defrag" id="defrag" hidden>
-  <div class="defrag-title"><span>Lab Defragmenter</span><span class="defrag-ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+<div class="defrag retro-win" id="defrag" hidden>
+  <div class="defrag-title retro-bar"><span>Lab Defragmenter</span><span class="defrag-ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
   <div class="defrag-body">
-    <div class="defrag-map" id="defrag-map" role="img"></div>
+    <div class="defrag-map retro-well" id="defrag-map" role="img"></div>
     <p class="defrag-say" id="defrag-say"></p>
-    <div class="defrag-bar" id="defrag-bar" aria-hidden="true"></div>
+    <div class="defrag-bar retro-well" id="defrag-bar" aria-hidden="true"></div>
     <div class="defrag-foot">
       <ul class="defrag-key">
         <li><i class="k-post"></i>post</li><li><i class="k-build"></i>build step</li><li><i class="k-attack"></i>attack tested</li><li><i class="k-book"></i>book tested</li><li><i class="k-now"></i>in progress</li><li><i class="k-todo"></i>planned</li>
       </ul>
-      <button type="button" class="defrag-go" id="defrag-go">Defragment</button>
+      <button type="button" class="defrag-go retro-btn" id="defrag-go">Defragment</button>
     </div>
   </div>
 </div>

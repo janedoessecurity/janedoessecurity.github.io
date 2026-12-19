@@ -53,6 +53,9 @@ def source():
                 # GitHub's YAML reads a bare on/off/yes/no as true or false, even as a name
                 if re.search(r"(?:^[\s-]*|[{,]\s*)(?:on|off|yes|no)\s*:(?:\s|$)", line.split(" #")[0], re.I) and not line.lstrip().startswith("#"):
                     yield f"{p}:{n}: on, off, yes and no can't be used as names in YAML"
+        if p.suffix in (".css", ".scss") and p.name not in ("_retro.scss", "_variables.scss"):
+            for n, line in enumerate(text.splitlines(), 1):
+                for code in re.findall(r"#(?:D6D0E2|C9C4D6|5B5568|8B839C)\b", line, re.I): yield f"{p}:{n}: {code} is a window colour, so use its name from _sass/_retro.scss"
         if p.parts[0] == "_posts":
             meta = front_matter(text)
             for key in NEEDED:

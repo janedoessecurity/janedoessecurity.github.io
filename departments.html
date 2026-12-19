@@ -15,8 +15,8 @@ description: "A floor plan of Doe Corp's fictional security department. Each roo
     <p class="page-lede">Each room at Doe Corp is a different security discipline. A room opens when I have a real post or lab experiment to put in it, so far that's {{ working }} of {{ rooms.size }}. Pick a room.</p>
   </header>
 
-<div class="dept-map" id="dept-map" hidden>
-  <div class="dept-bar"><span>Doe Corp: ground floor</span><button type="button" id="dept-pause">Pause</button></div>
+<div class="dept-map retro-win" id="dept-map" hidden>
+  <div class="dept-bar retro-bar"><span>Doe Corp: ground floor</span><button type="button" class="retro-btn" id="dept-pause">Pause</button></div>
   <nav class="dept-floor" aria-label="Floor plan">
     <canvas id="dept-cv" width="500" height="296" aria-hidden="true"></canvas>
     {% for r in rooms %}{% if r.floor == 0 %}<a class="dept-pin is-{{ r.state }}" href="#dept-{{ r.id }}" data-id="{{ r.id }}"><i aria-hidden="true">{{ forloop.index }}</i><span>{{ r.name }}{% if r.state == "building" %}<em>, under construction</em>{% elsif r.state != "open" %}<em>, {{ r.state }}</em>{% endif %}</span></a>{% endif %}
@@ -30,7 +30,7 @@ description: "A floor plan of Doe Corp's fictional security department. Each roo
 <ol class="dept-list">
 {% for r in rooms %}<li class="dept is-{{ r.state }}" id="dept-{{ r.id }}" tabindex="-1">
   <div class="dept-top"><i aria-hidden="true">{{ forloop.index }}</i><h2>{{ r.name }}</h2></div>
-  <b class="dept-state">{% case r.state %}{% when "open" %}Open{% when "building" %}Under construction{% when "maintenance" %}Under maintenance{% else %}{{ r.state | capitalize }}{% endcase %}</b>
+  <b class="dept-state retro-tag">{% case r.state %}{% when "open" %}Open{% when "building" %}Under construction{% when "maintenance" %}Under maintenance{% else %}{{ r.state | capitalize }}{% endcase %}</b>
   <p class="dept-field">{{ r.field }}</p>
   <p>{{ r.about }}</p>
   {% if r.note %}<p class="dept-why">{{ r.note }}</p>{% endif %}
