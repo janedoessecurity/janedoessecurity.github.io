@@ -32,6 +32,16 @@ Written by Jane, documenting the journey along the way.
 - Behind the Pixels (the rack on `/lab/`): see "Looking after the rack" below.
 - Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.
 
+## Checks before going live
+
+Every push to GitHub runs "Site checks" (`.github/workflows/site-checks.yml`). It builds the site with the same Jekyll as GitHub Pages, then looks for broken links, missing post details, YAML traps, leaks and photo metadata. A failed check doesn't stop GitHub Pages publishing `main`, so try changes on a branch first:
+
+1. `git switch -c my-change`, commit, then `git push -u origin my-change`.
+2. Look at the result under Actions on GitHub. The built site is attached to each run as `site`, for trying it out.
+3. When it passes, merge the branch into `main` and push.
+
+The first half also runs here without Jekyll: `python3 _tools/check-site.py source`.
+
 ## Looking after the rack
 
 The rack and the stack table on `/lab/` both come from `_data/hardware.yml`, so each piece of hardware is described once. The architecture sections of `lab.md` stay the place for technical detail.

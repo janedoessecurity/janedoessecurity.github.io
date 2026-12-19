@@ -1,0 +1,39 @@
+# Builds the site with the same Jekyll that GitHub Pages uses, then checks the result.
+# It only reads the repo. It doesn't publish anything: GitHub Pages still does that from main.
+name: Site checks
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to a commit, so a moved tag can't change what runs here
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the source files
+        run: python3 _tools/check-site.py source
+      - name: Check the Evidence Locker
+        if: always()
+        run: python3 _tools/check-evidence.py
+      - name: Build the site the way GitHub Pages does
+        if: always()
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+      - name: Check the built site
+        if: always()
+        run: python3 _tools/check-site.py built _site
+      # The finished site, kept for a week so it can be tried before it goes to main
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: site
+          path: _site
+          include-hidden-files: true
+          retention-days: 7

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Checks the site before it goes live. Plain Python, nothing to install.
+  python3 _tools/check-site.py source        post details, YAML traps, leaks and photo metadata
+  python3 _tools/check-site.py built _site   broken links, images and missing page details
+It backs up a careful read. It doesn't replace one."""
+import html.parser, json, pathlib, re, subprocess, sys, urllib.parse
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://janedoessecurity.com"
+
+# ---- source ----
+LEAKS = {"IP address": r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])", "MAC address": r"\b(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b",
+         "email address": r"[\w.+-]+@[\w-]+\.[a-z]{2,}\b", "home folder": r"/home/\w+", "local hostname": r"\b[\w-]+\.(?:local|lan|ts\.net)\b",
+         "private key": r"BEGIN [A-Z ]*PRIVATE KEY", "access token": r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[\w-]{10,})"}
+FINE = {"ping@janedoessecurity.com", "security@janedoessecurity.com", "/home/jane", "/home/guest", "127.0.0.1", "0.0.0.0"}   # public on purpose
+NEEDED = ["title", "date", "description", "tags", "volume", "image", "image_alt"]
+BINARY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".pdf"}
+
+def tracked():
+    out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True).stdout
+    return [pathlib.Path(p) for p in out.decode().split("\0") if p and (ROOT / p).is_file()]
+
+def front_matter(text):
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    return {k: v.strip().strip("\"'") for k, v in re.findall(r"(?m)^(\w+):[ \t]*(.*)$", m.group(1))} if m else {}
+
+def photo_metadata(data):
+    """Camera details (EXIF, XMP) and the hidden second picture some phones add."""
+    if data[:2] == b"\xff\xd8":
+        for mark, what in ((b"Exif\0\0", "EXIF"), (b"http://ns.adobe.com/xap", "XMP"), (b"MPF\0", "a hidden second image")):
+            if mark in data: yield what
+    elif data[:8] == b"\x89PNG\r\n\x1a\n":
+        at = 8
+        while at + 8 <= len(data):
+            size, kind = int.from_bytes(data[at:at + 4], "big"), data[at + 4:at + 8]
+            if kind == b"eXIf" or (kind == b"iTXt" and b"XML:com.adobe.xmp" in data[at + 8:at + 8 + size]): yield "EXIF or XMP"
+            at += 12 + size
+
+def source():
+    volumes = set(re.findall(r'(?m)^- num: "(\d+)"', (ROOT / "_data/volumes.yml").read_text()))
+    for p in tracked():
+        data = (ROOT / p).read_bytes()
+        if p.suffix.lower() in BINARY:
+            for what in photo_metadata(data): yield f"{p}: the picture still contains {what}"
+            continue
+        text = data.decode("utf-8", "replace")
+        if p.name != "check-site.py":
+            for n, line in enumerate(text.splitlines(), 1):
+                for what, rx in LEAKS.items():
+                    for m in re.finditer(rx, line, re.I):
+                        if m.group(0).lower() not in FINE: yield f"{p}:{n}: looks like it contains: {what}"
+        if p.parts[0] == "_data" or p.name == "_config.yml":
+            for n, line in enumerate(text.splitlines(), 1):
+                # GitHub's YAML reads a bare on/off/yes/no as true or false, even as a name
+                if re.search(r"(?:^[\s-]*|[{,]\s*)(?:on|off|yes|no)\s*:(?:\s|$)", line.split(" #")[0], re.I) and not line.lstrip().startswith("#"):
+                    yield f"{p}:{n}: on, off, yes and no can't be used as names in YAML"
+        if p.parts[0] == "_posts":
+            meta = front_matter(text)
+            for key in NEEDED:
+                if not meta.get(key): yield f"{p}: no `{key}:`"
+            if meta.get("volume") and meta["volume"] not in volumes: yield f"{p}: volume {meta['volume']} isn't in _data/volumes.yml"
+            if meta.get("image") and not (ROOT / meta["image"].lstrip("/")).is_file(): yield f"{p}: image {meta['image']} doesn't exist"
+            if "doe-corp" in meta.get("tags", ""):
+                if not meta.get("phase"): yield f"{p}: lab posts need `phase:`"
+                if not meta.get("result"): yield f"Note: {p} has no `result:` yet. Add it when there is one"
+
+# ---- built site ----
+class Page(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(); self.ids, self.links, self.noalt, self.twice, self.json, self.meta, self.title, self._in = set(), [], [], [], [], {}, "", None
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            if a["id"] in self.ids: self.twice.append(a["id"])
+            self.ids.add(a["id"])
+        if tag == "a" and a.get("name"): self.ids.add(a["name"])
+        for key in ("href", "src", "data-file"):
+            if a.get(key) and not (tag == "link" and a.get("rel") in ("preconnect", "dns-prefetch")): self.links.append(a[key])
+        for part in (a.get("srcset") or "").split(","):
+            if part.strip(): self.links.append(part.split()[0])
+        if tag == "img" and "alt" not in a: self.noalt.append(a.get("src", "?"))
+        if tag == "meta": self.meta[a.get("name") or a.get("property")] = a.get("content")
+        if tag == "title": self._in = "title"
+        if tag == "script" and a.get("type") in ("application/json", "application/ld+json"): self._in = "json"; self.json.append("")
+    def handle_data(self, data):
+        if self._in == "title": self.title += data
+        elif self._in == "json": self.json[-1] += data
+    def handle_endtag(self, tag):
+        if tag in ("title", "script"): self._in = None
+
+def built(site):
+    pages = {}
+    for f in sorted(site.rglob("*.html")):
+        pages[f] = page = Page(); page.feed(f.read_text(encoding="utf-8"))
+    if len(pages) < 10: yield f"only {len(pages)} pages were built"; return
+    for f, page in pages.items():
+        here = "/" + f.relative_to(site).as_posix().removesuffix("index.html")
+        if not page.title.strip(): yield f"{here}: no title"
+        if here != "/doe-corp-hq/" and not page.meta.get("description"): yield f"{here}: no description"
+        for src in page.noalt: yield f"{here}: no alt text on {src}"
+        for i in page.twice: yield f"{here}: two things share the id #{i}"
+        for block in page.json:
+            try: json.loads(block)
+            except ValueError as e: yield f"{here}: broken JSON in the page ({e})"
+        for link in dict.fromkeys(page.links):
+            url = urllib.parse.urlsplit(urllib.parse.urljoin(SITE + here, link))
+            if f"{url.scheme}://{url.netloc}" != SITE: continue   # other sites aren't checked: they'd fail at random
+            path = urllib.parse.unquote(url.path); target = site / path.lstrip("/")
+            if target.is_dir(): target = target / "index.html"
+            elif not target.is_file() and target.with_name(target.name + ".html").is_file(): target = target.with_name(target.name + ".html")
+            if not target.is_file(): yield f"{here}: broken link to {link}"
+            elif url.fragment and target in pages and urllib.parse.unquote(url.fragment) not in pages[target].ids | {"top"}: yield f"{here}: {link} goes to a heading that doesn't exist"
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "source"
+    found = list(dict.fromkeys(built(pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "_site").resolve()) if mode == "built" else source()))
+    wrong = [f for f in found if not f.startswith("Note: ")]   # notes are reminders and don't fail the check
+    print("\n".join(found + ([] if wrong else [f"Site checks ({mode}): all clear"])))
+    sys.exit(bool(wrong))
