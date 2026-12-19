@@ -1,11 +1,11 @@
 # The Evidence Locker at /evidence/. Files live in evidence/files/. This repo is public, so only add a file Jane has read and approved.
-# approved: true is needed before anything shows. label: LAB = really happened in the lab, DESIGN = planned and not tested yet, SAMPLE = made up to show the format
+# approved: true is needed before anything shows. label: tested, designed or simulated, as explained in _data/labels.yml
 # After adding or changing a file, run:  python3 _tools/check-evidence.py   (it also runs before every push, and prints the sha256 to use)
 - ref: EV-001
   name: Sign-in attack rule
   file: EV-001-sign-in-attack-rule.py
   type: Detection rule
-  label: LAB
+  label: tested
   approved: true
   collected: 2026-12-18
   about: "A short Python script with two rules: one for guessing at a single account, one for a spray across many. Run it on EV-003 and it catches both attacks."
@@ -18,7 +18,7 @@
   name: Firewall policy
   file: EV-002-firewall-policy.txt
   type: Configuration
-  label: DESIGN
+  label: designed
   approved: true
   collected: 2026-12-18
   about: "Which lab network may talk to which, and on what ports. The networks aren't built yet, so this is the plan the real thing will be tested against."
@@ -30,7 +30,7 @@
   name: Sign-in log sample
   file: EV-003-sign-in-log-sample.jsonl
   type: Authentication log
-  label: LAB
+  label: tested
   approved: true
   collected: 2026-12-03
   about: "Real Keycloak events from two tests: guessing at one account until it locked, then a spray across six accounts with lockout switched on."

@@ -8,6 +8,7 @@ description: "What the Chernobyl disaster can teach incident responders about em
 tags: [doe-corp, homelab, incident-response, identity, keycloak]
 date: 2026-12-18
 type: research
+label: designed
 volume: "01"
 dosimeter: "36-roentgen"
 image: /images/og-is-your-kill-switch-safe-to-press.png

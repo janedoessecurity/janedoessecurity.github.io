@@ -1,0 +1,6 @@
+# The four labels that say how real something is. Show one with:  {% include label.html id="tested" %}
+# Used by posts (`label:`), _data/evidence.yml (`label:`), the attack table and the attack ward.
+tested:    { name: Tested, tag: is-ok, about: "It ran in the lab, and the result is real." }
+simulated: { name: Simulated, tag: is-info, about: "Acted out or made up to show how something works. Not real data." }
+designed:  { name: Designed, tag: is-warn, about: "Worked out on paper, and not tested yet." }
+planned:   { name: Planned, tag: is-plan, about: "On the list, and not started." }

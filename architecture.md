@@ -8,7 +8,7 @@ parent: /lab/
 toc: true
 ---
 
-<b class="retro-tag is-warn">DESIGN</b> This is how the finished lab will work, and it isn't all running yet. [Where it's at]({{ '/lab/' | relative_url }}#where-its-at) shows what's built so far.
+{% include label.html id="designed" %} This is how the finished lab will work, and it isn't all running yet. [Where it's at]({{ '/lab/' | relative_url }}#where-its-at) shows what's built so far.
 
 ## Network topology
 

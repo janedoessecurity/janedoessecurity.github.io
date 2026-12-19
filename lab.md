@@ -28,7 +28,7 @@ Doe Corp is one ongoing project, not a set of separate tutorials: each post pick
     <li><span class="lab-step">kit</span><span class="lab-state lab-state-done">done</span><span class="lab-detail">gateway, switch, both Pis, rack mount and power supplies are here; a Pi Zero 2 W canary and an emergency shutdown button are on the way</span></li>
     <li><span class="lab-step">build</span><span class="lab-state lab-state-next">started</span><span class="lab-detail">gateway online behind my home router; next: the controller, the five networks, firewall rules, proving each one blocks what it should</span></li>
     <li><span class="lab-step">lockdown</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">harden Pi 1, see what the Outside network can see when it scans it</span></li>
-    <li><span class="lab-step">attacks</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">identity first: password spraying, phishing, MFA fatigue, cookie theft, OAuth consent abuse, help desk impersonation</span></li>
+    <li><span class="lab-step">attacks</span><span class="lab-state lab-state-planned">planned</span><span class="lab-detail">identity first, launched from the Outside network; {% assign waiting = site.data.ward.patients | where: "state", "waiting" %}{{ site.data.ward.patients.size | minus: waiting.size }} of {{ site.data.ward.patients.size }} tested so far</span></li>
   </ul>
   <p class="lab-progress" id="labProgress" hidden></p>
   <p class="lab-updated" id="labUpdated" data-updated="{{ page.updated | date: '%Y-%m-%d' }}">last updated {{ page.updated | date: "%d %b %Y" }}</p>
@@ -47,7 +47,7 @@ Doe Corp may be fictional, but its infrastructure is very real. Explore the phys
 
 ## Doe Corp HQ
 
-The same lab, drawn as a building. Each room is a network and each wall is a firewall rule. The staff wiki room has a reading nook, which is where [the library]({{ '/library/' | relative_url }}) lives. Hold the AZ-5 button for two seconds to run an emergency shutdown drill. The people who look after it all are down the hall, in the [security department]({{ '/departments/' | relative_url }}):
+{% include label.html id="simulated" %} The same lab, drawn as a building. The scenes are scripted, not live. Each room is a network and each wall is a firewall rule. The staff wiki room has a reading nook, which is where [the library]({{ '/library/' | relative_url }}) lives. Hold the AZ-5 button for two seconds to run an emergency shutdown drill. The people who look after it all are down the hall, in the [security department]({{ '/departments/' | relative_url }}):
 
 {% include doe-corp-hq.html scene="building-tour" drill=true wide=true autoplay=false title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
 {% include kay.html page="lab" %}
@@ -62,18 +62,18 @@ The design: five networks, with traffic between them denied by default. Nothing 
   <a id="the-stack" href="{{ '/lab/architecture/' | relative_url }}#the-stack"><b>The stack</b> <span>kit and software</span></a>
 </nav>
 
-## Planned attacks
+## Attacks
+{: #planned-attacks}
 
 Identity comes first. Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique, and gets a bed and a chart in [the attack ward]({{ '/ward/' | relative_url }}). The rules and logs behind them are in the [Evidence Locker]({{ '/evidence/' | relative_url }}).
 
 | Attack | ATT&CK technique | Status |
 |---|---|---|
-| Password spraying | [T1110.003](https://attack.mitre.org/techniques/T1110/003/) Password Spraying | Tried early on the single Pi: [caught]({% post_url 2026-12-03-watching-sign-ins-password-spray %}), then [lockout]({% post_url 2026-12-03-what-account-lockout-stops %}). To repeat from Outside once the networks are up |
-| Phishing | [T1566](https://attack.mitre.org/techniques/T1566/) Phishing | Planned |
-| MFA fatigue | [T1621](https://attack.mitre.org/techniques/T1621/) Multi-Factor Authentication Request Generation | Planned |
-| Session cookie theft | [T1539](https://attack.mitre.org/techniques/T1539/) Steal Web Session Cookie | Planned |
-| OAuth consent abuse | [T1528](https://attack.mitre.org/techniques/T1528/) Steal Application Access Token | Planned |
-| Help desk impersonation | [T1684.001](https://attack.mitre.org/techniques/T1684/001/) Impersonation | Planned |
+{% for a in site.data.ward.patients %}{% assign a_path = a.technique | replace: ".", "/" %}{% if a.state == "waiting" %}{% assign a_label = "planned" %}{% else %}{% assign a_label = "tested" %}{% endif %}| {{ a.full | default: a.name }} | [{{ a.technique }}](https://attack.mitre.org/techniques/{{ a_path }}/) {{ a.official | split: ": " | last }} | {% include label.html id=a_label %} {{ a.lab }} |
+{% endfor %}
+The same four labels are used across the site:
+
+{% include label-key.html %}
 
 ## Rules of engagement
 

@@ -12,7 +12,8 @@
 <div class="chart-head">
 <div><p class="chart-name">{{ pt.name }}</p>
 <p class="chart-sub"><a href="https://attack.mitre.org/techniques/{{ pt_path }}/">{{ pt.technique }}</a> {{ pt.official }}</p>
-<p class="chart-sub">Department: <a href="https://attack.mitre.org/tactics/{{ dept.id }}/">{{ dept.name }}</a></p></div>
+<p class="chart-sub">Department: <a href="https://attack.mitre.org/tactics/{{ dept.id }}/">{{ dept.name }}</a></p>
+<p class="chart-sub">{% if pt.state == "waiting" %}{% include label.html id="planned" %}{% else %}{% include label.html id="tested" %}{% endif %}</p></div>
 <p class="chart-stamp chart-{{ pt.state }}">{% if pt.state == "treated" %}Treated{% elsif pt.state == "diagnosed" %}Diagnosed{% else %}Waiting{% endif %}</p>
 </div>
 <dl>

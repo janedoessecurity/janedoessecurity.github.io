@@ -38,6 +38,16 @@ def photo_metadata(data):
 def source():
     volumes = set(re.findall(r'(?m)^- num: "(\d+)"', (ROOT / "_data/volumes.yml").read_text()))
     types = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/types.yml").read_text()))
+    labels = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/labels.yml").read_text()))
+    for n, line in enumerate((ROOT / "_data/evidence.yml").read_text().splitlines(), 1):
+        m = re.match(r"\s+label:\s*(\S+)", line)
+        if m and m.group(1) not in labels: yield f"_data/evidence.yml:{n}: label {m.group(1)} isn't in _data/labels.yml"
+    patients = (ROOT / "_data/ward.yml").read_text().split("\npatients:\n")[1].split("\nailments:\n")[0]
+    for who in re.split(r"(?m)^  - id: ", patients)[1:]:
+        name, state = who.split()[0], (re.search(r"(?m)^    state: (\S+)", who) or [0, "missing"])[1]
+        if state not in ("treated", "diagnosed", "waiting"): yield f"_data/ward.yml: {name} has state {state}, which should be treated, diagnosed or waiting"
+        elif state == "waiting" and re.search(r"(?m)^    (symptoms|diagnosis|effects|posts|lab):|outcome:", who): yield f"_data/ward.yml: {name} is waiting, so it can't have results yet"
+        elif state != "waiting" and not re.search(r"(?m)^    posts:", who): yield f"_data/ward.yml: {name} is {state}, so it needs the post that shows it"
     for p in tracked():
         data = (ROOT / p).read_bytes()
         if p.suffix.lower() in BINARY:
@@ -66,6 +76,8 @@ def source():
             kind = meta.get("type")
             if kind and kind not in types: yield f"{p}: type {kind} isn't in _data/types.yml"
             if not kind and not meta.get("series"): yield f"Note: {p} has no `type:`"
+            if meta.get("label") and meta["label"] not in labels: yield f"{p}: label {meta['label']} isn't in _data/labels.yml"
+            if meta.get("label") == "tested" and not meta.get("result"): yield f"{p}: labelled tested, so it needs a `result:`"
             if meta.get("updated") and meta["updated"] < meta.get("date", "")[:10]: yield f"{p}: `updated:` is earlier than `date:`"
             for n, line in enumerate(text.splitlines(), 1):
                 if re.search(r"\bTODO\b|https://example\.com", line): yield f"{p}:{n}: still has something from the template to fill in"

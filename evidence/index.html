@@ -19,11 +19,11 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
   <table>
     <thead><tr><th scope="col">Ref</th><th scope="col">Name</th><th scope="col" class="ev-wide">Type</th><th scope="col">Status</th><th scope="col" class="ev-wide">Collected</th></tr></thead>
     <tbody>
-    {% for i in items %}<tr data-ref="{{ i.ref }}"><td>{{ i.ref }}</td><td><a href="#{{ i.ref }}">{{ i.name }}</a></td><td class="ev-wide">{{ i.type }}</td><td><b class="retro-tag {% if i.label == "LAB" %}is-ok{% else %}is-warn{% endif %}">{{ i.label }}</b></td><td class="ev-wide">{{ i.collected | date: "%d %b %Y" }}</td></tr>
+    {% for i in items %}<tr data-ref="{{ i.ref }}"><td>{{ i.ref }}</td><td><a href="#{{ i.ref }}">{{ i.name }}</a></td><td class="ev-wide">{{ i.type }}</td><td>{% include label.html id=i.label %}</td><td class="ev-wide">{{ i.collected | date: "%d %b %Y" }}</td></tr>
     {% endfor %}</tbody>
   </table>
   </div>
-  <p class="ev-foot">{{ items.size }} items. <b>LAB</b> really happened in the lab. <b>DESIGN</b> is planned and not tested yet.</p>
+  <p class="ev-foot">{{ items.size }} items. {% for l in site.data.labels %}{% assign used = items | where: "label", l[0] %}{% if used.size > 0 %}<b>{{ l[1].name }}:</b> {{ l[1].about }} {% endif %}{% endfor %}</p>
 </div>
 
 <div id="ev-items">
@@ -32,7 +32,7 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
   <div class="ev-body retro-well">
     <p>{{ i.about }}</p>
     <dl>
-      <div><dt>Type</dt><dd>{{ i.type }} <b class="retro-tag {% if i.label == "LAB" %}is-ok{% else %}is-warn{% endif %}">{{ i.label }}</b></dd></div>
+      <div><dt>Type</dt><dd>{{ i.type }} {% include label.html id=i.label %}</dd></div>
       <div><dt>Collected</dt><dd>{{ i.collected | date: "%d %B %Y" }}</dd></div>
       <div><dt>Handling</dt><dd>{{ i.handling }}</dd></div>
       {% if i.attack %}<div><dt>ATT&amp;CK</dt><dd>{% for t in i.attack %}{% include attack-badge.html id=t %} {% endfor %}</dd></div>{% endif %}

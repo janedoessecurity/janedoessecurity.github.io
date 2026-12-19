@@ -24,6 +24,8 @@ Every type uses the same layout. The headings in the starters are suggestions, s
 
 More front matter and formatting:
 
+- How real is it: `label:` is `tested`, `simulated`, `designed` or `planned`, and shows in the panel under the title. The meanings live in `_data/labels.yml`, and evidence uses the same four. Anywhere else: `{% include label.html id="simulated" %}`. A tested post needs a `result:`.
+
 - Front matter: `title`, `date`, `tags`, and an optional `description` (one or two full sentences) used on the homepage card and in link previews. `pinned: true` puts a post under "Start here".
 - Tag a post `doe-corp` and it joins the lab's build log at `/lab/` and gets the Doe Corp note at the end.
 - Terminal commands: use a ` ```console ` block with `$ ` prompts. The prompt shows in green and the block gets a small "terminal" label.
@@ -41,12 +43,12 @@ More front matter and formatting:
 - Small terminal-style asides (e.g. a pun under a heading): `{: .movie-line}` after the paragraph. A section's ATT&CK techniques: `{: .attack-line}`.
 - Terminal: the `>_` button, or the backtick key. Commands live in `terminal.js`; posts and volumes come from `terminal.json`, which builds itself, and `status` reads the lab page, so new posts and lab updates need nothing extra.
 - Library: the books at `/library/` come from `_data/library.yml`. Move `status: next` to the book being tested; when its post is out, set `status: tested` and add `claim`, `test`, `verdict`, `stamp` and `post`. Real results only.
-- Lab Defragmenter (`/lab/`): counts itself from the posts, `planned:` and the status list in `lab.md`, the planned attacks table (any status not starting with "Planned" counts as tested) and `_data/library.yml`.
+- Lab Defragmenter (`/lab/`): counts itself from the posts, `planned:` and the status list in `lab.md`, the attacks in `_data/ward.yml` and `_data/library.yml`.
 - Kay's reception announcements (`/departments/` and `/lab/`, never posts): lines live in `_data/kay.yml`. Add `?kay` to the address to hear one straight away.
 - Evidence Locker (`/evidence/`): entries in `_data/evidence.yml`, files in `evidence/files/`. This repo is public: never commit a file that isn't approved. `python3 _tools/check-evidence.py` checks for leaks, unapproved files and changes since approval. To run it before every push on a new machine, call it from `.git/hooks/pre-push`.
 - Security department map (`/departments/`): rooms, their size, position and furniture live in `_data/departments.yml`, and the map lays itself out from that. `departments.js` only changes for a new kind of furniture. A room only opens when there's something real to link to.
 - Outpatients on `/ward/`: made-up ailments with real advice, under `ailments` in `_data/ward.yml`. Put one in a post with `{% include ailment-chart.html id="phantom-account" %}`.
-- Attack ward (`/ward/`): patients live in `_data/ward.yml` (real results only). Put a chart in a post with `{% include patient-chart.html id="password-spraying" %}`. Re-check the codes when ATT&CK gets a new version, and update `checked:`.
+- Attack ward (`/ward/`): patients live in `_data/ward.yml` (real results only). Change an attack's `state:` there and the ward, the attack table and the Defragmenter all follow. Put a chart in a post with `{% include patient-chart.html id="password-spraying" %}`. Re-check the codes when ATT&CK gets a new version, and update `checked:`.
 - Behind the Pixels (the rack on `/lab/`): see "Looking after the rack" below.
 - Homepage: the lab text and the three selected posts live in `_data/home.yml`. The rack picture draws itself from `_data/hardware.yml`.
 - Pages to hide from search: `noindex: true` and `sitemap: false` in the front matter.

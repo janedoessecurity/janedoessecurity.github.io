@@ -1,7 +1,8 @@
-# The attack ward at /ward/: one patient per ATT&CK technique. Real results only.
-# state: treated   = a defence stopped it in the lab
-#        diagnosed = I can detect it, but nothing stops it yet
-#        waiting   = not tested. Leave out symptoms, diagnosis and notes
+# Every attack and how far it has got, kept only here. It feeds the attack ward (/ward/), the attack table and the Lab Defragmenter (/lab/). Real results only.
+# state: treated   = a defence stopped it in the lab           -> labelled Tested
+#        diagnosed = I can detect it, but nothing stops it yet -> labelled Tested
+#        waiting   = not tested. Leave out symptoms, diagnosis and notes -> labelled Planned
+# full:  a longer name for the lab table. lab: what the table says beside the label (Markdown links are fine)
 # rx: ATT&CK mitigations. Add `outcome` (worked | no effect | to try) and `note` once there's something real to say.
 # Put one chart in a post with:  {% include patient-chart.html id="password-spraying" %}
 checked: "ATT&CK v20.1, 18 December 2026"
@@ -24,6 +25,7 @@ tactics:   # departments, in ATT&CK order
 patients:
   - id: password-spraying
     name: Password spraying
+    lab: "On the single Pi: [caught](/watching-sign-ins-password-spray/), but [lockout missed it](/what-account-lockout-stops/). To repeat from Outside once the networks are up"
     technique: T1110.003
     official: "Brute Force: Password Spraying"
     tactic: TA0006
@@ -38,6 +40,7 @@ patients:
       - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
   - id: password-guessing
     name: Password guessing
+    lab: "On the single Pi: [lockout stopped it](/what-account-lockout-stops/)"
     technique: T1110.001
     official: "Brute Force: Password Guessing"
     tactic: TA0006
@@ -69,6 +72,7 @@ patients:
       - { id: M1032, name: Multi-factor Authentication }
   - id: cookie-theft
     name: Cookie theft
+    full: Session cookie theft
     technique: T1539
     official: Steal Web Session Cookie
     tactic: TA0006
@@ -78,6 +82,7 @@ patients:
       - { id: M1054, name: Software Configuration }
   - id: consent-abuse
     name: Consent abuse
+    full: OAuth consent abuse
     technique: T1528
     official: Steal Application Access Token
     tactic: TA0006
@@ -87,6 +92,7 @@ patients:
       - { id: M1047, name: Audit }
   - id: impersonation
     name: Impersonation
+    full: Help desk impersonation
     technique: T1684.001
     official: "Social Engineering: Impersonation"
     tactic: TA0005

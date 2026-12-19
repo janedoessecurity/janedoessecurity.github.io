@@ -6,10 +6,12 @@
   attack: [T1621]    -> ATT&CK technique IDs, shown as badges. Mitigation IDs
                         (M1032) work too and link to the mitigation page.
   stack: [Keycloak]  -> tools and kit involved
+  label: tested      -> how real it is: tested, simulated, designed or planned
+                        (_data/labels.yml)
   result: "..."      -> one line: what the post found or built
 {%- endcomment -%}
 {%- assign p = include.post -%}
-{%- if p.case or p.phase or p.attack or p.stack or p.result -%}
+{%- if p.case or p.phase or p.attack or p.stack or p.result or p.label -%}
 <div class="case-file">
 <dl aria-label="Case summary">
   {%- if p.case %}
@@ -25,6 +27,9 @@
     <span class="phase-step{% if ph == phase_now %} phase-on{% endif %}"{% if ph == phase_now %} aria-current="step"{% endif %}>{{ ph }}</span>
     {%- endfor -%}
   </dd></div>
+  {%- endif %}
+  {%- if site.data.labels[p.label] %}
+  <div class="case-row"><dt>Status</dt><dd>{% include label.html id=p.label %} <span class="case-label">{{ site.data.labels[p.label].about }}</span></dd></div>
   {%- endif %}
   {%- if p.attack %}
   <div class="case-row"><dt>ATT&amp;CK</dt><dd class="case-badges">

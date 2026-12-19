@@ -16,7 +16,7 @@
 {%- if files.size > 0 %}
 <section class="post-extra" aria-labelledby="evidence">
   <h2 id="evidence">Evidence</h2>
-  <ul>{% for e in files %}<li><a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a> <b class="retro-tag {% if e.label == "LAB" %}is-ok{% else %}is-warn{% endif %}">{{ e.label }}</b></li>{% endfor %}</ul>
+  <ul>{% for e in files %}<li><a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a> {% include label.html id=e.label %}</li>{% endfor %}</ul>
 </section>
 {%- endif %}
 {%- if page.references.size > 0 %}
