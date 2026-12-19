@@ -1,6 +1,7 @@
 ---
 title: "One Size Fits All"
-status: draft            # draft: only at its own address, marked as a preview. published: in the catalogue
+status: published        # draft: only at its own address, marked as a preview. published: in the catalogue
+sitemap: true
 number: 1
 topic: "Passwords"
 duration: 4              # minutes. The site check says if this is out
@@ -9,7 +10,7 @@ objective: "Understand why using one password for several accounts is risky, and
 remember: "Use a different password for every account."
 image: /awarebyte/one-size-fits-all.webp
 image_alt: "The front desk at Doe Corp. Kay and Jane sit side by side behind the purple counter while Viktor waits in front of it"
-reviewed:                # the date you last checked the advice. Needed before it can be published
+reviewed: 2026-12-19      # the date you last checked the advice. Needed before it can be published
 cast: [kay, jane, viktor, alan, barbara]
 
 scenes:
