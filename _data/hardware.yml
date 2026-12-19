@@ -56,6 +56,24 @@ items:
     concepts: [Physical access, Knowing what's plugged in]
     blueprint: network-topology
 
+  - id: gateway
+    rack: main
+    name: UniFi Gateway Lite
+    art: gateway
+    at: { place: tray, x: 47 }
+    status: online
+    note: "Online behind my home router. The firewall rules come next."
+    purpose: "Routes traffic between the lab's networks, and will enforce the firewall rules that keep them apart."
+    doe_corp: "Security on every door. If no rule says you can come in, you can't."
+    concepts: [Default deny, Firewall policy, Intrusion detection and prevention, Keeping the lab away from home]
+    links:
+      - { title: "The firewall policy, in the Evidence Locker", url: "/evidence/#EV-002" }
+      - { title: "Building My Home Security Lab: the networks", url: "/building-my-home-security-lab/#the-networks" }
+    blueprint: firewall-policy
+    phase: One
+    kit: UniFi Gateway Lite
+    job: "Inter-VLAN firewall rules, IDS/IPS"
+
   - id: switch
     rack: main
     name: UniFi Switch Lite 8 PoE
@@ -100,24 +118,6 @@ items:
     phase: One
     kit: "Raspberry Pi 5 8GB (Pi 1), 64GB microSD"
     job: Keycloak and the Doe Corp apps
-
-  - id: gateway
-    rack: main
-    name: UniFi Gateway Lite
-    art: gateway
-    at: { place: tray, x: 47 }
-    status: online
-    note: "Online behind my home router. The firewall rules come next."
-    purpose: "Routes traffic between the lab's networks, and will enforce the firewall rules that keep them apart."
-    doe_corp: "Security on every door. If no rule says you can come in, you can't."
-    concepts: [Default deny, Firewall policy, Intrusion detection and prevention, Keeping the lab away from home]
-    links:
-      - { title: "The firewall policy, in the Evidence Locker", url: "/evidence/#EV-002" }
-      - { title: "Building My Home Security Lab: the networks", url: "/building-my-home-security-lab/#the-networks" }
-    blueprint: firewall-policy
-    phase: One
-    kit: UniFi Gateway Lite
-    job: "Inter-VLAN firewall rules, IDS/IPS"
 
   - id: robot
     rack: main
