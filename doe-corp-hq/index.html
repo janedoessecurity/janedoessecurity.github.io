@@ -186,7 +186,7 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
     <p class="lede">The identity lab as a building. Each room is a network and each wall is a firewall rule. Play a scene, pause on the moment you want, then take a snapshot for the blog.</p>
   </header>
 
-  <figure class="stage"><canvas id="cv" role="img" aria-label="Pixel-art cutaway of the Doe Corp office building, its street and the home next door"></canvas>
+  <figure class="stage"><canvas id="cv" role="img" aria-label="Cutaway of the Doe Corp office building, its street and the home next door"></canvas>
     <div class="ebar" id="ebar">
       <button class="eb primary" id="ePlay" type="button">Play</button>
       <button class="eb" id="ePrev" type="button" aria-label="Previous beat">◀</button>
@@ -1389,7 +1389,7 @@ beat();
 /* ---------------- the new art: sprites rendered by art/, standing in the same building ----------------
    A room switches over when it has an entry in ART_ROOMS. Everything else keeps its original drawing, so rooms can move across one at a time.
    Depth, routes, highlights, views and the drill don't know the difference. build-embed.sh puts this inside explore.js. */
-if(qs.has('art')){
+{   // ?art=0 opens on the original drawing, which also stands in until the sheet has loaded
 const ART={k:6,s:null,img:null,q:1,z:0,made:new Map()};   // q: the size of the loaded sheet against the numbers in sprites.json
 const FENCE=Array.from({length:14},(_,i)=>({is:'out-fence',at:[14.2,i-1],depth:.6}));
 const ART_ROOMS=[

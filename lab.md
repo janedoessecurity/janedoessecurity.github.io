@@ -54,7 +54,7 @@ Doe Corp may be fictional, but its infrastructure is very real. Explore the phys
 
 {% include label.html id="simulated" %} The same lab, drawn as a building. The scenes are scripted, not live. Each room is a network and each wall is a firewall rule. Pick a room to see what it stands for, drag to look around, and switch views to see the firewall policy or follow a sign-in through the logs. The staff wiki room has a reading nook, which is where [the library]({{ '/library/' | relative_url }}) lives. Hold the AZ-5 button for two seconds to run an emergency shutdown drill. The people who look after it all are down the hall, in the [security department]({{ '/departments/' | relative_url }}):
 
-{% include doe-corp-hq.html scene="building-tour" drill=true wide=true autoplay=false title="Animated pixel-art tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
+{% include doe-corp-hq.html scene="building-tour" drill=true wide=true autoplay=false title="Animated tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
 {% include kay.html page="lab" %}
 
 ## Architecture

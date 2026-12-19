@@ -95,6 +95,8 @@ Doe Corp HQ on the lab page reads its rooms, people, equipment and map views fro
 
 New kinds of furniture and floor patterns go in the explorer script, with the rest of the building's drawing code in `~/janedoessecurity/doe-corp-hq/`. Run the embed build script there afterwards, and don't edit `doe-corp-hq/index.html` by hand.
 
+The rendered look is in `doe-corp-hq/art/`, made by `art/build-art.sh` in the same folder. A room uses it once it has an entry in `ART_ROOMS` in `art.js`, and a new one shows in the original pixel art until then. `?art=0` opens the building in the original art.
+
 ## Add a book result
 
 1. Pick: give the book `status: next` in `_data/library.yml`, and check its `year:` against your copy.
