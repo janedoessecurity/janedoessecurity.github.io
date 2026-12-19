@@ -11,6 +11,7 @@
 .ev .ev-list tr:last-child td{border-bottom:0}
 .ev-list a{color:var(--w-link);text-decoration:underline;text-underline-offset:3px}
 .ev-list tr.is-on td{background:var(--w-hover)}
+.ev-win .ev-foot b{color:inherit}
 .ev .ev-foot{margin:5px 0 0;padding:5px 10px;font-size:14px;line-height:1.5;color:var(--w-ink-2)}
 .ev-body{margin-top:5px;padding:18px 20px}
 .ev .ev-body p{margin:0 0 14px;color:var(--w-ink);font-size:17px;line-height:1.6}
