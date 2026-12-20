@@ -163,7 +163,7 @@ rooms:
     area: [9, 0, 13, 6]
     spot: [11.5, 1.8, 22]
     label: designed
-    about: "Jane Doe watches the wall so nobody else has to. Grafana's alert rules will run here, on a second Pi that Doe Corp can't reach."
+    about: "Jane Doe watches the wall. Everyone else notices what the wall can't. Grafana's alert rules will run here, on a second Pi that Doe Corp can't reach."
     aside: "If it's quiet, either all is well or the logging is broken."
     kit: [pi-2]
     pattern: inlay
@@ -314,7 +314,13 @@ equipment:
     sub: "Shared Services · multifunction printer"
     line: [[3.45, 5.05, 14]]
     about: "Asset ID: PRN-01. Department: Shared Services. Assigned owner: Disputed. Status: Requires attention."
-    aside: "Handwritten notice: 'Engineer called. Engineer came. Engineer left.'"
+    aside:               # a list takes turns, one each time it's opened
+      - "Handwritten notice: 'Engineer called. Engineer came. Engineer left.'"
+      - "On the display: 'Ready. Allegedly.'"
+      - "On the display: 'Paper jam. No paper detected.'"
+      - "Clive has requested a replacement. Alan says we're going paperless. Barbara is waiting for her printout."
+      - "On the display: 'Offline by mutual agreement.'"
+      - "On the display: 'Low toner since 2018.'"
   - id: shredder-bin
     name: Confidential waste
     sub: for paper you wouldn't leave on a train
@@ -326,13 +332,17 @@ equipment:
     sub: "room for four, booked for eleven"
     line: [[4.3, 7.95, 9], [3.07, 7.5, 9], [3.07, 8.4, 9]]
     about: "A table, a whiteboard and a screen. Wipe the board afterwards: whatever is on it can be read by the next visitor."
-    aside: "This meeting could have been an email. The email could have been nothing."
+    aside:
+      - "This meeting could have been an email. The email could have been nothing."
+      - "On the whiteboard: 'Weekly meeting reduction initiative'. It's the fourth one."
   - id: might-need
     name: "Box labelled 'Might Need'"
     sub: "property of Clive"
     line: [[2.56, 2.8, 6]]
     about: "Adapters, spare cables and the manual for a modem. Clive has never needed any of it, and won't hear of parting with it."
-    aside: "There's a second box at home labelled 'Definitely Might Need'."
+    aside:
+      - "There's a second box at home labelled 'Definitely Might Need'."
+      - "Taped to the lid: 'NO TICKET. NO FIX.' Underneath, smaller: 'Unless it's an emergency.'"
   - id: alan-wall
     name: Alan's wall
     sub: "Do More With Less"

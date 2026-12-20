@@ -26,10 +26,10 @@ people:
     quote: "I'm not being funny, but that's definitely not how Barbara writes."
     strengths: [Remembering people, Spotting odd behaviour, Social engineering detection, Putting people at ease]
     quirks: [Owns four purple pens and can tell them apart, Asks hypothetical questions about things that have happened]
-    security: "Signs visitors in, checks their story, and tells Jane when something feels wrong."
+    security: "Understands the people. Signs visitors in, checks their story, and tells Jane when something feels wrong."
     belongings: [Purple telephone, Purple mug, Purple stationery, Visitor registration book, Small desk mirror, An unnecessarily extensive selection of pens]
     activities: [Answering the telephone, Reviewing the visitor register, Investigating a delivery, Making a cup of tea, Gathering unofficial intelligence, "Listening to something she probably shouldn't", Reorganising the purple stationery, Offering unsolicited security advice]
-    dialogue: ["I did mention this on Tuesday.", "I probably shouldn't know this, but...", "Between you and me...", "He's not in a meeting. He's at the dentist.", "Jane, can I just ask you something hypothetically?", "Have you tried putting the internet on private?", "What if we made the password a secret?", "Couldn't we just turn the internet off overnight?", "I've had another idea about cybersecurity."]
+    dialogue: ["I did mention this on Tuesday.", "I probably shouldn't know this, but...", "Between you and me...", "He's not in a meeting. He's at the dentist.", "Jane, can I just ask you something hypothetically?", "Have you tried putting the internet on private?", "What if we made the password a secret?", "Couldn't we just turn the internet off overnight?", "I've had another idea about cybersecurity.", "I thought everyone knew that."]
     kay_says: ["Yes, that's me.", "Anything else you'd like to know?", "I probably shouldn't tell you this."]
     colleagues:
       - { id: jane, text: "Knows the part the logs can't explain. Several of her asides have turned out to be evidence." }
@@ -50,7 +50,7 @@ people:
     room: security
     look: { skin: "#f0c6a0", hair: "#33263f", top: "#a47cf0", shirt: "#fdfaff" }
     biography:
-      - "The entire Security Department. Prefers books to meetings, and would rather hear about a mistake than find it in the logs."
+      - "The entire Security Department, and the first to say she couldn't do it alone. Prefers books to meetings, and would rather hear about a mistake than find it in the logs."
       - "Quiet in a group. Ask about logs one to one and allow forty minutes."
       - "Collects obsolete technology. Has successfully argued that this constitutes research."
     traits:
@@ -60,10 +60,10 @@ people:
     quote: "Just because nothing alerted doesn't mean nothing happened."
     strengths: [Detection engineering, Identity and access, Investigation, Making it safe to own up]
     quirks: [Assumes everybody finds logs this interesting, "Tries to fix it alone first, then asks Clive"]
-    security: "Watches the logs, investigates reports, and thanks people for making them."
+    security: "Understands the threat. Watches the logs, investigates reports, and thanks people for making them."
     belongings: [Cybersecurity books, Labelled floppy disks, A miniature version of the physical homelab, Purple accessories, Retro computing equipment, Research notebooks]
     activities: [Investigating something interesting, Correlating security events, Reading an obscure security paper, Organising floppy disks, Reviewing authentication logs, Writing a technical article, Testing a security control, Enjoying a suspiciously meeting-free afternoon, Justifying another Raspberry Pi]
-    dialogue: ["Well, that's interesting.", "I've got a book about that.", "Can we put this in writing?", "I was only going to look at one thing.", "Technically, I do need another floppy disk.", "I've been looking at the logs.", "I was quite enjoying the silence.", "I think I've found the problem."]
+    dialogue: ["Well, that's interesting.", "I've got a book about that.", "Can we put this in writing?", "I was only going to look at one thing.", "Technically, I do need another floppy disk.", "I've been looking at the logs.", "I was quite enjoying the silence.", "I think I've found the problem.", "Oh, that's a lovely log.", "Can you send me the timestamp?"]
     kay_says: ["She's brought another computer in.", "She's found another book.", "She's asked me to tell people she's unavailable unless it's interesting."]
     colleagues:
       - { id: clive, text: "She finds the risk. He knows how to contain it without taking everything else down." }
@@ -97,10 +97,10 @@ people:
     quote: "I wouldn't unplug that if I were you."
     strengths: [Infrastructure troubleshooting, Incident containment, Business continuity, Knowing why it was done that way]
     quirks: [Loves a properly completed support ticket, Distrusts anything that calls itself seamless]
-    security: "Disables accounts, contains incidents and keeps the backups working. Holds more access than he'd like."
+    security: "Understands the infrastructure. Disables accounts, contains incidents and keeps the backups working. Holds more access than he'd like."
     belongings: ["A box of cables labelled 'Might Need'", Old adapters, Printed technical manuals, A screwdriver, "An enormous keyring",  Spare computer components, An ancient but functioning keyboard]
     activities: [Investigating a noise, Reading a support ticket, Looking for an adapter, Checking the backup of the backup, Postponing a decommission, Labelling something, Looking for the original manual, Testing an obsolete peripheral, Explaining why something cannot be switched off]
-    dialogue: ["There's a reason we haven't switched that off.", "They don't make them like they used to.", "I've got an adapter for that.", "That server was temporary in 2009.", "Nobody told me he'd left.", "Have we considered employing another person?", "That's been working perfectly well for fifteen years.", "Have you raised a ticket?", "That's not a fault. It does that.", "Nobody touch anything.", "It was perfectly secure before we connected it to anything."]
+    dialogue: ["There's a reason we haven't switched that off.", "They don't make them like they used to.", "I've got an adapter for that.", "That server was temporary in 2009.", "Nobody told me he'd left.", "Have we considered employing another person?", "That's been working perfectly well for fifteen years.", "Have you raised a ticket?", "That's not a fault. It does that.", "Nobody touch anything.", "It was perfectly secure before we connected it to anything.", "Walking over here isn't a ticket.", "That's a calendar invitation."]
     kay_says: ["He's looking for a cable. This may take some time.", "He's asked that nobody touch the beige computer."]
     colleagues:
       - { id: viktor, text: "Disagree about everything except that the other one is good at it. Neither has said so." }
@@ -131,10 +131,10 @@ people:
     quote: "I appreciate that it's urgent. It still requires two approvals."
     strengths: [Fraud prevention, Verification, Record keeping, Saying no to senior people]
     quirks: [Keeps the original, "Takes lunch until precisely 13:00"]
-    security: "Checks every change of bank details on a number she already has, however urgent it is."
+    security: "Understands the process. Checks every change of bank details on a number she already has, however urgent it is."
     belongings: [Calculator, Labelled folders, Reading glasses, Date stamp, Immaculate filing trays, Printed financial procedures]
     activities: [Reconciling accounts, Reviewing an invoice, Requesting supporting documentation, Questioning an expense, Verifying payment instructions, Rejecting a purchase request, Investigating a discrepancy of three pence, Consulting the original procedure]
-    dialogue: ["Could somebody explain that in actual English?", "I've kept the original.", "That's interesting. We've never paid them into that account before.", "Alan, you signed the procedure.", "Have you obtained approval?", "There's a discrepancy of three pence.", "We have a procedure for this.", "Urgency does not constitute authorisation.", "Who authorised this?"]
+    dialogue: ["Could somebody explain that in actual English?", "I've kept the original.", "That's interesting. We've never paid them into that account before.", "Alan, you signed the procedure.", "Have you obtained approval?", "There's a discrepancy of three pence.", "We have a procedure for this.", "Urgency does not constitute authorisation.", "Who authorised this?", "That's not the current version of the form.", "I've printed the email."]
     kay_says: ["She'll need that in writing.", "Have you kept the receipt?"]
     colleagues:
       - { id: alan, text: "He finds savings. She finds out what they would have cost." }
@@ -167,10 +167,10 @@ people:
     quote: "Could we make that dashboard a little greener before Thursday?"
     strengths: [Commercial judgement, Negotiation, Board communication, Finding the money]
     quirks: [Calls everybody the Dream Team, Suggests AI before hearing the problem]
-    security: "Decides how much risk the business will accept, and pays for the controls. Asks what security costs, and is sometimes right to."
+    security: "Understands the business. Decides how much risk the business will accept, and pays for the controls. Asks what security costs, and is sometimes right to."
     belongings: [Oversized executive chair, Large computer monitor, Framed motivational poster, Expensive pen, Business strategy books, "A mug reading 'World's Best Boss'", A colourful productivity graph with unclear axes]
     activities: [Attending a meeting about meetings, Discovering another AI tool, Identifying efficiency savings, Reviewing headcount projections, Organising compulsory fun, Preparing a motivational speech, Asking AI how to increase productivity, Exploring synergies, Requesting administrator access, Scheduling an optional mandatory meeting, Calculating the return on investment of the kettle, Drafting an email to the dream team]
-    dialogue: ["Morning, dream team!", "What's the commercial upside?", "Remember, my door is always open.", "Fantastic work. How do we achieve the same thing with half the budget?", "Could we get AI to do that?", "Have we explored the AI angle?", "Let's work smarter, not harder.", "I think we need a bit of organised fun.", "Let's get everyone together for a quick thirty minutes.", "Fantastic energy in here today.", "I don't want to micromanage, but...", "Can we automate that?", "I've had a little think over the weekend.", "Let's get everyone together to discuss reducing the number of meetings."]
+    dialogue: ["Morning, dream team!", "What's the commercial upside?", "Remember, my door is always open.", "Fantastic work. How do we achieve the same thing with half the budget?", "Could we get AI to do that?", "Have we explored the AI angle?", "Let's work smarter, not harder.", "I think we need a bit of organised fun.", "Let's get everyone together for a quick thirty minutes.", "Fantastic energy in here today.", "I don't want to micromanage, but...", "Can we automate that?", "I've had a little think over the weekend.", "Let's get everyone together to discuss reducing the number of meetings.", "Happy Friday, everyone!", "What would that do to our customers?"]
     kay_says: ["He's had another idea.", "He's discovered another AI tool.", "He's in a meeting about improving staff morale. Attendance is compulsory."]
     colleagues:
       - { id: viktor, text: "Takes his deadpan remarks as support for the AI strategy." }
@@ -204,10 +204,10 @@ people:
     quote: "Technically, yes. Sensibly, no."
     strengths: [Software engineering, Troubleshooting, Automation and AI, Helping Jane with the hard ones]
     quirks: [Says the funniest thing in the meeting without moving his face, "Underestimates how much still depends on Clive's old server"]
-    security: "Builds sign-in and checks into the software from the start, and helps Jane take incidents apart."
+    security: "Understands the technology. Builds sign-in and checks into the software from the start, and helps Jane take incidents apart."
     belongings: [Mechanical keyboard, Multiple monitors, Black coffee, Development documentation, Handwritten architecture diagrams, Experimental AI tools]
     activities: [Reading the documentation, Questioning an architectural decision, Investigating something that works in production, Removing an unnecessary dependency, Reproducing an unreproducible issue, Automating something, Evaluating an AI model, Explaining the limitations of artificial intelligence to management, "Reviewing Clive's infrastructure diagram"]
-    dialogue: ["Technically, yes. Sensibly, no.", "An ambitious interpretation of the word secure.", "That's certainly one way of implementing authentication.", "I admire the optimism.", "Well, that was almost a good idea.", "I've asked the AI. We're both concerned.", "Interesting definition of production-ready.", "I have automated the process. Unfortunately, it is still a meeting.", "It works. I would like to establish why.", "Have we considered reading the documentation?", "We could also just not do that.", "Bold assumption."]
+    dialogue: ["Technically, yes. Sensibly, no.", "An ambitious interpretation of the word secure.", "That's certainly one way of implementing authentication.", "I admire the optimism.", "Well, that was almost a good idea.", "I've asked the AI. We're both concerned.", "Interesting definition of production-ready.", "I have automated the process. Unfortunately, it is still a meeting.", "It works. I would like to establish why.", "Have we considered reading the documentation?", "We could also just not do that.", "Bold assumption.", "Good news. It's reproducible.", "That's a spreadsheet."]
     kay_says: ["He has asked me to clarify that it was working before the meeting.", "I think he was joking."]
     colleagues:
       - { id: clive, text: "New against proven. Each has quietly borrowed the other's idea." }
@@ -246,6 +246,8 @@ support:
       Known weaknesses: Sudden movements
       Qualifications: None formally recognised
       Annual leave: Never requested
+      Understands: That someone has just connected to port 22
+      Employee of the Month: Repeatedly. Clive has disputed the result
     account: "None. Barry doesn't sign in to anything. Things sign in to Barry, and then Jane has questions."
     controls: [canary]
     remarks:
@@ -254,6 +256,7 @@ support:
       - [clive, "Low power, no moving parts. Well, some moving parts."]
       - [barbara, "His millet is claimed under consumables. I have the receipts."]
       - [viktor, "The only colleague whose alerts I read."]
+      - [alan, "Strongest engagement survey results in the company."]
     empty: "Nothing on file. Demonstrations don't count, and Barry knows the difference."
 
 # How everyone signs in. label says how real it is in the lab, from _data/labels.yml
@@ -313,9 +316,17 @@ conversations:
   - [[alan, "Can we reduce the security budget without increasing risk?"], [jane, "Which part of the budget?"], [alan, "Ideally all of it."]]
   - [[barbara, "Who authorised this?"], [alan, "I did."], [barbara, "That's what I was afraid of."]]
   - [[clive, "You'll never guess what I've found."], [jane, "Does it take floppy disks?"], [clive, "Two of them."]]
+  # Each of them knows something the others don't
+  - [[jane, "Can we isolate that server?"], [clive, "You can."], [jane, "What's it running?"], [clive, "Payroll."], [jane, "Right."], [clive, "And the doors."]]
+  - [[alan, "Barbara, I need that payment made immediately."], [barbara, "Of course. As soon as you've completed the form."], [alan, "I'm the Managing Director."], [barbara, "Yes. You approved the form."]]
+  - [[jane, "We could block the application entirely."], [alan, "What would that do to customer support?"], [jane, "That's a good question."], [alan, "I do have them occasionally."]]
+  - [[alan, "The AI supplier says they take security very seriously."], [viktor, "Excellent. Did they mention what they actually do?"]]
+  - [[kay, "There's a man at the door who says he's from IT."], [clive, "I'm from IT."], [kay, "That's what I told him."]]
 
 # Much rarer: two of these join the list above each time round
 rarely:
+  - [[jane, "I've spent forty minutes trying to find out why that account was disabled."], [clive, "He left."], [jane, "Ah."], [clive, "In March."]]
+  - [[clive, "The printer's working."], [jane, "Should I be worried?"]]
   - [[clive, "That bird's been more reliable than the printer."]]
   - [[viktor, "An impressive amount of observability for something that eats seeds."]]
   - [[kay, "Has anyone remembered Barry's birthday?"], [barbara, "I still haven't received his mandatory training certificate."]]

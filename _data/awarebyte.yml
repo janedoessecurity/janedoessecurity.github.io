@@ -8,6 +8,7 @@ welcome: "Welcome to Doe Corp."
 intro:
   - "A perfectly ordinary company with a slightly above-average number of security incidents."
   - "Follow six employees as they navigate everyday cybersecurity challenges, questionable management decisions and the occasional unsolicited attachment."
+  - "Only one of them works in security. All six of them protect the company."
 strapline: "Short animated episodes. One practical security lesson at a time."
 
 # What every episode answers. The summary at the end of an episode uses the same three headings

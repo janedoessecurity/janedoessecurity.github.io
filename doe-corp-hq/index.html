@@ -1476,12 +1476,13 @@ function reach(p){   // from the firewall policy, never written by hand
   return [block('Its network can reach',others.map(m=>{ const r=rule(n,m); return r?li(0,`${nm(m)}: ${port(r)}`):li(1,`${nm(m)}: denied`); })),
     block('What can reach its network',others.map(m=>{ const r=rule(m,n); return r?li(0,`${nm(m)}: ${port(r)}`):li(1,`${nm(m)}: denied`); }))];
 }
+const asides={}, asideOf=p=>Array.isArray(p.aside)?p.aside[(asides[p.id]=(asides[p.id]??-1)+1)%p.aside.length]:p.aside;   // a list takes turns, one each time it's opened
 function inspect(){
   const p=sel||view||HQ.overview, policy=sel&&view&&view.shows==='rules'&&sel.network; info.textContent=''; if(!p) return; info.scrollTop=0;
   const main=el('div','xmain'), head=el('div','xhead'), h=el('h2','',p.name); head.append(h); if(p.sub) head.append(el('span','xsub',p.sub)); main.append(head);
   const tags=el('p','xtags'); tags.append(net(p.network),tag(policy?view.label:p.label));   // the rules are only as real as the view says, however well tested the room is
   if(tags.childNodes.length&&tags.textContent) main.append(tags);
-  main.append(el('p','xabout',p.about)); if(p.aside) main.append(el('p','xaside',p.aside)); if(OPENS[p.opens]) main.append(btn('eb xopen',p.opens_text,'',()=>OPENS[p.opens]())); info.append(main);
+  main.append(el('p','xabout',p.about)); if(p.aside) main.append(el('p','xaside',asideOf(p))); if(OPENS[p.opens]) main.append(btn('eb xopen',p.opens_text,'',()=>OPENS[p.opens]())); info.append(main);
   if(policy) return info.append(...reach(p));
   if(p.steps){ const o=block('Step by step',p.steps.map(s=>s.text)); o.classList.add('xsteps'); info.append(o); }
   const kit=(p.kit||[]).map(id=>XLAB.kit[id]).filter(Boolean); if(kit.length) info.append(block('In the real lab',kit.map(k=>[k.name,' ',el('small','xk'+(k.status==='online'?' ok':''),k.state)])));

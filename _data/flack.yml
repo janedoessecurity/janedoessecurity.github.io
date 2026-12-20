@@ -59,6 +59,7 @@ people:
     - { presence: online, text: "My door is always open." }
     - { presence: online, text: "Exploring AI opportunities." }
     - { presence: busy, text: "In back-to-back meetings." }
+    - { presence: busy, text: "On a call. On mute." }
   viktor:
     - { presence: online, text: "Available under protest." }
     - { presence: busy, text: "Reproducing the unreproducible." }
@@ -66,6 +67,7 @@ people:
     - { presence: online, text: "Reading the documentation." }
     - { presence: busy, text: "In a meeting with my debugger." }
     - { presence: online, text: "It works locally." }
+    - { presence: away, text: "Has made a suggestion and left." }
 
 # People from outside. They're marked as external wherever they appear
 guests:
@@ -120,14 +122,17 @@ chats:
       - { at: "11:41", from: jane, text: "It is a secret." }
       - { at: "11:43", from: kay, text: "Oh." }
       - { at: "11:44", from: kay, text: "Should I take the sign down?" }
-      - day: Tuesday
-        at: "13:05"
+      - { day: Tuesday, at: "11:05", from: jane, text: "Kay spotted somebody pretending to be Alan this morning, because she could see the real one. No alert would have told me that. Thank you, Kay.", react: { clap: [clive, viktor, barbara], heart: [kay] } }
+      - { at: "11:08", from: alan, text: "Great work, Kay. Everyone, please check it's really me. Even if I say I'm in a hurry." }
+      - { at: "11:09", from: barbara, text: "I always have." }
+      - at: "13:05"
         from: viktor
         text: "I've been sent a sign-in code I didn't ask for. I haven't shared it with anyone."
         replies:
           - { at: "13:06", from: jane, text: "Good. Somebody may have typed your password. Please change it, and I'll check the sign-ins." }
           - { at: "13:30", from: viktor, text: "Changed. It was me. I had two windows open." }
           - { at: "13:31", from: jane, text: "Still the right thing to do." }
+      - { at: "14:40", from: jane, text: "My mistake: I blocked a website this morning that Finance needs for month end. It's back. I should have asked first.", replies: [ { at: "14:44", from: barbara, text: "Thank you for saying so. I have the list of what we use, if it would help." }, { at: "14:45", from: jane, text: "It really would." } ] }
       - { at: "15:10", from: jane, text: "A reminder that guests on Flack are marked External. Anyone can choose a name, so check the marker before you check the name.", notify: all }
 
   - id: it-support
@@ -143,6 +148,11 @@ chats:
       - { at: "10:40", from: clive, text: "Yes." }
       - { at: "10:41", from: viktor, text: "What is it?" }
       - { at: "11:20", from: clive, text: "That's what I'm trying to establish." }
+      - { at: "13:10", from: kay, text: "Clive, my screen's gone sideways." }
+      - { at: "13:15", from: clive, text: "Have you raised a ticket?" }
+      - { at: "13:17", from: kay, text: "Yes! Here's a picture of it." }
+      - { at: "13:18", from: clive, text: "That is a screenshot of a ticket." }
+      - { at: "13:19", from: clive, text: "I'm on my way." , react: { heart: [kay] } }
       - { at: "15:02", from: barbara, text: "My calculator has asked to restart for an update.", notify: all, replies: [ { at: "15:09", from: clive, text: "Decline." } ] }
 
   - id: random
@@ -183,6 +193,8 @@ chats:
       - { at: "15:05", from: alan, text: "I'll be following up with anyone who hasn't submitted one by 5pm." }
       - { at: "16:58", from: barbara, text: "I have never missed a deadline." }
       - { day: Tuesday, at: "10:00", from: flackbot, text: "This meeting has been automatically extended." }
+      - { at: "11:30", from: flackbot, text: "Alan has invited everyone to: Quick sync (60 minutes). No agenda was provided." }
+      - { at: "11:34", from: flackbot, text: "Meeting cancelled. 60 minutes recovered.", react: { party: [jane, viktor] } }
       - { at: "14:00", from: alan, text: "Friday's optional lunch has moved to a time when everyone is free. I've checked your calendars.", notify: all }
 
   - id: ai-innovation
@@ -200,6 +212,9 @@ chats:
       - { at: "11:55", from: alan, text: "Very agile." }
       - { at: "16:20", from: alan, text: "Is there an AI version of Barry?" }
       - { at: "16:21", from: viktor, text: "There is already an intelligence in the cage, Alan." }
+      - { at: "16:30", from: alan, text: "All right. Could it sort support tickets by how urgent they are?" }
+      - { at: "16:34", from: viktor, text: "Yes. That would actually work." }
+      - { at: "16:41", from: clive, text: "There would have to be tickets." }
 
   - id: reducing-notifications
     name: reducing-notifications

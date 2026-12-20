@@ -94,7 +94,7 @@ Doe Corp HQ on the lab page reads its rooms, people, equipment and map views fro
 - **Add a room:** copy an entry and give it an `area:` in free space, plus `floor:`, `walls:` and `furniture:`. It's added to the list and the inspector, and the map grows to fit.
 - **Add a building or a floor:** put its rooms on an empty plot. Each room away from the main site gets its own ground, so an upstairs is drawn beside the building, not on top of it.
 - **Add a person:** Doe Corp has six staff: Kay, Jane, Clive, Barbara, Alan and Viktor. For a visitor, copy an entry under `people:`, give them a route through the doorways, and add `scenes: [mfa-fatigue]` so they only appear while that scene plays.
-- **Add an everyday object:** `furniture:` takes `is: prop` with the name of a drawing. It has no label, because it isn't part of the lab. See `AWAREBYTE_SCENE_GUIDE.md`.
+- **Add an everyday object:** `furniture:` takes `is: prop` with the name of a drawing. It has no label, because it isn't part of the lab. Under `equipment:`, `aside:` can be a list, and takes turns. See `AWAREBYTE_SCENE_GUIDE.md`.
 - **Add a view:** `shows: path` draws numbered steps between rooms, and `shows: rules` draws the firewall policy.
 - **If the firewall policy changes,** change `rules:` as well as the architecture page and EV-002.
 
@@ -143,7 +143,7 @@ Clicking someone in Doe Corp HQ opens their file in Personnel Manager 98. It all
 - **Change their colours:** edit `look:`. The original drawing changes straight away, and the figures and portraits when they're next rendered.
 - **Link a post or evidence to someone:** put `staff: [jane, clive]` in the post's front matter, or on the item in `_data/evidence.yml`. It appears under their incident history.
 - **Add an incident:** add it under `incidents:`, with a label and what each person did. Only add what's really on the site.
-- **Add a conversation:** add lines under `conversations:`. Visitors can turn these off with the Chatter button.
+- **Add a conversation:** add lines under `conversations:`, or `rarely:` for an occasional one. Visitors can turn these off with the Chatter button.
 - **Show someone in a post:** `{% include staff.html id="clive" %}` adds a card that opens their file. To open a file inside the building, add `staff="clive"` to the Doe Corp HQ embed.
 - **Add a person:** they need an entry here, someone with the same `id` in the building, and two portraits in `doe-corp-hq/staff/`.
 
