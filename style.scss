@@ -1217,6 +1217,12 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
   overflow: hidden;
 }
 
+// One company, three views: the controls over the Doe Corp viewer on /lab/
+.dv { scroll-margin-top: 12px; .doe-corp-hq { margin-top: 0; } #dv-box { position: relative; overflow: hidden; } iframe.is-away { position: absolute; top: 0; left: -300%; visibility: hidden; } /* out of sight at its usual size, so it comes back as it was. Neither view draws while it's away */ }
+.dv-at { display: block; height: 0; }
+.dv-tabs { display: flex; flex-wrap: wrap; gap: 6px; a[aria-current] { color: #fff; background: var(--w-brand); border-color: #2c0f55 #a77be0 #a77be0 #2c0f55; } }
+.dv-about { margin: 10px 0 12px !important; min-height: 1.6em; }
+
 // Case-file summary under the post title
 .case-file {
   box-shadow: var(--card-shadow);

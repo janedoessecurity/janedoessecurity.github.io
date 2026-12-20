@@ -20,7 +20,7 @@ This blog is where I learn out loud. I build things, break them, work out how I'
 
 You can't attack a real company to see what happens. So I'm building one at home, on a 10-inch rack. [The lab](/lab/) gives me something to break into, logs to search and a reason to fix it afterwards.
 
-It's called Doe Corp. A list of servers is hard to care about, so it has an office, a receptionist and a managing director who would like an exception. Everyone who works there is a Doe. I'm just the one doing the security.
+It's called Doe Corp. A list of servers is hard to care about, so it has an office, a receptionist and a managing director who would like an exception. I'm just the one doing the security.
 
 ## What's real
 

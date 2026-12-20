@@ -3,8 +3,8 @@
 # lab: the big lab section. `post` is the article that explains the whole project. Keep `built` true to what's really running.
 # selected: up to three posts under "selected research", in this order
 intro:
-  - "I&rsquo;m Jane. I&rsquo;m building a fictional company in my home lab so I can simulate attacks, investigate what happened and work out how to defend against them."
-  - "Welcome to Doe Corp. A perfectly ordinary company with a slightly above-average number of security incidents."
+  - "I&rsquo;m Jane, a security engineer interested in identity, detection and the human side of security."
+  - "I&rsquo;m building Doe Corp, a fictional company on real equipment, to see how security incidents happen, how you&rsquo;d detect them and how to make them less likely next time. I write up the engineering, and the people and decisions that make it interesting."
 lab:
   rack: main
   post: /building-my-home-security-lab/
@@ -14,8 +14,8 @@ lab:
 hq:
   title: "Step inside Doe Corp"
   about:
-    - "The lab, drawn as an office. Each room is a network and each wall is a firewall rule. Think The Sims meets Theme Hospital, but with a security department."
-    - "Meet the staff, read their messages and follow a sign-in through the logs. There&rsquo;s a canary in the security room."
+    - "A small fictional company with real security problems, a temperamental printer and a surprisingly complicated network."
+    - "Meet the people in the office, look at the infrastructure behind their working day, or visit Jane&rsquo;s Office to see what I&rsquo;m building."
 selected:
   - /watching-sign-ins-password-spray/
   - /what-account-lockout-stops/

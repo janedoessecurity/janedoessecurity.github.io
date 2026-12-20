@@ -312,7 +312,7 @@
     rm: function () { err('rm: the volumes are write-protected'); print(link('check for yourself →', base + 'verify/')); },
     ssh: function () { err('ssh: connect to host doecorp port 22: Connection timed out'); print(dim('# default-deny. Admin ports only answer to VLAN 1')); },
     nmap: function () { print('Scan from the lab page instead: type nmap anywhere on it.'); print(link('go to the lab →', base + 'lab/')); },
-    'az-5': function () { print('That button is on the lab page. It\'s only a drill.'); print(link('find the button →', base + 'lab/#doe-corp-hq')); },
+    'az-5': function () { print('That button is on the lab page. It\'s only a drill.'); print(link('find the button →', base + 'lab/#infrastructure')); },
     vim: function () { print('Opened and closed vim for you. You\'re welcome.'); }
   };
   var ALIAS = { '?': 'help', man: 'help', ll: 'ls', dir: 'ls', less: 'cat', more: 'cat', search: 'grep', about: 'cat about.txt', contact: 'cat contact.txt', motd: 'cat .motd', posts: 'ls ~/posts', volumes: 'ls ~/volumes', lab: 'open lab', library: 'open library', quit: 'exit', logout: 'exit', su: 'sudo', nano: 'vim', vi: 'vim', emacs: 'vim', az5: 'az-5', scram: 'az-5', doecorp: 'status' };

@@ -298,7 +298,7 @@ incidents:
   - title: The AZ-5 button
     kind: Emergency shutdown drill
     label: simulated
-    url: /lab/#doe-corp-hq
+    url: /lab/#infrastructure
     staff:
       jane: "Wrote the shutdown plan, including the part about whether the button is safe to press."
 

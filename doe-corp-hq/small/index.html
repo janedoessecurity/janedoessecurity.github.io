@@ -16,17 +16,11 @@ canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 button,.menu a{font:inherit;cursor:pointer}
 .bev{min-height:40px;box-sizing:border-box;padding:6px 13px;border:2px solid;border-color:#f4ecfb #6b5c86 #6b5c86 #f4ecfb;background:#cfc3e2;color:#241b35;display:inline-flex;align-items:center;gap:8px}
 .bev:hover{background:#ddd3ec}.bev:active,.bev[aria-expanded=true]{border-color:#6b5c86 #f4ecfb #f4ecfb #6b5c86}
-#start{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}
 #back{left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}
-#menu{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 46px);width:236px;border:2px solid;border-color:#f4ecfb #6b5c86 #6b5c86 #f4ecfb;background:#cfc3e2;color:#241b35;padding:3px}
-#menu button,#menu a{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:42px;padding:6px 10px;border:0;background:none;color:inherit;text-align:left;text-decoration:none}
-#menu button:hover,#menu a:hover{background:#5b3f94;color:#fff}#menu hr{border:0;border-top:1px solid #8d7cab;border-bottom:1px solid #f4ecfb;margin:3px 2px}
-#menu label{display:block;padding:8px 10px}#menu select{display:block;width:100%;min-height:38px;margin-top:4px;font:inherit;color:inherit;background:#fbf7ff;border:2px solid;border-color:#6b5c86 #f4ecfb #f4ecfb #6b5c86;border-radius:0;padding:4px 6px}
-#menu [aria-current]{font-weight:bold}svg.px{width:22px;height:22px;flex:none;shape-rendering:crispEdges}
-#guide{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(660px,94vw);box-sizing:border-box;padding:12px 14px;border:2px solid;border-color:#f4ecfb #6b5c86 #6b5c86 #f4ecfb;background:#cfc3e2;color:#241b35}#guide p{margin:0 0 10px;min-height:2.9em;font-size:16px}#guide div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#step{margin:0 auto 0 6px;font-size:14px}.touring #start{display:none}
+#guide{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(660px,94vw);box-sizing:border-box;padding:12px 14px;border:2px solid;border-color:#f4ecfb #6b5c86 #6b5c86 #f4ecfb;background:#cfc3e2;color:#241b35}#guide p{margin:0 0 10px;min-height:2.9em;font-size:16px}#guide div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#step{margin:0 auto 0 6px;font-size:14px}
 #tip{position:fixed;pointer-events:none;padding:4px 9px;background:#fff9dc;color:#241b35;border:1px solid #241b35;font-size:13px;white-space:nowrap}
 [hidden]{display:none!important}
-canvas{transition:opacity 1.5s}.ambient #start,.ambient #back,.ambient #menu,.ambient #who,.ambient #tip,.ambient #guide,.ambient #staff{display:none!important}.ambient{cursor:none}.ambient.stirring{cursor:default}
+canvas{transition:opacity 1.5s}.ambient #back,.ambient #who,.ambient #tip,.ambient #guide,.ambient #staff{display:none!important}.ambient{cursor:none}.ambient.stirring{cursor:default}
 #bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:94vw;opacity:0;pointer-events:none;transition:opacity .5s}.stirring #bar{opacity:1;pointer-events:auto}#bar select{min-height:40px;font:inherit;color:#241b35;background:#fbf7ff;border:2px solid;border-color:#6b5c86 #f4ecfb #f4ecfb #6b5c86;border-radius:0;padding:4px 6px;max-width:94vw}
 :focus-visible{outline:3px solid #ffd98a;outline-offset:2px}canvas:focus-visible{outline-offset:-4px}canvas.held{cursor:grabbing!important}
 #who{left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 16px;border-radius:8px;background:rgba(32,28,50,.90);max-width:min(560px,78vw);box-sizing:border-box}
@@ -37,7 +31,92 @@ canvas{transition:opacity 1.5s}.ambient #start,.ambient #back,.ambient #menu,.am
 #staff{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:480px){#guide .bev{padding:6px 9px;font-size:14px}#guide div{gap:5px}#step{margin-left:2px;font-size:13px}}
 @media(max-width:700px){#who{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px);width:92vw;max-width:none}}
-/* DoeOS 98 SE: the desktop over the office. doeos.js explains how it works. Everything here sits still while the office behind it zooms */
+/* Personnel Manager 98: personnel.js */
+.embed .stage{position:relative}
+.pm{--up:#fff #6f6880 #6f6880 #fff;--in:#6f6880 #fff #fff #6f6880;position:absolute;z-index:5;top:8px;right:8px;display:grid;grid-template:auto auto minmax(0,1fr) auto/60px minmax(0,1fr);width:min(540px,56%);height:min(620px,calc(100% - 70px));padding:3px;background:#C9C6D3;border:2px solid;border-color:var(--up);box-shadow:0 0 0 1px #1D1626,5px 6px 0 rgba(29,22,38,.35);color:var(--w-ink);font:13px/1.4 var(--body);text-align:left}
+.pm[hidden]{display:none}.pm:focus{outline:0}
+.pm *{box-sizing:border-box;border-radius:0}
+.pm p,.pm h3,.pm h4,.pm ul,.pm dl,.pm dd{margin:0;padding:0}.pm ul{list-style:none}
+.pm button{font:inherit;color:inherit;cursor:pointer}
+.pm :focus-visible{outline:3px solid #5A25A0;outline-offset:-1px}
+.pmbar,.pmtools,.pmfoot{grid-column:1/-1}
+.pmbar{display:flex;align-items:center;gap:6px;min-height:28px;padding:2px 3px 2px 9px;color:#fff;background:linear-gradient(90deg,#4A1F8C,#8E62CF 60%,#C9B2EC);font:400 12px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:move;touch-action:none;user-select:none}
+.pmbar span{flex:1;text-shadow:1px 1px #2c0f55}
+.pm .pmx{width:24px;height:22px;padding:0;background:#C9C6D3;border:2px solid;border-color:var(--up);color:#1D1626;font:700 17px/1 var(--body)}
+.pm .pmx:active{border-color:var(--in)}
+.pmtools{display:flex;gap:4px;padding:5px 3px;border-bottom:1px solid #8B839C;box-shadow:0 1px #fff}
+.pmb{position:relative;display:grid;place-items:center;width:48px;height:42px;padding:0;background:#D8D5E0;border:2px solid;border-color:var(--up)}
+.pmb:hover{background:#E6E0F0}.pmb:last-child{margin-left:auto}
+.pmb:active,.pmb[aria-pressed=true]{border-color:var(--in);background:#BDE3DA}
+.pmb:active .pmi,.pmb[aria-pressed=true] .pmi{transform:translate(1px,1px)}
+.pmi{display:block;flex:none;width:34px;height:34px;background:url(/doe-corp-hq/staff/icons.webp) calc(var(--n)*-34px) 0/408px 34px no-repeat}
+.pm [data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;z-index:3;top:calc(100% + 3px);left:0;padding:3px 8px;color:#1D1626;background:#FFFBD6;border:1px solid #1D1626;font:500 12px/1.35 var(--body);letter-spacing:0;text-transform:none;white-space:nowrap;pointer-events:none}
+.pmb:last-child[data-tip]::after{left:auto!important;right:0}
+.pmstrip{display:flex;flex-direction:column;gap:3px;padding:6px 3px;overflow-y:auto;overflow-x:hidden}
+.pmwho{position:relative;flex:none;width:52px;height:60px;padding:0;background:#D8D5E0;border:2px solid;border-color:var(--up);overflow:hidden}
+.pmwho img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.9)}
+.pmwho:hover img{filter:none}
+.pmwho[aria-pressed=true]{border-color:#2c0f55 #E2CCFF #E2CCFF #2c0f55;box-shadow:0 0 0 2px #F2C230}
+.pmwho[aria-pressed=true] img{filter:brightness(1.06)}
+.pm .pmwho::after{display:none}
+.pmbody{position:relative;display:grid;align-content:start;gap:7px;margin:6px 3px 3px;padding:8px;overflow:auto;background:#EFEBF5;border:2px solid;border-color:var(--in)}
+.pmpage{display:flex;justify-content:space-between;gap:8px;color:#5A25A0;font:400 11px/1.3 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.pmpage b{font-weight:400;color:var(--w-ink)}
+.pmtop{display:grid;grid-template-columns:136px minmax(0,1fr);gap:10px}
+.pmpic{align-self:start;border:3px solid;border-color:#6f6880 #fff #fff #6f6880;background:#1D1626}
+.pmpic img{display:block;width:100%;height:auto}
+.pm h3{font:600 27px/1 var(--pixel);margin-bottom:5px}
+.pm dl{display:grid;gap:3px}.pm dl div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:baseline;gap:6px}
+.pm dt{color:#4B4057;font-size:12px}
+.pm dd{padding:1px 6px;background:#FFFEFA;border:1px solid;border-color:#8B839C #fff #fff #8B839C;font-weight:600}
+.pm .pmlcd{margin-top:6px;padding:5px 8px;min-height:48px;background:#13261F;border:2px solid;border-color:#3a3548 #fff #fff #3a3548;color:#8CF0BE;font-weight:500}
+.pmlcd small{display:block;color:#6CB998;font:400 10px/1.4 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.pmwell{position:relative;padding:6px 9px 8px;background:#FBFAFD;border:2px solid;border-color:#fff #A79FB8 #A79FB8 #fff}
+.pmwell.mint{background:#DDF1EA}.pmwell.lav{background:#E4D9F5}
+.pm h4{margin-bottom:3px;color:#4A1F8C;font:400 11px/1.4 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.pmwell.mint p{font-size:14px;line-height:1.45}
+.pm .pmmore,.pm .pmmute{padding:3px 9px;background:#D8D5E0;border:2px solid;border-color:var(--up);font-size:12px;font-weight:600}
+.pm .pmmore{margin-top:6px}.pm .pmmore:active,.pm .pmmute:active{border-color:var(--in)}
+.pmdial{position:relative;display:flex;align-items:center;gap:9px;padding:4px 9px;background:#1B1430;border:2px solid;border-color:#3a3548 #fff #fff #3a3548}
+.pmtraits{display:grid;gap:4px}
+.pmdial b{flex:0 0 38%;color:#E9D6FF;font-weight:500;line-height:1.2}
+.pm .pmquote{margin:0;padding:3px 10px;border-left:4px solid #8E62CF;color:#3A1670;font:italic 500 15px/1.35 var(--body)}
+.pmsegs{display:flex;flex:1;gap:2px;height:16px}
+.pmsegs i{flex:1;background:#35294f}
+.pmsegs .on{background:linear-gradient(#E9D6FF,#A66BF0 45%,#7E3FD6);box-shadow:0 0 5px rgba(183,124,255,.65);animation:pmlit .12s calc(var(--i)*18ms) both}
+@keyframes pmlit{from{background:#35294f;box-shadow:none}}
+.pmdial output{min-width:44px;color:#E9D6FF;font:400 14px/1 var(--display);text-align:right}
+.pm .pmdial[data-tip]::after{top:auto!important;bottom:calc(100% + 3px)}
+.pm-file .pmlist{display:flex;flex-wrap:wrap;gap:4px}
+.pm-file .pmlist li{padding:1px 7px;background:#F1ECF8;border:1px solid #B9AECB}
+.pmpals{display:grid;gap:5px}.pmpals li{display:flex;align-items:center;gap:8px}
+.pm .pmpal{flex:none;width:40px;height:46px;padding:0;border:2px solid;border-color:var(--up);overflow:hidden}.pmpal img{display:block;width:100%;height:100%;object-fit:cover}
+.pm-access .pmlist li,.pm-incidents .pmlist li{padding:5px 0;border-top:1px solid rgba(74,31,140,.18)}.pmlist li:first-child{border-top:0!important}
+.pmnote{display:block;color:#3E3450}.pmkind{display:block;color:#5B5068;font-size:12px}
+.pm a{color:#5A1FA8;font-weight:600}
+.pm .xtag{display:inline-block;margin-left:2px;padding:0 6px;font-size:11px;line-height:1.5}
+.pmsmall{color:#4B4057;font-size:12px}
+.pmempty{display:flex;align-items:center;gap:12px;padding:16px 12px}.pmempty h4{display:none}
+.pmfoot{display:flex;align-items:center;gap:8px;min-height:42px;padding:3px}
+.pmsay{display:flex;flex:1;align-items:center;gap:8px;min-width:0;min-height:36px;padding:1px 6px!important;background:#FFFEFA;border:2px solid;border-color:var(--in);line-height:1.25}
+.pmsay img{flex:none;width:25px;height:30px}
+@media (prefers-reduced-motion:reduce){.pmsegs .on{animation:none}}
+@media (max-width:860px) and (min-width:701px){.pm{width:min(500px,64%)}}
+/* phones: the file covers the bottom of the screen, with the building still in view above it */
+@media (max-width:700px){
+  .pm{inset:auto 0 0 0;width:auto;height:74%;grid-template:auto auto auto minmax(0,1fr) auto/minmax(0,1fr);border-width:2px 0 0;box-shadow:0 -1px #1D1626}
+  .pmbar{cursor:default}.pm .pmx{width:34px;height:30px}
+  .pmtools{justify-content:space-between}.pmb{flex:1;max-width:64px}.pmb:last-child{margin-left:0}
+  .pmstrip{flex-direction:row;justify-content:space-between;overflow:visible;padding:5px 3px 0}.pmwho{flex:1 1 0;width:auto;max-width:64px;height:52px}
+  .pmtop{grid-template-columns:112px minmax(0,1fr)}.pmdial .pmi{display:none}.pm dl div{grid-template-columns:minmax(0,1fr);gap:0}.pm-file dt{display:none}
+  .pm .pmmore,.pm .pmmute{min-height:36px}
+}
+@media (max-height:520px) and (min-width:560px){.pm{top:0;right:0;width:min(470px,62%);height:100%;box-shadow:-1px 0 #1D1626}.pmb{height:36px}.pmbar{cursor:default}}
+/* Barry's staff file: barry-hq.js */
+.pm .pmrates li{display:grid;grid-template-columns:118px minmax(0,1fr) 42px;align-items:center;gap:8px;padding:2px 0}.pmten{display:flex;gap:2px;height:12px;padding:2px;background:#1B1430}.pmten i{flex:1;background:#4A3D66}.pmten .on{background:#F2C230}.pmrates b{text-align:right;font-variant-numeric:tabular-nums}
+.pm .pmfacts div{grid-template-columns:150px minmax(0,1fr)}.xi .xopen{margin-top:8px}
+@media (max-width:700px){.pm .pmfacts div{grid-template-columns:1fr 1.2fr}.pm .pmfacts dt{display:block}}
+.pmalso{display:flex;flex-wrap:wrap;gap:0 6px}/* DoeOS 98 SE: the desktop over the office. doeos.js explains how it works. Everything here sits still while the office behind it zooms */
 :root{--os-bar:34px;--os-face:#cbc5d8;--os-hi:#fbf8ff;--os-mid:#948ba8;--os-lo:#4d4463;--os-ink:#1f1830;--os-paper:#fffefa}
 .os{font:13px/1.4 Tahoma,Verdana,"DejaVu Sans",Geneva,sans-serif;color:var(--os-ink)}
 .os :is(button,select,input){font:inherit;color:inherit;border-radius:0}.os button{cursor:pointer}.os :is(p,h2,h3,ul,dl,dd){margin:0;padding:0}.os ul{list-style:none}
@@ -60,6 +139,9 @@ canvas{transition:opacity 1.5s}.ambient #start,.ambient #back,.ambient #menu,.am
 .os-menu button{display:flex;align-items:center;gap:9px;width:100%;min-height:31px;padding:3px 8px;border:0;background:none;text-align:left}.os-menu button:is(:hover,:focus-visible,[aria-expanded=true]){background:#3b2672;color:#fff;outline:0;box-shadow:none}.os-menu .arrow{margin-left:auto;width:0;border:solid transparent;border-width:4px 0 4px 5px;border-left-color:currentColor}.os-menu small{margin-left:auto;padding:0 5px;background:#e2a63f;color:var(--os-ink);font-weight:bold}
 .os-menu hr{margin:3px 2px;border:0;border-top:1px solid var(--os-mid);border-bottom:1px solid var(--os-hi)}
 @media(pointer:coarse){.os-menu button{min-height:40px}:root{--os-bar:42px}}
+/* zoom */
+#os-zoom{position:fixed;z-index:40;right:max(12px,env(safe-area-inset-right));bottom:calc(var(--os-bar) + 12px);display:grid;gap:3px}#os-zoom .b{display:grid;place-items:center;width:36px;height:34px;padding:0}#os-zoom .b[aria-disabled=true]{cursor:default}#os-zoom .b[aria-disabled=true] svg{opacity:.35}.touring #os-zoom,.ambient #os-zoom{display:none}
+@media(max-width:700px){#os-zoom{top:12px;bottom:auto}}@media(pointer:coarse){#os-zoom .b{width:44px;height:44px}}
 /* windows */
 #os-desk{position:fixed;z-index:50;inset:0 0 var(--os-bar) 0;pointer-events:none}#os-desk>*{pointer-events:auto}.os-hide #os-desk{bottom:4px}
 .os-win{position:absolute;display:flex;flex-direction:column;box-sizing:border-box;padding:2px;min-width:230px;min-height:120px;max-width:100%;max-height:100%;overflow:hidden}.os-win.can-size{resize:both}.os-win[hidden]{display:none}
@@ -73,27 +155,22 @@ canvas{transition:opacity 1.5s}.ambient #start,.ambient #back,.ambient #menu,.am
 .os-kept.is-max{left:0!important;right:0!important;top:0!important;width:auto!important;height:100%!important}.os-win.is-max{left:0!important;top:0!important;width:100%!important;height:100%!important;resize:none}
 .os-kept:not(.is-active) :is(.fl-bar,.au-bar){filter:saturate(.25) brightness(1.12)}
 #os-off{position:fixed;z-index:90;inset:0;display:grid;place-content:center;gap:22px;justify-items:center;background:#07060b;color:#e9a53e;font:bold clamp(20px,4vw,34px)/1.3 Tahoma,Verdana,sans-serif;text-align:center;border:0}#os-off small{font:13px Tahoma,Verdana,sans-serif;color:#8f86a6}#os-off[hidden]{display:none}
-/* the old Start button and menu give way to these, and nothing shows in Quiet Mode */
-.has-os :is(#start,#menu){display:none!important}.has-os #back{top:12px}.has-os #who{bottom:calc(var(--os-bar) + 12px);max-width:min(560px,78vw)}.has-os #guide{bottom:calc(var(--os-bar) + 8px)}
+/* room for the taskbar, and nothing at all in Quiet Mode */
+.has-os #back{top:12px}.has-os #who{bottom:calc(var(--os-bar) + 12px);max-width:min(560px,78vw)}.has-os #guide{bottom:calc(var(--os-bar) + 8px)}
 .ambient :is(#taskbar,#os-desk,.os-menu){display:none!important}
 @media(max-width:700px){.os-win:not(.is-small){left:0!important;top:0!important;width:100%!important;height:100%!important;resize:none}#os-tasks .b{flex-basis:34px}#os-tasks .b span{display:none}}
+/* Personnel Manager 98 and the canary's monitor, at home on this desk */
+#os-desk{--display:Tahoma,Verdana,"DejaVu Sans",sans-serif;--pixel:var(--display);--body:var(--display);--w-ink:#1D1626;--w-brand:#5A25A0;--w-link:#5a25a0}.pm a{color:#5a25a0}.xtag{padding:1px 7px;color:#fff;background:#5B6780;font-weight:600}.xtag.ok{background:#0E7A46}.xtag.info{background:#5A25A0}.xtag.warn{background:#8A5A00}.pm .pmbar button{margin-left:2px}.os-kept:not(.is-active) :is(.pmbar,.cn-bar){filter:saturate(.25) brightness(1.12)}
 @media(prefers-reduced-motion:reduce){#taskbar{transition:none}}
 </style>
 </head>
 <body>
 <div id="janes-office"><canvas id="c" role="img" aria-label="The Doe Corp office from above on a rainy day: five desks with lamps, a kitchenette with a sofa, and a small server cupboard."></canvas></div>
 <div class="over" id="back" hidden><button class="bev" type="button">Back to Doe Corp</button></div>
-<div class="over" id="start"><button class="bev" type="button" aria-expanded="false" aria-controls="menu"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#5b3f94" d="M1 2h4v4H1zM6 2h4v4H6zM1 7h4v3H1zM6 7h4v3H6z"/><path fill="#f2b84b" d="M6 7h4v3H6z"/></svg>Start</button></div>
 <div id="menu" hidden>
-<button type="button" data-view="main"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#6b5c86" d="M1 2h9v9H1z"/><path fill="#fff3cf" d="M2 3h2v2H2zM5 3h2v2H5zM8 3h1v2H8zM2 6h2v2H2zM8 6h1v2H8z"/><path fill="#5b3f94" d="M5 7h2v4H5z"/></svg>Doe Corp</button>
-<button type="button" data-view="jane"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#5b3f94" d="M2 0h7v11H2z"/><path fill="#b9a2de" d="M3 1h5v4H3zM3 6h5v4H3z"/><path fill="#f2b84b" d="M7 5h1v1H7z"/></svg>Jane&rsquo;s Office</button>
-<button type="button" id="tour"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#5b3f94" d="M2 1h1v10H2z"/><path fill="#f2b84b" d="M3 1h6v1H8v1H7v1h1v1h1v1H3z"/></svg>Take the tour</button>
-<button type="button" id="ambient"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#3c405e" d="M0 1h11v7H0z"/><path fill="#7d88ac" d="M1 2h9v5H1z"/><path fill="#ffd98a" d="M7 5h2v2H7z"/><path fill="#6b5c86" d="M4 8h3v1H4zM3 9h5v1H3z"/></svg>Ambient mode</button>
-<hr>
 <label>Time of day <select id="day"></select></label>
 <label>Light and weather <select id="light"><option value="">Follow the clock</option></select></label>
 <button type="button" id="chat"></button><button type="button" id="still"></button>
-<a href="/lab/#doe-corp-hq">The original building</a>
 </div>
 <div id="tip" hidden></div>
 <div class="over" id="who" aria-live="polite" hidden></div>
@@ -157,12 +234,13 @@ const VIEWS={
 const onWall=(a,u,z)=>a==='y'?P(0,u,z):P(u,0,z);
 const path=(g,pts)=>{ g.beginPath(); pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p)); g.closePath(); };
 const bounds=()=>{ const [x,y,w,h]=V.frame; return [x-w/2,y-h/2,w,h]; };
-const buffer=()=>{ const c=document.createElement('canvas'), [x,y,w,h]=bounds(), s=Math.min(S,K*1.5); c.width=Math.ceil(w*s); c.height=Math.ceil(h*s); const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.setTransform(s,0,0,s,-x*s,-y*s); return [c,g]; };
+const buffer=(most=K*1.5)=>{ const c=document.createElement('canvas'), [x,y,w,h]=bounds(), s=Math.min(S,most); c.width=Math.ceil(w*s); c.height=Math.ceil(h*s); const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.setTransform(s,0,0,s,-x*s,-y*s); return [c,g]; };
 // soft-edged shapes: painted very small, then stretched
 function soft(g,blur,paint){ const c=document.createElement('canvas'), [x,y,w,h]=bounds(), k=1.5/blur; c.width=Math.ceil(w*k); c.height=Math.ceil(h*k); const m=c.getContext('2d'); m.setTransform(k,0,0,k,-x*k,-y*k); paint(m); const d=document.createElement('canvas'); d.width=c.width*2; d.height=c.height*2; const n=d.getContext('2d'); n.imageSmoothingQuality='high'; n.drawImage(c,0,0,d.width,d.height); g.drawImage(d,x,y,c.width/k,c.height/k); }
 const screen=(g,f)=>{ g.save(); g.setTransform(1,0,0,1,0,0); f(g); g.restore(); };
 function pool(g,x,y,z,r,k,col,flat=.55){ const [X,Y]=P(x,y,z), R=r*16*1.7; g.save(); g.translate(X,Y); g.scale(1,flat); const a=g.createRadialGradient(0,0,0,0,0,R); for(let i=0;i<=10;i++){ const d=i/10*1.7; a.addColorStop(i/10,`rgba(${col},${i===10?0:k*Math.exp(-d*d*1.6)})`); } g.fillStyle=a; g.fillRect(-R,-R,2*R,2*R); g.restore(); }
-function put(g,n,x,y,up=0){ const s=ART[n]; if(!s) return; const [X,Y]=P(x,y,up); g.drawImage(IMG,s[0]*q,s[1]*q,s[2]*q,s[3]*q,X-s[4]/K,Y-s[5]/K,s[2]/K,s[3]/K); }
+let FINE=null; const close=()=>FINE&&V===VIEWS.main&&S>K*1.15;
+function put(g,n,x,y,up=0){ let s=ART[n], i=IMG, k=K, f=q; if(close()&&FINE.art[n]){ s=FINE.art[n]; i=FINE.img; k=FINE.k; f=1; } if(!s) return; const [X,Y]=P(x,y,up); g.drawImage(i,s[0]*f,s[1]*f,s[2]*f,s[3]*f,X-s[4]/k,Y-s[5]/k,s[2]/k,s[3]/k); }
 // the parts that don't move are drawn once for each size of window and kind of light
 const lamplight=()=>STAFF.map(p=>+lit(p.id)).join('')+look; let LAMPS='';
 // lamps go on when people come in and off when they leave, and the light outside changes with the hour
@@ -181,7 +259,7 @@ function shelve(){ BOOKS=null; if(V!==VIEWS.jane||!LIBRARY.length) return; let g
       const round=g.createLinearGradient(0,0,W,0); round.addColorStop(0,'rgba(255,255,255,.20)'); round.addColorStop(.22,'rgba(255,255,255,.05)'); round.addColorStop(.7,'rgba(20,10,30,.06)'); round.addColorStop(1,'rgba(20,10,30,.42)'); g.fillStyle=round; g.fillRect(0,-h,W,h); g.restore(); x+=w+.6*fit; }
     const dim=g.createLinearGradient(0,P(X0,front,top)[1],0,P(X0,front,top)[1]+4); dim.addColorStop(0,'rgba(26,12,18,.34)'); dim.addColorStop(1,'rgba(26,12,18,.10)'); g.globalCompositeOperation='source-atop'; g.save(); g.transform(1,.5,0,1,0,0); g.restore(); g.fillStyle=dim; g.fillRect(...bounds()); g.restore(); } }
 function prepare(){ SHARP=S; shelve(); LAMPS=lamplight();
-  const L=LOOKS[look], jane=V===VIEWS.jane; let g; [BACK,g]=buffer(); put(g,V.shell,0,0);
+  const L=LOOKS[look], jane=V===VIEWS.jane; let g; [BACK,g]=buffer(close()?13:undefined); put(g,V.shell,0,0);
   const [[fx,fy],[tx,ty]]=V.floor; g.save(); path(g,[P(fx,fy),P(tx,fy),P(tx,ty),P(fx,ty)]); g.clip(); for(const t of V.things){ if(t.n==='so-rug') put(g,t.n,t.x,t.y); if(!t.chair) put(g,/^staff-desk/.test(t.n)?'staff-desk-0~':t.n+'~',t.x,t.y); } g.restore();
   const [mask,m]=buffer(); put(m,V.shell,0,0); if(V.low) put(m,V.low,0,0); for(const [a,c] of V.wins){ path(m,[onWall(a,c-.95,12),onWall(a,c+.95,12),onWall(a,c+.95,29),onWall(a,c-.95,29)]); m.fill(); } if(jane){ path(m,[P(5.7,1.5),P(5.7,2.5),P(5.7,2.5,28),P(5.7,1.5,28)]); m.fill(); }
   const inRoom=g=>screen(g,g=>{ g.globalCompositeOperation='destination-in'; g.drawImage(mask,0,0); }), floorOnly=g=>{ path(g,[P(fx,fy),P(tx,fy),P(tx,ty),P(fx,ty)]); g.clip(); };
@@ -205,10 +283,11 @@ const DROPS=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),v:rnd(
 const BEADS=Array.from({length:130},(_,i)=>({w:i%5,u:rnd(-.88,.88),z:rnd(13,28.4),r:rnd(.10,.26)})), RUNS=Array.from({length:15},(_,i)=>({w:i%5,u:rnd(-.8,.8),z:rnd(20,28),t:rnd(6,16),o:rnd(0,16)}));
 // the street opposite: roofs, chimney stacks and their pots. Two rows, and the further one is paler
 const ROOFS=[0,1].map(f=>Array.from({length:6},(_,i)=>({u:i*.36-.98+f*.17,w:.37,h:(f?17.4:14.9)+((i*5+f*3)%4)*.45,p:1.3+((i*3+f)%3)*.35,c:(i+f)%2===0})));
+const flake=(d,t)=>[((d.x+Math.sin(t/1000*.35*d.v+d.l)*.012)%1+1)%1*cv.width,(d.y+t/1000*d.v*.055)%1.05*cv.height], drip=(d,t,L)=>{ const y=(d.y+t/1000*d.v*(L.wet>1?1.15:1))%1.1*cv.height; return [((d.x-(y/cv.height)*.05)%1+1)%1*cv.width,y]; };
 function weather(t){
   const L=LOOKS[look]; screen(G,g=>{ const a=g.createLinearGradient(0,0,0,cv.height); a.addColorStop(0,L.sky[0]); a.addColorStop(1,L.sky[1]); g.fillStyle=a; g.fillRect(0,0,cv.width,cv.height); const far=S/CAM.z; g.lineWidth=Math.max(1,far*.22);
-    if(L.snow) for(const d of DROPS){ const y=(d.y+t/1000*d.v*.055)%1.05*cv.height, x=((d.x+Math.sin(t/1000*.35*d.v+d.l)*.012)%1+1)%1*cv.width; g.fillStyle=`rgba(236,240,255,${d.a*2})`; g.beginPath(); g.arc(x,y,d.l*far*.026,0,7); g.fill(); }
-    if(L.wet) for(const d of DROPS){ const y=(d.y+t/1000*d.v*(L.wet>1?1.15:1))%1.1*cv.height, x=((d.x-(y/cv.height)*.05)%1+1)%1*cv.width, l=d.l*far*.22; g.strokeStyle=`rgba(200,212,244,${d.a})`; g.beginPath(); g.moveTo(x,y); g.lineTo(x-l*.18,y+l); g.stroke(); } });
+    if(L.snow) for(const d of DROPS){ const [x,y]=flake(d,t); g.fillStyle=`rgba(236,240,255,${d.a*2})`; g.beginPath(); g.arc(x,y,d.l*far*.026,0,7); g.fill(); }
+    if(L.wet) for(const d of DROPS){ const [x,y]=drip(d,t,L), l=d.l*far*.22; g.strokeStyle=`rgba(200,212,244,${d.a})`; g.beginPath(); g.moveTo(x,y); g.lineTo(x-l*.18,y+l); g.stroke(); } });
   if(V===VIEWS.jane){ path(G,[P(5.7,1.5),P(5.7,2.5),P(5.7,2.5,28),P(5.7,1.5,28)]); const f=G.createLinearGradient(0,P(5.7,1.5,28)[1],0,P(5.7,2.5)[1]); for(const [o,c] of !L.dark?[[0,'#a79db6'],[.62,'#9a8ca8'],[.64,'#76928a'],[1,'#85a097']]:[[0,'#a5815f'],[.62,'#c79a68'],[.64,'#8c9a7c'],[1,'#6f8a7e']]) f.addColorStop(o,c); G.fillStyle=f; G.fill(); }   // the office, through the door
   V.wins.forEach(([a,c],w)=>{ const hi=onWall(a,c,29)[1], lo=onWall(a,c,12)[1], f=G.createLinearGradient(0,hi,0,lo); f.addColorStop(0,L.pane[1]); f.addColorStop(1,L.pane[0]); path(G,[onWall(a,c-.92,12.6),onWall(a,c+.92,12.6),onWall(a,c+.92,28.9),onWall(a,c-.92,28.9)]); G.fillStyle=f; G.fill();
     G.save(); path(G,[onWall(a,c-.92,12.6),onWall(a,c+.92,12.6),onWall(a,c+.92,28.9),onWall(a,c-.92,28.9)]); G.clip();
@@ -370,15 +449,24 @@ function draw(){
   G.save(); G.globalCompositeOperation='multiply'; G.drawImage(SHADE,...bounds()); G.globalCompositeOperation='screen'; G.drawImage(GLOW,...bounds()); if(SUN){ G.globalAlpha=1-.6*cloud(); G.drawImage(SUN,...bounds()); G.globalAlpha=1; } G.restore();
   if(!L.dark) screen(G,g=>{ g.fillStyle=`rgba(44,54,82,${.13*cloud()})`; g.fillRect(0,0,cv.width,cv.height); }); if(TOUR.on) tourOver(G); else if(SAYING){ const f=folk.find(f=>f.p.id===SAYING.id); if(f) bubble(G,SAYING.text,P(f.x,f.y,f.p.is==='desk'||f.p.is==='sit'?23:27)); }
   if(picked&&folk.some(f=>f.p.id===picked)){ const p=person(picked), f=folk.find(f=>f.p===p), [X,Y]=P(p.x,p.y,21); G.fillStyle='#ffd98a'; path(G,[[X-1.8,Y-2.6],[X+1.8,Y-2.6],[X,Y]]); G.fill(); } }
-let picked=null, last=0, SHARP=0;
-function tick(t){ if(AMB.on) setTimeout(()=>requestAnimationFrame(tick),still?1000:105); else requestAnimationFrame(tick); if(!ART||document.hidden) return; if(TOUR.on) tourTick(t); if(still||moving||GLIDE||t-last<80) return; const gap=t-last, dt=Math.min(.2,gap/1000); last=t; now+=dt; if(gap>60000&&!TOUR.on) settle(); if(AMB.on&&AMB.set.h&&hour()>=AMB.set.h[1]) return again(); live(dt); relight(); draw(); }
+/* Most of the office stays where it is from one moment to the next, so an ordinary frame only redraws what can have moved: people, the dog, Barry, the windows, the lights and the rain.
+   Anything bigger, like somebody picking up a mug or a lamp going on, draws all of it. So does every third second, to catch what's slow, like cloud */
+let ROOM='', allAt=-9, WERE=[]; const stir=()=>{ const L=LOOKS[look], out=[], t=now*1000, far=S/CAM.z, add=(x,y,w,h)=>out.push([x*S+OX,y*S+OY,w*S,h*S]), jane=V===VIEWS.jane;
+  for(const p of STAFF) if(here(p)&&(!jane||p.x>5.6&&p.y<2.9)){ const [X,Y]=P(p.x,p.y); add(X-13,Y-36,26,42); } if(DOG.is!=='gone'){ const [X,Y]=P(DOG.x,DOG.y); add(X-13,Y-16,26,22); } { const [X,Y]=P(6.9,.38,13); add(X-8,Y-18,16,22); }
+  for(const [a,c] of V.wins){ const p=[onWall(a,c-1.05,35),onWall(a,c+1.05,35),onWall(a,c-1.05,11),onWall(a,c+1.05,11)], x=Math.min(...p.map(q=>q[0])), y=Math.min(...p.map(q=>q[1])); add(x,y,Math.max(...p.map(q=>q[0]))-x,Math.max(...p.map(q=>q[1]))-y); }
+  if(STAFF.some(p=>p.where==='kettle')){ const [X,Y]=P(7.25,3.02,19); add(X-5,Y-14,10,18); } if(!jane){ const [X,Y]=P(0,2.45,24); add(X-8,Y-9,16,18); } if(MOOD()?.festive){ const [X,Y]=P(.5,.52); add(X-16,Y-52,32,58); for(const [a,u] of [['x',3.2],['x',5],['x',7.7]]){ const [x,y]=onWall(a,u,29); add(x-26,y-19,52,38); } }
+  if(L.wet) for(const d of DROPS){ const [x,y]=drip(d,t,L), l=d.l*far*.22; out.push([x-l*.2-2,y-2,l*.2+4,l+4]); } if(L.snow) for(const d of DROPS){ const [x,y]=flake(d,t), k=d.l*far*.026+2; out.push([x-k,y-k,2*k,2*k]); } return out; };
+function paint(){ const state=STAFF.map(p=>p.is+p.where+p.holds+(MUG[p.id]||'')).join()+LAMPS+DOG.is+V.name+S+OX+OY, slow=LOOKS[look].sun?1:3, all=state!==ROOM||TOUR.on||SAYING||SPOKE||picked||GOAL||now-allAt>slow, at=stir(); SPOKE=SAYING; if(all){ ROOM=state; allAt=now; WERE=at; return draw(); }
+  G.save(); G.setTransform(1,0,0,1,0,0); G.beginPath(); for(const [x,y,w,h] of WERE.concat(at)){ const a=Math.floor(x), b=Math.floor(y); G.rect(a,b,Math.ceil(x+w)-a,Math.ceil(y+h)-b); } G.clip(); draw(); G.restore(); WERE=at; }
+let SPOKE=null, picked=null, last=0, SHARP=0, SEEN=true; if('IntersectionObserver' in window) new IntersectionObserver(es=>{ SEEN=es[es.length-1].isIntersecting; }).observe(cv);
+function tick(t){ if(AMB.on) setTimeout(()=>requestAnimationFrame(tick),still?1000:STAFF.some(p=>p.is==='walk')||DOG.is==='walk'?105:180); else requestAnimationFrame(tick); if(!ART||document.hidden||!SEEN) return; if(TOUR.on) tourTick(t); if(still||moving||GLIDE||t-last<80) return; const gap=t-last, dt=Math.min(.35,gap/1000); last=t; now+=dt; if(gap>60000&&!TOUR.on) settle(); if(AMB.on&&AMB.set.h&&hour()>=AMB.set.h[1]) return again(); live(dt); relight(); paint(); }
 const CAM={z:1,px:0,py:0}, HIGH=()=>innerHeight-(typeof OS==='undefined'?0:OS.height()), baseOf=view=>{ const w=innerWidth, h=HIGH(), [,,W,H]=view.frame; return Math.max(Math.min(w/W,h/H),Math.min(h*.6/H,w*1.9/W)); }, ZOOM=()=>V===VIEWS.jane?2:3, WIDEST=()=>Math.min(1,Math.min(innerWidth/V.frame[2],HIGH()/V.frame[3])/baseOf(V));
 // never so far that the office leaves the screen
 const held=(view,c)=>{ const s=baseOf(view)*c.z, x=Math.max(0,(view.frame[2]*s-innerWidth)/2), y=Math.max(0,(view.frame[3]*s-HIGH())/2); return {z:c.z,px:Math.max(-x,Math.min(x,c.px)),py:Math.max(-y,Math.min(y,c.py))}; };
 function frame(view){ const d=DPR(), w=innerWidth, h=HIGH(), [cx,cy,W,H]=view.frame;
   if(TOUR.on&&view===VIEWS.main){ const [x,y,span]=TOUR_STOPS[TOUR.i].look, z=span?Math.min(w/span,h*.72/(span*.62)):Math.min(w/W,h*.80/H), [X,Y]=span?[x,y]:[cx,cy]; return {S:z*d,OX:(w/2-X*z)*d,OY:(h*(span?.42:.41)-Y*z)*d}; } const c=held(view,CAM), s=baseOf(view)*c.z; return {S:s*d,OX:(w/2-cx*s+c.px)*d,OY:(h/2-cy*s+c.py)*d}; }
 // smooth moves: GOAL is where the camera is going. The room is only drawn again at the new size once it arrives
-let GOAL=null, camAt=0; const sharpen=()=>{ if(Math.abs(SHARP/S-1)>.06) prepare(); draw(); };
+let GOAL=null, camAt=0; const sharpen=()=>{ if(Math.abs(SHARP/S-1)>.06) prepare(); draw(); if(!FINE&&!asked&&V===VIEWS.main&&S>K*1.15){ asked=true; sheet('sharp').then(s=>{ FINE=s; if(!moving&&!GLIDE){ prepare(); draw(); } }).catch(()=>{ asked=false; }); } }; let asked=false;
 function setCam(c){ Object.assign(CAM,held(V,c)); ({S,OX,OY}=frame(V)); cv.style.touchAction=CAM.z>1.01?'none':''; }
 function moveCam(c,now_){ if(!ART||moving||GLIDE||TOUR.on) return; const going=!!GOAL; GOAL=held(V,{...c,z:Math.max(WIDEST(),Math.min(ZOOM(),c.z))}); if(now_||still){ setCam(GOAL); GOAL=null; draw(); clearTimeout(camAt); camAt=setTimeout(sharpen,180); return; } if(going) return; let last=performance.now();
   const step=t=>{ if(!GOAL||moving||GLIDE) return GOAL=null; const k=1-Math.exp(-Math.min(60,t-last)/85); last=t; const g=GOAL, z=CAM.z*Math.pow(g.z/CAM.z,k), f=Math.abs(g.z-CAM.z)<1e-4?k:(z-CAM.z)/(g.z-CAM.z), done=Math.abs(g.z/CAM.z-1)<.004&&Math.hypot(g.px-CAM.px,g.py-CAM.py)<.6; setCam(done?g:{z,px:CAM.px+(g.px-CAM.px)*f,py:CAM.py+(g.py-CAM.py)*f}); if(done){ GOAL=null; sharpen(); } else { draw(); requestAnimationFrame(step); } }; requestAnimationFrame(step); }
@@ -391,8 +479,8 @@ let GLIDE=null;
 function glide(){ const to=frame(V), from={S,OX,OY}; GLIDE=null; if(still){ fit(); return; } const t0=performance.now(), me=GLIDE={}; const step=()=>{ if(GLIDE!==me) return; const u=Math.min(1,(performance.now()-t0)/900), e=u*u*(3-2*u), z=from.S*Math.pow(to.S/from.S,e), k=Math.abs(to.S-from.S)<.01?e:(z-from.S)/(to.S-from.S), w=k*to.S/z, mid=(f,n,o)=>(n/2-f[o])/f.S;
     const X=mid(from,cv.width,'OX')+(mid(to,cv.width,'OX')-mid(from,cv.width,'OX'))*w, Y=mid(from,cv.height,'OY')+(mid(to,cv.height,'OY')-mid(from,cv.height,'OY'))*w; S=z; OX=cv.width/2-X*z; OY=cv.height/2-Y*z; if(u<1){ draw(); requestAnimationFrame(step); } else { GLIDE=null; ({S,OX,OY}=to); if(Math.abs(SHARP/S-1)>.08) prepare(); draw(); } }; requestAnimationFrame(step); }
 const SHEETS={};
-async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=8d0eb4b001`;
-  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=8d0eb4b001`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
+async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=0b443d8e31`;
+  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=0b443d8e31`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
 async function ready(view){ const o=await sheet('office',frame(VIEWS.main).S<=3.4), s=view===VIEWS.jane?await sheet('close'):o; return s; }
 const wear=(view,s)=>{ V=view; ART=s.art; IMG=s.img; K=s.k; q=s.q; };
 // from one view to the other: both share the same floor plan, so the camera moves in and the closer drawing fades up in exactly the same place
@@ -407,13 +495,13 @@ async function enter(name,quick){
 const ZONES=[['Staff','63,194,143',[[0,0],[4.75,0],[4.75,1.1],[5.63,1.1],[5.63,2.75],[5.3,2.75],[5.3,6.4],[0,6.4]],[2.2,4.4]],['Servers','79,143,230',[[4.75,0],[5.63,0],[5.63,1.1],[4.75,1.1]],[5.2,1.2]],['Security','164,124,240',[[5.77,0],[9,0],[9,2.63],[5.77,2.63]],[6.7,2.2]],['Outside','239,90,79',[[.95,6.5],[2.05,6.5],[2.05,7.3],[.95,7.3]],[1.5,7.0]]];
 const RACK=[5.3,.95,16], KAY=[3,4.8,16], DOOR=[1.5,6.7,8], LOCK=[8.64,1.2,8], SEC=[7.55,.9,17], OKAY='85,201,149', NO='239,106,95', LOG='143,227,255';
 const TOUR_STOPS=[
-  {look:[0,0,0],text:'Welcome to Doe Corp: one small office, four networks and a lot of people called Doe.'},
+  {look:[0,0,0],text:'Welcome to Doe Corp: one small office, four networks and a temperamental printer.'},
   {look:[0,0,0],zones:true,text:'The staff, the servers, Security and the outside world each get a network of their own. The firewall decides who can talk to whom.'},
   {look:[0,38,150],text:'Staff sign in with Kay. On the front desk, she plays Keycloak, the login system.',flows:[['barbara',KAY,OKAY],['viktor',KAY,OKAY],['alan',KAY,OKAY]],talk:['kay','Morning! Passkey, please.']},
   {look:[92,38,124],text:'Every sign-in is logged. The logs go one way, from the server rack to Security, where alert rules watch for trouble.',flows:[[RACK,SEC,LOG]],talk:['jane','Logs are coming in.']},
   {look:[102,42,104],text:"They're kept in the locked cabinet. Doe Corp can add to it but can't open it, so an attacker can't wipe their tracks.",flows:[[RACK,LOCK,NO,.72]]},
   {look:[-22,58,150],text:'The front door plays the internet. From out there you can reach Kay, and nothing else.',flows:[[DOOR,KAY,'225,228,238'],[DOOR,RACK,NO,.42]],talk:[DOOR,'Just looking.']},
-  {look:[0,0,0],text:"That's the whole office. The room at the back is Jane's. Look in if you like, the door's always open.",talk:['kay','Mind the step.']}];
+  {look:[0,0,0],text:"That's the whole office. The room at the back is Jane's. For the systems behind it all, there's Infrastructure View in the Start menu.",talk:['kay','Mind the step.']}];
 const TOUR={on:false,i:0,held:false,left:0,t:0};
 const spotOf=a=>typeof a==='string'?[...DESKS[a].seat,15]:a;
 function tourStep(d){ const n=TOUR.i+d; if(n<0) return; if(n>=TOUR_STOPS.length) return tourEnd(); TOUR.i=n; const s=TOUR_STOPS[n]; GOAL=null; Object.assign(CAM,{z:1,px:0,py:0}); TOUR.left=2600+s.text.length*62; $('line').textContent=s.text; $('step').textContent=`${n+1} of ${TOUR_STOPS.length}`; $('prev').disabled=!n; $('next').textContent=n===TOUR_STOPS.length-1?'Finish':'Next'; glide(); }
@@ -421,8 +509,8 @@ const holding=()=>{ $('hold').textContent=TOUR.held?'Play':'Pause'; };
 function tourStart(){ if(!ART||moving||TOUR.on) return; if(V!==VIEWS.main){ visit('main'); const w=setInterval(()=>{ if(!moving&&V===VIEWS.main){ clearInterval(w); tourStart(); } },100); return; }
   choose(null); $('tip').hidden=true; TOUR.on=true; TOUR.held=still; TOUR.t=0; document.body.classList.add('touring'); $('guide').hidden=false; holding(); endScene(); SAYING=null; for(const p of STAFF){ p.plan=[]; p.back=0; if(!here(p)||still) idle(p); else if(p.is!=='desk'&&p.to!=='desk'||p.is==='stand'||p.is==='sit') go(p,'desk'); } relight();
   if(still) for(const p of STAFF) idle(p); tourStep(0); $('next').focus({preventScroll:true}); TOUR.i=0; }
-function tourEnd(quick){ if(!TOUR.on) return; TOUR.on=false; document.body.classList.remove('touring'); $('guide').hidden=true; nextUp=now+rnd(6,12); if(!quick){ glide(); $('start').firstChild.focus({preventScroll:true}); } }
-function tourTick(t){ const dt=TOUR.t?Math.min(200,t-TOUR.t):0; TOUR.t=t; if(TOUR.held||GLIDE||moving||!$('menu').hidden) return; TOUR.left-=dt; if(TOUR.left<=0){ if(TOUR.i===TOUR_STOPS.length-1){ TOUR.held=true; holding(); } else tourStep(1); } }
+function tourEnd(quick){ if(!TOUR.on) return; TOUR.on=false; document.body.classList.remove('touring'); $('guide').hidden=true; nextUp=now+rnd(6,12); if(!quick){ glide(); cv.focus({preventScroll:true}); } }
+function tourTick(t){ const dt=TOUR.t?Math.min(200,t-TOUR.t):0; TOUR.t=t; if(TOUR.held||GLIDE||moving||document.getElementById('os-menu')?.hidden===false) return; TOUR.left-=dt; if(TOUR.left<=0){ if(TOUR.i===TOUR_STOPS.length-1){ TOUR.held=true; holding(); } else tourStep(1); } }
 $('prev').onclick=()=>tourStep(-1); $('next').onclick=()=>tourStep(1); $('end').onclick=()=>tourEnd(); $('hold').onclick=()=>{ TOUR.held=!TOUR.held; if(!TOUR.held&&TOUR.left<=0) tourStep(-TOUR.i); holding(); };
 function tourFloor(g){ if(!TOUR_STOPS[TOUR.i].zones) return; for(const [,c,pts] of ZONES){ path(g,pts.map(p=>P(...p))); g.fillStyle=`rgba(${c},.42)`; g.fill(); g.strokeStyle=`rgba(${c},.95)`; g.lineWidth=.7; g.stroke(); } }
 // words stay the same size on the screen however close the camera is
@@ -447,23 +535,24 @@ const OBJECTS=[
 let LIBRARY=[]; const PLACED=()=>OBJECTS.filter(o=>o.name);
 fetch('shelves.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{ for(const p of d.places) Object.assign(OBJECTS.find(o=>o.id===p.id)||{},p); LIBRARY=d.books; list(); if(ART&&!moving&&!GLIDE){ shelve(); draw(); } }).catch(e=>console.warn('Nothing on the shelves:',e));
 const THEDOG={id:'dog',name:'The office dog',say:'Off duty. Do not disturb.'};
-const note=(title,text,go,items,books)=>{ const b=$('who'); b.textContent=''; b.hidden=false; b.classList.toggle('full',!!(items?.length||books?.length)); const p=document.createElement('span'), h=document.createElement('strong'); h.textContent=title; p.append(h); if(text) p.append(' '+text); if(go){ const a=document.createElement('a'); a.href=go[1]; a.textContent=go[0]; p.append(' ',a); } b.append(p);
+// a link to something in this office opens it here: /doe-corp-hq/small/?staff=kay
+const HERE=u=>{ const l=new URL(u,location.href), q=l.search; return l.origin===location.origin&&l.pathname==='/doe-corp-hq/small/'&&q?()=>DoeCorp.open(q):null; };
+const note=(title,text,go,items,books)=>{ const b=$('who'); b.textContent=''; b.hidden=false; b.classList.toggle('full',!!(items?.length||books?.length)); const p=document.createElement('span'), h=document.createElement('strong'); h.textContent=title; p.append(h); if(text) p.append(' '+text); if(go){ const a=document.createElement('a'); const f=typeof go[1]==='function'?go[1]:HERE(go[1]); if(f){ a.href='#'; a.setAttribute('role','button'); a.onclick=e=>{ e.preventDefault(); f(); }; a.onkeydown=e=>{ if(e.key===' '){ e.preventDefault(); f(); } }; } else a.href=go[1]; a.textContent=go[0]; p.append(' ',a); } b.append(p);
   if(items?.length){ const u=document.createElement('ul'); for(const i of items){ const l=document.createElement('li'), a=document.createElement('a'), k=document.createElement('span'); a.href=i.url; a.textContent=i.title; k.textContent=i.kind; l.append(a,k); u.append(l); } b.append(u); }
   if(books?.length){ const s=document.createElement('div'); s.className='spines'; for(const k of books){ const a=document.createElement('a'), t=document.createElement('span'); a.href='/library/#'+k.id; a.title=k.title; t.textContent=k.spine; a.append(t); a.style.cssText=`background:${k.colour};color:${k.ink};border-color:${k.band};width:${Math.round(k.width*.74)}px;height:${Math.round(k.height*.74)}px`; if(k.next){ a.className='next'; a.setAttribute('aria-label',k.title+', up next'); } s.append(a); } b.append(s); } };
-let FILES={}; const FILE=id=>`/doe-corp-hq/?embed=1&scene=building-tour&autoplay=0&staff=${id}`;
+let FILES={}; const FILE=id=>()=>OS.open('staff',id);
 function choose(id){ picked=id; const f=FILES[id]; if(id) note(f?f.name+'.':id,f?f.role+'.':'',['Staff file',FILE(id)]); else $('who').hidden=true; if(ART&&!moving) draw(); }
 const show=o=>{ picked=null; note(o.name+'.',o.say,o.go,o.items,o.id==='books'?LIBRARY:null); if(!moving) draw(); };
 const say=()=>{ $('chat').textContent=chat?'Turn conversations off':'Turn conversations on'; $('still').textContent=still?'Play':'Pause the movement'; };
-function dress(){ const jane=V===VIEWS.jane; $('back').hidden=!jane; document.title=jane?"Jane's Office | Doe Corp":'Doe Corp'; for(const b of document.querySelectorAll('#menu [data-view]')) b.dataset.view===(jane?'jane':'main')?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');
+function dress(){ const jane=V===VIEWS.jane; $('back').hidden=!jane; document.title=jane?"Jane's Office | Doe Corp":'Doe Corp';
   cv.setAttribute('aria-label',jane?"Jane's Office: a small room with a dark wooden desk by a rainy window, a bookcase full of security books, a red Persian rug, a typewriter, a little lab rack, a green banker's lamp and three framed qualifications on a navy wall.":'The Doe Corp office from above on a rainy day: desks with lamps, a kitchenette with a sofa, and a small security room with its own window.'); list(); }
 function list(){ const n=$('staff'); n.textContent=''; const add=(t,f,h)=>{ const e=document.createElement(h?'a':'button'); if(h) e.href=h; else e.onclick=f; e.textContent=t; n.append(e); };
-  if(V===VIEWS.jane) for(const o of [...PLACED(),THEDOG]) add(o.name,()=>show(o)); else { add("Visit Jane's Office",()=>visit('jane')); for(const id in FILES) add(`${FILES[id].name}, ${FILES[id].role}`,0,FILE(id)); } }
+  if(V===VIEWS.jane) for(const o of [...PLACED(),THEDOG]) add(o.name,()=>show(o)); else { add("Visit Jane's Office",()=>visit('jane')); for(const id in FILES) add(`${FILES[id].name}, ${FILES[id].role}`,FILE(id)); } }
 // the address changes with the view, so Jane's Office can be linked to, and the browser's Back button works
-const HASH='#janes-office', wanted=()=>location.hash===HASH?'jane':'main', visit=name=>{ if(name===wanted()) return enter(name); if(name==='jane') location.hash=HASH; else { history.pushState(null,'',location.pathname+location.search); enter('main'); } };
+const HOST=()=>{ try{ return parent!==self&&parent.DoeView||null; }catch(e){ return null; } };
+const HASH='#janes-office', wanted=()=>(HOST()?HOST().at==='janes-office':location.hash===HASH)?'jane':'main', visit=name=>{ if(name===wanted()) return enter(name); if(HOST()) return HOST().go(name==='jane'?'janes-office':'doe-corp-hq'); if(name==='jane') location.hash=HASH; else { history.pushState(null,'',location.pathname+location.search); enter('main'); } };
 addEventListener('hashchange',()=>enter(wanted())); addEventListener('popstate',()=>enter(wanted()));
-const menu=open=>{ $('menu').hidden=!open; $('start').firstChild.setAttribute('aria-expanded',open); };
-$('start').firstChild.onclick=()=>menu($('menu').hidden); $('back').firstChild.onclick=()=>visit('main'); for(const b of document.querySelectorAll('#menu [data-view]')) b.onclick=()=>{ menu(false); visit(b.dataset.view); };
-$('tour').onclick=()=>{ menu(false); tourStart(); };
+$('back').firstChild.onclick=()=>visit('main');
 for(const k in LOOKS) if(!LOOKS[k].own) $('light').add(new Option(LOOKS[k].name,k)); $('light').value=sky||''; $('light').onchange=()=>{ sky=$('light').value||null; keep('doe-office-light',sky||''); if(ART&&!moving){ relight(); draw(); } };
 $('chat').onclick=()=>{ chat=!chat; keep('doe-office-chat',chat?'on':'off'); if(!chat) SAYING=null; say(); };
 for(const k in PARTS) $('day').add(new Option(PARTS[k][0],k)); $('day').value=DAY.part; $('day').onchange=()=>{ DAY.part=$('day').value; DAY.from=now; LATEST=[]; keep('doe-office-day',DAY.part); if(TOUR.on) tourEnd(true); settle(); if(ART&&!moving){ relight(); draw(); } }; $('still').onclick=()=>{ still=!still; say(); if(ART&&!moving) draw(); };
@@ -471,13 +560,13 @@ for(const k in PARTS) $('day').add(new Option(PARTS[k][0],k)); $('day').value=DA
 let WAS=null, barOff; const showBar=()=>{ document.body.classList.add('stirring'); clearTimeout(barOff); barOff=setTimeout(()=>{ if(!$('bar').matches(':focus-within')||!$('bar').querySelector(':focus-visible')) document.body.classList.remove('stirring'); },3200); };
 const address=id=>{ const u=new URL(location.href); id?u.searchParams.set('ambient',id):u.searchParams.delete('ambient'); history.replaceState(null,'',u.pathname+u.search+u.hash); };
 function mood(id){ AMB.id=id; AMB.set=MOODS[id]; AMB.from=now; LATEST=[]; $('mood').value=id; keep('doe-ambient',id); address(id); settle(); look=outside(hour()); if(ART&&!moving){ fit(); } }
-function ambient(id,ask){ if(TOUR.on) tourEnd(true); menu(false); choose(null); $('tip').hidden=true; if(!AMB.on){ WAS={chat,from:DAY.from}; AMB.on=true; } chat=AMB.talk; document.body.classList.add('ambient'); $('bar').hidden=false; mood(MOODS[id]?id:'november'); barSays(); showBar(); if(ask) document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{}); }
-function unambient(){ if(!AMB.on) return; AMB.on=false; chat=WAS.chat; document.body.classList.remove('ambient','stirring'); $('bar').hidden=true; hush(); address(null); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); DAY.from=now; settle(); say(); look=outside(hour()); if(ART&&!moving) fit(); $('start').firstChild.focus({preventScroll:true}); }
+function ambient(id,ask){ if(TOUR.on) tourEnd(true); choose(null); $('tip').hidden=true; if(!AMB.on){ WAS={chat,from:DAY.from}; AMB.on=true; } chat=AMB.talk; document.body.classList.add('ambient'); $('bar').hidden=false; mood(MOODS[id]?id:'november'); barSays(); showBar(); if(ask) document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{}); }
+function unambient(){ if(!AMB.on) return; AMB.on=false; chat=WAS.chat; document.body.classList.remove('ambient','stirring'); $('bar').hidden=true; hush(); address(null); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); DAY.from=now; settle(); say(); look=outside(hour()); if(ART&&!moving) fit(); cv.focus({preventScroll:true}); }
 // the end of the hours: fade out, start again, fade back
 let turning=false; function again(){ if(turning) return; turning=true; cv.style.opacity=0; setTimeout(()=>{ if(AMB.on) mood(AMB.id); cv.style.opacity=1; turning=false; },1600); }
 const barSays=()=>{ $('hear').textContent='Sound: '+['off','quiet','louder'][SOUND.level]; $('talk').textContent='Conversations: '+(AMB.talk?'on':'off'); };
 for(const k in MOODS) $('mood').add(new Option(MOODS[k].name,k)); $('mood').onchange=()=>{ mood($('mood').value); showBar(); };
-$('ambient').onclick=()=>ambient(recall('doe-ambient','november'),true); $('leave').onclick=unambient; $('hear').onclick=()=>{ hear((SOUND.level+1)%3); barSays(); showBar(); }; $('talk').onclick=()=>{ AMB.talk=chat=!AMB.talk; keep('doe-ambient-chat',AMB.talk?'on':'off'); if(!chat) SAYING=null; barSays(); showBar(); };
+$('leave').onclick=unambient; $('hear').onclick=()=>{ hear((SOUND.level+1)%3); barSays(); showBar(); }; $('talk').onclick=()=>{ AMB.talk=chat=!AMB.talk; keep('doe-ambient-chat',AMB.talk?'on':'off'); if(!chat) SAYING=null; barSays(); showBar(); };
 for(const e of ['pointermove','pointerdown','keydown','focusin']) addEventListener(e,v=>{ if(AMB.on&&!(e==='pointermove'&&!v.movementX&&!v.movementY)) showBar(); });
 let wasFull=false; document.addEventListener('fullscreenchange',()=>{ if(wasFull&&!document.fullscreenElement) unambient(); wasFull=!!document.fullscreenElement; });
 
@@ -511,7 +600,7 @@ const at=e=>{ const [x,y]=spot(e); let best=null, bd=1e9; const jane=V===VIEWS.j
   else if(!best){ const u=(y/8+x/16)/2, w=(y/8-x/16)/2; const inRoom=u>5.7&&u<9&&w>0&&w<2.7, onBack=x>P(5.7,0)[0]&&x<P(9,0)[0]&&y<(x/2)&&y>x/2-36; if(inRoom||onBack) best={door:true,tip:"Visit Jane's Office"}; }
   return best; };
 let drag=null; const PTS=new Map(), pair=()=>{ const [a,b]=[...PTS.values()]; return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1}; };
-cv.addEventListener('pointerdown',e=>{ if(GLIDE) return; menu(false); cv.focus({preventScroll:true,focusVisible:false}); PTS.set(e.pointerId,{x:e.clientX,y:e.clientY}); cv.setPointerCapture(e.pointerId); if(PTS.size===2) drag={pinch:pair(),moved:true}; else if(PTS.size===1) drag={x:e.clientX,y:e.clientY,moved:false}; });
+cv.addEventListener('pointerdown',e=>{ if(GLIDE) return; cv.focus({preventScroll:true,focusVisible:false}); PTS.set(e.pointerId,{x:e.clientX,y:e.clientY}); cv.setPointerCapture(e.pointerId); if(PTS.size===2) drag={pinch:pair(),moved:true}; else if(PTS.size===1) drag={x:e.clientX,y:e.clientY,moved:false}; });
 const letGo=e=>{ PTS.delete(e.pointerId); cv.classList.remove('held'); if(PTS.size===1){ const [p]=PTS.values(); drag={x:p.x,y:p.y,moved:true}; } else drag=null; };
 cv.addEventListener('pointermove',e=>{ if(!ART||moving) return; if(drag&&PTS.has(e.pointerId)){ PTS.set(e.pointerId,{x:e.clientX,y:e.clientY}); $('tip').hidden=true; if(drag.pinch){ if(PTS.size<2) return; const q=pair(), o=drag.pinch; drag.pinch=q; zoomBy(q.d/o.d,q.x,q.y,true); return moveCam({z:CAM.z,px:CAM.px+q.x-o.x,py:CAM.py+q.y-o.y},true); }
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(!drag.moved&&Math.hypot(dx,dy)<7) return; if(!drag.moved){ drag.moved=true; cv.classList.add('held'); } drag.x=e.clientX; drag.y=e.clientY; GOAL=null; return moveCam({z:CAM.z,px:CAM.px+dx,py:CAM.py+dy},true); } if(AMB.on) return;
@@ -522,11 +611,11 @@ cv.addEventListener('pointerup',e=>{ const was=drag; letGo(e); if(was&&!was.move
 cv.addEventListener('wheel',e=>{ if(TOUR.on||!(e.ctrlKey||top===self||document.activeElement===cv)) return; const c=GOAL||CAM, k=Math.exp(-e.deltaY*(e.deltaMode?.05:e.ctrlKey?.01:.0016)); if(k<1&&c.z<=WIDEST()*1.001&&top!==self) return; e.preventDefault(); zoomBy(k,e.clientX,e.clientY); },{passive:false});
 cv.addEventListener('dblclick',e=>{ if(TOUR.on||moving) return; if(CAM.z>1.8) return resetCam(); const h=at(e), p=h?.who&&person(h.who); if(p) focusOn(P(p.x,p.y,9)); else { const d=cv.width/innerWidth; focusOn([(e.clientX*d-OX)/S,(e.clientY*d-OY)/S]); } });
 cv.tabIndex=0; cv.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||TOUR.on) return; const c=GOAL||CAM, go={ArrowLeft:[90,0],ArrowRight:[-90,0],ArrowUp:[0,90],ArrowDown:[0,-90]}[e.key]; if(e.key==='+'||e.key==='=') zoomBy(1.35); else if(e.key==='-') zoomBy(1/1.35); else if(e.key==='0') resetCam(); else if(go&&c.z>1.01) moveCam({z:c.z,px:c.px+go[0],py:c.py+go[1]}); else return; e.preventDefault(); });
-addEventListener('keydown',e=>{ if(TOUR.on&&(e.key==='ArrowRight'||e.key==='ArrowLeft')) return tourStep(e.key==='ArrowRight'?1:-1); if(e.key!=='Escape') return; if(AMB.on) return unambient(); if(TOUR.on) return tourEnd(); if(!$('menu').hidden){ menu(false); $('start').firstChild.focus(); } else if(!$('who').hidden) choose(null); else if(CAM.z>1.05) resetCam(); else if(V===VIEWS.jane) visit('main'); });
+addEventListener('keydown',e=>{ if(TOUR.on&&(e.key==='ArrowRight'||e.key==='ArrowLeft')) return tourStep(e.key==='ArrowRight'?1:-1); if(e.key!=='Escape') return; if(AMB.on) return unambient(); if(TOUR.on) return tourEnd(); if(!$('who').hidden) choose(null); else if(CAM.z>1.05) resetCam(); else if(V===VIEWS.jane) visit('main'); });
 let wait; addEventListener('resize',()=>{ clearTimeout(wait); wait=setTimeout(async()=>{ if(!ART||moving) return; const s=await ready(V); wear(V,s); fit(); },120); });
 into=OFFICE; thing('rk-tree-0',.50,.52,.1).festive=1; OFFICE.sort((a,b)=>a.k-b.k); JANE.sort((a,b)=>a.k-b.k); settle(); if(!still&&onShift(person('clive'))&&DAY.part!=='home'){ const c=person('clive'); takeMug(c); [c.x,c.y]=PLACES.kettle.at; c.to='kettle'; taken.kettle='clive'; arrive(c); c.until=14; }
 { const h=hour(); look=outside(h); } say(); V=VIEWS[wanted()]; fit(); enter(wanted(),true).then(()=>{ if(!ART) return; requestAnimationFrame(tick); if(qs.has('ambient')) ambient(qs.get('ambient')); else if(qs.get('tour')==='1'&&V===VIEWS.main) tourStart(); });
-fetch('/doe-corp-hq/plan.json').then(r=>r.ok?r.json():null).then(d=>{ for(const p of d?.staff?.people||[]) if(person(p.id)) FILES[p.id]=p; list(); }).catch(()=>{});
+const PLAN=fetch('/doe-corp-hq/plan.json').then(r=>r.ok?r.json():Promise.reject(r.status)); PLAN.then(d=>{ for(const p of d.staff.people) if(person(p.id)) FILES[p.id]=p; list(); }).catch(e=>console.warn('No staff files:',e));
 </script>
 <script>
 /* ================= DoeOS 98 SE =================
@@ -567,6 +656,7 @@ const OS=(()=>{
     shared:['............','.ssssssssss.','sttttttttts.','ssssssssssss','stkkkkkktgts','ssssssssssss','.....kk.....','.....kk.....','kkkkkyykkkkk','.....yy.....','............','............'],
     floppy:['pppppppppp..','ppwwwwwwppp.','ppwsssswppp.','ppwwwwwwppp.','ppwsssswppp.','ppwwwwwwppp.','pppppppppppp','pptttttttppp','ppttkktttppp','ppttkktttppp','ppttttttttpp','............'],
     tour:['..pp........','..pyyyyyy...','..pyyyyyyyy.','..pyyyyyy...','..pyyyyyyyy.','..pp........','..pp........','..pp........','..pp........','..pp........','.pppp.......','............'],
+    bird:['....yyyy....','...yyyyyy...','...ykyyyye..','...yyyyyyee.','...yyyyyy...','..yyyyyyyy..','.ybbyyyyyy..','.yybbyyyyy..','..yyyyyyy...','...yyyy.....','....k.k.....','............'],
     net:['............','............','..kkkkkk....','..kmmmmk....','..kmmmmk....','..kkkkkkkkkk','......kmmmmk','......kmmmmk','......kkkkkk','............','............','............'],
     sound:['............','.....kk.....','....kwk..s..','.kkkwwk...s.','.kwwwwk.s.s.','.kwwwwk.s.s.','.kkkwwk...s.','....kwk..s..','.....kk.....','............','............','............'],
     mute:['............','.....kk.....','....kwk.....','.kkkwwk.r.r.','.kwwwwk..r..','.kwwwwk..r..','.kkkwwk.r.r.','....kwk.....','.....kk.....','............','............','............'],
@@ -584,6 +674,7 @@ const OS=(()=>{
   const restore=a=>{ a.down=false; a.el.hidden=false; focus(a); };
   const close=a=>{ if(!a.open) return; a.open=a.down=false; stack.splice(stack.indexOf(a),1); a.el.remove(); a.el=a.ui=null; order(); const t=top(); t?t.el.focus({preventScroll:true}):startBtn.focus({preventScroll:true}); };
   const most=a=>{ a.el.classList.toggle('is-max'); focus(a); };
+  // a title bar that only came with a Close button gets the other two
   function live(a,bar){ a.el.tabIndex=-1; a.el.addEventListener('pointerdown',()=>{ if(top()!==a) front(a); },true); bar.addEventListener('dblclick',e=>{ if(!e.target.closest('button')&&!narrow()) most(a); }); a.open=true; stack.push(a); desk.append(a.el); focus(a); }
   function frameFor(a){ const bar=el('div','os-title',pic(a.icon,16),el('span','',a.name)), body=el('div','os-body'), w=el('section','os os-win up'+(a.small?' is-small':' can-size'),bar); w.setAttribute('role','dialog'); w.setAttribute('aria-label',a.name);
     if(!a.small) bar.append(btn('b',`Minimise ${a.name}`,()=>down(a),'_'),btn('b',`Maximise ${a.name}`,()=>most(a),'□')); bar.append(btn('b',`Close ${a.name}`,()=>close(a),'×')); a.el=w; const got=a.open_(a,()=>close(a)); body.append(...[].concat(got.body)); if(got.cls) body.className=got.cls; w.append(body); if(got.foot) w.append(got.foot);
@@ -592,7 +683,7 @@ const OS=(()=>{
     w.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(a); } }); (got.focus||w).focus({preventScroll:true}); }
   function open(id,...args){ const a=APPS.get(id); if(!a) return; menu(false); if(a.open){ a.down?restore(a):focus(a); if(args.length&&a.again) a.again(a.ui,...args); return; } if(a.busy) return; if(a.open_) return frameFor(a);
     a.busy=true; a.start({onClose:()=>close(a),onMinimise:()=>down(a)},...args).then(ui=>{ a.busy=false; a.ui=ui; a.el=ui.el; a.el.classList.add('os-kept'); const n=placed++%5; if(!narrow()&&n){ a.el.style.right=8+n*30+'px'; a.el.style.top=50+n*22+'px'; a.el.style.maxHeight=`calc(100% - ${58+n*22}px)`; } live(a,ui.bar);
-      const x=ui.bar.querySelector('button:last-of-type'); if(x) x.before(btn(x.className,`Maximise ${a.name}`,()=>most(a),'□')); }).catch(e=>{ a.busy=false; console.warn(a.name+' didn’t open:',e); tell(`${a.name} didn’t open. Please try again.`); }); }
+      const b=ui.bar.querySelectorAll('button'), x=b[b.length-1]; if(x&&!ui.bar.querySelector('.os-most')){ if(b.length<2) x.before(btn(x.className,`Minimise ${a.name}`,()=>down(a),'_')); x.before(btn(x.className+' os-most',`Maximise ${a.name}`,()=>most(a),'□')); } }).catch(e=>{ a.busy=false; console.warn(a.name+' didn’t open:',e); tell(`${a.name} didn’t open. Please try again.`); }); }
   const add=a=>{ if(a.open){ a.open_=a.open; } a.open=false; a.down=false; a.el=null; APPS.set(a.id,a); };
 
   /* ---- the Start menu: groups of items. Each is { name, icon, go } or { name, icon, items } ---- */
@@ -618,9 +709,128 @@ const OS=(()=>{
 { const {el,btn,pic}=OS, to=url=>()=>{ open(url,'_top'); }, para=(...t)=>t.map(x=>el('p','',x)), program=(name,url)=>new Promise((ok,no)=>{ if(window[name]) return ok(window[name]); const l=el('link'), s=el('script'); l.rel='stylesheet'; l.href=`${url}.css`; s.src=`${url}.js`; s.onload=()=>ok(window[name]); s.onerror=l.onerror=no; l.onload=()=>document.head.append(s); document.head.append(l); });
   // Flack and AUTHur are the same programs the larger building uses, with the same messages and accounts
   let UNREAD={}; const unread=()=>{ let read=[]; try{ read=(sessionStorage.getItem('flack-read')||'').split(','); }catch(e){} return Object.entries(UNREAD).reduce((n,[id,u])=>n+(read.includes(id)?0:u),0); };
-  fetch('/doe-corp-hq/plan.json').then(r=>r.json()).then(d=>{ UNREAD=d.apps?.unread||{}; post(); }).catch(()=>{});
-  OS.add({id:'flack',name:'Flack',icon:'/flack/icon.svg',start:(on,chat,who)=>program('Flack','/flack/flack').then(F=>F.load().then(d=>{ const ui=F.open(OS.desk,d,{...on,start:chat,onRead:()=>setTimeout(post),person:[['Identity in AUTHur',p=>OS.open('authur',p.id)],['View workstation',p=>lookAt(p.id)]]}); if(who) ui.person(who); return {...ui,bar:ui.el.querySelector('.fl-bar')}; })),again:(ui,chat,who)=>{ if(chat) ui.chat(chat); if(who) ui.person(who); }});
-  OS.add({id:'authur',name:'AUTHur',icon:'/authur/icon.svg',start:(on,who)=>program('Authur','/authur/authur').then(A=>A.load().then(d=>{ const ui=A.open(OS.desk,d,{...on,who,person:[['Flack conversations',p=>OS.open('flack',null,p.id)]],openApp:{flack:p=>OS.open('flack',null,p.id)}}); return {...ui,bar:ui.el.querySelector('.au-bar')}; })),again:(ui,who)=>{ if(who) ui.show(who); }});
+  PLAN.then(d=>{ UNREAD=d.apps?.unread||{}; post(); }).catch(()=>{});
+  OS.add({id:'flack',name:'Flack',icon:'/flack/icon.svg',start:(on,chat,who)=>program('Flack','/flack/flack').then(F=>F.load().then(d=>{ const ui=F.open(OS.desk,d,{...on,start:chat,onRead:()=>setTimeout(post),person:[['Personnel record',p=>OS.open('staff',p.id)],['Identity in AUTHur',p=>OS.open('authur',p.id)],['Incident history',p=>OS.open('staff',p.id,'incidents')],['View workstation',p=>lookAt(p.id)]]}); if(who) ui.person(who); return {...ui,bar:ui.el.querySelector('.fl-bar')}; })),again:(ui,chat,who)=>{ if(chat) ui.chat(chat); if(who) ui.person(who); }});
+  OS.add({id:'authur',name:'AUTHur',icon:'/authur/icon.svg',start:(on,who)=>program('Authur','/authur/authur').then(A=>A.load().then(d=>{ const ui=A.open(OS.desk,d,{...on,who,person:[['Personnel record',p=>OS.open('staff',p.id)],['Flack conversations',p=>OS.open('flack',null,p.id)]],openApp:{flack:p=>OS.open('flack',null,p.id),personnel:p=>OS.open('staff',p.id)}}); return {...ui,bar:ui.el.querySelector('.au-bar')}; })),again:(ui,who)=>{ if(who) ui.show(who); }});
+  OS.add({id:'staff',name:'Staff Directory',icon:'people',start:(on,id,tab)=>STAFFED().then(s=>s.open(on,id,tab)),again:(ui,id,tab)=>ui.show(id,tab)});
+  const BIRD={alert:null,log:[],next:0,turn:0};
+  OS.add({id:'canary',name:'Canary Monitor',icon:'bird',start:on=>program('Canary','/canary/canary').then(C=>C.load().then(d=>{ const ui=C.open(OS.desk,d,{...on,state:BIRD,onFile:()=>OS.open('staff','barry'),onAcknowledge(){},onSimulate(){}}); ui.show('main'); return {...ui,bar:ui.el.querySelector('.cn-bar')}; })),again(){}});
+  /* The staff files are Personnel Manager 98, the same one the building has. This is what it needs to run without a building round it */
+  let STAFFING=null; const STAFFED=()=>STAFFING||(STAFFING=PLAN.then(d=>{
+    const XLAB={staff:d.staff,files:d.files,labels:d.labels}, HQ=d.hq, stage=OS.desk, box1=cv, told={set textContent(t){ OS.tell(t); }}, tools=document.createElement('div'), cam={x:0,y:0}, goal={x:0,y:0}, chars={}, HPWALK=[], opts={}, SCRAM={on:false}, reduce=still, density=()=>1, aim=()=>{}, chose=()=>{}, qs=new URLSearchParams(''), CAN={show:()=>OS.open('canary')}, OUT='', view=null, scene={id:'',beats:[]}, beatIdx=0, playing=false;
+    let Z=1, follow=false, hover=null, who=null, sel=null, dirty=false, overlayLow=()=>{}, sayMore=()=>{}; const choose=chose, place=id=>HQ.rooms.find(r=>r.id===id), appsReady=()=>{}, barryReady=()=>{};
+    const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }, btn=(c,t,l,f)=>{ const b=el('button',c,t); b.type='button'; if(l){ b.setAttribute('aria-label',l); b.title=l; } b.addEventListener('click',f); return b; };
+    const linkTo=l=>{ const a=el('a','',l.title), f=HERE(l.url); a.href=l.url; a.target='_top'; if(f) a.onclick=e=>{ e.preventDefault(); f(); }; return a; };
+    const TAGS={'is-ok':'ok','is-info':'info','is-warn':'warn','is-plan':'plan'}, tag=id=>{ const l=XLAB.labels[id]; if(!l) return ''; const t=el('span','xtag '+(TAGS[l.tag]||''),l.name); t.title=l.about; return t; };
+    
+/* ================= PERSONNEL MANAGER 98 =================
+   Click one of the staff and their file opens over the building. Everything in it comes from _data/staff.yml in the blog, through plan.json:
+   this file only knows how to lay it out. A new employee needs an entry there, a portrait, and someone in the building with the same id.
+   build-embed.sh puts it inside the embed's part of explore.js. */
+const PM={on:null, tab:'file', turn:{}, saved:null, quiet:false, from:null};
+const PM_PICS='/doe-corp-hq/staff/', PM_ICONS=['phone','floppy','cable','stamp','briefcase','mug','prev','next','file','access','incidents','leave'];
+try{ PM.quiet=localStorage.getItem('doe-commentary')==='off'; }catch(e){}
+const crew=()=>[...XLAB.staff.people,...(XLAB.staff.support||[])];   // the six, then anyone under `support:`
+const staffOf=id=>XLAB.staff&&crew().find(p=>p.id===id);
+const FIXED={};   // staff who are part of the furniture
+const figureOf=id=>chars[id]||HPWALK.find(c=>c.id===id)||FIXED[id];
+const turn=(id,what,list)=>{ if(!list||!list.length) return ''; const k=id+what, n=PM.turn[k]=PM.turn[k]===undefined?(what==='bio'?0:Math.floor(Math.random()*list.length)):(PM.turn[k]+1)%list.length; return list[n]; };   // works through a list, so nothing repeats until it has all been seen
+const picture=(id,small,w,h)=>{ const i=el('img'); i.src=PM_PICS+id+(small?'-small':'')+'.webp'; i.alt=''; i.width=w; i.height=h; i.draggable=false; return i; };
+const icon=n=>{ const i=el('i','pmi'); i.style.setProperty('--n',PM_ICONS.indexOf(n)); i.setAttribute('aria-hidden','true'); return i; };
+const well=(title,cls,...kids)=>{ const s=el('section','pmwell '+cls); s.append(el('h4','',title),...kids); return s; };
+const pm=el('section','pm'), pmBar=el('div','pmbar'), pmTools=el('div','pmtools'), pmStrip=el('div','pmstrip'), pmBody=el('div','pmbody'), pmFoot=el('div','pmfoot'), pmSay=el('p','pmsay');
+pm.hidden=true; pm.tabIndex=-1; pm.setAttribute('role','dialog'); pm.setAttribute('aria-label','Doe Corp Personnel Manager 98'); pmBody.tabIndex=0; pmBody.setAttribute('role','region');
+const pmTool=(n,tip,fn)=>{ const b=btn('pmb','','',fn); b.setAttribute('aria-label',tip); b.dataset.tip=tip; b.append(icon(n)); return b; };
+const PM_TABS={file:pmTool('file','Open personnel file',()=>pmTab('file')),access:pmTool('access','Inspect access privileges',()=>pmTab('access')),incidents:pmTool('incidents','Review incident history',()=>pmTab('incidents'))};
+pmTools.setAttribute('role','toolbar'); pmTools.setAttribute('aria-label','Personnel file'); pmTools.append(pmTool('prev','View previous employee',()=>pmStep(-1)),...Object.values(PM_TABS),pmTool('next','View next employee',()=>pmStep(1)),pmTool('leave','Return to office',()=>pmClose()));
+const pmX=btn('pmx','×','',()=>pmClose()); pmX.setAttribute('aria-label','Close'); pmBar.append(el('span','','Doe Corp Personnel Manager 98'),pmX);
+let pmElsewhere=()=>[];   // where else somebody is: their desk, or their room in the other view
+const pmMute=btn('pmmute','','',()=>{ PM.quiet=!PM.quiet; try{ localStorage.setItem('doe-commentary',PM.quiet?'off':'on'); }catch(e){} pmMuted(); pmRemark(); });
+const pmMuted=()=>{ pmMute.textContent='Chatter: '+(PM.quiet?'off':'on'); pmMute.setAttribute('aria-label','Office chatter'); pmMute.setAttribute('aria-pressed',String(!PM.quiet)); }; pmMuted();
+pmStrip.setAttribute('role','group'); pmStrip.setAttribute('aria-label','Employees'); pmFoot.append(pmSay,pmMute); pm.append(pmBar,pmTools,pmStrip,pmBody,pmFoot); stage.append(pm);
+const pmOpenBtn=btn('eb xstaff','Staff','Open the staff files',()=>PM.on?pmClose():pmOpen('kay'));
+
+function pmTab(t){ PM.tab=t; pmFill(); }
+function pmStep(d){ const l=crew(), n=l.findIndex(p=>p.id===PM.on); pmOpen(l[(n+d+l.length)%l.length].id); }
+function pmOpen(id){
+  const p=staffOf(id); if(!p) return; const first=!PM.on, same=PM.on===id;
+  if(first){ PM.from=document.activeElement; PM.saved={x:goal.x,y:goal.y,z:Z,follow}; pm.hidden=false; pm.style.left=pm.style.top=''; pmOpenBtn.setAttribute('aria-pressed','true'); }
+  if(!same) PM.tab=first?'file':PM.tab; PM.on=id; hover=who=null; if(sel) choose(null); follow=false; pmLook(); pmFill(true); if(!same) pmRemark();
+  pmStrip.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id))); if(first) pm.focus({preventScroll:true}); else told.textContent=`${p.name}, ${p.role}`; dirty=true;
+}
+function pmClose(){ if(!PM.on) return; const s=PM.saved; PM.on=null; pm.hidden=true; pmOpenBtn.setAttribute('aria-pressed','false'); follow=s.follow; if(Z===s.z) aim(s.x,s.y); else aim(goal.x,goal.y); dirty=true; (PM.from&&PM.from!==document.body&&PM.from.isConnected?PM.from:box1).focus({preventScroll:true}); }
+// bring them into the part of the map the window leaves clear
+function pmLook(){ const c=figureOf(PM.on); if(!c||c.hidden||c.x==null) return; const k=density(), [x,y]=P(c.x,c.y,10), v=box1.getBoundingClientRect(), w=pm.getBoundingClientRect(), narrow=w.width>v.width*.8;
+  goal.x=x+(narrow?0:(v.right-Math.max(v.left,w.left))*k/2/Z); goal.y=y+(narrow?Math.max(0,v.bottom-w.top)*k/2/Z:0); if(reduce){ cam.x=goal.x; cam.y=goal.y; } dirty=true; }
+function pmRemark(){   // Kay usually has something to say. Otherwise they speak for themselves, unless they have `remarks`: those are other people's
+  const p=staffOf(PM.on); pmSay.textContent=''; if(!p) return; if(PM.quiet){ pmSay.append(el('span','',`File ${p.number}`)); return; }
+  const said=p.remarks&&turn(p.id,'remark',p.remarks), kay=Math.random()<.55, who=said?staffOf(said[0]):kay?staffOf('kay'):p; pmSay.append(picture(who.id,true,27,32)); const s=el('span'); s.append(el('b','',who.name.split(' ')[0]+': '),'“'+(said?said[1]:turn(p.id,kay?'kay':'say',kay?p.kay_says:p.dialogue))+'”'); pmSay.append(s); }
+
+const field=(k,v)=>{ const d=el('div'); d.append(el('dt','',k),el('dd','',v)); return d; };
+const listed=(items,fn)=>{ const u=el('ul','pmlist'); items.forEach(x=>{ const li=el('li'); li.append(...fn(x)); u.append(li); }); return u; };
+const named=(x,url)=>{ if(!url) return el('b','',x); const a=linkTo({title:x,url}); return a; };
+const rated=x=>[named(x.name||x.title,x.url),' ',tag(x.label),el('span','pmnote',x.about||'')];
+const PM_PAGES={
+  file(p){
+    const top=el('div','pmtop'), pic=el('div','pmpic'), id=el('div','pmid'), dl=el('dl'), lcd=el('p','pmlcd'), bio=el('p','',turn(p.id,'bio',p.biography));
+    pic.append(picture(p.id,false,162,192)); dl.append(field('File',p.number),...(p.surname?[field('Full name',`${p.name} ${p.surname}`)]:[]),field('Position',p.role),field('Department',p.department)); lcd.append(el('small','','Current activity'),turn(p.id,'now',p.activities)); id.append(el('h3','',p.name),dl,lcd); top.append(pic,id);
+    const more=btn('pmmore','Another entry','',()=>{ bio.textContent=turn(p.id,'bio',p.biography); told.textContent=bio.textContent; }), notes=well('Biography','mint',bio); if(p.biography.length>1) notes.append(more);
+    const meter=m=>{ const dial=el('div','pmdial'), bar=el('div','pmsegs'), on=Math.max(1,Math.round(m.value/5)); for(let i=0;i<20;i++){ const s=el('i',i<on?'on':''); s.style.setProperty('--i',i); bar.append(s); }
+      dial.tabIndex=0; dial.setAttribute('role','meter'); dial.setAttribute('aria-label',m.name); dial.setAttribute('aria-valuemin','0'); dial.setAttribute('aria-valuemax','100'); dial.setAttribute('aria-valuenow',m.value); dial.setAttribute('aria-valuetext',`${m.value}%. ${m.tip}`); dial.dataset.tip=m.tip; dial.append(icon(m.icon),el('b','',m.name),bar,el('output','',m.value+'%')); return dial; };
+    const says=el('blockquote','pmquote','“'+p.quote+'”'), plain=x=>[x];
+    const pals=el('ul','pmpals'); (p.colleagues||[]).forEach(c=>{ const q=staffOf(c.id), li=el('li'), b=btn('pmpal','','',()=>{ pmOpen(q.id); pmBody.scrollTop=0; pmBody.focus({preventScroll:true}); }); b.setAttribute('aria-label',`Open ${q.name}'s file`); b.append(picture(q.id,true,34,40)); li.append(b,el('span','',c.text)); pals.append(li); });
+    return [top,says,notes,well('Assessment','lav pmtraits',...p.traits.map(meter)),well('Strengths','',listed(p.strengths,plain)),well('Keeps Doe Corp secure by','mint',el('p','',p.security)),well('Quirks','',listed(p.quirks,plain)),well('Belongings','',listed(p.belongings,plain)),well('Works with','mint',pals)];
+  },
+  access(p){
+    const S=XLAB.staff, a=p.access, dl=el('dl'), room=place(p.room); dl.append(field('Account','Active'),field('Privileges',a.privileged),field('Groups',a.groups.join(', ')),field('Devices',a.devices.join(', '))); if(room) dl.append(field('Workstation',room.name));
+    return [well('Account','',dl),well('Signs in with','lav',listed(S.sign_in,rated)),well('Applications','mint',listed(a.apps.map(x=>S.apps[x]),rated)),well('Controls on this account','',listed(a.controls.map(x=>S.controls[x]),rated)),el('p','pmsmall','The staff and their accounts are fictional. The labels say how real each control is in the lab.')];
+  },
+  incidents(p){
+    const S=XLAB.staff, mine=S.incidents.filter(i=>i.staff[p.id]), files=(XLAB.files||[]).filter(f=>f.staff.includes(p.id));
+    const out=[]; if(mine.length) out.push(well('Incidents and exercises','',listed(mine,i=>[named(i.title,i.url),' ',tag(i.label),el('small','pmkind',i.kind),el('span','pmnote',i.staff[p.id])])));
+    if(files.length) out.push(well('Case files and articles','mint',listed(files,f=>[named(f.title,f.url),' ',tag(f.label),el('small','pmkind',f.kind),el('span','pmnote',f.about||'')])));
+    if(!out.length) out.push(well('Incident history','pmempty',icon('incidents'),el('p','',p.empty)));
+    return out; }
+};
+const PM_NAMES={file:'01 Personnel',access:'02 Identity and access',incidents:'03 Incident history'};
+function pmFill(){ const p=staffOf(PM.on); if(!p) return; for(const t in PM_TABS) PM_TABS[t].setAttribute('aria-pressed',String(t===PM.tab)); const h=el('p','pmpage',PM.tab==='file'&&p.division?'01 '+p.division:PM_NAMES[PM.tab]); if(PM.tab!=='file') h.append(el('b','',p.name));
+  pmBody.replaceChildren(h,...PM_PAGES[PM.tab](p)); pmBody.className='pmbody pm-'+PM.tab; pmBody.scrollTop=0; pmBody.setAttribute('aria-label',`${PM_NAMES[PM.tab]}, ${p.name}`); }
+
+pm.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==='Escape') pmClose(); else if(e.key==='ArrowRight') pmStep(1); else if(e.key==='ArrowLeft') pmStep(-1); else return; e.preventDefault(); e.stopPropagation(); });
+// drag it by the title bar, where there's room to
+pmBar.addEventListener('pointerdown',e=>{ if(e.button||e.target!==pmBar&&e.target.tagName!=='SPAN'||matchMedia('(max-width:700px),(max-height:520px)').matches) return; const r=pm.getBoundingClientRect(), s=stage.getBoundingClientRect(), dx=e.clientX-r.left, dy=e.clientY-r.top; pmBar.setPointerCapture(e.pointerId);
+  const move=q=>{ pm.style.left=Math.max(0,Math.min(s.width-r.width,q.clientX-s.left-dx))+'px'; pm.style.top=Math.max(0,Math.min(s.height-60,q.clientY-s.top-dy))+'px'; }, end=()=>{ pmBar.removeEventListener('pointermove',move); pmBar.removeEventListener('pointerup',end); pmBar.removeEventListener('pointercancel',end); }; pmBar.addEventListener('pointermove',move); pmBar.addEventListener('pointerup',end); pmBar.addEventListener('pointercancel',end); });
+
+// gold corners round them, and an arrow overhead, on top of the building so a wall can't hide them
+const pmLow=overlayLow; overlayLow=function(t,b){ pmLow(t,b); const c=PM.on&&figureOf(PM.on); if(!c||c.hidden||c.x==null) return; const [X,Y]=P(c.x,c.y,c.sit?4:0), x=Math.round(X), y=Math.round(Y), up=reduce?0:Math.floor(t/400)%2;
+  for(const [k,g] of [[OUT,1],['#f2c230',0]]){ G.fillStyle=k; for(const s of [-1,1]) for(const [v,d] of [[y-25,1],[y+4,-1]]){ G.fillRect(x+s*10-(s>0?4:0)-g,v-g,5+2*g,1+2*g); G.fillRect(x+s*10-g,v+(d>0?0:-4)-g,1+2*g,5+2*g); } for(let i=0;i<4;i++) G.fillRect(x-3+i-g,y-33+i-up-g,7-2*i+2*g,1+2*g); } };
+
+/* ---- overheard ----
+   Now and then two of them talk, when nothing else is going on. Never during a scene, a drill or a map view, with a file open, with chatter off, or for anyone who asked for less motion. */
+const CHAT={at:0, talk:null, line:0, until:0, bag:[]};
+sayMore=(t,b,busy)=>{
+  if(!XLAB.staff) return; const now=performance.now(), tour=scene.id==='building-tour'; if(!CHAT.at) CHAT.at=now+20000;
+  if(PM.quiet||PM.on||reduce||SCRAM.on||view||!opts.labels||(playing&&!tour)){ CHAT.talk=null; CHAT.at=Math.max(CHAT.at,now+8000); return; }
+  if(!CHAT.talk){ const next=scene.beats[(beatIdx+1)%scene.beats.length]; if(now<CHAT.at||!tour||(b.say||[]).length||(playing&&(next.say||[]).length)) return;
+    if(!CHAT.bag.length){ const rare=(XLAB.staff.rarely||[]).slice().sort(()=>Math.random()-.5).slice(0,2); CHAT.bag=[...XLAB.staff.conversations,...rare].map(c=>[Math.random(),c]).sort((a,c)=>a[0]-c[0]).map(c=>c[1]); } const talk=CHAT.bag.pop(); if(talk.some(([id])=>{ const c=figureOf(id); return !c||c.hidden||c.x==null; })) return; CHAT.talk=talk; CHAT.line=-1; CHAT.until=0; }
+  if(now>=CHAT.until){ CHAT.line++; if(CHAT.line>=CHAT.talk.length){ CHAT.talk=null; CHAT.at=now+45000+Math.random()*45000; return; } CHAT.until=now+1600+CHAT.talk[CHAT.line][1].length*50; }
+  const [id,text]=CHAT.talk[CHAT.line]; if(busy[id]) return; const c=figureOf(id), [x,y]=seen(...P(c.x,c.y,(c.sit?4:0)+20)); if(x>0&&x<LW&&y>0&&y<cv.height/U+10) bubble(x,y,text);
+};
+const pmReady=()=>{ if(!XLAB.staff) return; pmStrip.append(...crew().map(p=>{ const b=btn('pmwho','','',()=>pmOpen(p.id)); b.setAttribute('aria-label',`${p.name}, ${p.role}`); b.dataset.id=p.id; b.dataset.tip=p.name; b.append(picture(p.id,true,44,52)); return b; })); pmOpenBtn.setAttribute('aria-pressed','false'); tools.prepend(pmOpenBtn); if(staffOf(qs.get('staff'))) setTimeout(()=>pmOpen(qs.get('staff')),300); appsReady(); barryReady(); };
+function barryFile(p){
+  const top=el('div','pmtop'), pic=el('div','pmpic'), id=el('div','pmid'), dl=el('dl'), lcd=el('p','pmlcd'); pic.append(picture(p.id,false,162,192)); dl.append(field('File',p.number),field('Position',p.role),field('Department',p.department)); lcd.append(el('small','','Current activity'),turn(p.id,'now',p.activities)); id.append(el('h3','',p.name),dl,lcd); top.append(pic,id);
+  const rates=el('ul','pmrates'); for(const [k,v] of Object.entries(p.ratings)){ const li=el('li'), bar=el('span','pmten'); bar.setAttribute('aria-hidden','true'); for(let i=0;i<10;i++) bar.append(el('i',i<v?'on':'')); li.append(el('span','',k),bar,el('b','',`${v}/10`)); rates.append(li); }
+  const more=el('dl','pmfacts'); for(const [k,v] of Object.entries(p.details)) more.append(field(k,v)); const go=el('div','pmalso'); go.append(btn('pmmore','Canary Monitor 98','',()=>CAN.show()));
+  return [top,well('Biography','mint',el('p','',p.biography[0])),well('Elsewhere','lav',go),well('Assessment','',rates),well('Performance review','mint',el('p','',p.review)),well('Particulars','',more)]; }
+const barryAccess=p=>{ const S=XLAB.staff; return [well('Account','',el('p','',p.account)),well('Controls','lav',listed(p.controls.map(x=>S.controls[x]),rated)),el('p','pmsmall','Barry is fictional. The label says how real the device he stands for is.')]; };
+
+    for(const [k,f] of [['file',barryFile],['access',barryAccess]]){ const was=PM_PAGES[k]; PM_PAGES[k]=p=>{ if(p.ratings) return f(p); const n=p.name, r=el('div','pmalso'); r.append(btn('pmmore',`${n} on Flack`,'',()=>OS.open('flack',null,p.id)),btn('pmmore',`${n}’s identity in AUTHur`,'',()=>OS.open('authur',p.id)),btn('pmmore',`Find ${n}’s desk`,'',()=>{ if(innerWidth<=700) OS.close(OS.apps.get('staff')); lookAt(p.id); }),btn('pmmore',`${n} in Infrastructure View`,'',()=>goLab('infrastructure','staff='+p.id))); const out=was(p); out.splice(k==='file'?2:0,0,well('Elsewhere','lav',r)); return out; }; }
+    let on=null; const shut=pmClose; pmClose=()=>{ if(!on) return; const o=on; on=null; shut(); picked=null; o.onClose(); }; pmLook=()=>{ picked=person(PM.on)?PM.on:null; if(ART&&!moving) draw(); }; pmTools.lastChild.remove(); pmReady();
+    return {open(hooks,id,tab){ on=hooks; stage.append(pm); pmOpen(staffOf(id)?id:'kay'); if(tab) pmTab(tab); return {el:pm,bar:pmBar,show:(id,tab)=>{ if(staffOf(id)) pmOpen(id); if(tab) pmTab(tab); }}; }}; }));
+  // anywhere on the lab page. There it only changes the view; from a page of its own it goes to the lab
+  const goLab=(at,q)=>{ if(HOST()) HOST().go(at,q); else open(`/lab/${q?'?'+q:''}#${at}`,'_top'); };
+  /* Addresses: /doe-corp-hq/small/?staff=kay, flack=general, authur=viktor, barry=1 or find=clive opens that. The lab page calls these too */
+  window.DoeCorp={view:name=>enter(name),rest(){ hush(); volume(); },open(q){ const s=new URLSearchParams(q); if(s.get('staff')) OS.open('staff',s.get('staff')); if(s.get('flack')) OS.open('flack',s.get('flack')==='1'?undefined:s.get('flack')); if(s.get('authur')) OS.open('authur',person(s.get('authur'))?s.get('authur'):undefined); if(s.get('barry')) OS.open('canary'); if(person(s.get('find'))){ const go=()=>ART&&!moving?lookAt(s.get('find')):setTimeout(go,150); go(); } }};
   const ok=(done,label='OK')=>{ const b=btn('b','',done,label), f=el('div','os-foot',b); return {foot:f,focus:b}; };
   OS.add({id:'about',name:'About DoeOS',icon:'doe',small:true,w:380,open:(a,done)=>{ const t=el('div','',el('h2','','DoeOS 98 Second Edition'),...para('Version 4.11','Registered to: Doe Corp','System administrator: Clive','Some components have not been updated since the original installation.','It usually works.')); return {cls:'os-body os-about',body:[pic('doe',84),t],...ok(done)}; }});
   OS.add({id:'welcome',name:'Welcome to Doe Corp',icon:'office',small:true,w:430,open:(a,done)=>({body:para('A small fictional company with real security problems, a temperamental printer and a surprisingly complicated network.','Meet the people in the office, explore the infrastructure behind their working day, or visit Jane’s Office to see what I’m building.','The people and their messages are made up. Anything marked as tested in the lab really happened.'),foot:el('div','os-foot',btn('b','',()=>{ done(); tourStart(); },'Take the tour'),btn('b','',done,'Look around'))})});
@@ -639,16 +849,19 @@ const OS=(()=>{
   const full={name:'Full Screen',icon:'full',go:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})};
   OS.boot([
     {name:'My Computer',icon:'computer',go:()=>OS.open('computer')},
-    {name:'Programs',icon:'folder',items:()=>[{name:'Flack',icon:'/flack/icon.svg',badge:unread,go:()=>OS.open('flack')},{name:'AUTHur',icon:'/authur/icon.svg',go:()=>OS.open('authur')}]},
+    {name:'Programs',icon:'folder',items:()=>[{name:'Flack',icon:'/flack/icon.svg',badge:unread,go:()=>OS.open('flack')},{name:'AUTHur',icon:'/authur/icon.svg',go:()=>OS.open('authur')},{name:'Staff Directory',icon:'people',go:()=>OS.open('staff')}]},
     {name:'My Documents',icon:'papers',items:[{name:'Evidence Locker',icon:'cabinet',go:to('/evidence/')},{name:'Experiments',icon:'flask',go:to('/lab/#experiments')},{name:'Build Log',icon:'clock',go:to('/lab/#build-log')},{name:'Security Library',icon:'books',go:to('/library/')}]},
-    {name:'Doe Corp',icon:'office',items:[{name:'The Office',icon:'office',go:()=>visit('main')},{name:'Infrastructure View',icon:'network',go:to('/doe-corp-hq/?embed=1&scene=building-tour&autoplay=0&drill=1')},{name:'Jane’s Office',icon:'lamp',go:()=>visit('jane')}]},
+    {name:'Doe Corp',icon:'office',items:[{name:'The Office',icon:'office',go:()=>visit('main')},{name:'Infrastructure View',icon:'network',go:()=>goLab('infrastructure')},{name:'Jane’s Office',icon:'lamp',go:()=>visit('jane')}]},
     {name:'View',icon:'eye',items:()=>[{name:'Zoom In',icon:'plus',go:()=>zoomBy(1.5)},{name:'Zoom Out',icon:'minus',go:()=>zoomBy(1/1.5)},{name:'Fit Office',icon:'fit',go:()=>resetCam()},...(document.fullscreenEnabled?['-',full]:[])]},
     {name:'Settings',icon:'settings',go:()=>OS.open('settings')},
     {name:'Help',icon:'help',items:[{name:'Welcome to Doe Corp',icon:'office',go:()=>OS.open('welcome')},{name:'Take the Tour',icon:'tour',go:()=>tourStart()},{name:'How to Explore',icon:'help',go:()=>OS.open('explore')},{name:'About DoeOS',icon:'doe',go:()=>OS.open('about')}]},
     '-',
     {name:'Quiet Mode',icon:'moon',go:()=>ambient(recall('doe-ambient','now'))},
     {name:'Shut Down',icon:'power',go:()=>{ hush(); volume(); off.hidden=false; off.focus(); }}],[net,vol,mail]);
-  if(recall('doe-os-hide','off')==='on') document.body.classList.add('os-hide'); post(); tickTock(); if(ART&&!moving) fit(); }
+  // always to hand, in the corner of the office. The middle one puts everything back, and is only there once there's something to put back
+  const near=el('div','os'), zooms=[btn('b','Zoom in',()=>zoomBy(1.5),pic('plus',22)),btn('b','Fit the office',()=>resetCam(),pic('fit',20)),btn('b','Zoom out',()=>zoomBy(1/1.5),pic('minus',22))]; near.id='os-zoom'; near.setAttribute('role','group'); near.setAttribute('aria-label','Zoom'); near.append(...zooms); document.body.append(near);
+  const was=setCam; setCam=c=>{ was(c); const z=(GOAL||CAM).z; for(const [b,off] of [[zooms[0],z>=ZOOM()*.995],[zooms[1],Math.abs(z-1)<.01],[zooms[2],z<=WIDEST()*1.005]]) if(b.getAttribute('aria-disabled')!==String(off)) b.setAttribute('aria-disabled',String(off)); }; setCam(CAM);
+  if(recall('doe-os-hide','off')==='on') document.body.classList.add('os-hide'); post(); tickTock(); if(ART&&!moving) fit(); if(location.search) DoeCorp.open(location.search); if(HOST()) HOST().ready?.(self); }
 </script>
 </body>
 </html>

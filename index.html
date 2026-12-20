@@ -50,16 +50,6 @@ layout: default
 </section>
 <script src="{{ '/rack.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
-<section class="home-section home-hq" aria-labelledby="home-hq-title">
-  <h2 class="section-heading" id="home-hq-title"><span class="prompt-sign" aria-hidden="true">$</span> ./lab/doe-corp-hq</h2>
-  <a class="home-hq-pic" href="{{ '/lab/' | relative_url }}#doe-corp-hq"><img src="{{ '/images/doe-corp-office.webp' | relative_url }}" alt="The Doe Corp office from above on a rainy evening: lamplit desks, a kitchenette with a sofa, and a small navy-walled security room. Opens the office you can explore." width="1200" height="675" loading="lazy" /></a>
-  <div class="home-hq-text">
-    <h3>{{ home.hq.title }}</h3>
-    {% for p in home.hq.about %}<p>{{ p }}</p>
-    {% endfor %}<p><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}#doe-corp-hq">Look around the office</a></p>
-  </div>
-</section>
-
 <section class="home-section" aria-labelledby="selected">
   <h2 class="section-heading" id="selected"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --selected</h2>
   <div class="picks">
@@ -69,6 +59,16 @@ layout: default
       <span>{{ post.result | default: post.subtitle }}</span>
     </a>
     {% endfor %}
+  </div>
+</section>
+
+<section class="home-section home-hq" aria-labelledby="home-hq-title">
+  <h2 class="section-heading" id="home-hq-title"><span class="prompt-sign" aria-hidden="true">$</span> ./lab/doe-corp-hq</h2>
+  <a class="home-hq-pic" href="{{ '/lab/' | relative_url }}#doe-corp-hq"><img src="{{ '/images/doe-corp-office.webp' | relative_url }}" alt="The Doe Corp office from above on a rainy evening: lamplit desks, a kitchenette with a sofa, and a small navy-walled security room. Opens the office you can explore." width="1200" height="675" loading="lazy" /></a>
+  <div class="home-hq-text">
+    <h3>{{ home.hq.title }}</h3>
+    {% for p in home.hq.about %}<p>{{ p }}</p>
+    {% endfor %}<p><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}#doe-corp-hq">Look around the office</a></p>
   </div>
 </section>
 

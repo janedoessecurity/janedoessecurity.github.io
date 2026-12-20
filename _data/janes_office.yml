@@ -52,4 +52,4 @@ places:
   - id: barry
     name: "Barry"
     say: "Junior Threat Detection Analyst. He likes a window seat."
-    go: { title: "Meet Barry", url: "/doe-corp-hq/?embed=1&scene=building-tour&autoplay=0&barry=1" }
+    go: { title: "Meet Barry", url: "/doe-corp-hq/small/?barry=1" }

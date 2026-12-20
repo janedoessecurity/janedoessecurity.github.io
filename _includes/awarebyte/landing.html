@@ -38,7 +38,7 @@
   <section class="ab-sec">
     <h2>Meet the employees</h2>
     <ul class="ab-cast">{% for p in site.data.staff.people %}
-      <li><a href="{{ '/doe-corp-hq/' | relative_url }}?embed=1&amp;scene=building-tour&amp;autoplay=0&amp;staff={{ p.id }}"><img src="{{ '/doe-corp-hq/staff/' | append: p.id | append: '.webp' | relative_url }}" alt="" width="324" height="384" loading="lazy" /><span><b>{{ p.name }}</b><small>{{ p.role }}</small><span>{{ p.biography | first }}</span></span></a></li>{% endfor %}
+      <li><a href="{{ '/doe-corp-hq/small/' | relative_url }}?staff={{ p.id }}"><img src="{{ '/doe-corp-hq/staff/' | append: p.id | append: '.webp' | relative_url }}" alt="" width="324" height="384" loading="lazy" /><span><b>{{ p.name }}</b><small>{{ p.role }}</small><span>{{ p.biography | first }}</span></span></a></li>{% endfor %}
     </ul>
   </section>
 

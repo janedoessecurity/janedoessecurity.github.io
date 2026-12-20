@@ -1,22 +1,13 @@
-{%- comment -%} Straight to the best bits of Doe Corp, for anyone who'd rather not go looking. The first six open in the building above, so it needs name="hq". {%- endcomment -%}
-{%- capture hq_at -%}{{ '/doe-corp-hq/' | relative_url }}?embed=1&amp;scene=building-tour&amp;autoplay=0&amp;drill=1{%- endcapture -%}
+{%- comment -%} Straight to the best bits of Doe Corp, for anyone who'd rather not go looking. Those with data-view open in the viewer above (doe-view.html). {%- endcomment -%}
+{%- assign office = '/doe-corp-hq/small/' | relative_url -%}
 <nav class="lab-doors" id="hq-doors" aria-label="Straight to a part of Doe Corp">
-<a href="{{ hq_at }}&amp;staff=kay" target="hq"><b>The staff</b> <span>personnel files</span></a>
-<a href="{{ hq_at }}&amp;room=security" target="hq"><b>Security Operations</b> <span>monitoring and incidents</span></a>
-<a href="{{ hq_at }}&amp;barry=1" target="hq"><b>Barry</b> <span>a canary who waits for intruders</span></a>
-<a href="{{ hq_at }}&amp;authur=directory" target="hq"><b>AUTHur</b> <span>identity and access</span></a>
-<a href="{{ hq_at }}&amp;flack=general" target="hq"><b>Flack</b> <span>what they say to each other</span></a>
+<a href="{{ office }}?staff=kay" data-view="doe-corp-hq" data-open="staff=kay"><b>The staff</b> <span>personnel files</span></a>
+<a href="{{ office }}?flack=general" data-view="doe-corp-hq" data-open="flack=general"><b>Flack</b> <span>what they say to each other</span></a>
+<a href="{{ office }}?authur=1" data-view="doe-corp-hq" data-open="authur=1"><b>AUTHur</b> <span>identity and access</span></a>
+<a href="{{ office }}?barry=1" data-view="doe-corp-hq" data-open="barry=1"><b>Barry</b> <span>a canary who waits for intruders</span></a>
+<a href="{{ '/doe-corp-hq/' | relative_url }}?embed=1&amp;scene=building-tour&amp;autoplay=0&amp;drill=1&amp;room=security" data-view="infrastructure" data-open="room=security"><b>Security Operations</b> <span>monitoring and incidents</span></a>
 <a href="{{ '/ward/' | relative_url }}"><b>Attack ward</b> <span>symptoms and treatments</span></a>
 <a href="{{ '/evidence/' | relative_url }}"><b>Evidence Locker</b> <span>rules and logs</span></a>
 <a href="{{ '/library/' | relative_url }}"><b>The library</b> <span>books and research</span></a>
 <a href="{{ '/departments/' | relative_url }}"><b>Security department</b> <span>a floor plan by discipline</span></a>
 </nav>
-<script>
-// Bring the building into view when a button opens something in it
-document.getElementById('hq-doors').addEventListener('click', function (e) {
-  var a = e.target.closest('a[target=hq]'), hq = document.getElementById('hq');
-  if (!a || !hq || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  hq.parentNode.scrollIntoView();
-  hq.focus({ preventScroll: true });
-});
-</script>

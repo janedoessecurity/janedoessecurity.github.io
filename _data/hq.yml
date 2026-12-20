@@ -1,12 +1,12 @@
-# Doe Corp HQ: the building on /lab/. This is the floor plan, the department inspector and the map views.
+# Infrastructure View on /lab/: the systems behind Doe Corp, drawn as a building. This is the floor plan, the department inspector and the map views.
 # Everything here is public. Technical details must match /lab/architecture/ and EV-002, and links must go to real pages.
 # How to add a room, a person, equipment or a view is in the README, under "Change the building".
 #
 # Places are measured in floor tiles: x runs down to the right, y runs down to the left, and z is height in pixels.
 
 overview:
-  name: Doe Corp HQ
-  about: "One building, five networks. Each room is a network or something on it, and each wall is a firewall rule."
+  name: Infrastructure View
+  about: "The systems behind Doe Corp, drawn as a building. There are five networks. Each room is a network or something on it, and each wall is a firewall rule."
   aside: "Visitors must sign in. So must everybody else."
   links:
     - { title: "How the lab is designed", url: /lab/architecture/ }
@@ -140,7 +140,7 @@ rooms:
     spot: [6.5, 6.8, 14]
     label: designed
     about: "The fictional employees and their devices. From here they'll be able to sign in and use the staff apps, and nothing else."
-    aside: "Everyone here is called Doe. The help desk finds this harder than you'd think."
+    aside: "The printer is on this network. The printer disagrees."
     kit: [u6]
     pattern: carpet
     furniture:

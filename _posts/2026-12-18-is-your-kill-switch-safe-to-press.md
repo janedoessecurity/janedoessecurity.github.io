@@ -144,7 +144,7 @@ The button is still on its way in the post, but the simulation is ready. Shutter
 
 For now, it's entirely cosmetic. No real services are affected.
 
-[View the Doe Corp emergency containment drill](/lab/#doe-corp-hq)
+[View the Doe Corp emergency containment drill](/lab/#infrastructure)
 
 ![The lab screen during a drill: a red banner reading "AZ-5 pressed, Doe Corp isolated", the pixel-art office lit red with striped shutters over the doorways, the receptionist asking "Who pressed that?!", and a side panel saying nothing real is cut off.](/images/doe-corp-az5-drill.png){: width="1280" height="400" loading="lazy"}
 *Kay would like a word with whoever pressed it.*

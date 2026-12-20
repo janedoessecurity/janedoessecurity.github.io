@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(self===top&&!location.search&&!location.hash)location.replace("/lab/#doe-corp-hq")</script>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Doe Corp HQ</title>
+<title>Infrastructure View | Doe Corp</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -266,8 +267,8 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
 .xdock{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:46%}
 .xdock .xchip{display:flex;align-items:center;gap:7px;max-width:100%;padding:0 10px;font:600 13px/1.2 var(--body);letter-spacing:0;text-transform:none;white-space:nowrap}.xdock .xchip[hidden]{display:none}.xchip>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.xchip .xauth{font-size:13px}
 .xv .fl-toast{position:absolute;z-index:4;left:8px;bottom:84px}.pmalso{display:flex;flex-wrap:wrap;gap:0 6px}
-/* phones: a second row, beside Original art */
-@media (max-width:700px){.xapps{position:absolute;left:113px;top:46px;margin:0}.xapps .xapp{height:40px;padding:0 8px}.xdock{bottom:56px;max-width:70%}.xdock .xchip{height:40px}.xv .fl-toast{bottom:56px}}
+/* phones: a second row */
+@media (max-width:700px){.xapps{position:absolute;left:8px;top:46px;margin:0}.xapps .xapp{height:40px;padding:0 8px}.xdock{bottom:56px;max-width:70%}.xdock .xchip{height:40px}.xv .fl-toast{bottom:56px}}
 @media (max-width:345px){.xapps .xapp>img{display:none}}
 /* Barry's staff file: barry-hq.js */
 .pm .pmrates li{display:grid;grid-template-columns:118px minmax(0,1fr) 42px;align-items:center;gap:8px;padding:2px 0}.pmten{display:flex;gap:2px;height:12px;padding:2px;background:#1B1430}.pmten i{flex:1;background:#4A3D66}.pmten .on{background:#F2C230}.pmrates b{text-align:right;font-variant-numeric:tabular-nums}
@@ -417,7 +418,7 @@ const SCENES = [
       card:{tone:'defend', title:'ATTACK FAILED', lines:['No sign-in, password reset', 'Attacker IP blocked']} }
   ]}},
   { id:'building-tour', title:'Building tour', short:'BUILDING TOUR', loop:true, beats:[
-    { phase:'tour', clock:'MON 09:00', dur:4800, caption:"Welcome to Doe Corp: one building, five networks and a lot of people called Doe." },
+    { phase:'tour', clock:'MON 09:00', dur:4800, caption:"Welcome to the systems behind Doe Corp: five networks, drawn as one building." },
     { phase:'tour', clock:'MON 09:01', dur:5000, caption:"Every wall is a rule on the UniFi Gateway Lite in the comms cupboard. It decides who can talk to whom." },
     { phase:'tour', clock:'MON 09:02', dur:5400, caption:"Staff sign in at reception. Kay on the front desk is Keycloak, the login system.",
       flows:[{from:'barbara', to:'reception', color:'#55c995'}, {from:'viktor', to:'reception', color:'#55c995'}, {from:'alan', to:'reception', color:'#55c995'}],
@@ -1425,7 +1426,7 @@ render=function(t,b,p){
 /* ---------------- the page around the map ---------------- */
 const stage=cv.parentElement, box1=el('div','xv'), bar=$('ebar'), cap=el('p','xcap'), say=$('liveCap');
 const tools=el('div','xtools'), views=el('div','xviews'), panel1=el('section','xi'), list=el('div','xlist'), info=el('div','xinfo'), told=el('p','sr');
-box1.tabIndex=0; box1.setAttribute('role','group'); box1.setAttribute('aria-label','Map of Doe Corp HQ. Arrow keys move it, plus and minus zoom, 0 shows the whole building. The rooms are listed as buttons after the map.');
+box1.tabIndex=0; box1.setAttribute('role','group'); box1.setAttribute('aria-label','Map of Infrastructure View. Arrow keys move it, plus and minus zoom, 0 shows the whole building. The rooms are listed as buttons after the map.');
 cv.before(box1); box1.append(cv); $('ePhase').after(cap); cap.setAttribute('aria-hidden','true'); $('eLink').hidden=true;
 stage.append(panel1,told); told.setAttribute('role','status'); panel1.setAttribute('aria-label','Department inspector');
 panel1.append(list,info); list.setAttribute('role','group'); list.setAttribute('aria-label','Rooms');
@@ -1440,7 +1441,7 @@ const canFill=document.fullscreenEnabled; let free=TOPLEVEL;
 function setFree(){ free=TOPLEVEL||!!document.fullscreenElement; box1.style.touchAction=free?'none':'pan-y'; }
 if(canFill){ const b=btn('eb xfull','Full screen','',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{}));
   document.addEventListener('fullscreenchange',()=>{ setFree(); b.textContent=document.fullscreenElement?'Close':'Full screen'; refit=true; }); tools.append(b); }
-else { const a=el('a','eb xfull',TOPLEVEL?'Back':'Full page'); a.href=TOPLEVEL?'/lab/#doe-corp-hq':location.pathname+location.search; a.target='_top'; tools.append(a); }
+else { const a=el('a','eb xfull',TOPLEVEL?'Back':'Full page'); a.href=TOPLEVEL?'/lab/#infrastructure':location.pathname+location.search; a.target='_top'; tools.append(a); }
 setFree();
 
 let refit=true;
@@ -1510,7 +1511,7 @@ const xPlay=syncPlay; syncPlay=function(){ xPlay(); dirty=true; if(playing&&view
 
 onPlan=()=>{
   list.append(...HQ.rooms.map(r=>{ const b=btn('xroom','','',()=>choose(r,r!==sel)); const i=el('i'); i.style.background=colour(r); i.setAttribute('aria-hidden','true'); b.append(i,r.name); b.dataset.id=r.id; b.setAttribute('aria-pressed','false'); return b; }));
-  if(HQ.views.length) views.append(...[{id:'',name:'Office'},...HQ.views].map(v=>{ const b=btn('eb',v.name,'',()=>setView(v.id?v:null)); b.dataset.id=v.id; b.setAttribute('aria-pressed',String(!v.id)); return b; }));
+  if(HQ.views.length) views.append(...[{id:'',name:'Rooms'},...HQ.views].map(v=>{ const b=btn('eb',v.name,'',()=>setView(v.id?v:null)); b.dataset.id=v.id; b.setAttribute('aria-pressed',String(!v.id)); return b; }));
   if(dims){ refit=true; resize(...dims); }
   inspect(); const r=place(qs.get('room')); if(r) choose(r,true); const v=HQ.views.find(v=>v.id===(qs.get('view')||(opts.network?'network':''))); if(v) setView(v); else beat(); pmReady();
 };
@@ -1538,6 +1539,7 @@ const pmTool=(n,tip,fn)=>{ const b=btn('pmb','','',fn); b.setAttribute('aria-lab
 const PM_TABS={file:pmTool('file','Open personnel file',()=>pmTab('file')),access:pmTool('access','Inspect access privileges',()=>pmTab('access')),incidents:pmTool('incidents','Review incident history',()=>pmTab('incidents'))};
 pmTools.setAttribute('role','toolbar'); pmTools.setAttribute('aria-label','Personnel file'); pmTools.append(pmTool('prev','View previous employee',()=>pmStep(-1)),...Object.values(PM_TABS),pmTool('next','View next employee',()=>pmStep(1)),pmTool('leave','Return to office',()=>pmClose()));
 const pmX=btn('pmx','×','',()=>pmClose()); pmX.setAttribute('aria-label','Close'); pmBar.append(el('span','','Doe Corp Personnel Manager 98'),pmX);
+let pmElsewhere=()=>[];   // where else somebody is: their desk, or their room in the other view
 const pmMute=btn('pmmute','','',()=>{ PM.quiet=!PM.quiet; try{ localStorage.setItem('doe-commentary',PM.quiet?'off':'on'); }catch(e){} pmMuted(); pmRemark(); });
 const pmMuted=()=>{ pmMute.textContent='Chatter: '+(PM.quiet?'off':'on'); pmMute.setAttribute('aria-label','Office chatter'); pmMute.setAttribute('aria-pressed',String(!PM.quiet)); }; pmMuted();
 pmStrip.setAttribute('role','group'); pmStrip.setAttribute('aria-label','Employees'); pmFoot.append(pmSay,pmMute); pm.append(pmBar,pmTools,pmStrip,pmBody,pmFoot); stage.append(pm);
@@ -1615,6 +1617,8 @@ const pmReady=()=>{ if(!XLAB.staff) return; pmStrip.append(...crew().map(p=>{ co
    The programs are flack/ and authur/ in the blog, and their words are in _data/flack.yml and _data/authur.yml there. Neither is fetched until somebody opens it.
    One window is in front at a time: opening another puts the first one away. Nothing here moves the map or touches the scene, unless a visitor asks to see somebody's desk.
    build-embed.sh puts this inside the embed's part of explore.js, after the personnel files. An episode's copy of the building leaves it out: there, the player has its own. */
+// to the office, or anywhere else on the lab page. On that page it only changes the view
+const goLab=(at,q)=>{ let h=null; try{ h=parent!==self&&parent.DoeView; }catch(e){} if(h) h.go(at,q); else open(`/lab/?${q}#${at}`,'_top'); };
 const APPS={}, appBox=el('div','xapps'), appDock=el('div','xdock'), appStore=(box,k,v)=>{ try{ if(v===undefined) return box.getItem(k); box.setItem(k,v); }catch(e){} return null; };
 appBox.setAttribute('role','group'); appBox.setAttribute('aria-label','Doe Corp software');
 const words1=(...kids)=>{ const s=el('span'); s.append(...kids); return s; };
@@ -1662,9 +1666,13 @@ const appsReady=()=>{
   views.append(appBox); box1.append(appDock); const sync=()=>Object.values(APPS).forEach(A=>A.sync()); sync(); setInterval(fkAmbient,2000);
   const sv=setView; setView=v=>{ sv(v); sync(); };
   // from somebody's personnel file
-  const also=q=>{ const r=el('div','pmalso'), n=q.name.split(' ')[0]; r.append(btn('pmmore',`${n} on Flack`,'',()=>FLK.show(null,q.id)),btn('pmmore',`${n}’s identity in AUTHur`,'',()=>AUT.show(q.id))); return well('Elsewhere','lav',r); };
+  const also=q=>{ const r=el('div','pmalso'), n=q.name.split(' ')[0]; r.append(btn('pmmore',`${n} on Flack`,'',()=>FLK.show(null,q.id)),btn('pmmore',`${n}’s identity in AUTHur`,'',()=>AUT.show(q.id)),...pmElsewhere(q)); return well('Elsewhere','lav',r); };
+  pmElsewhere=q=>[btn('pmmore',`Find ${q.name.split(' ')[0]} in the office`,'',()=>goLab('doe-corp-hq','find='+q.id))];
   const {file,access}=PM_PAGES; PM_PAGES.file=q=>{ const out=file(q); out.splice(2,0,also(q)); return out; }; PM_PAGES.access=q=>[also(q),...access(q)];
-  const f=qs.get('flack'), a=qs.get('authur'); if(f) FLK.show(f==='1'?null:f); else if(a) AUT.show(staffOf(a)?a:null,staffOf(a)?null:a==='1'?null:a);
+  const openBy=s=>{ const f=s.get('flack'), a=s.get('authur'); if(f) FLK.show(f==='1'?null:f); else if(a) AUT.show(staffOf(a)?a:null,staffOf(a)?null:a==='1'?null:a); }; openBy(qs);
+  // the same addresses work once it's open: the lab page uses this when a link leads to something in here
+  window.DoeCorp={open(q){ const s=new URLSearchParams(q), r=s.has('room')&&place(s.get('room')), v=s.has('view')&&HQ.views.find(v=>v.id===s.get('view')); if(v) setView(v); if(r){ if(view) setView(null); if(PM.on) pmClose(); for(const A of Object.values(APPS)) if(A.isOpen()) A.hide(true,true); choose(r,true); } if(staffOf(s.get('staff'))) toFile(s.get('staff')); openBy(s); }};
+  addEventListener('storage',e=>{ if(e.key==='flack-read'){ (e.newValue||'').split(',').filter(Boolean).forEach(id=>FK.read.add(id)); sync(); } });   // read in the office is read in here
 };
 /* ================= BARRY'S WINDOW AND STAFF FILE =================
    What opens when you click him. barry-art.js draws him, and the Barry guide explains the rest. build-embed.sh puts this inside the embed's part of explore.js, after the other programs. */
@@ -2103,7 +2111,7 @@ const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=638
 let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
 // episodes need Viktor, Barbara and Alan on their feet. Those drawings have a small sheet of their own, which the lab page never loads
 const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=6387ea5e98').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
-castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=6387ea5e98').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=6387ea5e98').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=!qs.has('art'); bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 /* ================= BARRY THE CANARY, CAN-01 =================
    The cage on the wall in Security, the four ways Barry can be, and what opens when you click him. His words are in _data/canary.yml in the blog and the Barry guide explains the rest.

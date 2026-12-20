@@ -69,7 +69,7 @@
   about: "Please don't lean on the red button."
   links:
     - { title: "Is Your Kill Switch Safe to Press?", url: /is-your-kill-switch-safe-to-press/, kind: post }
-    - { title: "Run the AZ-5 shutdown drill", url: "/lab/#doe-corp-hq", kind: simulation }
+    - { title: "Run the AZ-5 shutdown drill", url: "/lab/#infrastructure", kind: simulation }
   floor: 0
   at: [15, 0]
   size: [5, 4]

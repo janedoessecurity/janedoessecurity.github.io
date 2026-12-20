@@ -64,7 +64,7 @@ Two of these rules need more than a port number, because one port serves things 
 
 The same lab, drawn as a building. Each room is a network and each wall is a firewall rule:
 
-{% include doe-corp-hq.html scene="building-tour" wide=true autoplay=false title="Animated tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
+{% include doe-corp-hq.html scene="building-tour" wide=true autoplay=false title="Animated tour of the systems behind Doe Corp, drawn as a building: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
 
 ---
 
@@ -74,7 +74,7 @@ I want more depth in networking and security, and the way I learn best is to bui
 
 Why a company rather than a pile of servers? Because attacks happen to organisations: people with habits, systems that trust each other, and logs that someone has to read. A fictional company gives every attack a realistic target and every defence a reason to exist.
 
-Why "Doe"? Jane Doe is the placeholder for someone whose identity you don't know. So everyone at Doe Corp is a Doe.
+Why "Doe"? Jane Doe is the placeholder for someone whose identity you don't know, which suits a company built for testing identity.
 
 ---
 

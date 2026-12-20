@@ -10,6 +10,8 @@ Written by Jane, documenting the journey along the way.
 
 **This repo is public.** No IP addresses, serial numbers, credentials, locations or real people, in files, photos or commit messages. Real results only.
 
+What it's all for and how it fits together is in [PROJECT.md](PROJECT.md).
+
 ## What it's for
 
 Learning, and enjoying it. The lab, the articles and Doe Corp can each stand alone: a small discovery is enough for a post, and an experiment doesn't need an episode.
@@ -98,9 +100,9 @@ The map on the departments page draws itself from `_data/departments.yml`. A roo
 
 For a new room, copy an entry and give it an `at:` and `size:` that don't overlap another room. `state: planned` keeps it off the page until you're ready.
 
-## Change the building
+## Change Infrastructure View
 
-Doe Corp HQ on the lab page reads its rooms, people, equipment and map views from `_data/hq.yml`. Keep the technical details the same as the architecture page, and only add a view once the lab has something real to show in it.
+Infrastructure View on the lab page is the systems behind Doe Corp, drawn as a building. It reads its rooms, people, equipment and map views from `_data/hq.yml`. Keep the technical details the same as the architecture page, and only add a view once the lab has something real to show in it.
 
 - **Update a room:** change its `about:`, `label:`, `kit:` or `links:`. Kit status comes from `_data/hardware.yml`.
 - **Add a room:** copy an entry and give it an `area:` in free space, plus `floor:`, `walls:` and `furniture:`. It's added to the list and the inspector, and the map grows to fit.
@@ -112,7 +114,7 @@ Doe Corp HQ on the lab page reads its rooms, people, equipment and map views fro
 
 New kinds of furniture and floor patterns go in the explorer script, with the rest of the building's drawing code in `~/janedoessecurity/doe-corp-hq/`. Run the embed build script there afterwards, and don't edit `doe-corp-hq/index.html` by hand.
 
-The rendered look is in `doe-corp-hq/art/`, made by `~/janedoessecurity/doe-corp-hq/art/build-art.sh`. A room uses it once it has an entry in `ART_ROOMS` in `~/janedoessecurity/doe-corp-hq/art.js`, and a new one shows in the original pixel art until then. `?art=0` opens the building in the original art.
+The rendered look is in `doe-corp-hq/art/`, made by `~/janedoessecurity/doe-corp-hq/art/build-art.sh`. A room uses it once it has an entry in `ART_ROOMS` in `~/janedoessecurity/doe-corp-hq/art.js`. A new room shows as plain pixel art until then.
 
 ### Light, weather and Quiet Company
 
@@ -157,7 +159,7 @@ The AUTHur guide covers accounts, applications, groups, lab snapshots and using 
 
 ## Add to Jane's Office
 
-The room at `/doe-corp-hq/small/#janes-office` fills itself from what's already on the site:
+The room at `/lab/#janes-office` fills itself from what's already on the site:
 
 - **A book:** add it to `_data/library.yml`. It gets a spine on the shelf, in its own colours.
 - **A post, a case, some research or an episode:** publish it as usual. The notebook, case files, screens and awareness pile show the newest.
@@ -169,7 +171,7 @@ Only true things go in: nothing unearned, and nothing about home or an employer.
 
 ## Update the staff files
 
-Clicking someone in Doe Corp HQ opens their file in Personnel Manager 98. It all comes from `_data/staff.yml`.
+Clicking someone in either view of Doe Corp opens their file in Personnel Manager 98. It all comes from `_data/staff.yml`.
 
 - **Change a file:** edit the person's entry. The biography, activities and quotes take turns, so add as many as you like. Each person has three `traits:`, and the last one is the joke.
 - **Names:** first names only. `surname:` is optional, and only shows in formal records.
@@ -177,12 +179,12 @@ Clicking someone in Doe Corp HQ opens their file in Personnel Manager 98. It all
 - **Link a post or evidence to someone:** put `staff: [jane, clive]` in the post's front matter, or on the item in `_data/evidence.yml`. It appears under their incident history.
 - **Add an incident:** add it under `incidents:`, with a label and what each person did. Only add what's really on the site.
 - **Add a conversation:** add lines under `conversations:`, or `rarely:` for an occasional one. Visitors can turn these off with the Chatter button.
-- **Show someone in a post:** `{% include staff.html id="clive" %}` adds a card that opens their file. To open a file inside the building, add `staff="clive"` to the Doe Corp HQ embed.
+- **Show someone in a post:** `{% include staff.html id="clive" %}` adds a card that opens their file. To link straight to a file: `/lab/?staff=clive#doe-corp-hq`.
 - **Add a person:** they need an entry here, someone with the same `id` in the building, and two portraits in `doe-corp-hq/staff/`.
 
 The people are fictional, but the controls are real claims about the lab. When one is built or tested, change its `label:` under `controls:` or `apps:`.
 
-The window itself is the personnel script and stylesheet in `~/janedoessecurity/doe-corp-hq/`, and the portraits come from the portraits script in its `art` folder. Run the embed build script after changing the window.
+The window itself is the personnel script and stylesheet in `~/janedoessecurity/doe-corp-hq/`, and the portraits come from the portraits script in its `art` folder. Run the embed build script and the small office's build script after changing the window, because both views use it.
 
 ## Add a book result
 
@@ -269,13 +271,15 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | Lab status list, and build log lines with no post | `_data/lab.yml` |
 | Experiments on the lab page | nothing: it lists every post labelled `tested` |
 | What the status labels mean | `_data/labels.yml` |
-| Buttons under the building | `_includes/hq-doors.html` |
+| Buttons under the viewer | `_includes/hq-doors.html` |
 | Diagram, networks, firewall policy, decisions | `architecture.md` |
 | Rack and stack table | `_data/hardware.yml` |
 | Attack ward, attack table, outpatients | `_data/ward.yml` |
 | Evidence Locker | `_data/evidence.yml` and `evidence/files/` |
 | Departments map | `_data/departments.yml` |
-| Doe Corp HQ, the building on the lab page | `_data/hq.yml` |
+| The three views of Doe Corp and what's said about them | `_data/views.yml` |
+| Infrastructure View's rooms and equipment | `_data/hq.yml` |
+| The office, DoeOS and its programs | the small office's folder in the studio repo. See `DOEOS.md` there |
 | AwareByte episodes | `_awarebyte/` |
 | Flack conversations and statuses | `_data/flack.yml` |
 | AUTHur accounts, applications and groups | `_data/authur.yml` |
