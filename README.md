@@ -4,7 +4,7 @@ Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
 
 Written by Jane, documenting the journey along the way.
 
-**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [change the building](#change-the-building) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
+**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [change the building](#change-the-building) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
 
 **Look up:** [post settings](#post-settings) · [formatting](#formatting) · [where things live](#where-things-live) · [design system](#design-system) · [brand](#brand) · [yearly jobs](#yearly-jobs)
 
@@ -155,11 +155,24 @@ AUTHur 98 is Doe Corp's identity program: accounts, sign-in methods and who can 
 
 The AUTHur guide covers accounts, applications, groups, lab snapshots and using it in an episode. Never connect it to the real Keycloak.
 
+## Add to Jane's Office
+
+The room at `/doe-corp-hq/small/#janes-office` fills itself from what's already on the site:
+
+- **A book:** add it to `_data/library.yml`. It gets a spine on the shelf, in its own colours.
+- **A post, a case, some research or an episode:** publish it as usual. The notebook, case files, screens and awareness pile show the newest.
+- **A verdict:** confirm it in `_data/verdicts.yml`, and it appears on the typewriter.
+- **What an object says, or where it leads:** `_data/janes_office.yml`. The site checks say if it's out of step with the room.
+- **A new object, such as another certificate:** this has to be drawn first. The steps are in the small office's own README, in the studio repo.
+
+Only true things go in: nothing unearned, and nothing about home or an employer.
+
 ## Update the staff files
 
 Clicking someone in Doe Corp HQ opens their file in Personnel Manager 98. It all comes from `_data/staff.yml`.
 
 - **Change a file:** edit the person's entry. The biography, activities and quotes take turns, so add as many as you like. Each person has three `traits:`, and the last one is the joke.
+- **Names:** first names only. `surname:` is optional, and only shows in formal records.
 - **Change their colours:** edit `look:`. The original drawing changes straight away, and the figures and portraits when they're next rendered.
 - **Link a post or evidence to someone:** put `staff: [jane, clive]` in the post's front matter, or on the item in `_data/evidence.yml`. It appears under their incident history.
 - **Add an incident:** add it under `incidents:`, with a label and what each person did. Only add what's really on the site.
@@ -269,7 +282,8 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | Barry the canary and Canary Monitor 98 | `_data/canary.yml`. When the real one is running, see the Barry guide |
 | AwareByte wording, floor marks and object states | `_data/awarebyte.yml` |
 | Doe Corp staff files | `_data/staff.yml` |
-| Library shelf | `_data/library.yml` |
+| Library shelf | `_data/library.yml`. Also fills the bookcase in Jane's Office |
+| What's in Jane's Office | `_data/janes_office.yml` |
 | Book verdicts and the typewriter | `_data/verdicts.yml` |
 | Kay's announcements | `_data/kay.yml`. Jokes only, never lab status. Add `?kay` to the address to hear one straight away |
 | Volumes (the floppies) | `_data/volumes.yml` |

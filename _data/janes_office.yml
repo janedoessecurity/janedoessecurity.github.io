@@ -1,0 +1,55 @@
+# What the things in Jane's Office say, and where they lead (/doe-corp-hq/small/#janes-office). Only true things: nothing unearned, no employer, no home details.
+#
+# The lists fill themselves, so most additions need nothing here:
+#   a book           _data/library.yml. It appears on the shelf, with its own spine
+#   a case           _data/evidence.yml, once it's approved, or a post with  type: case-file
+#   an article       publish it. The three newest are in the notebook
+#   research         a post with  type: research  (AI security too)
+#   awareness        a published AwareByte episode, or a post with  type: human-risk
+#   a verdict        _data/verdicts.yml, once it's confirmed. It appears on the typewriter
+#
+# id:    the object in the room. A new object, such as another certificate, has to be drawn first, and given a place in OBJECTS in small.html
+# go:    one link
+# shows: which list appears under it: writing, research, cases, awareness, verdicts or books. An empty list isn't shown
+places:
+  - { id: cissp, name: "CISSP", say: "Certified Information Systems Security Professional." }
+  - { id: msc, name: "MSc Cyber Security", say: 'The long version of "it depends".' }
+  - { id: bsc, name: "BSc Computer Science", say: "Where it began." }
+  - id: books
+    name: "The bookshelf"
+    say: "The real library. One idea from each book gets tested in the lab, and the green one is up next."
+    go: { title: "Open the library", url: /library/ }
+    shows: books
+  - id: awareness
+    name: "Human risk and awareness"
+    say: "Too tall for the shelf. Most of it is about people."
+    go: { title: "Watch AwareByte", url: /awarebyte/ }
+    shows: awareness
+  - id: screens
+    name: "Research"
+    say: "AI security, old incidents and how things work. One screen is for reading. The other one is also for reading."
+    shows: research
+  - id: files
+    name: "Case files"
+    say: "What was collected, and what it showed. The cabinet underneath only opens one way."
+    go: { title: "Open the Evidence Locker", url: /evidence/ }
+    shows: cases
+  - id: notebook
+    name: "The notebook"
+    say: "Every post starts as a page in here."
+    go: { title: "Read the posts", url: /posts/ }
+    shows: writing
+  - id: typewriter
+    name: "The typewriter"
+    say: "An Olympia Monica S. No updates since it was made."
+    go: { title: "See the real one", url: /library/ }
+    shows: verdicts
+  - { id: disk, name: "A purple floppy disk", say: "1.44 MB. Nobody has ransomwared it yet." }
+  - id: rack
+    name: "The home lab"
+    say: "Drawn from the real rack, orange robot included."
+    go: { title: "See what each piece does", url: "/lab/#behind-the-pixels" }
+  - id: barry
+    name: "Barry"
+    say: "Junior Threat Detection Analyst. He likes a window seat."
+    go: { title: "Meet Barry", url: "/doe-corp-hq/?embed=1&scene=building-tour&autoplay=0&barry=1" }

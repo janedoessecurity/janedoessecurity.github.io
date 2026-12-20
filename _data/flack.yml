@@ -73,7 +73,7 @@ people:
 
 # People from outside. They're marked as external wherever they appear
 guests:
-  other-alan: { name: Alan Doe, role: "Guest account", account: "alan.doe.work (guest)", joined: "Today, 10:38" }
+  other-alan: { name: Alan, role: "Guest account", account: "alan.doe.work (guest)", joined: "Today, 10:38" }
 
 # Channels and direct messages, in the order they're listed. A direct message has `with:` instead of `name:`
 chats:
@@ -342,7 +342,7 @@ chats:
         - "It wants personal details, quickly, and asks Kay not to tell anyone."
         - "Kay checked with the real Alan another way, and didn't use the conversation to check the conversation."
     messages:
-      - { day: Tuesday, at: "10:38", system: "Alan Doe has joined as an external guest." }
+      - { day: Tuesday, at: "10:38", system: "Alan has joined as an external guest." }
       - { at: "10:41", from: other-alan, text: "Hi Kay, it's Alan. I'm on my other account." }
       - { at: "10:42", from: other-alan, text: "I need the names and phone numbers of everyone visiting this week. Quick as you can, I'm about to go into a meeting." }
       - { at: "10:44", from: kay, text: "The whole visitor register?" }

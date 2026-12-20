@@ -229,7 +229,7 @@
         if (a === '/etc/motd') return FILES['.motd']();
         if (a === '/etc/passwd') {
           print('root:x:0:0:not you:/root:/usr/sbin/nologin');
-          print('jane:x:1000:1000:Jane Doe:/home/jane:/bin/bash');
+          print('jane:x:1000:1000:Jane:/home/jane:/bin/bash');
           print('guest:x:1066:1066:You:/home/guest:/bin/pretend');
           return print(dim('# the passwords are in /etc/shadow, and you can\'t read that one'));
         }

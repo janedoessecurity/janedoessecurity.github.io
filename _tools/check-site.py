@@ -182,6 +182,8 @@ def floor_plan(site):
             if i not in who: yield None, f"{name} (staff files) names {i}, who isn't in _data/staff.yml"
     for i in [i for talk in staff["conversations"] + (staff.get("rarely") or []) for i, _ in talk] + [i for p in support for i, _ in p["remarks"]] + [c["id"] for p in staff["people"] for c in p.get("colleagues") or []]:
         if i not in who: yield None, f"{i} isn't in _data/staff.yml"
+    for p in staff["people"]:
+        if " " in p["name"] or p.get("surname") == "Doe": yield None, f"{p['name']} (staff files): `name` is a first name on its own, and nobody's surname is Doe"
     for p in support:
         if p["id"] in who: yield None, f"{p['name']} is in _data/staff.yml twice"
         if any(not 1 <= n <= 10 for n in p["ratings"].values()): yield None, f"{p['name']} (staff files) has a rating that isn't from 1 to 10"
@@ -195,6 +197,17 @@ def floor_plan(site):
                 if i not in staff[kind]: yield None, f"{p['name']} (staff files): {i} isn't under {kind}: in _data/staff.yml"
         for size in ("", "-small"):
             if not (site / f"doe-corp-hq/staff/{p['id']}{size}.webp").is_file(): yield None, f"{p['name']} has no portrait at doe-corp-hq/staff/{p['id']}{size}.webp"
+
+def janes_office(site):
+    """Jane's Office: every object has its words, and every link and book goes somewhere."""
+    try: d = json.loads((site / "doe-corp-hq/small/shelves.json").read_text()); page = (site / "doe-corp-hq/small/index.html").read_text()
+    except (OSError, ValueError) as e: yield None, f"the shelves are missing or broken ({e})"; return
+    drawn = set(re.findall(r"\{id:'([a-z]+)',at:", page)); said = {p["id"] for p in d["places"]}
+    for i in sorted(drawn ^ said): yield None, f"{i} is in {'the room but not _data/janes_office.yml' if i in drawn else '_data/janes_office.yml but not the room'}"
+    for p in d["places"]:
+        if p.get("go"): yield p["go"][1], None
+        if p["shows"] not in (None, "writing", "research", "cases", "awareness", "verdicts", "books"): yield None, f"{p['name']} shows {p['shows']}, which isn't a list"
+        for i in p["items"]: yield i["url"], None
 
 class Anything:
     def __contains__(self, _): return True
@@ -471,6 +484,9 @@ def built(site):
     for link, wrong in floor_plan(site):
         if wrong: yield f"doe-corp-hq/plan.json: {wrong}"
         elif site / "doe-corp-hq/index.html" in pages: pages[site / "doe-corp-hq/index.html"].links.append(link)
+    for link, wrong in janes_office(site):
+        if wrong: yield f"doe-corp-hq/small/shelves.json: {wrong}"
+        elif site / "doe-corp-hq/small/index.html" in pages: pages[site / "doe-corp-hq/small/index.html"].links.append(link)
     yield from flack(site); yield from authur(site); yield from canary(site)
     if (site / "awarebyte").is_dir(): yield from episodes(site)
     art = site / "doe-corp-hq/art"; stamp = hashlib.sha256(b"".join((art / n).read_bytes() for n in ("cast.json", "cast.webp", "sprites-half.webp", "sprites.json", "sprites.webp"))).hexdigest()[:10]

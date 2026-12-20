@@ -5,12 +5,14 @@
 # Posts and evidence add themselves: put  staff: [jane, clive]  in a post's front matter, or on an item in _data/evidence.yml.
 # look: their colours, everywhere. The building, the figures and the portraits all take them from here (the last two when they're next rendered).
 # traits: three each, the last one gently funny. None of them scores intelligence or competence.
+# name: what everybody calls them, so a first name on its own. `id` is what everything else refers to, so a name can change without breaking anything.
+# surname: optional, and nobody has one yet. If a story ever needs one, it only shows in formal records (Personnel Manager and AUTHur), never in conversation. Never Doe: they aren't related.
 # Portraits are doe-corp-hq/staff/<id>.webp and <id>-small.webp. Show one in a post with:  {% include staff.html id="clive" %}
 
 people:
   - id: kay            # the same id as in the building
     number: DC-001
-    name: Kay Doe
+    name: Kay
     role: Receptionist
     department: Reception and Administration
     room: reception    # from _data/hq.yml
@@ -44,7 +46,7 @@ people:
 
   - id: jane
     number: DC-002
-    name: Jane Doe
+    name: Jane
     role: Security Engineer
     department: Security Operations
     room: security
@@ -81,7 +83,7 @@ people:
 
   - id: clive
     number: DC-003
-    name: Clive Doe
+    name: Clive
     role: IT Systems Administrator
     department: Infrastructure and IT
     room: server-room
@@ -115,7 +117,7 @@ people:
 
   - id: barbara
     number: DC-004
-    name: Barbara Doe
+    name: Barbara
     role: Finance Manager
     department: Finance
     room: staff-office
@@ -150,7 +152,7 @@ people:
 
   - id: alan
     number: DC-005
-    name: Alan Doe
+    name: Alan
     role: Managing Director
     department: Executive Management
     room: hr
@@ -187,7 +189,7 @@ people:
 
   - id: viktor
     number: DC-006
-    name: Viktor Doe
+    name: Viktor
     role: Software Developer
     department: Software Development
     room: staff-office

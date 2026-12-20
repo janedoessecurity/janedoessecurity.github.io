@@ -106,7 +106,7 @@ rooms:
     spot: [5.2, 1.9, 14]
     label: planned
     about: "A pretend staff app that signs people in through Keycloak. Staff will reach it on port 443, and the street won't reach it at all."
-    aside: "Alan Doe borrowed the desk for a week. That was years ago."
+    aside: "Alan borrowed the desk for a week. That was years ago."
     kit: [pi-1]
     pattern: planks
     furniture:
@@ -172,7 +172,7 @@ rooms:
     area: [9, 0, 13, 6]
     spot: [11.5, 1.8, 22]
     label: designed
-    about: "Jane Doe watches the wall. Everyone else notices what the wall can't. Grafana's alert rules will run here, on a second Pi that Doe Corp can't reach."
+    about: "Jane watches the wall. Everyone else notices what the wall can't. Grafana's alert rules will run here, on a second Pi that Doe Corp can't reach."
     aside: "If it's quiet, either all is well or the logging is broken."
     kit: [pi-2]
     pattern: inlay

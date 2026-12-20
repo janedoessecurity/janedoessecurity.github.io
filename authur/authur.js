@@ -61,7 +61,7 @@
       events(es) { return el('ul', 'au-list au-events', ...es.map(e => el('li', '', el('time', '', e.when), lamp(EVENTS[e.kind]), el('span', 'au-sub', e.who ? el('b', '', e.who + ': ') : '', e.text)))); },
     };
   }
-  function card(X, p) { return el('div', 'au-card', face(p, 92), el('div', '', el('p', 'au-no', p.number), el('p', 'au-name', p.name), el('p', '', p.role), el('p', 'au-lamps', lamp(X.T.status(p)), lamp(['MFA: ' + X.T.mfa(p)[0].toLowerCase(), X.T.mfa(p)[1]]), X.T.privileged(p) ? lamp(['Privileged', 'warn']) : ''))); }
+  function card(X, p) { return el('div', 'au-card', face(p, 92), el('div', '', el('p', 'au-no', p.number), el('p', 'au-name', p.surname ? `${p.name} ${p.surname}` : p.name), el('p', '', p.role), el('p', 'au-lamps', lamp(X.T.status(p)), lamp(['MFA: ' + X.T.mfa(p)[0].toLowerCase(), X.T.mfa(p)[1]]), X.T.privileged(p) ? lamp(['Privileged', 'warn']) : ''))); }
 
   /* ---------------- the whole app ----------------
      box: what it sits in. o: { who, page, onClose, onMinimise, person: [[label, fn(person)]], openApp: { flack: fn(person), personnel: fn(person) }, quiet } */

@@ -372,7 +372,7 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
    card: the box in the top-right corner. */
 const SCENES = [
   { id:'mfa-fatigue', title:'MFA fatigue', short:'MFA FATIGUE', loop:false, beats:[
-    { phase:'setup', clock:'MON 12:31', dur:4200, caption:"Viktor Doe is eating lunch at their desk.",
+    { phase:'setup', clock:'MON 12:31', dur:4200, caption:"Viktor's having lunch at his desk.",
       set:{lunch:true, street:true}, say:[{who:'viktor', text:'Lunch at last.', at:.15}] },
     { phase:'attack', clock:'MON 12:32', dur:5200, caption:"Outside, an attacker has Viktor's password from an old breach. They sign in as Viktor.",
       flows:[{from:'van', to:'reception', color:'#ef6a5f'}], say:[{who:'attacker', text:'viktor.doe / Summer2026!', at:.1}] },
@@ -697,11 +697,11 @@ const SPR={
 const WALK=[[".op..po.",".bb..bb."],[".op.po..",".bb.bb.."]];
 const CHAR_DEFS={
   // Doe Corp's permanent staff. looks: which finished drawing they use. Clive walks, so is under people: in the blog's _data/hq.yml
-  kay:     {name:'Kay Doe · Receptionist', x:1.55, y:5.35, sit:true, hair:'long',  pal:{h:'#3b2530', s:'#c98f66', t:'#8f36cc'}},
-  viktor:  {name:'Viktor Doe · Software developer', looks:'viktor', x:5.95, y:7.05, sit:true, hair:'short', pal:{h:'#2c232b', s:'#eec5a6', t:'#1f6c72'}},
-  barbara: {name:'Barbara Doe · Finance manager', looks:'barbara', x:7.95, y:5.15, sit:true, hair:'long', pal:{h:'#cfced8', s:'#f3cbb0', t:'#8c2842'}},
-  alan:    {name:'Alan Doe · Managing director', looks:'alan', x:5.15, y:1.35, sit:true, hair:'short', pal:{h:'#1c151a', s:'#74492c', t:'#2f3f78'}},
-  jane:    {name:'Jane Doe · Security engineer', x:11.55, y:1.75, sit:true, hair:'long', pal:{h:'#2b2033', s:'#f0c6a0', t:'#a47cf0'}},
+  kay:     {name:'Kay · Receptionist', x:1.55, y:5.35, sit:true, hair:'long',  pal:{h:'#3b2530', s:'#c98f66', t:'#8f36cc'}},
+  viktor:  {name:'Viktor · Software developer', looks:'viktor', x:5.95, y:7.05, sit:true, hair:'short', pal:{h:'#2c232b', s:'#eec5a6', t:'#1f6c72'}},
+  barbara: {name:'Barbara · Finance manager', looks:'barbara', x:7.95, y:5.15, sit:true, hair:'long', pal:{h:'#cfced8', s:'#f3cbb0', t:'#8c2842'}},
+  alan:    {name:'Alan · Managing director', looks:'alan', x:5.15, y:1.35, sit:true, hair:'short', pal:{h:'#1c151a', s:'#74492c', t:'#2f3f78'}},
+  jane:    {name:'Jane · Security engineer', x:11.55, y:1.75, sit:true, hair:'long', pal:{h:'#2b2033', s:'#f0c6a0', t:'#a47cf0'}},
   // only here when a scene needs them. The attacker comes and goes with the van: set:{street:true} in a beat brings both
   attacker:{name:'Attacker', x:4.4, y:11.55, sit:false, hidden:true, hair:'hood', laptop:true, bad:true, pal:{h:'#34343f', s:'#6e5a50', t:'#34343f', p:'#22222b', b:'#111116', e:'#ff6b5e'}},
   impostor:{name:'"Viktor"', looks:'fakeviktor', x:1.5, y:9.8, sit:false, hidden:true, hair:'short', bad:true, pal:{h:'#2c232b', s:'#eec5a6', t:'#1f6c72', o:'#d8433a'}}
@@ -1566,7 +1566,7 @@ const rated=x=>[named(x.name||x.title,x.url),' ',tag(x.label),el('span','pmnote'
 const PM_PAGES={
   file(p){
     const top=el('div','pmtop'), pic=el('div','pmpic'), id=el('div','pmid'), dl=el('dl'), lcd=el('p','pmlcd'), bio=el('p','',turn(p.id,'bio',p.biography));
-    pic.append(picture(p.id,false,162,192)); dl.append(field('File',p.number),field('Position',p.role),field('Department',p.department)); lcd.append(el('small','','Current activity'),turn(p.id,'now',p.activities)); id.append(el('h3','',p.name),dl,lcd); top.append(pic,id);
+    pic.append(picture(p.id,false,162,192)); dl.append(field('File',p.number),...(p.surname?[field('Full name',`${p.name} ${p.surname}`)]:[]),field('Position',p.role),field('Department',p.department)); lcd.append(el('small','','Current activity'),turn(p.id,'now',p.activities)); id.append(el('h3','',p.name),dl,lcd); top.append(pic,id);
     const more=btn('pmmore','Another entry','',()=>{ bio.textContent=turn(p.id,'bio',p.biography); told.textContent=bio.textContent; }), notes=well('Biography','mint',bio); if(p.biography.length>1) notes.append(more);
     const meter=m=>{ const dial=el('div','pmdial'), bar=el('div','pmsegs'), on=Math.max(1,Math.round(m.value/5)); for(let i=0;i<20;i++){ const s=el('i',i<on?'on':''); s.style.setProperty('--i',i); bar.append(s); }
       dial.tabIndex=0; dial.setAttribute('role','meter'); dial.setAttribute('aria-label',m.name); dial.setAttribute('aria-valuemin','0'); dial.setAttribute('aria-valuemax','100'); dial.setAttribute('aria-valuenow',m.value); dial.setAttribute('aria-valuetext',`${m.value}%. ${m.tip}`); dial.dataset.tip=m.tip; dial.append(icon(m.icon),el('b','',m.name),bar,el('output','',m.value+'%')); return dial; };
