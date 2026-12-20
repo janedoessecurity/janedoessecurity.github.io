@@ -204,7 +204,10 @@ The Lab and Architecture pages fill themselves from small files in `_data/`. Say
 | Add a log source | `_data/telemetry.yml` |
 | Add or test a firewall rule | `_data/policies.yml` |
 | Update ATT&CK | nothing. The table is built from tested cases, detections and control tests |
-| Choose the featured investigation | `featured:` in `_data/lab.yml` |
+| Choose the latest finding, near the top of /lab/ | `featured:` in `_data/lab.yml`. It has to be a tested case |
+| Give planned work its engineering question | `question:` on its line under `status:` in `_data/lab.yml` |
+| Add or retire a known limitation | `limits:` in `_data/lab.yml`. Take a line out when it stops being true |
+| Connect a finding to people | `human:` on the case in `_data/cases.yml`, only where there's something real to say |
 | Add a build milestone or a dated photo | `log:` in `_data/lab.yml` |
 | Say what's different in a real company | `beyond:` on the case in `_data/cases.yml` |
 | Connect it to Doe Corp | `staff:` on the post or evidence, and `behind:` in an AwareByte episode |

@@ -55,6 +55,7 @@ cases:
       - { id: M1032, name: Multi-factor Authentication, outcome: to try, note: "Next on the list: a correct password alone should open nothing." }
     worked: "The rule that counts accounts failing together."
     failed: "The rule that counts failures on one account, and account lockout. Both were watching one account at a time."
+    human: "A spray never locks anybody out, so nobody sees anything odd and there's nothing for them to report. The only witness is the log."
     limitations: "One Raspberry Pi, six fictional accounts and no separate networks yet. The rule notices a spray, but doesn't stop one."
     next: "Add a second factor, then repeat it from the Outside network once the networks are up."
     posts: [/watching-sign-ins-password-spray/, /what-account-lockout-stops/]
@@ -81,6 +82,7 @@ cases:
     controls:
       - { id: M1036, name: Account Use Policies, outcome: worked, note: "Keycloak locked the account on the fifth failure. After that, even the right password was refused." }
     worked: "Account lockout, set to five failures."
+    human: "Lockout protects the account and inconveniences its owner. Five bad guesses from anyone will lock a colleague out, and the first person to notice will be them."
     limitations: "Anyone can lock a colleague out on purpose with five bad guesses. It was tested on one Raspberry Pi, with no separate networks yet."
     posts: [/what-account-lockout-stops/, /watching-sign-ins-password-spray/]
   - ref: CF-003

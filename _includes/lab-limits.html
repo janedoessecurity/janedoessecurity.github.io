@@ -1,0 +1,6 @@
+{%- comment -%} What the lab can't tell me yet, from `limits:` in _data/lab.yml. Only what's true of the lab as it stands. {%- endcomment -%}
+<details class="fold" id="known-limitations"><summary>Known limitations</summary>
+<ul class="lab-limits">
+{% for l in site.data.lab.limits %}<li><b>{{ l.what }}.</b> {{ l.detail }}</li>
+{% endfor %}</ul>
+</details>

@@ -1535,6 +1535,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   .lab-step { color: $text; }
   .lab-check { display: block; font-size: 13px; color: $textMuted; }
+  .lab-q { display: block; font-size: 13px; color: $textMuted; font-style: italic; }
   .lab-rest { margin: 12px 0 0; font-size: 13px; color: $textMuted; }
 
   .lab-updated {

@@ -1,13 +1,16 @@
 {%- comment -%} Where the lab has got to, from _data/lab.yml. The terminal's `status` command and the Lab Defragmenter read this list off the page. {%- endcomment -%}
 {%- assign lab = site.data.lab -%}
+<p class="lab-sum">{{ lab.status | where: "label", "operational" | size }} of {{ lab.status | size }} parts running, and {{ lab.status | where: "check", "partial" | size }} partly tested. Anything designed or planned says which question it has to answer.</p>
+<details class="fold" id="status-list"><summary>Part by part</summary>
 <div class="lab-status">
 <p class="lab-status-cmd">doecorp status</p>
 <ul>
-{% for s in lab.status %}<li><span class="lab-step">{{ s.what }}</span><span class="lab-state {% case s.label %}{% when "operational", "tested" %}lab-state-done{% when "in-progress", "installed", "configured" %}lab-state-next{% else %}lab-state-planned{% endcase %}">{% include label.html id=s.label %}</span><span class="lab-about"><span class="lab-detail">{{ s.detail }}</span>{% unless s.check == "not-evaluated" %} <small class="lab-check">{{ site.data.validation[s.check].name }}</small>{% endunless %}</span></li>
+{% for s in lab.status %}<li><span class="lab-step">{{ s.what }}</span><span class="lab-state {% case s.label %}{% when "operational", "tested" %}lab-state-done{% when "in-progress", "installed", "configured" %}lab-state-next{% else %}lab-state-planned{% endcase %}">{% include label.html id=s.label %}</span><span class="lab-about"><span class="lab-detail">{{ s.detail }}</span>{% if s.question %} <small class="lab-q">{{ s.question }}</small>{% endif %}{% unless s.check == "not-evaluated" %} <small class="lab-check">{{ site.data.validation[s.check].name }}</small>{% endunless %}</span></li>
 {% endfor %}</ul>
 <p class="lab-rest">Anything without a test result hasn&rsquo;t been evaluated.</p>
 <p class="lab-updated" id="labUpdated" data-updated="{{ lab.updated | date: '%Y-%m-%d' }}">last updated {{ lab.updated | date: "%d %b %Y" }}</p>
 </div>
+</details>
 <details class="fold"><summary>What the labels and numbers mean</summary>
 <p>There are two separate questions. How far has something been built?</p>
 {% include label-key.html %}

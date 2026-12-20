@@ -1,6 +1,6 @@
 {%- comment -%} Detection records, from _data/detections.yml. A missing field has no row. {%- endcomment -%}
 {% for r in site.data.detections %}{% assign src = site.data.telemetry | where: "id", r.source | first %}<details class="rec retro-win" id="{{ r.ref }}">
-<summary><span class="rec-ref">{{ r.ref }}</span> <b>{{ r.name }}</b> <span class="rec-tags">{% include label.html id=r.label %} {% include check.html id=r.check %}</span></summary>
+<summary><span class="rec-ref">{{ r.ref }}</span> <b>{{ r.name }}</b> <span class="rec-meta">{{ src.name }} · {{ r.attack | join: ", " }}</span> <span class="rec-tags">{% include label.html id=r.label %} {% include check.html id=r.check %}</span></summary>
 <div class="retro-well rec-in"><dl class="rec-dl">
 <div><dt>Objective</dt><dd>{{ r.objective }}</dd></div>
 <div><dt>Hypothesis</dt><dd>{{ r.hypothesis }}</dd></div>

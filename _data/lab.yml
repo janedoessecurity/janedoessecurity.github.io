@@ -27,11 +27,19 @@ status:
   - { what: sign-in, label: operational, check: partial, detail: "Keycloak on a single Pi. Lockout has been tested against two attacks" }
   - { what: detection, label: operational, check: partial, detail: "two rules, each shown to catch the attack it was written for" }
   - { what: buttons, label: operational, check: not-evaluated, detail: "they start a clock and save the sign-in log, as a drill" }
-  - { what: networks, label: designed, check: not-evaluated, detail: "five of them, and who can reach what" }
-  - { what: containment, label: designed, check: not-evaluated, detail: "nothing real is cut off yet" }
-  - { what: logging, label: planned, check: not-evaluated, detail: "Grafana and Loki on the second Pi" }
-  - { what: lockdown, label: planned, check: not-evaluated, detail: "harden Pi 1, and see what Outside can see when it scans it" }
-  - { what: canary, label: planned, check: not-evaluated, detail: "a decoy that nobody should ever touch" }
+  - { what: networks, label: designed, check: not-evaluated, detail: "five of them, and who can reach what", question: "Can a compromised machine reach my home network, or the kit that manages the lab?" }
+  - { what: containment, label: designed, check: not-evaluated, detail: "nothing real is cut off yet", question: "Can containment be safe, reversible and auditable?" }
+  - { what: logging, label: planned, check: not-evaluated, detail: "Grafana and Loki on the second Pi", question: "What evidence survives if Pi 1 is lost, or taken over?" }
+  - { what: lockdown, label: planned, check: not-evaluated, detail: "harden Pi 1, and see what Outside can see when it scans it", question: "What can somebody on the Outside network learn about Pi 1?" }
+  - { what: canary, label: planned, check: not-evaluated, detail: "a decoy that nobody should ever touch", question: "Would I notice somebody touching something that nobody has a reason to touch?" }
+# What the lab can't tell me yet. Shown folded under "Where it's at". Take a line out when it stops being true
+limits:
+  - { what: "One Pi does everything", detail: "Keycloak, both detection rules and the logs all run on Pi 1, which is also the machine I attack. Whoever takes it over gets the evidence too." }
+  - { what: "Nothing is separated yet", detail: "Pi 1 sits on my home network. The five networks and their rules are designed, not built, and nothing has tried to get past them." }
+  - { what: "A small test population", detail: "Six fictional accounts, one attacker and one run of each attack. Each rule has only been tested against the attack it was written for." }
+  - { what: "No baseline", detail: "I haven't measured how often the rules go off on an ordinary day, so there's no false-positive figure, and I'm not going to guess one." }
+  - { what: "The screen is the alert", detail: "If Pi 1 or its logs stop, the rack screen goes quiet, and a quiet screen looks just like a quiet day." }
+  - { what: "Containment is simulated", detail: "The buttons start a clock and save the sign-in log. Nothing is cut off." }
 # The engineering diary on /lab/#build-log. Posts add themselves, so this is only for what has no post. Failures belong here too
 # more: and a dated photo: are optional. See _templates/lab-records.yml
 log:

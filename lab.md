@@ -22,11 +22,15 @@ lab_tab: overview
 <figure><a href="#behind-the-pixels"><img src="{{ rk.photo.small | relative_url }}" width="640" height="968" alt="My real lab rack, lit purple, with an orange robot on top. Goes to the rack inspector" /></a><figcaption>The real one, {{ rk.photo.taken | date: "%-d %B %Y" }}</figcaption></figure>
 </div>
 
+{% include lab-featured.html %}
+
 {% include lab-system.html %}
 
 ### Where it's at
 
 {% include lab-status.html %}
+
+{% include lab-limits.html %}
 
 <nav class="lab-jump" aria-label="Straight to the technical parts"><b>Straight to:</b> <a href="{{ '/lab/architecture/' | relative_url }}">network architecture</a> <a href="#detection-engineering">detection engineering</a> <a href="#attack-validation">ATT&amp;CK validation</a> <a href="#control-validation">security controls</a> <a href="#incident-response">incident response</a> <a href="{{ '/evidence/' | relative_url }}">Evidence Locker</a></nav>
 
@@ -68,9 +72,7 @@ The design is five networks, with traffic between them denied by default. Nothin
 
 Everything marked as tested has been run in the lab, and the results are real.
 
-{% include lab-featured.html %}
-
-### Other experiments
+### Every experiment so far
 
 {% include experiments.html %}
 

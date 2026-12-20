@@ -32,7 +32,8 @@
 .rec a.attack-badge,.sec-table a.attack-badge,.feat a.attack-badge{background:var(--w-face);color:var(--w-brand);border-color:var(--w-shade)}
 .entry .rec-in a:not(.attack-badge),.entry .sec-table a:not(.attack-badge),.entry .feat h3 a{color:var(--w-link);text-decoration:underline;text-underline-offset:3px}
 
-.feat{margin:20px 0 28px}.feat-body{padding:18px 20px 20px}.entry .feat h3{margin:0 0 8px;font-size:22px;line-height:1.3}.entry .feat p{margin:0 0 10px}.entry .feat .feat-go{margin:16px 0 0}
+.feat{margin:24px 0}.feat-tech{font:14px/1.5 'JetBrains Mono',monospace;color:var(--w-ink-2)}.rec-meta{font-size:13px;color:var(--w-ink-2)}
+.entry .lab-sum{margin:0 0 10px}.entry .lab-limits{margin:8px 0 0;padding-left:20px}.entry .lab-limits li{margin:0 0 8px}.feat-body{padding:18px 20px 20px}.entry .feat h3{margin:0 0 8px;font-size:22px;line-height:1.3}.entry .feat p{margin:0 0 10px}.entry .feat .feat-go{margin:16px 0 0}
 :root .feat .retro-bar{margin:0;color:#fff}
 
 /* the wide tables: wider than the text, and a list of cards on a phone */
