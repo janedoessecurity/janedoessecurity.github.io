@@ -10,18 +10,19 @@
 .tv-sheet ul{margin:0;padding-left:20px}.tv-sheet li{margin:0 0 4px;color:var(--ink)}
 .tv-sheet a{color:#5A25A0;text-decoration:underline;text-underline-offset:3px}
 .tv-sheet b,.tw-paper b{color:inherit}
-.tv-stamp{display:inline-block;margin:2px 0 8px;padding:5px 12px;border:4px double;font-size:19px;line-height:1.2;text-transform:uppercase;transform:rotate(-2deg)}
-.tv-sheet .tv-stamp{color:var(--s-plan)}.tv-sheet .tv-stamp.is-ok{color:var(--s-ok)}.tv-sheet .tv-stamp.is-info{color:var(--s-info)}.tv-sheet .tv-stamp.is-warn{color:var(--s-warn)}
+/* a rubber stamp. Each verdict has its own colour and border, and always its name */
+.vd-still-relevant{--vd:#1F6B45}.vd-evolved{--vd:#2B3F73}.vd-mitigated{--vd:#6A2C5C}.vd-superseded{--vd:#7F5600}.vd-inconclusive{--vd:#45424C}
+.vd-stamp{display:inline-block;margin:2px 0 8px;padding:5px 12px;border:4px double;font:700 19px/1.2 'Courier Prime','Courier New',Courier,monospace;text-transform:uppercase;letter-spacing:1px;transform:rotate(-2deg);color:var(--vd)!important}
+.vd-stamp.vd-evolved,.vd-stamp.vd-mitigated{border-style:solid;border-width:3px}.vd-stamp.vd-mitigated{border-radius:10px}
+.vd-stamp.vd-superseded{border-width:3px 0;border-style:solid}.vd-stamp.vd-inconclusive{border:3px dashed}
 .tv-why{display:block}
 .tv-scan{margin:18px 0 0}.tv-scan img{display:block;max-width:min(100%,420px);height:auto;border:1px solid #CFC6AE}
 .tv-scan figcaption{margin-top:6px;font-size:15px;color:var(--soft)}
 .tv-text{margin-top:12px}.tv-text summary{cursor:pointer;padding:6px 0;font-weight:700}.tv-text div{padding:10px 14px;border-left:3px solid #CFC6AE}
-.tv-foot{margin:16px 0 0;font-size:16px}
 
 .tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px;align-items:center;margin-block:12px 48px;scroll-margin-top:90px}
 .tw h2{margin:0 0 8px;font:700 24px/1.25 'JetBrains Mono',monospace}
 .tw-intro p{margin:0 0 14px;color:var(--text-secondary)}
-.tw-steps{margin:0 0 16px;padding-left:24px}.tw-steps li{margin:0 0 6px}.tw-steps li::marker{color:var(--green);font-weight:700}
 .tw-kinds summary{cursor:pointer;padding:6px 0}.tw-kinds dl{margin:6px 0 0}.tw-kinds dt{font:600 15px/1.5 'JetBrains Mono',monospace}.tw-kinds dd{margin:0 0 8px;color:var(--text-secondary)}
 .tw-desk{background:repeating-linear-gradient(90deg,var(--wall) 0 32px,var(--wall2) 32px 64px);border:1px solid var(--border);border-radius:8px;padding:24px 20px 18px;overflow:hidden}
 .tw-desk[hidden]{display:none}
@@ -35,7 +36,7 @@
 .tw-platen{position:relative}.tw-body{position:relative;margin-top:-1px}
 .tw-do{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
 .tw-do [hidden]{display:none!important}
-.tw-do a{margin-left:auto;padding:6px 0}
+.tw-do span{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 18px}.tw-do a{padding:6px 0}
 @media(max-width:800px){.tw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.tv-sheet{padding:22px 18px 18px}.tv-sheet dl>div{grid-template-columns:minmax(0,1fr)}.tw-desk{padding:18px 10px 14px}.tw-paper{width:74%;padding:18px 14px 36px}}
 @media print{.tv-sheet{box-shadow:none}.tv-text{display:none}}

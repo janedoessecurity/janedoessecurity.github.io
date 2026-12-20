@@ -1,0 +1,14 @@
+# What the books are about. A book picks from these with `subjects:` in _data/library.yml. Add a line when a new interest turns up.
+engineering:        Security engineering
+detection:          Detection and response
+attackers:          Attackers and their techniques
+malware:            Malware analysis
+social-engineering: Social engineering
+human-risk:         Human risk and behaviour
+awareness:          Security awareness
+culture:            Security culture
+psychology:         Psychology
+ai:                 Artificial intelligence
+history:            Cybersecurity history
+society:            Technology and society
+strategy:           Security strategy

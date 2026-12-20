@@ -36,27 +36,50 @@ def photo_metadata(data):
             at += 12 + size
 
 def verdicts():
-    """A verdict has to point at a real, published, tested post, and Jane has to have confirmed it."""
+    """Books have their numbers and subjects. A verdict has to point at real books, evidence and a published post, and Jane has to have confirmed it."""
     text = lambda name: (ROOT / "_data" / name).read_text()
     field = lambda block, key: (re.search(rf"(?m)^  {key}:[ \t]*[\"']?(.*?)[\"']?[ \t]*(?:#.*)?$", block) or [0, ""])[1]
-    books, kinds, seen = {}, set(re.findall(r"(?m)^([a-z-]+):", text("verdict_types.yml"))), set()
+    items = lambda block, key: re.findall(r"[^\s,\[\]]+", field(block, key)); keys = lambda name: set(re.findall(r"(?m)^([a-z-]+):", text(name)))
+    written = {f"/{p.stem[11:]}/": p for p in (ROOT / "_posts").glob("*.md")}
+    cases = set(re.findall(r"(?m)^  - ref: (\S+)", text("cases.yml"))); proof = {e.split()[0] for e in re.split(r"(?m)^- ref: ", text("evidence.yml"))[1:] if "approved: true" in e}
+    books, refs, subjects, kinds, ways, seen = {}, set(), keys("subjects.yml"), keys("verdict_types.yml"), keys("methods.yml"), set()
     for b in re.split(r"(?m)^- id: ", text("library.yml"))[1:]:
-        books[b.split()[0]] = field(b, "year")
-        if field(b, "status") not in ("", "next"): yield f"_data/library.yml: {b.split()[0]} has status {field(b, 'status')}. Only `next` goes there; results go in _data/verdicts.yml"
+        name = b.split()[0]; at = f"_data/library.yml: {name}"; ref = field(b, "ref")
+        if name in books: yield f"{at} is there twice"
+        books[name] = field(b, "year")
+        if not re.fullmatch(r"BK-\d{3}", ref): yield f"{at} needs a `ref:` like BK-021"
+        elif ref in refs: yield f"{at}: {ref} is already another book's number"
+        refs.add(ref)
+        for k in ("title", "spine", "colour", "ink", "band", "width", "height"):
+            if not field(b, k) and not re.search(rf'(?m)^  {k}: "#', b): yield f"{at} has no `{k}:`"
+        if not items(b, "subjects"): yield f"{at} has no `subjects:`"
+        for k in items(b, "subjects"):
+            if k not in subjects: yield f"{at}: {k} isn't in _data/subjects.yml"
+        for k in items(b, "cases"):
+            if k not in cases: yield f"{at}: there's no case {k}"
+        for k in items(b, "posts"):
+            if k not in written: yield f"{at}: there's no published post at {k}"
+        if field(b, "status") not in ("", "next"): yield f"{at} has status {field(b, 'status')}. Only `next` goes there; results go in _data/verdicts.yml"
     for v in re.split(r"(?m)^- id: ", text("verdicts.yml"))[1:]:
         name = v.split()[0]; at = f"_data/verdicts.yml: {name}"
         if name in seen: yield f"{at} is used twice"
         seen.add(name)
-        for key in ("principle", "experiment", "because", "date", "post"):
+        for key in ("books", "principle", "method", "investigation", "because", "limits", "date", "post"):
             if not field(v, key): yield f"{at} has no `{key}:`"
         if not re.search(r"(?m)^  findings:[^\n]*\n    - \S", v): yield f"{at} has no findings"
         if field(v, "confirmed") != "true": yield f"{at} isn't confirmed, so it must not be in this public repo yet"
         if field(v, "verdict") not in kinds: yield f"{at}: verdict {field(v, 'verdict') or 'missing'} isn't in _data/verdict_types.yml"
-        if field(v, "book") not in books: yield f"{at}: no book called {field(v, 'book') or '(missing)'}"
-        elif not books[field(v, "book")]: yield f"{at}: add the book's `year:` to _data/library.yml"
-        hit = [p for p in (ROOT / "_posts").glob("*.md") if f"/{p.stem[11:]}/" == field(v, "post")]
+        for k in items(v, "method"):
+            if k not in ways: yield f"{at}: method {k} isn't in _data/methods.yml"
+        for k in items(v, "books"):
+            if k not in books: yield f"{at}: no book called {k}"
+            elif not books[k]: yield f"{at}: add the `year:` of {k} to _data/library.yml"
+        for k in items(v, "evidence"):
+            if k not in proof: yield f"{at}: {k} isn't approved evidence"
+        if field(v, "verdict") == "mitigated" and "practical" not in items(v, "method"): yield f"{at}: `mitigated` means a control was tested, so the method has to include practical"
+        hit = written.get(field(v, "post"))
         if not hit: yield f"{at}: there's no published post at {field(v, 'post') or '(missing)'}"
-        elif front_matter(hit[0].read_text()).get("label") != "tested": yield f"{at}: its post isn't labelled tested"
+        elif "practical" in items(v, "method") and front_matter(hit.read_text()).get("label") != "tested": yield f"{at}: its post isn't labelled tested"
         scan = re.search(r"(?m)^  scan:.*src: ([^,\s}]+)", v)
         if scan and not (ROOT / scan[1].lstrip("/")).is_file(): yield f"{at}: scan {scan[1]} doesn't exist"
         if re.search(r"(?m)^  scan:", v) and not (field(v, "transcript") and re.search(r"(?m)^  scan:.*alt: \S", v)): yield f"{at}: a scan needs `alt:` and a `transcript:`"

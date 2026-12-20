@@ -1,22 +1,14 @@
 {%- comment -%}
-  The typewriter on /library/: the last step of the research series. It types records from _data/verdicts.yml,
-  and follows the book picked on the shelf. The machine is drawn in typewriter.js.
+  The typewriter on /library/. It shows the newest record from _data/verdicts.yml, and can go back through the others.
+  The machine is drawn in typewriter.js. {% raw %}{% include typewriter.html done=confirmed_verdicts %}{% endraw %}
 {%- endcomment -%}
-{%- assign tw_done = site.data.verdicts | where: "confirmed", true | sort: "date" | reverse -%}
-<link rel="stylesheet" href="{{ '/typewriter.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <section class="tw" id="typewriter" aria-labelledby="tw-h">
   <div class="tw-intro">
-    <h2 id="tw-h">The typewriter</h2>
-    <p>Every book I test ends here, with a verdict typed on my own working typewriter.</p>
-    <ol class="tw-steps">
-      <li><b>Pick</b> a book from the shelf.</li>
-      <li><b>Find</b> one technique or principle in it.</li>
-      <li><b>Test</b> it at <a href="{{ '/lab/' | relative_url }}">Doe Corp</a>.</li>
-      <li><b>Write up</b> what happened.</li>
-      <li><b>Type</b> the verdict.</li>
-    </ol>
-    <p class="tw-count">{{ tw_done.size }} verdict{% unless tw_done.size == 1 %}s{% endunless %} so far. Real results only.</p>
-    <details class="tw-kinds"><summary>What the verdicts mean</summary><dl>{% for t in site.data.verdict_types %}<dt>{{ t[1].name }}</dt><dd>{{ t[1].about }}</dd>{% endfor %}</dl></details>
+    <h2 id="tw-h">The Verdict</h2>
+    <p>One idea from a book. One investigation. A typewritten verdict.</p>
+    <details class="tw-kinds"><summary>What do the verdicts mean?</summary>
+    <p>A verdict is about the one idea I looked at, under the conditions I looked at it. It isn&rsquo;t about the whole book.</p>
+    <dl>{% for t in site.data.verdict_types %}<dt class="vd-{{ t[0] }}">{{ t[1].name }}</dt><dd>{{ t[1].about }}</dd>{% endfor %}</dl></details>
   </div>
   <div class="tw-desk" id="tw-desk" hidden>
     <div class="tw-machine">
@@ -28,9 +20,9 @@
       <button type="button" class="retro-btn" id="tw-type">Type it out</button>
       <button type="button" class="retro-btn" id="tw-prev" hidden>‹ Newer</button>
       <button type="button" class="retro-btn" id="tw-next" hidden>Older ›</button>
-      <a id="tw-post" hidden>Read the post</a>
+      <span id="tw-links"></span>
     </div>
   </div>
   <p class="sr-only" id="tw-live" role="status"></p>
-  <noscript><ul class="tw-list">{% for v in tw_done %}{% assign tw_b = site.data.library | where: "id", v.book | first %}<li><a href="{{ v.post | relative_url }}">{{ tw_b.title }}</a>: {{ site.data.verdict_types[v.verdict].name }}. {{ v.because }}</li>{% endfor %}</ul></noscript>
+  <noscript>{% if include.done.size > 0 %}<ul class="tw-list">{% for v in include.done %}{% assign tw_b = site.data.library | where: "id", v.books[0] | first %}<li><a href="{{ v.post | relative_url }}">{{ tw_b.title }}</a>: {{ site.data.verdict_types[v.verdict].name }}. {{ v.because }}</li>{% endfor %}</ul>{% else %}<p>Awaiting first investigation. The ribbon is installed. The paper is loaded.</p>{% endif %}</noscript>
 </section>

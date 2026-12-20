@@ -17,7 +17,7 @@ places:
   - { id: bsc, name: "BSc Computer Science", say: "Where it began." }
   - id: books
     name: "The bookshelf"
-    say: "The real library. One idea from each book gets tested in the lab, and the green one is up next."
+    say: "The real library. Some of the ideas end up in the lab, and the green one is up next."
     go: { title: "Open the library", url: /library/ }
     shows: books
   - id: awareness

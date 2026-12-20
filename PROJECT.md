@@ -14,7 +14,7 @@ Jane's cybersecurity portfolio, blog and place to learn. The tagline is **Identi
 | The lab | The real rack, design, experiments, case files, evidence and build log |
 | Doe Corp, on the lab page | The fictional company, seen three ways |
 | AwareByte | Short animated episodes about human risk |
-| The library | Books, and one idea from each to test |
+| The Library | My books, and what happens when I investigate an idea from one |
 | About | Who writes this, and what's real |
 
 Those are the five menu places, plus Doe Corp inside the lab. New features go inside one of them.

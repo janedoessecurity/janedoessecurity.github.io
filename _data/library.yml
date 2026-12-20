@@ -1,9 +1,11 @@
-# The library shelf at /library/, in shelf order.
-# id: used by _data/verdicts.yml and in links (/library/#the-art-of-deception), so don't change it
-# year: when the book was published. Needed before it can have a verdict. Check it against the copy on the shelf
-# status: next = green bookmark, "up next" (one book at a time). Leave it out for the rest
-# Verdicts don't go here. Add a record to _data/verdicts.yml, and the book's card, stamp and the typewriter follow
+# The library: every book on the shelf at /library/ and in Jane's Office, in shelf order. This is the only list of them.
+# To add one, copy _templates/book.yml. It explains every field, and most are optional.
+# A book can just be on the shelf. It doesn't need an idea, an investigation or a verdict.
+# id and ref never change or get reused: links (/library/#the-art-of-deception) and verdicts depend on them.
+# Verdicts don't go here. Add a record to _data/verdicts.yml, and the card, its stamp and the typewriter follow.
 - id: how-the-internet-really-works
+  ref: BK-001
+  subjects: [society]
   title: "How the Internet Really Works"
   spine: "How the Internet Really Works"
   by: "Article 19"
@@ -15,6 +17,8 @@
   width: 42
   height: 296
 - id: the-art-of-intrusion
+  ref: BK-002
+  subjects: [attackers]
   title: "The Art of Intrusion"
   spine: "The Art of Intrusion"
   by: "Kevin Mitnick and William Simon"
@@ -26,11 +30,14 @@
   width: 46
   height: 270
 - id: the-art-of-deception
+  ref: BK-003
+  subjects: [social-engineering, human-risk]
   title: "The Art of Deception"
   spine: "The Art of Deception"
   year: 2002
   by: "Kevin Mitnick and William Simon"
   status: next
+  cases: [CF-007]
   idea: "Ring the Doe Corp help desk as a locked-out Viktor, and see if Clive resets the password."
   clip: "It looks like you're trying to trust a caller. Would you like to ring them back?"
   colour: "#26222B"
@@ -39,6 +46,8 @@
   width: 48
   height: 264
 - id: linux-basics-for-hackers
+  ref: BK-004
+  subjects: [engineering]
   title: "Linux Basics for Hackers"
   spine: "Linux Basics for Hackers"
   by: "OccupyTheWeb"
@@ -50,6 +59,8 @@
   width: 42
   height: 268
 - id: blue-team-handbook-soc-siem-and-threat-hunting-use-cases
+  ref: BK-005
+  subjects: [detection]
   title: "Blue Team Handbook: SOC, SIEM, and Threat Hunting Use Cases"
   spine: "Blue Team Handbook: SOC, SIEM and Threat Hunting"
   by: "Don Murdoch"
@@ -61,6 +72,8 @@
   width: 50
   height: 292
 - id: security-awareness-for-dummies
+  ref: BK-006
+  subjects: [awareness]
   title: "Security Awareness For Dummies"
   spine: "Security Awareness for Dummies"
   by: "Ira Winkler"
@@ -72,6 +85,8 @@
   width: 44
   height: 266
 - id: transformational-security-awareness
+  ref: BK-007
+  subjects: [awareness, human-risk]
   title: "Transformational Security Awareness"
   spine: "Transformational Security Awareness"
   by: "Perry Carpenter"
@@ -83,6 +98,8 @@
   width: 46
   height: 258
 - id: blue-team-handbook-incident-response-edition
+  ref: BK-008
+  subjects: [detection]
   title: "Blue Team Handbook: Incident Response Edition"
   spine: "Blue Team Handbook: Incident Response"
   by: "Don Murdoch"
@@ -94,6 +111,8 @@
   width: 40
   height: 256
 - id: operator-handbook
+  ref: BK-009
+  subjects: [attackers]
   title: "Operator Handbook"
   spine: "Operator Handbook"
   by: "Netmux"
@@ -105,6 +124,8 @@
   width: 48
   height: 262
 - id: the-security-culture-playbook
+  ref: BK-010
+  subjects: [culture]
   title: "The Security Culture Playbook"
   spine: "The Security Culture Playbook"
   by: "Perry Carpenter and Kai Roer"
@@ -116,6 +137,8 @@
   width: 44
   height: 276
 - id: cybersecurity-first-principles
+  ref: BK-011
+  subjects: [strategy]
   title: "Cybersecurity First Principles"
   spine: "Cybersecurity First Principles"
   by: "Rick Howard"
@@ -127,6 +150,8 @@
   width: 50
   height: 262
 - id: ptfm-purple-team-field-manual
+  ref: BK-012
+  subjects: [attackers, detection]
   title: "PTFM: Purple Team Field Manual"
   spine: "PTFM"
   by: ""
@@ -138,6 +163,8 @@
   width: 32
   height: 236
 - id: understand-the-cyber-attacker-mindset
+  ref: BK-013
+  subjects: [attackers]
   title: "Understand the Cyber Attacker Mindset"
   spine: "Understand the Cyber Attacker Mindset"
   by: "Sarah Armstrong-Smith"
@@ -149,6 +176,8 @@
   width: 46
   height: 264
 - id: the-art-of-mac-malware-analysis
+  ref: BK-014
+  subjects: [malware]
   title: "The Art of Mac Malware: Analysis"
   spine: "The Art of Mac Malware"
   by: "Patrick Wardle"
@@ -160,6 +189,8 @@
   width: 48
   height: 266
 - id: the-art-of-mac-malware-detection
+  ref: BK-015
+  subjects: [malware, detection]
   title: "The Art of Mac Malware: Detection"
   spine: "The Art of Mac Malware Vol 2"
   by: "Patrick Wardle"
@@ -171,6 +202,8 @@
   width: 48
   height: 266
 - id: cybersecurity-myths-and-misconceptions
+  ref: BK-016
+  subjects: [strategy]
   title: "Cybersecurity Myths and Misconceptions"
   spine: "Cybersecurity Myths and Misconceptions"
   by: "Eugene Spafford, Leigh Metcalf and Josiah Dykstra"
@@ -182,6 +215,8 @@
   width: 50
   height: 262
 - id: hacking-the-hacker
+  ref: BK-017
+  subjects: [attackers]
   title: "Hacking the Hacker"
   spine: "Hacking the Hacker"
   by: "Roger Grimes"
@@ -193,6 +228,8 @@
   width: 40
   height: 254
 - id: securely-yours
+  ref: BK-018
+  subjects: [culture]
   title: "Securely Yours"
   spine: "Securely Yours"
   by: "Amelia Hewitt and Rebecca Taylor"
@@ -204,6 +241,8 @@
   width: 38
   height: 260
 - id: project-zero-trust
+  ref: BK-019
+  subjects: [strategy, engineering]
   title: "Project Zero Trust"
   spine: "Project Zero Trust"
   by: "George Finney"
@@ -215,6 +254,8 @@
   width: 48
   height: 272
 - id: practical-ai-security
+  ref: BK-020
+  subjects: [ai]
   title: "Practical AI Security"
   spine: "Practical AI Security"
   by: "Harriet Farlow"

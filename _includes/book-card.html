@@ -1,0 +1,31 @@
+{%- comment -%}
+  A book's catalogue card on /library/: {% raw %}{% include book-card.html b=book %}{% endraw %}
+  Only what's in _data/library.yml and _data/verdicts.yml is shown. An empty field has no row.
+{%- endcomment -%}
+{%- assign b = include.b -%}
+<section class="bc" id="{{ b.id }}" aria-labelledby="{{ b.id }}-h">
+<i class="bc-clip" aria-hidden="true"></i>
+<p class="bc-ref">{{ b.ref }}{% if b.status == "next" %} <span class="bc-next">Up next</span>{% endif %}</p>
+<h3 id="{{ b.id }}-h" tabindex="-1">{{ b.title | escape }}</h3>
+<p class="bc-by">{% if b.by != "" %}{{ b.by | escape }}{% else %}Pocket reference{% endif %}{% if b.year %}, {{ b.year }}{% endif %}{% if b.edition %}, {{ b.edition | escape }}{% endif %}</p>
+<dl>
+<div><dt>Subject</dt><dd>{% for k in b.subjects %}{{ site.data.subjects[k] }}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd></div>
+{% if b.note %}<div><dt>Note</dt><dd>{{ b.note | escape }}</dd></div>
+{% endif %}{% if b.idea %}<div><dt>An idea from it</dt><dd>{{ b.idea | escape }}</dd></div>
+{% endif %}{% if b.question %}<div><dt>Question</dt><dd>{{ b.question | escape }}</dd></div>
+{% endif %}{% if b.cases %}<div><dt>Case file</dt><dd>{% for r in b.cases %}{% assign bc_case = site.data.cases.cases | where: "ref", r | first %}<a href="{{ '/case-files/' | relative_url }}#{{ r }}">{{ r }}: {{ bc_case.name }}</a> ({{ site.data.labels[bc_case.progress].name | downcase }}){% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}{% if b.posts %}<div><dt>Related</dt><dd>{% for u in b.posts %}{% assign q = site.posts | where: "url", u | first %}<a href="{{ u | relative_url }}">{{ q.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}</dl>
+{% for v in include.done %}{% if v.books contains b.id %}{% assign bc_post = site.posts | where: "url", v.post | first %}
+<div class="bc-verdict">
+<p class="vd-stamp vd-{{ v.verdict }}">{{ site.data.verdict_types[v.verdict].name }}</p>
+<dl>
+<div><dt>Investigated</dt><dd>{{ v.principle }}</dd></div>
+<div><dt>Method</dt><dd>{% for m in v.method %}{{ site.data.methods[m] }}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd></div>
+<div><dt>Findings</dt><dd>{{ v.findings | join: " " }}</dd></div>
+<div><dt>Verdict</dt><dd>{{ v.because }}</dd></div>
+<div><dt>Limitations</dt><dd>{{ v.limits }}</dd></div>
+<div><dt>More</dt><dd><a href="{{ v.investigation.url | relative_url }}">{{ v.investigation.title }}</a><br><a href="{{ v.post | relative_url }}">{{ bc_post.title }}</a>{% for r in v.evidence %}<br><a href="{{ '/evidence/' | relative_url }}#{{ r }}">Evidence {{ r }}</a>{% endfor %}</dd></div>
+</dl>
+</div>{% endif %}{% endfor %}
+</section>

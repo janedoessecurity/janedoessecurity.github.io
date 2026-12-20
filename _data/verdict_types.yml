@@ -1,6 +1,7 @@
-# The only verdicts a book idea can get. A record in _data/verdicts.yml picks one by its key.
-still-relevant: { name: Still Relevant, tag: is-ok, about: "The idea held up when I tested it." }
-evolved:        { name: Evolved, tag: is-info, about: "The idea still applies, but the technique or the defence has changed." }
-mitigated:      { name: Mitigated, tag: is-info, about: "A control available today stopped it." }
-obsolete:       { name: Obsolete, tag: is-plan, about: "It no longer applies to current systems." }
-inconclusive:   { name: Inconclusive, tag: is-warn, about: "The test didn't settle it." }
+# The only verdicts an idea can get. A record in _data/verdicts.yml picks one by its key.
+# A verdict is about the one technique, principle or assumption that was looked at. Never the whole book.
+still-relevant: { name: Still Relevant, about: "The principle held up under the conditions examined." }
+evolved:        { name: Evolved, about: "The underlying principle remains relevant, although the technology, technique or defence has changed." }
+mitigated:      { name: Mitigated, about: "A security control prevented the behaviour under the conditions tested." }
+superseded:     { name: Superseded, about: "A newer approach has replaced the original recommendation in the context examined." }
+inconclusive:   { name: Inconclusive, about: "The available evidence was insufficient to reach a reliable conclusion." }

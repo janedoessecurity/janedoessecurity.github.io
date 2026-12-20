@@ -1,18 +1,21 @@
-# Typewritten verdicts: one record per finished experiment. This is the only place a verdict is written down.
-# It feeds the book's card and the typewriter at /library/, the end of the matching post, and the Lab Defragmenter.
-# Real results only. Nothing here is generated: Jane writes each record after the test, then sets confirmed: true.
-# A book can have several records over the years. Its card shows the newest.
+# Typewritten verdicts: one record per finished investigation. This is the only place a verdict is written down.
+# It feeds the book's card and the typewriter at /library/, the typewriter in Jane's Office, the end of the matching post, and the Lab Defragmenter.
+# Real results only. Nothing here is generated: Jane writes each record afterwards, then sets confirmed: true.
+# A book can have several records over the years, and a record can name several books.
 #
 # - id: TV-001
-#   book: the-art-of-deception          # an `id` from _data/library.yml, which needs a `year`
-#   principle: "The technique or security principle investigated."
-#   experiment: { title: "What the test was", url: /case-files/#CF-007 }   # where it is in the lab
+#   books: [the-art-of-deception]       # each `id` from _data/library.yml, and each of them needs a `year`
+#   principle: "The technique, principle, recommendation or assumption examined."
+#   method: [practical]                 # practical, literature or analysis, from _data/methods.yml
+#   investigation: { title: "What the investigation was", url: /case-files/#CF-007 }
 #   findings:
 #     - "One short finding per line."
 #   verdict: evolved                    # a key from _data/verdict_types.yml
 #   because: "Why it got that verdict, in a sentence or two."
-#   date: 2027-01-31                    # when the test finished
-#   post: /the-post-address/            # must be published and labelled tested
+#   limits: "What this doesn't show."   # needed, because every investigation has some
+#   evidence: [EV-001]                  # optional, from _data/evidence.yml
+#   date: 2027-01-31                    # when it finished
+#   post: /the-post-address/            # must be published, and labelled tested if the method includes practical
 #   confirmed: true
 #   scan: { src: /images/verdict-tv-001.jpg, width: 1200, height: 1600, alt: "What the photo shows" }   # optional
 #   transcript: "Exactly what the typed page says. Needed with a scan."

@@ -69,15 +69,16 @@ window.LibraryTypewriter = (function () {
   // ---- the page ----
   return function (data) {
     var $ = function (id) { return document.getElementById(id); };
-    var desk = $('tw-desk'), paper = $('tw-paper'), live = $('tw-live'), go = $('tw-type'), prev = $('tw-prev'), next = $('tw-next'), post = $('tw-post');
+    var desk = $('tw-desk'), paper = $('tw-paper'), live = $('tw-live'), go = $('tw-type'), prev = $('tw-prev'), next = $('tw-next'), links = $('tw-links');
     var carriage = desk.querySelector('.tw-carriage'), body = desk.querySelector('.tw-body');
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)'), timer = null, book = null, at = 0;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)'), timer = null, at = 0, RECORDS = data.records;
     function day(d) { return new Date(String(d).slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+    function books(v) { return v.books.map(function (id) { return data.books.filter(function (b) { return b.id === id; })[0]; }); }
     function name(b) { return b.title + (b.year ? ' (' + b.year + ')' : ''); }
     function lines() {
-      var v = book.records[at];
-      if (v) return ['RESEARCH VERDICT ' + v.id, name(book), 'Investigated: ' + v.principle, 'Verdict: ' + data.types[v.verdict].name.toUpperCase(), v.because, day(v.date)];
-      return ['RESEARCH RECORD', name(book), (book.state === 'next' ? 'Testing next: ' : 'Idea to test: ') + book.idea, 'Verdict: none yet'];
+      var v = RECORDS[at];
+      if (v) return ['RESEARCH VERDICT ' + v.id, books(v).map(name).join('; '), 'Investigated: ' + v.principle, 'Verdict: ' + data.types[v.verdict].name.toUpperCase(), v.because, day(v.date)];
+      return ['Awaiting first investigation.', 'The ribbon is installed. The paper is loaded.'];
     }
     function key(c) { paint(body, MACHINE.size.body, MACHINE.body, c); }
     function stop() { clearInterval(timer); timer = null; key(); carriage.style.removeProperty('--cx'); go.textContent = 'Type it out'; }
@@ -85,10 +86,15 @@ window.LibraryTypewriter = (function () {
       stop();
       paper.textContent = '';
       lines().forEach(function (t) { var p = document.createElement('p'); p.textContent = t; paper.appendChild(p); });
-      var n = book.records.length, v = book.records[at];
+      var n = RECORDS.length, v = RECORDS[at];
       prev.hidden = next.hidden = n < 2; prev.disabled = at === 0; next.disabled = at >= n - 1;
-      post.hidden = !v; if (v) post.href = v.post;
+      links.textContent = '';
+      if (!v) return;
+      link('Read the investigation', v.post);
+      (v.evidence || []).forEach(function (r) { link('Evidence ' + r, '/evidence/#' + r); });
+      books(v).forEach(function (b, i) { link(i ? b.title : 'Back to the book', '#' + b.id); });
     }
+    function link(text, to) { var a = document.createElement('a'); a.textContent = text; a.href = to; links.appendChild(a); }
     // Hidden letters stay in the page, so a screen reader always has the full text
     function type() {
       if (timer) { show(); return; }
@@ -111,6 +117,7 @@ window.LibraryTypewriter = (function () {
     next.addEventListener('click', function () { at++; show(); live.textContent = lines().join('. '); });
     desk.hidden = false;
     paint(desk.querySelector('.tw-platen'), MACHINE.size.platen, MACHINE.platen);
-    return { load: function (b) { book = b; at = 0; show(); } };
+    show();
+    return { open: function (id) { RECORDS.forEach(function (v, i) { if (v.id === id) at = i; }); show(); } };
   };
 })();

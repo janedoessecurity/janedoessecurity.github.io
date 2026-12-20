@@ -1,21 +1,28 @@
 ---
 layout: default
-title: The library
+title: The Library
 permalink: /library/
 wide: true
-description: "The security books on my shelf, and the idea from each one I want to test in the Doe Corp lab."
+description: "Cybersecurity books, old and new, and the questions they leave me with. From the bookshelf to the lab."
 ---
-
+{%- assign done = site.data.verdicts | where: "confirmed", true | sort: "date" | reverse -%}
+<link rel="stylesheet" href="{{ '/typewriter.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <link rel="stylesheet" href="{{ '/library.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 
 <article class="page library">
   <header class="page-header">
-    <h1>The library</h1>
-    <p class="page-lede">The security books on my shelf. The plan is to take one idea from each, test it on Doe Corp, and stamp the verdict on its card. Pick a book.</p>
-    <ol class="lib-steps" aria-label="From a book to a verdict"><li>Book</li><li>Idea</li><li>Lab experiment</li><li>Findings</li><li>Verdict</li></ol>
+    <h1>The Library</h1>
+    <p class="page-lede">From the bookshelf to the lab.</p>
+    <div class="lib-intro">
+      <p>A collection of cybersecurity books, old and new, and the questions they leave me with.</p>
+      <p>I take ideas from my bookshelf into the lab, explore how they hold up today and document what I discover.</p>
+      <p>Some things have changed. Some things really haven&rsquo;t.</p>
+    </div>
+    <ol class="lib-steps" aria-label="From a book to a verdict"><li>Book</li><li>Idea</li><li>Investigation</li><li>Findings</li><li>Verdict</li></ol>
   </header>
 
-<div class="lib-scene">
+<h2 class="sr-only">The bookshelf</h2>
+<div class="lib-scene" id="lib-scene" hidden>
 <div class="lib-top">
 <svg id="lib-clip" width="85" height="160" viewBox="0 0 17 32" role="img" aria-label="A purple paperclip with googly eyes">
 <g fill="none" stroke-width="2"><path stroke="#5A25A0" d="M7 13V23L8 24H10L11 23V4L9 2H6L4 4V28L6 30H13L15 28V13"/><path stroke="#A562F0" stroke-width="1" d="M6.5 13V23.5H10.5V4L9 1.500H6L3.500 4V28L6 29.500H13L14.500 28V13"/></g>
@@ -28,53 +35,58 @@ description: "The security books on my shelf, and the idea from each one I want 
 <svg class="lib-plant" width="84" height="132" viewBox="0 0 14 22" aria-hidden="true"><path fill="#12784A" d="M6 4h2v12H6zM2 5h2v2h1v2h1v2H4V9H3V8H2zM10 3h2v3h-1v2h-1v2H8V8h1V6h1zM0 10h3v1h2v1h1v2H4v-1H2v-1H0zM11 10h3v1h-1v2h-2v1H8v-2h2v-1h1z"/><path fill="#3FA27A" d="M6 1h2v5H6zM2 5h1v2H2zM11 3h1v2h-1zM0 10h2v1H0zM12 10h2v1h-2z"/><path fill="#7536C4" d="M2 15h10v2H2zM3 17h8v5H3z"/><path fill="#BE83FF" d="M2 15h10v1H2zM3 17h1v5H3z"/></svg>
 </div>
 <div class="lib-board"></div>
-<div class="lib-case" id="lib-case">
-<noscript><ul class="lib-plain">{% for b in site.data.library %}<li>{{ b.title | escape }}{% if b.by != "" %}, {{ b.by | escape }}{% endif %}</li>{% endfor %}</ul></noscript>
-</div>
+<div class="lib-case" id="lib-case"></div>
 </div>
 
-<section class="lib-card" id="lib-card" aria-live="polite" aria-label="Library card"></section>
+<details class="lib-list"><summary>The same books as a list</summary>
+<ul>{% for b in site.data.library %}<li><a href="#{{ b.id }}">{{ b.title | escape }}</a>{% if b.by != "" %}, {{ b.by | escape }}{% endif %}{% if b.year %}, {{ b.year }}{% endif %}</li>
+{% endfor %}</ul>
+</details>
 
-{% include typewriter.html %}
+<div class="lib-cards" id="lib-cards">
+{% for b in site.data.library %}{% include book-card.html b=b done=done %}
+{% endfor %}</div>
 
-<section class="lib-real lib-typed">
-  <div>
-    <h2>It&rsquo;s a real typewriter</h2>
-    <p>The one drawn above is my Olympia Monica S. It still works, and it sits in front of the books, right beside the lab.</p>
+{% include typewriter.html done=done %}
+
+<section class="lib-real" aria-labelledby="lib-real">
+  <h2 id="lib-real">Behind the Pixels</h2>
+  <p>The books are mine, as is the rather lovely Olympia Monica S typewriter, rescued from the reuse section of a local recycling centre.</p>
+  <p>It still works. Naturally, I&rsquo;ve given it a job in cybersecurity.</p>
+  <div class="lib-photos">
+    <figure style="--r:1.073"><img src="{{ '/images/library-shelf.jpg' | relative_url }}" alt="My real bookshelf: a row of cybersecurity books with a paperclip figure with googly eyes sitting on top" width="1200" height="1118" loading="lazy" /><figcaption>The shelf. Supervised.</figcaption></figure>
+    <figure style="--r:1.241"><img src="{{ '/images/library-typewriter-1200.jpg' | relative_url }}" srcset="{{ '/images/library-typewriter-640.jpg' | relative_url }} 640w, {{ '/images/library-typewriter-1200.jpg' | relative_url }} 1200w" sizes="(max-width: 800px) 92vw, 600px" alt="My cream Olympia Monica S typewriter in front of a row of security books. The paperclip figure sits on the books, and a red JaneDoesSecurity floppy disk stands beside the typewriter" width="1200" height="967" loading="lazy" /><figcaption>The Olympia Monica S, and a floppy disk.</figcaption></figure>
   </div>
-  <img src="{{ '/images/library-typewriter-1200.jpg' | relative_url }}" srcset="{{ '/images/library-typewriter-640.jpg' | relative_url }} 640w, {{ '/images/library-typewriter-1200.jpg' | relative_url }} 1200w" sizes="(max-width: 800px) 92vw, 600px" alt="My cream Olympia Monica S typewriter in front of a row of security books. The paperclip figure sits on the books, and a red JaneDoesSecurity floppy disk stands beside the typewriter" width="1200" height="967" loading="lazy" />
 </section>
 
-<section class="lib-real">
-  <img src="{{ '/images/library-shelf.jpg' | relative_url }}" alt="My real bookshelf: a row of cybersecurity books with a paperclip figure with googly eyes sitting on top" width="1200" height="1118" loading="lazy" />
+<section class="lib-visit" aria-label="Jane&rsquo;s Office">
+  <img src="{{ '/images/janes-office.webp' | relative_url }}" alt="Jane's Office at Doe Corp: a navy room with a full bookcase, a typewriter and a dark wooden desk" width="680" height="440" loading="lazy" />
   <div>
-    <h2>It&rsquo;s a real shelf</h2>
-    <p>These are my own books, paperclip included.</p>
-    <h2>And it&rsquo;s in the office</h2>
-    <p>The same books are on the shelf in Jane&rsquo;s Office, spines and all. <a href="{{ '/lab/' | relative_url }}#janes-office">Have a look</a>.</p>
-    <img class="lib-hq" src="{{ '/images/janes-office.webp' | relative_url }}" alt="Jane's Office at Doe Corp: a navy room with a full bookcase, a typewriter and a dark wooden desk" width="680" height="440" loading="lazy" />
+    <p>You&rsquo;ll find the same books on the shelves in Jane&rsquo;s Office. The paperclip gets around.</p>
+    <p><a href="{{ '/lab/' | relative_url }}#janes-office">Visit Jane&rsquo;s Office &rarr;</a></p>
   </div>
 </section>
 </article>
 
 <script src="{{ '/typewriter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
-// The shelf: books come from _data/library.yml, and their verdicts from _data/verdicts.yml
+// The shelf: books come from _data/library.yml, and verdicts from _data/verdicts.yml. The cards are already in the page; this shows one at a time
 (function () {
   'use strict';
-  var BOOKS = {{ site.data.library | jsonify }};
-  var VERDICTS = {{ site.data.verdicts | where: "confirmed", true | sort: "date" | reverse | jsonify }}, TYPES = {{ site.data.verdict_types | jsonify }};
-  var LABEL = { tested: 'tested', next: 'up next', todo: 'not tested yet' };
-  var shelf = document.getElementById('lib-case'), card = document.getElementById('lib-card');
+  var BOOKS = [{% for b in site.data.library %}{% unless forloop.first %},{% endunless %}
+    { id: {{ b.id | jsonify }}, title: {{ b.title | jsonify }}, year: {{ b.year | jsonify }}, spine: {{ b.spine | jsonify }}, clip: {{ b.clip | jsonify }}, next: {% if b.status == "next" %}true{% else %}false{% endif %}, colour: {{ b.colour | jsonify }}, ink: {{ b.ink | jsonify }}, band: {{ b.band | jsonify }}, width: {{ b.width }}, height: {{ b.height }} }{% endfor %}
+  ];
+  var VERDICTS = {{ done | jsonify }}, TYPES = {{ site.data.verdict_types | jsonify }};
+  var shelf = document.getElementById('lib-case');
   var say = document.getElementById('lib-say'), clip = document.getElementById('lib-clip'), eyes = document.getElementById('lib-eyes');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var sel = 0, lastWidth = 0;
-  BOOKS.forEach(function (b, i) { b.i = i; b.records = VERDICTS.filter(function (v) { return v.book === b.id; }); b.state = b.records.length ? 'tested' : b.status || 'todo'; if (b.state === 'next') sel = i; });
+  BOOKS.forEach(function (b, i) { b.i = i; b.records = VERDICTS.filter(function (v) { return v.books.indexOf(b.id) > -1; }); if (b.next) sel = i; });
+  var typewriter = window.LibraryTypewriter({ types: TYPES, records: VERDICTS, books: BOOKS });
 
-  var typewriter = window.LibraryTypewriter({ types: TYPES });
-  // Opens on the book being tested next, or else the newest verdict. /library/#the-art-of-deception opens that book
-  if (!BOOKS.some(function (b) { return b.state === 'next'; }) && VERDICTS[0]) BOOKS.forEach(function (b, i) { if (b.id === VERDICTS[0].book) sel = i; });
-  BOOKS.forEach(function (b, i) { if (location.hash === '#' + b.id) sel = i; });
+  // /library/#the-art-of-deception opens that book. Otherwise it's the one up next, or else the one with the newest verdict
+  function named() { var id = decodeURIComponent(location.hash.slice(1)); return BOOKS.filter(function (b) { return b.id === id; })[0]; }
+  if (!BOOKS[sel].next && VERDICTS[0]) BOOKS.forEach(function (b, i) { if (b.id === VERDICTS[0].books[0]) sel = i; });
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -104,13 +116,13 @@ description: "The security books on my shelf, and the idea from each one I want 
     rows(shelf.clientWidth - 24).forEach(function (r) {
       var row = el('div', 'lib-row');
       r.forEach(function (b) {
-        var n = el('button', 'lib-book lib-' + b.state);
+        var n = el('button', 'lib-book');
         n.type = 'button';
         n.dataset.i = b.i;
         n.setAttribute('aria-pressed', String(b.i === sel));
-        n.setAttribute('aria-label', b.title + ', ' + LABEL[b.state]);
+        n.setAttribute('aria-label', b.title + (b.records.length ? ', ' + TYPES[b.records[0].verdict].name : b.next ? ', up next' : ''));
         n.style.cssText = '--c:' + b.colour + ';--i:' + b.ink + ';--b:' + b.band + ';width:' + b.width + 'px;height:' + b.height + 'px';
-        if (b.state === 'next') n.appendChild(el('em'));
+        if (b.next) n.appendChild(el('em'));
         n.appendChild(el('span', '', b.spine));
         row.appendChild(n);
       });
@@ -119,36 +131,21 @@ description: "The security books on my shelf, and the idea from each one I want 
     });
   }
 
-  function show() {
-    var b = BOOKS[sel], main = el('div'), list = el('dl'), side = el('div', 'lib-side'), v = b.records[0];
-    card.textContent = '';
-    main.appendChild(el('h2', '', b.title));
-    main.appendChild(el('p', 'lib-by', (b.by || 'Pocket reference') + (b.year ? ', ' + b.year : '')));
-    (v ? [['idea', v.principle], ['found', v.findings.join(' ')], ['verdict', v.because]] : [['idea', b.idea]]).forEach(function (k) {
-      list.appendChild(el('dt', '', k[0]));
-      list.appendChild(el('dd', '', k[1]));
-    });
-    main.appendChild(list);
-    side.appendChild(el('div', 'lib-stamp lib-stamp-' + b.state, v ? TYPES[v.verdict].name.toUpperCase() : b.state === 'next' ? 'UP NEXT' : 'NOT TESTED YET'));
-    if (v) {
-      var a = el('a', '', 'Read the post →');
-      a.href = v.post;
-      side.appendChild(a);
-    } else side.appendChild(el('small', '', b.state === 'next' ? 'The green bookmark marks the book I’m testing next.' : 'Still on the shelf.'));
-    card.appendChild(main);
-    card.appendChild(side);
-    say.textContent = b.clip;
-    typewriter.load(b);
+  function show(i, look) {
+    var b = BOOKS[sel = i], card = document.getElementById(b.id);
+    BOOKS.forEach(function (x) { document.getElementById(x.id).hidden = x !== b; });
+    shelf.querySelectorAll('.lib-book').forEach(function (x) { x.setAttribute('aria-pressed', String(+x.dataset.i === sel)); });
+    say.textContent = b.clip || b.title + '.';
+    if (look && b.records.length) typewriter.open(b.records[0].id);
+    // The card can be below the screen, and on a phone it's a few shelves down
+    if (look) card.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: window.innerWidth <= 800 ? 'center' : 'nearest' });
   }
 
   shelf.addEventListener('click', function (e) {
     var n = e.target.closest('.lib-book');
     if (!n) return;
-    sel = +n.dataset.i;
-    shelf.querySelectorAll('.lib-book').forEach(function (x) { x.setAttribute('aria-pressed', String(x === n)); });
-    show();
-    // The card can be below the screen, and on a phone it's a few shelves down
-    card.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: window.innerWidth <= 800 ? 'center' : 'nearest' });
+    history.replaceState(null, '', '#' + BOOKS[+n.dataset.i].id);
+    show(+n.dataset.i, true);
   });
   shelf.addEventListener('keydown', function (e) {
     var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n = e.target.closest('.lib-book');
@@ -156,13 +153,28 @@ description: "The security books on my shelf, and the idea from each one I want 
     e.preventDefault();
     shelf.querySelector('[data-i="' + (+n.dataset.i + step + BOOKS.length) % BOOKS.length + '"]').focus();
   });
+  // Links to a book: the list, the typewriter, and anywhere else on the site. The same link works twice
+  function follow(id) {
+    var b = BOOKS.filter(function (x) { return x.id === id; })[0];
+    if (!b) return false;
+    show(b.i, true);
+    document.getElementById(b.id + '-h').focus({ preventScroll: true });
+    return true;
+  }
+  document.querySelector('.library').addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && follow(a.getAttribute('href').slice(1))) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+  });
+  window.addEventListener('hashchange', function () { var b = named(); if (b) follow(b.id); });
   document.addEventListener('pointermove', function (e) {
     var c = clip.getBoundingClientRect(), x = e.clientX - c.left - c.width / 2, y = e.clientY - c.top - c.height / 2;
     eyes.setAttribute('transform', 'translate(' + (x > 60 ? 1 : x < -60 ? -1 : 0) + ' ' + (y > 60 ? 1 : y < -60 ? -1 : 0) + ')');
   });
   function fit() { if (shelf.clientWidth !== lastWidth) { lastWidth = shelf.clientWidth; draw(); } }
   window.addEventListener('resize', fit);
+  document.getElementById('lib-scene').hidden = false;
   fit();
-  show();
+  var start = named();
+  show(start ? start.i : sel, !!start);
 })();
 </script>

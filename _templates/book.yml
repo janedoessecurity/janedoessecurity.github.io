@@ -1,0 +1,22 @@
+# A new book for _data/library.yml. Copy it to where the book sits on the shelf, and delete any optional line you don't need: nothing shows for it.
+# Only what's true. Check the year and edition against your own copy, and write notes yourself.
+- id: the-title-in-lower-case          # never changes: it's the link, /library/#the-title-in-lower-case
+  ref: BK-021                          # the next free number, never reused
+  subjects: [human-risk]               # from _data/subjects.yml
+  title: "The Title"
+  by: "The Author"
+  year: 2002                           # optional, but needed before a verdict
+  edition: "Second edition"            # optional
+  note: "Why it's on the shelf."       # optional
+  idea: "One thing from it to try."    # optional
+  question: "What I want to find out." # optional
+  status: next                         # optional: the green bookmark. One book at a time
+  cases: [CF-007]                      # optional: case files it goes with
+  posts: [/a-post-address/]            # optional: posts that mention it. A verdict's own post is added by itself
+  clip: "What the paperclip says."     # optional
+  spine: "The Title"                   # what's written on the spine. Shorten a long title
+  colour: "#26222B"                    # the spine, its lettering and its two bands
+  ink: "#F4F0FA"
+  band: "#C8452F"
+  width: 48                            # 32 to 50 wide, 236 to 296 tall. The same spine is drawn in Jane's Office
+  height: 264

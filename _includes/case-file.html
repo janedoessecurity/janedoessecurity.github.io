@@ -35,6 +35,7 @@
 {% endif %}{% if c.next %}<div><dt>Further investigation</dt><dd>{{ c.next }}</dd></div>
 {% endif %}{% if c.progress != "planned" %}{% capture c_ev %}{% for e in site.data.evidence %}{% if e.approved and e.attack contains c.technique %}<a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if c_ev contains "<a" %}<div><dt>Evidence</dt><dd>{{ c_ev }}</dd></div>
 {% endif %}{% endif %}{% if c.posts %}<div><dt>Investigation notes</dt><dd>{% for u in c.posts %}{% assign q = site.posts | where: "url", u | first %}<a href="{{ u | relative_url }}">{{ q.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}{% capture c_bk %}{% for b in site.data.library %}{% if b.cases contains c.ref %}<a href="{{ '/library/' | relative_url }}#{{ b.id }}">{{ b.title }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if c_bk contains "<a" %}<div><dt>In the Library</dt><dd>{{ c_bk }}</dd></div>
 {% endif %}{% capture c_ep %}{% include attack-episode.html id=c.was %}{% endcapture %}{% if c_ep contains "<a" %}<div><dt>On AwareByte</dt><dd>{{ c_ep }}</dd></div>
 {% endif %}</dl>
 </div>

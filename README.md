@@ -4,7 +4,7 @@ Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
 
 Written by Jane, documenting the journey along the way.
 
-**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a case file](#open-a-case-file) · [change the building](#change-infrastructure-view) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
+**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a case file](#open-a-case-file) · [change the building](#change-infrastructure-view) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-or-a-verdict-on-one) · [put it live](#put-it-live)
 
 **Look up:** [post settings](#post-settings) · [formatting](#formatting) · [where things live](#where-things-live) · [design system](#design-system) · [brand](#brand) · [yearly jobs](#yearly-jobs)
 
@@ -188,15 +188,21 @@ The people are fictional, but the controls are real claims about the lab. When o
 
 The window itself is the personnel script and stylesheet in `~/janedoessecurity/doe-corp-hq/`, and the portraits come from the portraits script in its `art` folder. Run the embed build script and the small office's build script after changing the window, because both views use it.
 
-## Add a book result
+## Add a book, or a verdict on one
 
-1. Pick: give the book `status: next` in `_data/library.yml`, and check its `year:` against your copy.
-2. Test one idea from it in the lab, then start the post: `python3 _tools/new-post.py book-test "My title"`. Label it `tested`.
-3. Type the verdict on the typewriter. A photo or scan is optional: strip its metadata and save it in `images/`.
-4. Add a record to `_data/verdicts.yml`, following the example at the top of that file. Delete the `[]` the first time. Set `confirmed: true` only when it's your own result.
-5. Move `status: next` to the next book.
+Each book is one entry in `_data/library.yml`. It fills the shelf at `/library/`, the book's catalogue card and the bookcase in Jane's Office.
 
-The book's card and stamp, the typewriter, the sheet at the end of the post and the Lab Defragmenter all read that one record. The verdicts to choose from are in `_data/verdict_types.yml`. The machine itself is drawn in `typewriter.js`, under `MACHINE`.
+1. **Add a book:** copy `_templates/book.yml` into `_data/library.yml`, where the book sits on the shelf. Most lines are optional, and a missing one shows nothing.
+2. **Change how it looks:** `colour:`, `ink:`, `band:`, `width:` and `height:` draw the spine, on the page and in the office.
+3. **Note an idea for later:** add `idea:` or `question:`. Put `status: next` on the one you're looking at next. A book doesn't need either.
+4. **Link an investigation:** `cases:` for a case file, `posts:` for an article. The link works both ways.
+5. **Give a verdict:** finish the investigation and publish the post (`python3 _tools/new-post.py book-test "My title"`), then add a record to `_data/verdicts.yml`, following the example at the top of that file. Delete the `[]` the first time. Set `confirmed: true` only when it's your own result.
+6. **The typewriter:** nothing to do. It shows the newest verdict. A photo of the real typed page is optional: strip its metadata and save it in `images/`.
+7. **Jane's Office:** nothing to do. The spine and the verdict appear there too.
+
+A verdict is about one idea, not the whole book. `method:` says whether it was practical testing, reading or analysis, and `limits:` says what it doesn't show. The verdicts are in `_data/verdict_types.yml`, the methods in `_data/methods.yml` and the subjects in `_data/subjects.yml`. The machine is drawn in `typewriter.js`, under `MACHINE`.
+
+There are no subject filters yet: 20 books don't need them. Every book already has its `subjects:` for when they do.
 
 ## Put it live
 
@@ -244,7 +250,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | evidence | `posts:` in `_data/evidence.yml` |
 | a case file | `posts:` in `_data/cases.yml` |
 | hardware | `links:` in `_data/hardware.yml` |
-| a book | `post:` in `_data/verdicts.yml` |
+| a book | `posts:` in `_data/library.yml`, or `post:` in `_data/verdicts.yml` |
 | an AwareByte episode | `links:` under `behind:` in the episode |
 
 ## Formatting
