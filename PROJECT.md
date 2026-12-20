@@ -4,14 +4,14 @@ What this site is, how it fits together, and the rules it keeps. Read this first
 
 ## Purpose
 
-Jane's cybersecurity portfolio, blog and place to learn. The themes are **identity, detection and the human side of security**. Doe Corp is a fictional company on real equipment, so there's something to attack, watch and defend. The fiction supports the engineering. If something does neither, it doesn't belong.
+Jane's cybersecurity portfolio, blog and place to learn. The tagline is **Identity · Detection · Human Risk**, written exactly like that (`focus:` in `_config.yml`). Identity is sign-in, access and how accounts get compromised. Detection is spotting and investigating attacks. Human risk is social engineering, awareness and building security that works with people. Doe Corp is a fictional company on real equipment, so there's something to attack, watch and defend. The fiction supports the engineering. If something does neither, it doesn't belong.
 
 ## What's where
 
 | Place | What it's for |
 |---|---|
 | Posts | Investigations, research and lessons |
-| The lab | The real rack, design, experiments, evidence and build log |
+| The lab | The real rack, design, experiments, case files, evidence and build log |
 | Doe Corp, on the lab page | The fictional company, seen three ways |
 | AwareByte | Short animated episodes about human risk |
 | The library | Books, and one idea from each to test |
@@ -27,6 +27,16 @@ Those are the five menu places, plus Doe Corp inside the lab. New features go in
 
 Only the view on show is drawn. Add `staff`, `flack`, `authur`, `barry`, `find`, `room` or `view` to open something, such as `/lab/?staff=kay#doe-corp-hq`.
 
+**How the technical work fits together:**
+
+- **Case Files**, `/case-files/`: what I investigated and what I found, in summary. `_data/cases.yml`
+- **Evidence Locker**, `/evidence/`: the files that back it up. `_data/evidence.yml`
+- **Posts**: the full explanation, and what I learned.
+- **Experiments**, on the lab page: the posts whose results are real.
+- **AwareByte**: the human side of the same problem, where there is one.
+
+Jane's Office is the one physical place for security work. There are no departments, and no other building.
+
 ## DoeOS
 
 The office is the desktop, and DoeOS is the taskbar, Start menu and windows over it. Flack, AUTHur, the staff files and Barry's monitor are the same programs in both views, not copies. A new program is one `OS.add({...})`, and should wait until a real project or lesson needs it.
@@ -36,11 +46,11 @@ The office is the desktop, and DoeOS is the taskbar, Start menu and windows over
 - People: `_data/staff.yml`. Every program uses the same ids, and first names only.
 - Posts: one Markdown file. Lists, tags, the build log, related posts and Jane's Office find it themselves.
 - Evidence, attacks, hardware, books: one file each in `_data/`. Name a post there and the link works both ways.
-- Human and technical sides: an episode lists its posts under `behind:`, a post or piece of evidence lists `staff:`, and attacks in `_data/ward.yml` connect them. Only link what's accurate.
+- Human and technical sides: an episode lists its posts under `behind:`, a post or piece of evidence lists `staff:`, and cases in `_data/cases.yml` connect them. Only link what's accurate.
 
 ## Honesty
 
-Every claim has a label from `_data/labels.yml`. *Tested* means Jane ran it. Never invent a result, number or achievement, and never let a scripted scene look live. AI suggestions aren't results until they've been checked in the lab.
+Every claim has a label from `_data/labels.yml`. *Tested* means Jane ran it. A case has three separate statuses, for the investigation, the detection and the mitigation, because spotting an attack isn't stopping it. Never invent a result, number or achievement, and never let a scripted scene look live. AI suggestions aren't results until they've been checked in the lab.
 
 ## Privacy and security
 

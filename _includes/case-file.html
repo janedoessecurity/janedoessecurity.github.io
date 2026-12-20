@@ -1,56 +1,41 @@
 {%- comment -%}
-  Case-file summary under a post title. Shown when the post sets any of:
-  case: 3            -> DC-003
-  phase: Attack      -> Build, Attack, Detect or Defend: shown as the
-                        build › attack › detect › defend strip, this one lit
-  attack: [T1621]    -> ATT&CK technique IDs, shown as badges. Mitigation IDs
-                        (M1032) work too and link to the mitigation page.
-  stack: [Keycloak]  -> tools and kit involved
-  environment: "..." -> one line: what it ran on
-  label: tested      -> how real it is, from _data/labels.yml
-  result: "..."      -> one line: what the post found or built
-  The evidence comes from _data/evidence.yml, when an item lists this post. Anything left out isn't shown.
+  One case file, from _data/cases.yml: {% raw %}{% include case-file.html ref="CF-001" %}{% endraw %}
+  Used on /case-files/, and can go in any post.
 {%- endcomment -%}
-{%- assign p = include.post -%}
-{%- if p.case or p.phase or p.attack or p.stack or p.result or p.label -%}
-<div class="case-file">
-<dl aria-label="Case summary">
-  {%- if p.case %}
-  {%- assign case_num = p.case | prepend: "00" | slice: -3, 3 %}
-  <div class="case-row"><dt>Case</dt><dd><a href="{{ '/lab/' | relative_url }}" class="case-id" title="Doe Corp case {{ case_num }}: see the lab">DC-{{ case_num }}</a></dd></div>
-  {%- endif %}
-  {%- if p.phase %}
-  <div class="case-row"><dt>Phase</dt><dd class="phase-steps">
-    {%- assign phase_now = p.phase | downcase -%}
-    {%- assign phase_list = "build,attack,detect,defend" | split: "," -%}
-    {%- for ph in phase_list -%}
-    {%- unless forloop.first %}<span class="phase-sep" aria-hidden="true">›</span>{% endunless -%}
-    <span class="phase-step{% if ph == phase_now %} phase-on{% endif %}"{% if ph == phase_now %} aria-current="step"{% endif %}>{{ ph }}</span>
-    {%- endfor -%}
-  </dd></div>
-  {%- endif %}
-  {%- if site.data.labels[p.label] %}
-  <div class="case-row"><dt>Status</dt><dd>{% include label.html id=p.label %} <span class="case-label">{{ site.data.labels[p.label].about }}</span></dd></div>
-  {%- endif %}
-  {%- if p.attack %}
-  <div class="case-row"><dt>ATT&amp;CK</dt><dd class="case-badges">
-    {%- for t in p.attack -%}
-    {%- include attack-badge.html id=t -%}
-    {%- endfor -%}
-  </dd></div>
-  {%- endif %}
-  {%- if p.result %}
-  <div class="case-row case-result"><dt>Result</dt><dd>{{ p.result }}</dd></div>
-  {%- endif %}
-  {%- if p.environment %}
-  <div class="case-row"><dt>Ran on</dt><dd>{{ p.environment }}</dd></div>
-  {%- endif %}
-  {%- if p.stack %}
-  <div class="case-row"><dt>Stack</dt><dd>{{ p.stack | join: " · " }}</dd></div>
-  {%- endif %}
-  {%- capture cf_ev %}{% for e in site.data.evidence %}{% if e.approved %}{% for q in e.posts %}{% if q.url == p.url %}<a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}" title="{{ e.name }}">{{ e.ref }}</a> {% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture %}{% if cf_ev contains "<a" %}
-  <div class="case-row"><dt>Evidence</dt><dd>{{ cf_ev }}</dd></div>
-  {%- endif %}
-</dl>
+{%- assign c = site.data.cases.cases | where: "ref", include.ref | first -%}
+{%- assign c_tac = site.data.cases.tactics | where: "id", c.tactic | first -%}
+{%- assign c_path = c.technique | replace: ".", "/" -%}
+<link rel="stylesheet" href="{{ '/case-files.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<section class="case-doc" id="{{ c.ref }}" data-was="{{ c.was }}" aria-labelledby="{{ c.ref }}-name">
+<p class="case-tab" aria-hidden="true">{{ c.ref }}</p>
+<div class="case-page">
+<i class="case-clip" aria-hidden="true"></i>
+<div class="case-head">
+<p class="case-ref">Case reference {{ c.ref }}</p>
+<h2 class="case-name" id="{{ c.ref }}-name" tabindex="-1">{{ c.name }}</h2>
+<p class="case-stamp case-{{ c.progress }}" aria-hidden="true">{{ site.data.labels[c.progress].name }}</p>
 </div>
-{%- endif -%}
+{% if c.summary %}<p class="case-sum">{{ c.summary }}</p>
+{% else %}<p class="case-sum">Not tested yet, so there&rsquo;s nothing to report.</p>
+{% endif %}<dl>
+<div><dt>Investigation</dt><dd>{% include case-state.html c=c show="progress" %}</dd></div>
+{% if c.progress != "planned" %}<div><dt>Outcome</dt><dd>{% include case-state.html c=c show="outcomes" %}</dd></div>
+<div><dt>Opened</dt><dd>{{ c.opened | date: "%d %B %Y" }}{% if c.updated %}, last updated {{ c.updated | date: "%d %B %Y" }}{% endif %}</dd></div>
+{% endif %}<div><dt>Discipline</dt><dd>{% for d in c.disciplines %}{% assign ds = site.data.disciplines[d] %}<span title="{{ ds.about }}">{{ ds.name }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>
+<div><dt>ATT&amp;CK</dt><dd><a href="https://attack.mitre.org/techniques/{{ c_path }}/">{{ c.technique }}</a> {{ c.official }}<br>Tactic: <a href="https://attack.mitre.org/tactics/{{ c_tac.id }}/">{{ c_tac.name }}</a></dd></div>
+{% if c.happened %}<div><dt>What happened</dt><dd>{{ c.happened }}</dd></div>
+{% endif %}{% if c.observations %}<div><dt>Observations</dt><dd>{{ c.observations }}</dd></div>
+{% endif %}{% if c.detection %}<div><dt>Detection and analysis</dt><dd>{{ c.detection }}</dd></div>
+{% endif %}{% if c.controls %}<div><dt>Controls and mitigations</dt><dd>{% if c.progress == "planned" %}What MITRE suggests, among others:{% endif %}<ul>
+{% for m in c.controls %}<li><a href="https://attack.mitre.org/mitigations/{{ m.id }}/">{{ m.id }}</a> {{ m.name }}{% if m.outcome %} <b class="retro-tag {% case m.outcome %}{% when 'worked' %}is-ok{% when 'no effect' %}is-bad{% else %}is-plan{% endcase %}">{{ m.outcome | capitalize }}</b>{% endif %}{% if m.note %}<span>{{ m.note }}</span>{% endif %}</li>
+{% endfor %}</ul></dd></div>
+{% endif %}{% if c.worked %}<div><dt>What worked</dt><dd>{{ c.worked }}</dd></div>
+{% endif %}{% if c.failed %}<div><dt>What didn&rsquo;t</dt><dd>{{ c.failed }}</dd></div>
+{% endif %}{% if c.limitations %}<div><dt>Limitations</dt><dd>{{ c.limitations }}</dd></div>
+{% endif %}{% if c.next %}<div><dt>Further investigation</dt><dd>{{ c.next }}</dd></div>
+{% endif %}{% if c.progress != "planned" %}{% capture c_ev %}{% for e in site.data.evidence %}{% if e.approved and e.attack contains c.technique %}<a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if c_ev contains "<a" %}<div><dt>Evidence</dt><dd>{{ c_ev }}</dd></div>
+{% endif %}{% endif %}{% if c.posts %}<div><dt>Investigation notes</dt><dd>{% for u in c.posts %}{% assign q = site.posts | where: "url", u | first %}<a href="{{ u | relative_url }}">{{ q.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}{% capture c_ep %}{% include attack-episode.html id=c.was %}{% endcapture %}{% if c_ep contains "<a" %}<div><dt>On AwareByte</dt><dd>{{ c_ep }}</dd></div>
+{% endif %}</dl>
+</div>
+</section>

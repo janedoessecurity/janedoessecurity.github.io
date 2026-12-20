@@ -75,13 +75,30 @@ def source():
     for n, line in enumerate((ROOT / "_data/evidence.yml").read_text().splitlines(), 1):
         m = re.match(r"\s+label:\s*(\S+)", line)
         if m and m.group(1) not in labels: yield f"_data/evidence.yml:{n}: label {m.group(1)} isn't in _data/labels.yml"
-    patients = (ROOT / "_data/ward.yml").read_text().split("\npatients:\n")[1].split("\nailments:\n")[0]
-    for who in re.split(r"(?m)^  - id: ", patients)[1:]:
-        name, state = who.split()[0], (re.search(r"(?m)^    state: (\S+)", who) or [0, "missing"])[1]
-        if state not in ("treated", "diagnosed", "waiting"): yield f"_data/ward.yml: {name} has state {state}, which should be treated, diagnosed or waiting"
-        elif state == "waiting" and re.search(r"(?m)^    (symptoms|diagnosis|effects|posts|lab):|outcome:", who): yield f"_data/ward.yml: {name} is waiting, so it can't have results yet"
-        elif state != "waiting" and not re.search(r"(?m)^    posts:", who): yield f"_data/ward.yml: {name} is {state}, so it needs the post that shows it"
-    ills = set(re.findall(r"(?m)^  - id: (\S+)", (ROOT / "_data/ward.yml").read_text().split("\nailments:\n")[1]))
+    book = (ROOT / "_data/cases.yml").read_text(); cases, notes = book.split("\ncases:\n")[1].split("\nnotes:\n"); fields = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/disciplines.yml").read_text())); seen = []
+    proof = [e for e in re.split(r"(?m)^- ref: ", (ROOT / "_data/evidence.yml").read_text())[1:] if "approved: true" in e and "label: tested" in e]
+    for c in re.split(r"(?m)^  - ref: ", cases)[1:]:
+        ref = c.split()[0]; at = f"_data/cases.yml: {ref}"; get = lambda k: (re.search(rf"(?m)^    {k}: (.+)$", c) or [0, ""])[1].split("   #")[0].strip(); step = get("progress"); seen.append(ref)
+        if not re.fullmatch(r"CF-\d{3}", ref): yield f"{at} should look like CF-001"
+        if step not in ("planned", "in-progress", "tested"): yield f"{at}: progress is planned, in-progress or tested, not {step or 'missing'}"
+        for k in ("was", "name", "technique", "official", "tactic", "disciplines"):
+            if not get(k): yield f"{at} has no `{k}:`"
+        if "TODO" in c: yield f"{at} still has a TODO in it"
+        for d in re.findall(r"[\w-]+", get("disciplines")):
+            if d not in fields: yield f"{at}: {d} isn't in _data/disciplines.yml"
+        for o in re.findall(r"outcome: ([^,}]+)", c):
+            if o.strip() not in ("worked", "no effect", "to try"): yield f"{at}: an outcome is worked, no effect or to try, not {o}"
+        if step == "planned" and re.search(r"(?m)^    (detected|opened|updated|lab|summary|happened|observations|detection|worked|failed|limitations|next|posts):|outcome:", c): yield f"{at} is planned, so it can't have results yet"
+        if step in ("in-progress", "tested"):
+            for k in ("opened", "summary"):
+                if not get(k): yield f"{at} is {step}, so it needs `{k}:`"
+        if step == "tested" and not get("posts"): yield f"{at} is tested, so it needs the post that shows it"
+        if (get("detected") == "true" or "outcome: worked" in c) and not any(re.search(rf"attack:.*\b{re.escape(get('technique'))}\b", e) for e in proof): yield f"{at} says something was detected or worked, so it needs approved, tested evidence for {get('technique')} in _data/evidence.yml"
+        if get("updated") and get("updated") < get("opened"): yield f"{at}: `updated:` is earlier than `opened:`"
+        for u in re.findall(r"/[\w-]+/", get("posts")):
+            if not any(f"/{q.stem[11:]}/" == u for q in (ROOT / "_posts").glob("*.md")): yield f"{at}: there's no post at {u}"
+    for r in {r for r in seen if seen.count(r) > 1}: yield f"_data/cases.yml: {r} is used twice"
+    ills = set(re.findall(r"(?m)^  - id: (\S+)", notes))
     lab = (ROOT / "_data/lab.yml").read_text()   # the status list at the top of /lab/
     for what, label in re.findall(r"(?m)^  - \{ what: ([\w-]+), label: ([\w-]+)", lab):
         if label not in labels: yield f"_data/lab.yml: {what} has label {label}, which isn't in _data/labels.yml"
@@ -92,10 +109,10 @@ def source():
         if not any(f"/{p.stem[11:]}/" == name for p in (ROOT / "_posts").glob("*.md")): yield f"_data/home.yml: there's no post at {name}"
     for t in types:
         if not (ROOT / f"_templates/{t}.md").is_file(): yield f"_data/types.yml: {t} has no starter in _templates/"
-    beds = set(re.findall(r"(?m)^  - id: (\S+)", "  - id: " + "  - id: ".join(re.split(r"(?m)^  - id: ", patients)[1:])))
+    beds = set(re.findall(r"(?m)^    was: (\S+)", cases))
     for f in sorted((ROOT / "_awarebyte").glob("*.md")):   # the attacks an episode goes with
         for a in re.findall(r"[\w-]+", (re.search(r"(?m)^attacks:([^#\n]*)", f.read_text()) or [0, ""])[1]):
-            if a not in beds | ills: yield f"_awarebyte/{f.name}: attack {a} isn't under `patients:` or `ailments:` in _data/ward.yml"
+            if a not in beds | ills: yield f"_awarebyte/{f.name}: attack {a} isn't a `was:` or a note in _data/cases.yml"
     yield from verdicts()
     for p in tracked():
         data = (ROOT / p).read_bytes()

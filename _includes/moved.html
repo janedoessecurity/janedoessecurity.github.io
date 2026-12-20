@@ -1,0 +1,11 @@
+{%- comment -%} For an address that's been retired. `map` sends old anchors on: "old>new,old>new". Anything else goes to `to`. {%- endcomment -%}
+<article class="page">
+<header class="page-header"><h1>This page has moved</h1>
+<p class="page-lede">{{ include.say }}</p></header>
+<p><a class="retro-btn retro-btn-main" href="{{ include.to | relative_url }}">{{ include.name }}</a> <a class="retro-btn" href="{{ '/lab/' | relative_url }}">The lab</a></p>
+</article>
+<script>
+(function () { var to = {{ include.to | relative_url | jsonify }}, h = location.hash.slice(1), map = {}; {{ include.map | jsonify }}.split(',').forEach(function (p) { var b = p.split('>'); if (b[1]) map[b[0]] = b[1]; });
+  location.replace(map[h] ? {{ '' | relative_url | jsonify }}.replace(/\/$/, '') + map[h] : to + location.hash); })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url={{ include.to | relative_url }}" /></noscript>

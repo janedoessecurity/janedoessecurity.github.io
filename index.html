@@ -37,8 +37,6 @@ layout: default
       <div class="home-lab-text retro-well">
         <h3>What I&rsquo;ve built</h3>
         <p>{{ home.lab.built }}</p>
-        <h3>Why</h3>
-        <p>{{ home.lab.why }}</p>
         <h3>Security ideas it explores</h3>
         <ul>{% for i in home.lab.ideas %}<li>{{ i }}</li>{% endfor %}</ul>
         {% assign first = site.posts | where: "url", home.lab.post | first %}{% if first %}<h3>Start here</h3>

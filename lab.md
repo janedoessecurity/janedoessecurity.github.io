@@ -29,8 +29,6 @@ Doe Corp may be fictional, but its infrastructure is very real. Explore the phys
 
 Welcome to Doe Corp. A small fictional company with real security problems, a temperamental printer and a surprisingly complicated network.
 
-Meet the people in the office, explore the infrastructure behind their working day, or visit Jane&rsquo;s Office to see what I&rsquo;m building. {% include label.html id="simulated" %} The people, their messages and the scenes are made up. The lab they stand for is real, and each part says how far along it is.
-
 {% include doe-view.html %}
 {% include kay.html page="lab" %}
 
@@ -52,13 +50,6 @@ The design: five networks, with traffic between them denied by default. Nothing 
 Everything here has been run in the lab, and the results are real.
 
 {% include experiments.html %}
-
-### Attacks
-{: #planned-attacks}
-
-Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique, and has a patient chart in [the attack ward]({{ '/ward/' | relative_url }}): symptoms, diagnosis and treatment.
-
-{% include attack-table.html %}
 
 ### Rules of engagement
 
@@ -82,9 +73,17 @@ Each attack is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique
   <p class="scope-note">Write-ups are aimed at defenders: no detail that would only help an attacker. <a href="{% post_url 2026-12-01-building-my-home-security-lab %}#rules-of-engagement">More on this</a>.</p>
 </div>
 
+## Case Files
+
+<span id="planned-attacks"></span>What I investigated, and what I found out. Each case is mapped to its [MITRE ATT&CK](https://attack.mitre.org/) technique.
+
+{% include attack-table.html %}
+
+<p><a class="retro-btn" href="{{ '/case-files/' | relative_url }}">Open the Case Files</a></p>
+
 ## Evidence
 
-The files behind the write-ups: detection rules, sanitised logs and configuration. Read them, or download them and check my working.
+The files behind the case files: detection rules, sanitised logs and configuration. Read them, or download them and check my working.
 
 {% include evidence-list.html %}
 

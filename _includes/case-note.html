@@ -1,0 +1,28 @@
+{%- comment -%}
+  A background note from `notes` in _data/cases.yml: {% raw %}{% include case-note.html id="password-reuse" %}{% endraw %}
+  General advice about an everyday weakness. Not an investigation, and not tested in the lab.
+{%- endcomment -%}
+{%- assign nt = site.data.cases.notes | where: "id", include.id | first -%}
+{%- assign nt_path = nt.technique | replace: ".", "/" -%}
+<link rel="stylesheet" href="{{ '/case-files.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<section class="case-doc case-note" id="{{ nt.id }}" data-was="{{ nt.id }}" aria-labelledby="{{ nt.id }}-name">
+<p class="case-tab" aria-hidden="true">Note</p>
+<div class="case-page">
+<i class="case-clip" aria-hidden="true"></i>
+<div class="case-head">
+<p class="case-ref">Background note</p>
+<h2 class="case-name" id="{{ nt.id }}-name" tabindex="-1">{{ nt.name }}</h2>
+</div>
+<p class="case-sum">General advice. I haven&rsquo;t tested this in the lab.</p>
+<dl>
+<div><dt>Observations</dt><dd>{{ nt.observations }}</dd></div>
+<div><dt>Cause</dt><dd>{{ nt.cause }}</dd></div>
+<div><dt>Lets in</dt><dd><a href="https://attack.mitre.org/techniques/{{ nt_path }}/">{{ nt.technique }}</a> {{ nt.official }}</dd></div>
+<div><dt>Controls and mitigations</dt><dd><ul>
+{% for m in nt.controls %}<li><a href="https://attack.mitre.org/mitigations/{{ m.id }}/">{{ m.id }}</a> {{ m.name }}<span>{{ m.note }}</span></li>
+{% endfor %}</ul></dd></div>
+{% capture nt_ep %}{% include attack-episode.html id=nt.id %}{% endcapture %}{% if nt_ep contains '<a' %}<div><dt>On AwareByte</dt><dd>{{ nt_ep }}</dd></div>
+{% endif %}<div><dt>In the margin</dt><dd><em>{{ nt.aside }}</em></dd></div>
+</dl>
+</div>
+</section>

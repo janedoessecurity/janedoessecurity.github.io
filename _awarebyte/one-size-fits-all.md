@@ -4,7 +4,7 @@ status: published        # draft: only at its own address, marked as a preview. 
 sitemap: true
 number: 1
 topic: "Passwords"
-attacks: [password-spraying, password-reuse]   # links to this episode from the attack table and the attack ward. Ids are in _data/ward.yml
+attacks: [password-spraying, password-reuse]   # links to this episode from the case files. The names are `was:` and the notes' `id:` in _data/cases.yml
 differs:                 # said beside those links, when the episode is about a neighbouring problem and not the same one
   password-spraying: "It's about reusing a password, which is a different problem."
   posts: "It's about reusing a password, which this experiment didn't test."
@@ -275,6 +275,6 @@ behind:
   links:
     - { url: /watching-sign-ins-password-spray/, about: "How I learned to spot spraying on the lab's login page." }
     - { url: /what-account-lockout-stops/, about: "What lockout does against guessing, and why spraying gets past it." }
-    - { url: "/ward/#chart-password-reuse", title: "Chronic Password Reuse", about: "Kay's problem as a patient chart. The advice is real, but I haven't tested it in the lab." }
+    - { url: "/case-files/#password-reuse", title: "Password reuse", about: "Kay's problem, as a background note. The advice is real, but I haven't tested it in the lab." }
   note: "Neither experiment tested a leaked or reused password, so they aren't evidence for this episode. Doe Corp, its staff and Purple Parade are fictional."
 ---

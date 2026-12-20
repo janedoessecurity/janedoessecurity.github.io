@@ -2,7 +2,7 @@
 #
 # The lists fill themselves, so most additions need nothing here:
 #   a book           _data/library.yml. It appears on the shelf, with its own spine
-#   a case           _data/evidence.yml, once it's approved, or a post with  type: case-file
+#   a case           _data/cases.yml, once it's past planned. Evidence follows, from _data/evidence.yml
 #   an article       publish it. The three newest are in the notebook
 #   research         a post with  type: research  (AI security too)
 #   awareness        a published AwareByte episode, or a post with  type: human-risk
@@ -30,9 +30,9 @@ places:
     say: "AI security, old incidents and how things work. One screen is for reading. The other one is also for reading."
     shows: research
   - id: files
-    name: "Case files"
-    say: "What was collected, and what it showed. The cabinet underneath only opens one way."
-    go: { title: "Open the Evidence Locker", url: /evidence/ }
+    name: "The filing cabinet"
+    say: "Cases in the top drawer. The bottom one is evidence, and it only opens one way."
+    go: { title: "Open the Case Files", url: /case-files/ }
     shows: cases
   - id: notebook
     name: "The notebook"

@@ -1,0 +1,10 @@
+# Kinds of security work. A case picks from these with `disciplines:`, and /case-files/ can be filtered by any that are in use.
+# tag: the post tag that goes with it, if there's one
+identity:    { name: Identity and access, about: "IAM, authentication and access management", tag: identity }
+detection:   { name: Threat detection, about: "Detection rules, logs and observability", tag: detection }
+response:    { name: Incident response, about: "Containment, shutdown and recovery", tag: incident-response }
+email:       { name: Email security, about: "Phishing and what arrives by post", tag: phishing }
+human-risk:  { name: Human risk, about: "Security awareness, social engineering and behaviour" }
+endpoint:    { name: Endpoint containment, about: "Isolating a device that can't be trusted" }
+malware:     { name: Malware analysis, about: "Taking samples apart safely" }
+leavers:     { name: Leavers, about: "Removing access when somebody goes, and checking it's really gone" }

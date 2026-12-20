@@ -1,0 +1,159 @@
+# Doe Corp Case Files (/case-files/): every investigation, kept only here. It also feeds the lab page, the posts and evidence it names, Jane's Office and the Lab Defragmenter.
+# Real results only. Start a new one with:  python3 _tools/new-case.py "Name" T1234
+#
+# ref:       CF-001 and so on. Never change or reuse one: it's the address, /case-files/#CF-001. (The DC- numbers on older lab posts are a different, published series. Leave those alone)
+# was:       its name in the old attack ward, so old links still work. New cases use it as a short name, for an AwareByte episode's `attacks:`
+# progress:  planned | in-progress | tested. How far the investigation has got, and nothing else
+# detected:  true only if a rule caught it in the lab. Detected doesn't mean prevented
+# controls:  ATT&CK mitigations. `outcome` is worked, no effect or to try, with a `note`. One that worked makes the case "Mitigation tested"
+# posts:     the write-ups, by address. Their titles are looked up. Evidence joins by itself, when _data/evidence.yml lists the same technique
+# A planned case has no results, so leave out everything from `opened` to `next`. The site check makes sure, and that a claim has evidence behind it
+checked: "ATT&CK v20.1, 18 December 2026"
+tactics:   # in ATT&CK order
+  - { id: TA0043, name: Reconnaissance }
+  - { id: TA0042, name: Resource Development }
+  - { id: TA0001, name: Initial Access }
+  - { id: TA0002, name: Execution }
+  - { id: TA0003, name: Persistence }
+  - { id: TA0004, name: Privilege Escalation }
+  - { id: TA0005, name: Stealth }
+  - { id: TA0112, name: Defense Impairment }
+  - { id: TA0006, name: Credential Access }
+  - { id: TA0007, name: Discovery }
+  - { id: TA0008, name: Lateral Movement }
+  - { id: TA0009, name: Collection }
+  - { id: TA0011, name: Command and Control }
+  - { id: TA0010, name: Exfiltration }
+  - { id: TA0040, name: Impact }
+cases:
+  - ref: CF-001
+    was: password-spraying
+    name: Password spraying
+    technique: T1110.003
+    official: "Brute Force: Password Spraying"
+    tactic: TA0006
+    disciplines: [identity, detection]
+    progress: tested
+    detected: true
+    opened: 2026-12-03
+    updated: 2026-12-18
+    lab: "On the single Pi: [caught](/watching-sign-ins-password-spray/), but [lockout missed it](/what-account-lockout-stops/). To repeat from Outside once the networks are up"
+    summary: "One wrong password tried against each of six staff accounts. Counting failures per account missed it. Counting how many accounts fail together caught it."
+    observations: "One wrong password on every staff account. No account fails more than once, so each one looks like an ordinary typo."
+    detection: "Count how many different accounts fail together, not how often one account fails. The alert fired at the fourth account."
+    controls:
+      - { id: M1036, name: Account Use Policies, outcome: no effect, note: "Lockout after five failures never triggered. Every count stopped at one." }
+      - { id: M1032, name: Multi-factor Authentication, outcome: to try, note: "Next on the list: a correct password alone should open nothing." }
+    worked: "The rule that counts accounts failing together."
+    failed: "The rule that counts failures on one account, and account lockout. Both were watching one account at a time."
+    limitations: "One Raspberry Pi, six fictional accounts and no separate networks yet. The rule notices a spray, but doesn't stop one."
+    next: "Add a second factor, then repeat it from the Outside network once the networks are up."
+    posts: [/watching-sign-ins-password-spray/, /what-account-lockout-stops/]
+  - ref: CF-002
+    was: password-guessing
+    name: Password guessing
+    technique: T1110.001
+    official: "Brute Force: Password Guessing"
+    tactic: TA0006
+    disciplines: [identity]
+    progress: tested
+    detected: true
+    opened: 2026-12-03
+    updated: 2026-12-18
+    lab: "On the single Pi: [lockout stopped it](/what-account-lockout-stops/)"
+    summary: "Five wrong passwords against one account. Keycloak locked it on the fifth, and after that even the right password was refused."
+    observations: "Wrong password after wrong password, all on one account."
+    detection: "Five failed sign-ins on one account within five minutes."
+    controls:
+      - { id: M1036, name: Account Use Policies, outcome: worked, note: "Keycloak locked the account on the fifth failure. After that, even the right password was refused." }
+    worked: "Account lockout, set to five failures."
+    limitations: "Anyone can lock a colleague out on purpose with five bad guesses. It was tested on one Raspberry Pi, with no separate networks yet."
+    posts: [/what-account-lockout-stops/, /watching-sign-ins-password-spray/]
+  - ref: CF-003
+    was: phishing
+    name: Phishing
+    technique: T1566
+    official: Phishing
+    tactic: TA0001
+    disciplines: [email, human-risk]
+    progress: planned
+    controls:
+      - { id: M1017, name: User Training }
+      - { id: M1021, name: Restrict Web-Based Content }
+  - ref: CF-004
+    was: mfa-fatigue
+    name: MFA fatigue
+    technique: T1621
+    official: Multi-Factor Authentication Request Generation
+    tactic: TA0006
+    disciplines: [identity, human-risk]
+    progress: planned
+    controls:
+      - { id: M1036, name: Account Use Policies }
+      - { id: M1032, name: Multi-factor Authentication }
+  - ref: CF-005
+    was: cookie-theft
+    name: Session cookie theft
+    technique: T1539
+    official: Steal Web Session Cookie
+    tactic: TA0006
+    disciplines: [identity]
+    progress: planned
+    controls:
+      - { id: M1032, name: Multi-factor Authentication }
+      - { id: M1054, name: Software Configuration }
+  - ref: CF-006
+    was: consent-abuse
+    name: OAuth consent abuse
+    technique: T1528
+    official: Steal Application Access Token
+    tactic: TA0006
+    disciplines: [identity]
+    progress: planned
+    controls:
+      - { id: M1018, name: User Account Management }
+      - { id: M1047, name: Audit }
+  - ref: CF-007
+    was: impersonation
+    name: Help desk impersonation
+    technique: T1684.001
+    official: "Social Engineering: Impersonation"
+    tactic: TA0005
+    disciplines: [human-risk]
+    progress: planned
+    controls:
+      - { id: M1017, name: User Training }
+      - { id: M1019, name: Threat Intelligence Program }
+# Background notes: everyday weaknesses that let attacks in. The advice is accurate, but it's general and not tested in the lab, so these have no CF number.
+# Put one in a post with:  {% include case-note.html id="password-reuse" %}
+notes:
+  - id: password-reuse
+    name: Password reuse
+    technique: T1110.004
+    official: "Brute Force: Credential Stuffing"
+    observations: "One password, used everywhere. After a breach at some other site, sign-ins start arriving with the right password from the wrong person."
+    cause: "Too many accounts to remember, and no password manager to do the remembering."
+    controls:
+      - { id: M1027, name: Password Policies, note: "Give people a password manager, and refuse passwords already known from breaches." }
+      - { id: M1032, name: Multi-factor Authentication, note: "A stolen password isn't enough on its own. Passkeys go further: there's no password to reuse." }
+    aside: "Adding an exclamation mark doesn't count."
+  - id: phantom-account
+    name: Accounts nobody owns
+    technique: T1078
+    official: Valid Accounts
+    observations: "An account is still active, but nobody can say whose it is. Its owner left, or it was made for a project that finished years ago."
+    cause: "Accounts get created when someone needs one. Nothing triggers their removal when the need ends."
+    controls:
+      - { id: M1018, name: User Account Management, note: "Tie every account to a named owner, disable it the day they leave, and regularly review the ones nobody uses." }
+      - { id: M1026, name: Privileged Account Management, note: "Include service accounts. They rarely hand in their notice." }
+    aside: "Do not disable it on a Friday to see who shouts."
+  - id: privilege-swelling
+    name: Access that only grows
+    technique: T1078
+    official: Valid Accounts
+    observations: "Access grows with every job change and never shrinks. Whoever steals this one account gets the lot."
+    cause: "New access is added for each role, and the old access is never taken away. Temporary admin rights turn out to be permanent."
+    controls:
+      - { id: M1018, name: User Account Management, note: "Remove old access when someone changes role, and have managers review what's left." }
+      - { id: M1026, name: Privileged Account Management, note: "Use a separate admin account, and grant admin rights only for as long as the task takes." }
+    aside: "Everybody insists they might need it one day."

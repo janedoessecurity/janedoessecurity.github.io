@@ -29,10 +29,10 @@
   --lb-ink: var(--s-plan);   // the outlined "planned" label
 
   // What a status means, everywhere. All pass AA with white text
-  --s-ok: #0E7A46;        // online, open, tested, worked
+  --s-ok: #0E7A46;        // running, tested, worked
   --s-info: #5A25A0;      // fitted
-  --s-plan: #5B6780;      // planned, waiting
-  --s-warn: #8A5A00;      // design only, diagnosed
+  --s-plan: #5B6780;      // planned
+  --s-warn: #8A5A00;      // design only, needs more work
   --s-bad: #B3261E;       // failed, isolated
 }
 

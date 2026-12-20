@@ -1,4 +1,4 @@
-{%- comment -%} Every post labelled tested, newest first, with the evidence and patient charts that name it. Nothing to add by hand. {%- endcomment -%}
+{%- comment -%} Every post labelled tested, newest first, with the evidence that names it. Nothing to add by hand. {%- endcomment -%}
 {%- assign ran = site.posts | where: "label", "tested" -%}
 <ul class="runs">
 {% for p in ran %}{% assign vol = site.data.volumes | where: "num", p.volume | first %}<li>

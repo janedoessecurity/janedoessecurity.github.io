@@ -12,7 +12,7 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
   {% include lab-nav.html at="evidence" %}
   <header class="page-header">
     <h1>Evidence Locker</h1>
-    <p class="page-lede">The files behind the write-ups: detection rules, sanitised logs and configuration from the lab. Read them here, or download them and check my working.</p>
+    <p class="page-lede">The files behind the <a href="{{ '/case-files/' | relative_url }}">case files</a>: detection rules, sanitised logs and configuration from the lab. Read them here, or download them and check my working.</p>
   </header>
 
 <div class="ev-win retro-win">
@@ -39,7 +39,7 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
       <div><dt>Handling</dt><dd>{{ i.handling }}</dd></div>
       {% if i.attack %}<div><dt>ATT&amp;CK</dt><dd>{% for t in i.attack %}{% include attack-badge.html id=t %} {% endfor %}</dd></div>{% endif %}
       <div><dt>Used in</dt><dd>{% for p in i.posts %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
-      {% capture ev_pt %}{% for a in site.data.ward.patients %}{% if a.state != "waiting" and i.attack contains a.technique %}<a href="{{ '/ward/' | relative_url }}#chart-{{ a.id }}">{{ a.name }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if ev_pt contains "<a" %}<div><dt>Patients</dt><dd>{{ ev_pt }}</dd></div>{% endif %}
+      {% capture ev_cf %}{% for c in site.data.cases.cases %}{% if c.progress != "planned" and i.attack contains c.technique %}<a href="{{ '/case-files/' | relative_url }}#{{ c.ref }}">{{ c.ref }}: {{ c.name }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if ev_cf contains "<a" %}<div><dt>Case files</dt><dd>{{ ev_cf }}</dd></div>{% endif %}
       <div><dt>SHA-256</dt><dd class="ev-hash">{{ i.sha256 }}</dd></div>
     </dl>
     <p class="ev-do"><a class="ev-btn retro-btn" href="{{ '/evidence/files/' | append: i.file | relative_url }}" download>Download</a> <span>{{ i.file }}</span></p>

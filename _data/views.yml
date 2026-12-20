@@ -3,16 +3,16 @@
 - id: doe-corp-hq
   name: The Office
   frame: office
-  about: "Meet the people behind the incidents."
+  about: "Click somebody to meet them."
   src: /doe-corp-hq/small/
 - id: infrastructure
   name: Infrastructure
   frame: hq
-  about: "Explore the networks, identities and systems behind Doe Corp. Each room represents part of the lab. The scenes are scripted, not live, and you can hold the AZ-5 button for two seconds to run a shutdown drill."
+  about: "Each room is part of the lab, and says whether it's running or still planned. Nothing in it is live. Hold the AZ-5 button for two seconds to run a shutdown drill."
   src: /doe-corp-hq/?embed=1&scene=building-tour&autoplay=0&drill=1
   title: "Infrastructure View: the lab drawn as a building. Each room is a network or a system, each wall is a firewall rule, and logs go one way to Security"
 - id: janes-office
   name: Jane's Office
   frame: office
-  about: "Explore my security engineering projects, research, bookshelf and professional journey."
+  about: "My projects, research, bookshelf and case files."
   src: /doe-corp-hq/small/#janes-office

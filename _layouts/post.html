@@ -49,7 +49,7 @@ layout: default
   </header>
 
   {% if page.summary %}<div class="post-summary">{{ page.summary | markdownify }}</div>{% endif %}
-  {% include case-file.html post=page %}
+  {% include post-summary.html post=page %}
   {% include series-nav.html post=page %}
   {% include post-toc.html html=content %}
 

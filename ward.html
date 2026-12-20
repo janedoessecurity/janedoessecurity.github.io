@@ -1,55 +1,9 @@
 ---
 layout: default
-title: The attack ward
+title: Moved to Case Files
 permalink: /ward/
-wide: true
-parent: /lab/
-description: "Every attack in the Doe Corp lab as a patient chart: symptoms, diagnosis and treatment, mapped to MITRE ATT&CK."
+description: "The attack ward is now Doe Corp Case Files."
+noindex: true
+sitemap: false
 ---
-{% assign W = site.data.ward %}
-<link rel="stylesheet" href="{{ '/ward.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-<article class="page ward">
-  {% include lab-nav.html at="experiments" %}
-  <header class="page-header">
-    <h1>The attack ward</h1>
-    <p class="page-lede">Every attack I test on Doe Corp gets a bed and a chart: the symptoms in the logs, how to diagnose it, and which treatments worked. The rest are in the waiting room. Pick a patient.</p>
-  </header>
-
-<div class="ward-room retro-win" id="ward-room">
-  <div class="retro-bar"><span>Doe Corp Infirmary</span><button type="button" class="retro-btn ward-pause">Pause</button></div>
-  <div class="ward-floor">
-  <canvas width="456" height="276" aria-hidden="true"></canvas>
-  <div class="ward-beds">
-  {% for p in W.patients %}<a class="bed bed-{{ p.state }}" href="#chart-{{ p.id }}" data-id="{{ p.id }}"><i aria-hidden="true">{{ forloop.index }}</i><span><b>{{ p.name }}</b> <small>{{ p.technique }}, {{ p.state }}</small></span></a>
-  {% endfor %}  </div>
-  </div>
-</div>
-
-<div id="ward-charts">
-{% for p in W.patients %}{% include patient-chart.html id=p.id %}
-{% endfor %}</div>
-
-<h2 class="ward-h" id="outpatients">Outpatients</h2>
-<p>Long-term conditions that let attacks in. The diagnoses are made up. The problems and the treatments are real, though I haven't tested these in the lab.</p>
-<div class="ward-room retro-win ward-waiting" id="ail-room">
-  <div class="retro-bar"><span>Outpatients: please take a ticket</span><button type="button" class="retro-btn ward-pause">Pause</button></div>
-  <div class="ward-floor">
-  <canvas width="456" height="276" aria-hidden="true"></canvas>
-  <div class="ward-beds">
-  {% for a in W.ailments %}<a class="bed bed-seat" href="#chart-{{ a.id }}" data-id="{{ a.id }}"><i aria-hidden="true">{{ forloop.index }}</i><span><b>{{ a.name }}</b></span></a>
-  {% endfor %}  </div>
-  </div>
-</div>
-<div id="ail-charts">
-{% for a in W.ailments %}{% include ailment-chart.html id=a.id %}
-{% endfor %}</div>
-
-<h2 class="ward-h">Departments</h2>
-<p>The 15 ATT&amp;CK tactics for enterprise networks, in order. Lights are on where a Doe Corp patient has been admitted.</p>
-<ol class="ward-doors">
-{% for t in W.tactics %}{% assign here = W.patients | where: "tactic", t.id %}<li{% if here.size > 0 %} class="is-open"{% endif %}><a href="https://attack.mitre.org/tactics/{{ t.id }}/"><i aria-hidden="true"></i><b>{{ t.name }}</b><small>{% if here.size > 0 %}{{ here.size }} patient{% if here.size > 1 %}s{% endif %}{% else %}no patients yet{% endif %}</small></a></li>
-{% endfor %}</ol>
-<p class="ward-note">Technique, tactic and mitigation codes checked against {{ W.checked }}. MITRE ATT&amp;CK&reg; is a registered trademark of The MITRE Corporation. Doe Corp and its infirmary are fictional; the lab results are real.</p>
-</article>
-
-<script src="{{ '/ward.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% include moved.html to="/case-files/" name="Open the Case Files" say="The investigations that were here are now in Doe Corp Case Files." map="outpatients>/case-files/#password-reuse" %}

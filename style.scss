@@ -1220,8 +1220,8 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 // One company, three views: the controls over the Doe Corp viewer on /lab/
 .dv { scroll-margin-top: 12px; .doe-corp-hq { margin-top: 0; } #dv-box { position: relative; overflow: hidden; } iframe.is-away { position: absolute; top: 0; left: -300%; visibility: hidden; } /* out of sight at its usual size, so it comes back as it was. Neither view draws while it's away */ }
 .dv-at { display: block; height: 0; }
-.dv-tabs { display: flex; flex-wrap: wrap; gap: 6px; a[aria-current] { color: #fff; background: var(--w-brand); border-color: #2c0f55 #a77be0 #a77be0 #2c0f55; } }
-.dv-about { margin: 10px 0 12px !important; min-height: 1.6em; }
+.dv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; a[aria-current] { color: #fff; background: var(--w-brand); border-color: #2c0f55 #a77be0 #a77be0 #2c0f55; } }
+.dv-about { margin: 12px 0 20px !important; min-height: 1.6em; font-size: 16px; }
 
 // Case-file summary under the post title
 .case-file {
@@ -1415,7 +1415,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   a {
     flex: 1 1 auto;
-    padding: 5px 12px;
+    padding: 5px 7px;
     color: var(--w-ink);
     @include retro-raised;
     font: 600 14px/1.5 $mono;
@@ -1435,6 +1435,9 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
   .lab-nav-follow { position: sticky; top: 70px; z-index: 20; }
   html:has(.lab-nav-follow) { scroll-padding-top: 136px; }
 }
+
+// A terminal block that wraps on a phone instead of scrolling: {: .wraps}
+.wraps pre, .wraps code { white-space: pre-wrap; overflow-wrap: break-word; }
 
 // Something folded away until it's wanted
 .fold {

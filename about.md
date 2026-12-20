@@ -8,40 +8,52 @@ lede: Who's writing this, and what you'll find here.
 ```console
 $ whoami
 jane, security engineer
-$ cat ~/focus.txt
-identity · detection · the human side of security
+
+$ cat ~/philosophy.txt
+stay curious · question assumptions · test things
 ```
+{: .wraps}
 
-I'm Jane, a security engineer. I'm most interested in identity, detection engineering and human risk: how people sign in, how you'd notice if it wasn't them, and how to build security that works with people rather than against them.
+I'm Jane, a security engineer with a background in computer science and a longstanding curiosity about how things work, how they fail and what we can learn from both.
 
-This blog is where I learn out loud. I build things, break them, work out how I'd have caught it, and then fix them, writing it all up as I go.
+My experience spans security operations and engineering, with particular interests in identity, threat detection and human risk. I also enjoy exploring unfamiliar technologies, building things and finding creative ways to explain security.
 
-## Why there's a fictional company
+This is where I document what I'm learning, including the things that don't quite go to plan.
 
-You can't attack a real company to see what happens. So I'm building one at home, on a 10-inch rack. [The lab](/lab/) gives me something to break into, logs to search and a reason to fix it afterwards.
+## Why Doe Corp?
 
-It's called Doe Corp. A list of servers is hard to care about, so it has an office, a receptionist and a managing director who would like an exception. I'm just the one doing the security.
+I wanted somewhere to experiment with security, investigate incidents and test my assumptions.
 
-## What's real
+So I'm building a fictional company on a 10-inch rack in my home office.
 
-Doe Corp and its employees are fictional. The home lab infrastructure, experiments and technical findings are real. Interactive demonstrations are labelled as simulations, and planned work is distinguished from completed testing. Nothing here is about a real employer or a real person.
+A collection of servers felt a little impersonal, so I gave it employees, an office, a temperamental printer and a managing director who would quite like an exception.
 
-## What's here
+I'm the one doing the security.
 
-- **[The lab](/lab/).** The rack, the design, the experiments and the evidence behind them.
-- **[Posts](/posts/).** Experiments, research, opinions and learning notes, like my weekly [Advent of Cyber](/advent-of-cyber-2026-week-1/) write-ups.
-- **[AwareByte](/awarebyte/).** Short, animated security awareness for people who don't work in security. Each episode has one lesson, and nobody gets told off.
-- **[The library](/library/).** The security books on my shelf, and an idea from each one to test.
+## What you'll find here
 
-## How I write
+- **[The Lab](/lab/)** — The infrastructure, experiments and evidence behind Doe Corp.
+- **[Posts](/posts/)** — Technical investigations, research, observations and things I've learnt along the way.
+- **[AwareByte](/awarebyte/)** — Short, character-driven security awareness stories about the people behind the incidents.
+- **[The Library](/library/)** — Cybersecurity books, interesting ideas and the occasional trip through computing history.
 
-- If I say something was tested, I ran it, and I say what the test didn't prove.
-- Write-ups are aimed at defenders. I leave out anything that would only help an attacker, and I don't post challenge solutions or flags.
-- I check what I post, photos included, the same way I'd tell anyone else to.
+## A note on the work
+
+Doe Corp and its employees are fictional. The infrastructure, experiments and technical findings are real.
+
+I distinguish between simulations, planned work and completed testing, and document the limitations of my findings. Everything published here is independent of my employer.
+
+## A little more about me
+
+I hold a BSc in Computer Science, an MSc in Cyber Security and the CISSP certification.
+
+I have a particular fondness for retro computing, British workplace humour and making modern technology look approximately thirty years older than necessary.
 
 ## Get in touch
 
-Questions, corrections or ideas for the lab are all welcome: [ping@janedoessecurity.com](mailto:ping@janedoessecurity.com).
+Questions, corrections and interesting security problems are always welcome.
+
+[ping@janedoessecurity.com](mailto:ping@janedoessecurity.com)
 
 I usually reply faster than a SYN-ACK. Usually.
 

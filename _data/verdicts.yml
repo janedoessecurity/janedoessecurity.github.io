@@ -6,7 +6,7 @@
 # - id: TV-001
 #   book: the-art-of-deception          # an `id` from _data/library.yml, which needs a `year`
 #   principle: "The technique or security principle investigated."
-#   experiment: { title: "What the test was", url: /ward/#chart-impersonation }   # where it is in the lab
+#   experiment: { title: "What the test was", url: /case-files/#CF-007 }   # where it is in the lab
 #   findings:
 #     - "One short finding per line."
 #   verdict: evolved                    # a key from _data/verdict_types.yml

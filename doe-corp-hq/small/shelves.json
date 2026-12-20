@@ -8,12 +8,13 @@ sitemap: false
     {%- assign n = 0 -%}{%- assign kind = "" -%}
     {%- case p.shows -%}
       {%- when "research" -%}{%- assign kind = "research" -%}
-      {%- when "cases" -%}{%- assign kind = "case-file" -%}
+      {%- when "cases" -%}{%- assign kind = "incident" -%}
       {%- when "awareness" -%}{%- assign kind = "human-risk" -%}
     {%- endcase -%}
     {%- if p.shows == "awareness" -%}{%- for e in site.awarebyte reversed -%}{%- if e.status == "published" and n < 3 -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ e.title | jsonify }}, "kind": {{ e.topic | prepend: "AwareByte: " | jsonify }}, "url": {{ e.url | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
     {%- if p.shows == "writing" or kind != "" -%}{%- for a in site.posts -%}{%- if p.shows == "writing" or a.type == kind -%}{%- if n < 3 -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ a.title | jsonify }}, "kind": {{ site.data.types[a.type].name | jsonify }}, "url": {{ a.url | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endif -%}
-    {%- if p.shows == "cases" -%}{%- for e in site.data.evidence reversed -%}{%- if e.approved and n < 4 -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ e.name | jsonify }}, "kind": {{ e.ref | append: ", " | append: e.label | jsonify }}, "url": {{ e.ref | prepend: "/evidence/#" | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+    {%- if p.shows == "cases" -%}{%- for c in site.data.cases.cases -%}{%- if c.progress != "planned" and n < 4 -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ c.ref | append: ": " | append: c.name | jsonify }}, "kind": {% if c.detected %}"tested, detected"{% else %}{{ c.progress | jsonify }}{% endif %}, "url": {{ c.ref | prepend: "/case-files/#" | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+    {%- if p.shows == "cases" -%}{%- for e in site.data.evidence reversed -%}{%- if e.approved and n < 5 -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ e.name | jsonify }}, "kind": {{ e.ref | append: ", " | append: e.label | jsonify }}, "url": {{ e.ref | prepend: "/evidence/#" | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
     {%- if p.shows == "verdicts" -%}{%- for v in site.data.verdicts reversed -%}{%- if v.confirmed and n < 3 -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ v.experiment.title | jsonify }}, "kind": {{ v.verdict | jsonify }}, "url": {{ v.book | prepend: "/library/#" | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
   ] }{%- endfor %} ],
   "books": [ {%- for b in site.data.library -%}{%- unless forloop.first -%},{%- endunless %}

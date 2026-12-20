@@ -11,7 +11,7 @@ overview:
   links:
     - { title: "How the lab is designed", url: /lab/architecture/ }
     - { title: "The real rack behind the pixels", url: /lab/#behind-the-pixels }
-    - { title: "The security department", url: /departments/ }
+    - { title: "The case files", url: /case-files/ }
     - { title: "What's still to come", url: /lab/architecture/#the-stack }
 
 # The lab's networks. `role` is said in one line
@@ -117,7 +117,7 @@ rooms:
       - { is: prop, id: alan-mug, art: ab-boss-mug, at: [5.62, 2.05], up: 9.4, depth: 0.9, shadow: false }
       - { is: prop, id: own-cards, art: ab-own-deck, at: [5.2, 2.1], up: 9.1, depth: 0.95 }
     links:
-      - { title: "Phantom Account Disorder, in the ward", url: /ward/ }
+      - { title: "Accounts nobody owns, a background note", url: "/case-files/#phantom-account" }
       - { title: "Who can reach what", url: /lab/architecture/#firewall-policy }
   - id: wiki
     name: Staff wiki
@@ -163,7 +163,7 @@ rooms:
       - { is: prop, id: own-ledger, art: ab-own-bookmark, at: [7.95, 5.9], up: 9.1, depth: 0.96 }
       - { is: prop, id: turned-poster, art: ab-turned-poster, at: [6.75, 8.6], depth: 0.4 }
     links:
-      - { title: "The attack ward: MFA fatigue and friends", url: /ward/ }
+      - { title: "The case files", url: /case-files/ }
       - { title: "Building My Home Security Lab", url: /building-my-home-security-lab/ }
   - id: security
     name: Security
@@ -187,7 +187,7 @@ rooms:
     links:
       - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
       - { title: "EV-001, the detection rule", url: /evidence/#EV-001 }
-      - { title: "The rest of the department", url: /departments/ }
+      - { title: "The case files", url: /case-files/ }
   - id: evidence-locker
     name: Evidence locker
     sub: "Loki · push only"
@@ -230,7 +230,7 @@ rooms:
       - { is: prop, id: awareness-poster, art: ab-think, at: [9.07, 6.12], up: 0.01, depth: 0.75 }
       - { is: bin, at: [12.5, 8.45] }
     links:
-      - { title: "Meet the staff", url: /departments/ }
+      - { title: "Meet the staff", url: "/doe-corp-hq/small/?staff=kay" }
   - id: street
     name: The street
     sub: "Kali · plays the internet"

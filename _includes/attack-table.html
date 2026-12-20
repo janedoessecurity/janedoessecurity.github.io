@@ -1,13 +1,13 @@
-{%- comment -%} The attacks from _data/ward.yml: the tested ones in a table, and the rest folded away. {%- endcomment -%}
-{%- assign waiting = site.data.ward.patients | where: "state", "waiting" -%}
+{%- comment -%} The cases from _data/cases.yml: the tested ones in a table, and the rest folded away. {%- endcomment -%}
+{%- assign planned = site.data.cases.cases | where: "progress", "planned" -%}
 <table class="stack-table">
-<thead><tr><th scope="col">Attack</th><th scope="col">ATT&amp;CK technique</th><th scope="col">What happened</th></tr></thead>
+<thead><tr><th scope="col">Case</th><th scope="col">ATT&amp;CK technique</th><th scope="col">What happened</th></tr></thead>
 <tbody>
-{% for a in site.data.ward.patients %}{% unless a.state == "waiting" %}<tr><td><a href="{{ '/ward/' | relative_url }}#chart-{{ a.id }}">{{ a.full | default: a.name }}</a>{% include attack-episode.html id=a.id %}</td><td>{% include attack-badge.html id=a.technique %} {{ a.official | split: ": " | last }}</td><td>{% include label.html id="tested" %} {{ a.lab | markdownify | remove: "<p>" | remove: "</p>" | strip }}</td></tr>
+{% for c in site.data.cases.cases %}{% unless c.progress == "planned" %}<tr><td><a href="{{ '/case-files/' | relative_url }}#{{ c.ref }}">{{ c.ref }}: {{ c.name }}</a>{% include attack-episode.html id=c.was %}</td><td>{% include attack-badge.html id=c.technique %} {{ c.official | split: ": " | last }}</td><td>{% include case-state.html c=c show="outcomes" %} {{ c.lab | markdownify | remove: "<p>" | remove: "</p>" | strip }}</td></tr>
 {% endunless %}{% endfor %}</tbody>
 </table>
-{% if waiting.size > 0 %}<details class="fold"><summary>{{ waiting.size }} more I&rsquo;d like to try</summary>
+{% if planned.size > 0 %}<details class="fold"><summary>{{ planned.size }} planned</summary>
 <ul>
-{% for a in waiting %}<li>{{ a.full | default: a.name }} {% include attack-badge.html id=a.technique %}{% include attack-episode.html id=a.id %}</li>
+{% for c in planned %}<li><a href="{{ '/case-files/' | relative_url }}#{{ c.ref }}">{{ c.ref }}: {{ c.name }}</a> {% include attack-badge.html id=c.technique %}{% include attack-episode.html id=c.was %}</li>
 {% endfor %}</ul>
 </details>{% endif %}

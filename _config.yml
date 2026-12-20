@@ -3,9 +3,9 @@ name: JaneDoesSecurity
 description: Security engineer building, attacking and defending a homelab company, written up as I go.
 tagline: Build. Attack. Detect. Defend.
 role: Security Engineer
-focus: identity · detection · the human side of security
+focus: Identity · Detection · Human Risk
 # Typed out under the tagline on the homepage, once per browser session
-intro_command: ./lab --build --attack --detect --defend
+intro_command: ./lab --build --attack --detect --defend --educate
 url: https://janedoessecurity.com
 avatar: /images/logo.png
 

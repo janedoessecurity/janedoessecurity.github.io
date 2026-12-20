@@ -1,0 +1,18 @@
+# What a case in _data/cases.yml gains once it's been worked on. Copy the lines you need under its `disciplines:`. Real results only.
+# Every line is optional except progress, opened, summary and posts. Leave out what you don't know.
+    progress: tested               # or in-progress
+    detected: true                 # only if a rule caught it, and the evidence is in _data/evidence.yml
+    opened: 2027-01-31
+    updated: 2027-01-31
+    lab: "One line for the table on the lab page. [Links](/a-post/) are fine"
+    summary: "Two or three sentences: what I did, what happened, what it means."
+    happened: "More of the story, if the summary isn't enough."
+    observations: "What it looked like in the logs."
+    detection: "What caught it, or would have."
+    controls:                      # outcome: worked, no effect or to try
+      - { id: M1032, name: Multi-factor Authentication, outcome: worked, note: "What it did." }
+    worked: "What worked."
+    failed: "What didn't."
+    limitations: "What this doesn't prove."
+    next: "What to look at next."
+    posts: [/address-of-the-write-up/]

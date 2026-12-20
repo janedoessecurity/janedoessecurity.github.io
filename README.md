@@ -4,7 +4,7 @@ Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
 
 Written by Jane, documenting the journey along the way.
 
-**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [change the building](#change-infrastructure-view) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
+**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a case file](#open-a-case-file) · [change the building](#change-infrastructure-view) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
 
 **Look up:** [post settings](#post-settings) · [formatting](#formatting) · [where things live](#where-things-live) · [design system](#design-system) · [brand](#brand) · [yearly jobs](#yearly-jobs)
 
@@ -34,7 +34,7 @@ The MIT licence in `LICENSE` covers the parts that came from the Jekyll Now temp
    |---|---|
    | `experiment` | something tested in the lab |
    | `detection` | a detection rule: what it catches and what it misses |
-   | `case-file` | one incident, from first symptom to fix |
+   | `incident` | one incident, from the first sign to the fix |
    | `research` | AI security, threats, past incidents, how things work |
    | `human-risk` | social engineering, awareness, behaviour |
    | `build-journal` | the rack and its networks |
@@ -50,14 +50,26 @@ The MIT licence in `LICENSE` covers the parts that came from the Jekyll Now temp
 
 The homepage, post list, tags, volumes, related posts, build log and terminal all update themselves. A post labelled `tested` is added to the experiments on the lab page.
 
+## Open a case file
+
+Everything about an investigation is in `_data/cases.yml`. One entry puts it in the Case Files, on the lab page, at the end of its posts, beside its evidence and in the filing cabinet in Jane's Office.
+
+1. **Open it:** `python3 _tools/new-case.py "Phishing" T1566 email`. It gets the next CF number, starts as planned and adds a few TODOs to fill in. Never change or reuse a number, because it's the address: `/case-files/#CF-001`.
+2. **Give it disciplines** from `_data/disciplines.yml`. They're the filter on the page.
+
+The `DC-` numbers on some lab posts are a separate, older series. Leave them alone.
+
 ## Record a lab result
 
-1. In `_data/ward.yml`, find the attack and change `state:` from `waiting` to `diagnosed` (I can detect it) or `treated` (a defence stopped it).
-2. Add `symptoms`, `diagnosis`, `posts` and `lab` (the note in the lab table). Give each treatment under `rx` an `outcome` and a `note`.
-3. In `_data/lab.yml`, update the status list and the `updated:` date.
-4. If something happened that has no post, such as a machine going online, add a line with its date under `log:` in the same file. It joins the build log.
+1. **Update the case:** in `_data/cases.yml`, change `progress:` to `in-progress` or `tested`, then add what you found. `_templates/case.yml` has every field, ready to copy. Change `updated:` each time.
+2. **Keep the statuses honest.** There are three, and they're separate: how far the investigation got (`progress:`), whether a rule caught it (`detected: true`), and whether a control worked (`outcome: worked` under `controls:`). Detected doesn't mean stopped.
+3. **Add the evidence:** [log it](#log-evidence) with the same ATT&CK technique, and the two link to each other. The site check refuses "Detected" or "Mitigation tested" without approved evidence labelled tested.
+4. **Connect the write-up:** add the post's address to `posts:`. The link works both ways.
+5. **Connect an episode**, if one fits: put the case's `was:` name under `attacks:` in the AwareByte episode.
+6. In `_data/lab.yml`, update the status list and the `updated:` date. If something happened that has no post, add a line with its date under `log:`.
+7. [Put it live](#put-it-live).
 
-The attack ward, the attack table and the Lab Defragmenter all follow. A new attack is a new entry under `patients`, plus a small drawing under `PATIENT` in `ward.js`. Patients sit in the waiting room until they're tested, then move to their bed.
+The write-up belongs in the post. Keep the case to a summary.
 
 ## Log evidence
 
@@ -89,16 +101,6 @@ Also in that file:
 - **New photo:** strip the metadata, and check the background and what's on the screen. Save it about 1200 and 640 pixels wide in `images/`, then update everything under `photo:`, including `alt`.
 - **Another rack:** add it under `racks` (`photo` is optional), give its hardware that `rack:`, and put `{% include rack.html id="its-id" %}` in `lab.md`.
 - **New drawing:** add it to `ART` in `rack.js`. Until then, an unknown `art:` shows a plain panel. Things that overlap or don't fit are reported in the browser console.
-
-## Open a room
-
-The map on the departments page draws itself from `_data/departments.yml`. A room only opens when there's something real to link to.
-
-1. Find the room and change `state:` from `building` to `open`.
-2. Swap `opens:` for `links:`, with at least one post, chart or file.
-3. Replace the cones, crates and builders under `furniture:`. The catalogue is `FURNITURE` in `departments.js`. The room also needs `tiles:`. Its walls get painted once it's open.
-
-For a new room, copy an entry and give it an `at:` and `size:` that don't overlap another room. `state: planned` keeps it off the page until you're ready.
 
 ## Change Infrastructure View
 
@@ -132,7 +134,7 @@ AwareByte is the animated series at `/awarebyte/`. Each episode is one file in `
 2. **Write the scenes.** The scene guide lists every place, mark, object, state and pretend screen.
 3. **Write the question** under `decisions:`. One answer has `correct: true`, and every answer has `feedback:`. Add `then:` to show what would have happened.
 4. **Link research** under `behind:`, if there's any. Only link posts that support the lesson, and say what they didn't test. Doe Corp's incidents are fictional, so never present one as a result.
-5. **Link it to an attack**, if it goes with one: `attacks: [phishing]`, with the id from `_data/ward.yml`. The attack table and the patient's chart link to the episode once it's published. If the episode is about a neighbouring problem and not the same one, say so under `differs:`, and that line is shown beside the link.
+5. **Link it to an attack**, if it goes with one: `attacks: [phishing]`, with the case's `was:` name from `_data/cases.yml`. The case file links to the episode once it's published. If the episode is about a neighbouring problem and not the same one, say so under `differs:`, and that line is shown beside the link.
 6. **Watch it** at its own address. `/awarebyte/preview/` shows the front page with every draft on it. Try it on a phone, and with the pace set to "My own".
 7. **Run the site checks.** They name anything that doesn't exist, and work out the real length.
 8. **Publish:** check the advice and set `reviewed:` to today's date, then `status: published` and `sitemap: true`. To take it down, undo the last two.
@@ -240,7 +242,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | To link a post to | List the post in |
 |---|---|
 | evidence | `posts:` in `_data/evidence.yml` |
-| a patient chart | `posts:` in `_data/ward.yml` |
+| a case file | `posts:` in `_data/cases.yml` |
 | hardware | `links:` in `_data/hardware.yml` |
 | a book | `post:` in `_data/verdicts.yml` |
 | an AwareByte episode | `links:` under `behind:` in the episode |
@@ -258,8 +260,8 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | Image | `{: width="1600" height="1061" loading="lazy"}` after it, with its real size. Leave `loading` off the first one |
 | Wide diagram | `{: .diagram-wide}` after the image |
 | Honest label | `{% include label.html id="simulated" %}` |
-| Patient chart | `{% include patient-chart.html id="password-spraying" %}` |
-| Made-up ailment, real advice | `{% include ailment-chart.html id="phantom-account" %}` |
+| Case file | `{% include case-file.html ref="CF-001" %}` |
+| Background note | `{% include case-note.html id="password-reuse" %}` |
 
 ## Where things live
 
@@ -274,9 +276,8 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | Buttons under the viewer | `_includes/hq-doors.html` |
 | Diagram, networks, firewall policy, decisions | `architecture.md` |
 | Rack and stack table | `_data/hardware.yml` |
-| Attack ward, attack table, outpatients | `_data/ward.yml` |
+| Case Files and background notes | `_data/cases.yml`. Security disciplines are in `_data/disciplines.yml`, and the cabinet is drawn in `case-files.js` |
 | Evidence Locker | `_data/evidence.yml` and `evidence/files/` |
-| Departments map | `_data/departments.yml` |
 | The three views of Doe Corp and what's said about them | `_data/views.yml` |
 | Infrastructure View's rooms and equipment | `_data/hq.yml` |
 | The office, DoeOS and its programs | the small office's folder in the studio repo. Its plan is there too |
@@ -301,7 +302,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 - New window: `<div class="retro-win"><div class="retro-bar"><span>Title</span></div><div class="retro-well">…</div></div>`.
 - Buttons: `class="retro-btn"`, on a button or a link. Add `retro-btn-main` for the main one in a group. Coloured tags: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
 - A feature's own stylesheet only covers its layout and artwork. Use the names from `_sass/_retro.scss`, such as `var(--w-face)`, and not colour codes.
-- `rack.js`, `departments.js` and the pixel patients keep their own palettes, because those are drawings.
+- `rack.js` and the filing cabinet keep their own palettes, because those are drawings.
 - Try changes in light, dark, on a phone, with the keyboard and without JavaScript.
 
 ## Brand
@@ -311,7 +312,11 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 - Titles say what the post is about, and the hook goes in `subtitle:`.
 - Preview cards for Advent of Cyber use `N/4` instead of the phase, for the week strip.
 
+## Retired pages
+
+`/ward/` and `/departments/` only send people on to the Case Files, so keep them. The pages, their pixel art and their data are in the `v1.0` tag: `git show v1.0:ward.js`.
+
 ## Yearly jobs
 
 - Renew `Expires:` in `.well-known/security.txt` before 2027-11-30, keeping it under a year ahead.
-- When ATT&CK gets a new version, check the codes in `_data/ward.yml` again and update `checked:`.
+- When ATT&CK gets a new version, check the codes in `_data/cases.yml` again and update `checked:`.

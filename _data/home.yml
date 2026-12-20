@@ -3,19 +3,18 @@
 # lab: the big lab section. `post` is the article that explains the whole project. Keep `built` true to what's really running.
 # selected: up to three posts under "selected research", in this order
 intro:
-  - "I&rsquo;m Jane, a security engineer interested in identity, detection and the human side of security."
-  - "I&rsquo;m building Doe Corp, a fictional company on real equipment, to see how security incidents happen, how you&rsquo;d detect them and how to make them less likely next time. I write up the engineering, and the people and decisions that make it interesting."
+  - "I&rsquo;m Jane, a security engineer interested in how identities are compromised, how threats are detected and how human behaviour shapes security."
+  - "I&rsquo;m building Doe Corp, a fictional company running on real infrastructure, to explore what happens when things go wrong, how we spot it and what we can do better."
+  - "I write about the technology, the investigations and the people behind it all."
 lab:
   rack: main
   post: /building-my-home-security-lab/
-  built: "A real 10-inch rack with a UniFi gateway and switch, and a Raspberry Pi running Keycloak, the sign-in system for a fictional company called Doe Corp. The five separate networks come next."
-  why: "So I can attack a company, spot the attack in its logs and then stop it, without putting a real one at risk."
+  built: "A real 10-inch rack with a UniFi gateway and switch, and a Raspberry Pi running Keycloak, the sign-in system for Doe Corp. The five separate networks come next."
   ideas: [Identity and access, Detection rules, Incident response, Network segmentation, Firewall policy]
 hq:
   title: "Step inside Doe Corp"
   about:
-    - "A small fictional company with real security problems, a temperamental printer and a surprisingly complicated network."
-    - "Meet the people in the office, look at the infrastructure behind their working day, or visit Jane&rsquo;s Office to see what I&rsquo;m building."
+    - "Meet the people in the office, look at the infrastructure behind their working day, or visit Jane&rsquo;s Office to see what I&rsquo;m building. The printer is temperamental."
 selected:
   - /watching-sign-ins-password-spray/
   - /what-account-lockout-stops/

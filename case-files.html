@@ -1,0 +1,71 @@
+---
+layout: default
+title: Case Files
+permalink: /case-files/
+wide: true
+parent: /lab/
+description: "Security investigations from the Doe Corp lab: what I tested, what I saw, what caught it and what stopped it, mapped to MITRE ATT&CK."
+---
+{% assign C = site.data.cases %}{% assign todo = C.cases | where: "progress", "planned" %}
+{% assign done = "" | split: "" %}{% for c in C.cases %}{% unless c.progress == "planned" %}{% assign done = done | push: c %}{% endunless %}{% endfor %}
+{% assign proof = site.data.evidence | where: "approved", true %}
+<link rel="stylesheet" href="{{ '/case-files.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<article class="page cases">
+  {% include lab-nav.html at="case-files" %}
+  <header class="page-header">
+    <h1>Doe Corp Case Files</h1>
+    <p class="page-lede">What I investigated in the lab, and what I found out. Each case is a summary, with links to the evidence and the full write-up.</p>
+  </header>
+
+<div class="cf retro-win" id="cabinet">
+  <div class="retro-bar"><span>Case Files</span><span class="cf-ways" hidden><button type="button" class="retro-btn" data-way="drawers" aria-pressed="true">Cabinet</button> <button type="button" class="retro-btn" data-way="list" aria-pressed="false">List</button></span></div>
+
+  <div class="cf-room" hidden>
+    <div class="cf-cab">
+      <canvas width="132" height="204" aria-hidden="true"></canvas>
+      <button type="button" data-drawer="done" aria-controls="drawer-done"><span>Investigated</span></button>
+      <button type="button" data-drawer="notes" aria-controls="drawer-notes"><span>Background</span></button>
+      <button type="button" data-drawer="todo" aria-controls="drawer-todo"><span>Planned</span></button>
+      <button type="button" data-drawer="proof" aria-controls="drawer-proof"><span>Evidence</span></button>
+    </div>
+    <div class="cf-drawers">
+      <section id="drawer-done" aria-label="Investigated">
+      {% for c in done %}<a class="folder" href="#{{ c.ref }}"><i>{{ c.ref }}</i><span class="folder-in"><b>{{ c.name }}</b><span>{{ c.summary }}</span><span class="folder-tags">{% include case-state.html c=c %}</span></span></a>
+      {% endfor %}</section>
+      <section id="drawer-notes" aria-label="Background notes" hidden>
+      <p class="cf-say">Everyday weaknesses that let attacks in. General advice, not lab results.</p>
+      {% for n in C.notes %}<a class="folder is-slim" href="#{{ n.id }}"><i>Note</i><span class="folder-in"><b>{{ n.name }}</b></span></a>
+      {% endfor %}</section>
+      <section id="drawer-todo" aria-label="Planned investigations" hidden>
+      <p class="cf-say">On the list, and not started.</p>
+      {% for c in todo %}<a class="folder is-slim" href="#{{ c.ref }}"><i>{{ c.ref }}</i><span class="folder-in"><b>{{ c.name }}</b> <small>{{ c.technique }}</small></span></a>
+      {% endfor %}</section>
+      <section id="drawer-proof" aria-label="Evidence" hidden>
+      <p class="cf-say">The files behind the findings live in the <a href="{{ '/evidence/' | relative_url }}">Evidence Locker</a>.</p>
+      {% for e in proof %}<a class="folder is-slim is-proof" href="{{ '/evidence/' | relative_url }}#{{ e.ref }}"><i>{{ e.ref }}</i><span class="folder-in"><b>{{ e.name }}</b> {% include label.html id=e.label %}</span></a>
+      {% endfor %}</section>
+    </div>
+  </div>
+
+  <div class="cf-list retro-well" id="cf-list">
+    <p class="cf-pick" hidden><label>Discipline <select id="cf-discipline"><option value="">All</option>{% for d in site.data.disciplines %}{% assign used = false %}{% for c in C.cases %}{% if c.disciplines contains d[0] %}{% assign used = true %}{% endif %}{% endfor %}{% if used %}<option value="{{ d[0] }}">{{ d[1].name }}</option>{% endif %}{% endfor %}</select></label> <label>Investigation <select id="cf-progress"><option value="">All</option>{% assign steps = "tested,in-progress,planned" | split: "," %}{% for s in steps %}{% assign n = C.cases | where: "progress", s %}{% if n.size > 0 %}<option value="{{ s }}">{{ site.data.labels[s].name }}</option>{% endif %}{% endfor %}</select></label> <span role="status" id="cf-count"></span></p>
+    <table>
+      <thead><tr><th scope="col">Case</th><th scope="col">Investigation</th><th scope="col" class="cf-wide">Discipline</th><th scope="col" class="cf-wide">ATT&amp;CK</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+      {% for c in done %}<tr data-progress="{{ c.progress }}" data-disciplines="{{ c.disciplines | join: ' ' }}"><td>{{ c.ref }}</td><td><a href="#{{ c.ref }}">{{ c.name }}</a></td><td class="cf-wide">{% for d in c.disciplines %}{{ site.data.disciplines[d].name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</td><td class="cf-wide">{{ c.technique }}</td><td class="cf-tags">{% include case-state.html c=c %}</td></tr>
+      {% endfor %}{% for c in todo %}<tr data-progress="{{ c.progress }}" data-disciplines="{{ c.disciplines | join: ' ' }}"><td>{{ c.ref }}</td><td><a href="#{{ c.ref }}">{{ c.name }}</a></td><td class="cf-wide">{% for d in c.disciplines %}{{ site.data.disciplines[d].name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</td><td class="cf-wide">{{ c.technique }}</td><td class="cf-tags">{% include case-state.html c=c %}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+
+<div id="case-docs">
+{% for c in done %}{% include case-file.html ref=c.ref %}
+{% endfor %}{% for c in todo %}{% include case-file.html ref=c.ref %}
+{% endfor %}{% for n in C.notes %}{% include case-note.html id=n.id %}
+{% endfor %}</div>
+
+<p class="cf-foot">Detected means a rule noticed it, not that anything stopped it. Technique, tactic and mitigation codes checked against {{ C.checked }}. MITRE ATT&amp;CK&reg; is a registered trademark of The MITRE Corporation. Doe Corp is fictional. The lab results are real.</p>
+</article>
+
+<script src="{{ '/case-files.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

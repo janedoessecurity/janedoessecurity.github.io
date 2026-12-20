@@ -113,7 +113,7 @@ items:
     links:
       - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
       - { title: "What Account Lockout Really Stops", url: /what-account-lockout-stops/ }
-      - { title: "Password spraying: the patient chart", url: "/ward/#chart-password-spraying" }
+      - { title: "CF-001: Password spraying", url: "/case-files/#CF-001" }
     blueprint: the-stack
     phase: One
     kit: "Raspberry Pi 5 8GB (Pi 1), 64GB microSD"

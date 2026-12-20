@@ -3,7 +3,7 @@ layout: post
 title: "TITLE"
 subtitle: "TODO the hook, or delete this line"
 date: DATE
-type: case-file
+type: incident
 label: TODO tested, simulated, designed or planned
 # updated: 2027-01-31          # only after a real change
 description: "TODO one or two full sentences, for cards and link previews"
@@ -21,11 +21,11 @@ references:
 
 TODO opening paragraph.
 
-## Case overview
+## Overview
 
 TODO What happened, to whom and when. Say if the case is real, simulated or fictional.
 
-## Symptoms
+## Observations
 
 TODO The first signs, and who noticed.
 
@@ -33,11 +33,11 @@ TODO The first signs, and who noticed.
 
 TODO What the evidence showed, step by step.
 
-## Diagnosis
+## Detection and analysis
 
 TODO The actual cause.
 
-## Treatment
+## Controls and mitigations
 
 TODO How it was contained and fixed.
 

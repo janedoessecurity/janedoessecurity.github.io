@@ -12,7 +12,7 @@
 <script>
 (function () {
   'use strict';
-  var LINES = [{% for k in site.data.kay %}{% assign ok = true %}{% if k.page and k.page != include.page %}{% assign ok = false %}{% endif %}{% if k.room %}{% assign rm = site.data.departments | where: "id", k.room | first %}{% if rm.state != k.state %}{% assign ok = false %}{% endif %}{% endif %}{% if ok %}[{{ k.text | jsonify }}, "{{ k.when }}"],{% endif %}{% endfor %}];
+  var LINES = [{% for k in site.data.kay %}{% assign ok = true %}{% if k.page and k.page != include.page %}{% assign ok = false %}{% endif %}{% if ok %}[{{ k.text | jsonify }}, "{{ k.when }}"],{% endif %}{% endfor %}];
   var MOST = 3, GAP = 4 * 60000;   // announcements in a visit, and the time between them
   var bar = document.getElementById('kay'), say = bar.querySelector('span'), btns = bar.querySelectorAll('button'), back = btns[0], ok = btns[1], quiet = say.textContent;
   bar.hidden = false;
