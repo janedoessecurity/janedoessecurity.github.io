@@ -62,7 +62,7 @@ Retro terminal and late-nineties windows, in lavender, purple and green. Plain w
 ## Known limits
 
 - Tested in Chromium at desktop and phone sizes. Not yet on a real phone, Safari or Firefox.
-- Without a graphics chip, the office uses a lot of processor time in full-screen HD, even in Quiet Mode.
+- Without a graphics chip, the office still uses about half the processor. It draws fewer frames on slow computers to keep it there.
 - People walking about are a little soft when you zoom right in. Furniture and seated staff are sharp.
 - Now and then two people squeeze past each other in the office.
 - A failed check doesn't stop GitHub Pages publishing `main`, so use a branch.
