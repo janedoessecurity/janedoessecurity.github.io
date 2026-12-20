@@ -6,8 +6,9 @@
 <div class="dv" id="doe-view">
 {% for v in site.data.views offset: 1 %}<span class="dv-at" id="{{ v.id }}"></span>{% endfor %}
 <nav class="dv-tabs" aria-label="Ways to see Doe Corp">{% for v in site.data.views %}<a class="retro-btn" href="{{ v.src | relative_url }}" data-view="{{ v.id }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ v.name }}</a>{% endfor %}</nav>
+<p class="dv-info"><span class="dv-i" aria-hidden="true">i</span> <span id="dv-about" aria-live="polite">{{ dv_first.about }}</span></p>
 <div class="doe-corp-hq doe-corp-hq-wide" id="dv-box"><noscript><iframe src="{{ dv_first.src | relative_url }}" title="The Doe Corp office"></iframe></noscript></div>
-<p class="dv-about">{% include label.html id="simulated" %} The people and scenarios are fictional. The physical lab and documented experiments behind them are real. <span id="dv-about" aria-live="polite">{{ dv_first.about }}</span></p>
+<p class="dv-about">{% include label.html id="simulated" %} The people and scenarios are fictional. The physical lab and documented experiments behind them are real.</p>
 </div>
 <script>
 (function () {

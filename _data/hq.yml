@@ -6,7 +6,7 @@
 
 overview:
   name: Infrastructure View
-  about: "The systems behind Doe Corp, drawn as a building. There are five networks. Each room is a network or something on it, and each wall is a firewall rule."
+  about: "The systems behind Doe Corp, drawn as a building. Five VLANs keep them apart. The floor colour is the network a room's systems are on, not the room itself, and each wall is a firewall rule."
   aside: "Visitors must sign in. So must everybody else."
   links:
     - { title: "How the lab is designed", url: /lab/architecture/ }
@@ -14,24 +14,36 @@ overview:
     - { title: "The case files", url: /case-files/ }
     - { title: "What's still to come", url: /lab/architecture/#the-stack }
 
-# The lab's networks. `role` is said in one line
+# The lab's networks, the same as /lab/architecture/. role is what it's for, today is what's real now, logs only if it's documented
 networks:
-  outside:  { vlan: 66, name: Outside, color: "#ef5a4f" }
-  servers:  { vlan: 20, name: Doe Corp Servers, color: "#4f8fe6" }
-  staff:    { vlan: 30, name: Doe Corp Staff, color: "#3fc28f" }
-  security: { vlan: 40, name: Security, color: "#a47cf0" }
-  home:     { vlan: 1, name: Home, color: "#f2b84b" }
+  outside:  { vlan: 66, name: Outside, color: "#ef5a4f", label: designed, role: "The attacker: a Kali Linux laptop playing the internet. It only sees the login page.", today: "Not built yet." }
+  servers:  { vlan: 20, name: Doe Corp Servers, color: "#4f8fe6", label: designed, role: "Keycloak, for sign-in, MFA and passkeys, plus an HR portal and a staff wiki that sign in through it, and a canary that should never be touched.", today: "Keycloak is running on Pi 1, but on my home network for now, not on VLAN 20.", logs: "Keycloak's sign-in events. Today they're read on Pi 1, and the plan is for Grafana Alloy to push them one way to Loki in Security." }
+  staff:    { vlan: 30, name: Doe Corp Staff, color: "#3fc28f", label: designed, role: "The fictional employees' devices and Wi-Fi.", today: "Not built yet." }
+  security: { vlan: 40, name: Security, color: "#a47cf0", label: designed, role: "Where the evidence ends up: Grafana and Loki, the detection rules and a dashboard screen.", today: "Not built yet. Grafana and Loki are planned for the second Pi.", logs: "Planned: Loki keeps the logs, and Grafana's alert rules watch them." }
+  home:     { vlan: 1, name: Home, color: "#f2b84b", label: operational, role: "My own devices, and the only place the lab is managed from.", today: "My home network is real, and everything in the lab sits on it for now. The rules that keep the lab out of it are designed, and not built." }
+
+# The VLAN view, the first thing Infrastructure shows
+vlan_view:
+  about: "Which devices belong together? Select a VLAN to highlight its members and explore its security boundaries."
+vlan_links:
+  - { title: "The five networks, and why", url: /lab/architecture/#network-topology }
+  - { title: "The firewall policy, rule by rule", url: /lab/architecture/#firewall-policy }
+  - { title: "CV-004, the test that would prove it", url: /lab/#CV-004 }
 
 # The firewall policy, the same as EV-002. Anything not listed here is denied
 rules:
-  - { from: outside, to: servers, ports: "8443", draw: [street, reception] }
-  - { from: staff, to: servers, ports: "443 · 8443", draw: [staff-office, reception] }
-  - { from: servers, to: security, ports: "3100, push only", draw: [server-room, evidence-locker] }
-  - { from: home, to: servers, ports: admin, draw: [home, server-room] }
-  - { from: home, to: security, ports: admin, draw: [home, security] }
-  - { from: home, to: staff, ports: admin, draw: [home, staff-office] }
-  - { from: home, to: outside, ports: admin, draw: [home, street] }
+  - { from: outside, to: servers, fw: FW-003, ports: "8443", draw: [street, reception] }
+  - { from: staff, to: servers, fw: FW-002, ports: "443 · 8443", draw: [staff-office, reception] }
+  - { from: servers, to: security, fw: FW-004, ports: "3100, push only", draw: [server-room, evidence-locker] }
+  - { fw: FW-001, from: home, to: servers, ports: admin, draw: [home, server-room] }
+  - { fw: FW-001, from: home, to: security, ports: admin, draw: [home, security] }
+  - { fw: FW-001, from: home, to: staff, ports: admin, draw: [home, staff-office] }
+  - { fw: FW-001, from: home, to: outside, ports: admin, draw: [home, street] }
 admin_ports: "22, 443, 8443 and 3000"
+# The deny rules that are written down. Everything else is denied by default
+denies:
+  - { fw: FW-005, to: home }
+  - { fw: FW-006, from: servers, to: security, note: "everything else in Security" }
 
 # The rooms, in the order they're listed beside the map.
 #   area:      [x, y, x, y], two opposite corners. A small area inside a bigger one wins when you point at it
@@ -268,6 +280,7 @@ equipment:
     sub: "CAN-01 · Junior Threat Detection Analyst"
     line: [[9.82, 0.36, 12]]
     reach: 8
+    network: servers
     label: planned
     about: "An OpenCanary honeypot, in the form of a canary."
     kit: [canary]
@@ -438,15 +451,15 @@ views:
     shows: rules
     tint: true
     label: designed
-    about: "Who may talk to whom. Anything not shown is denied. Pick a room to see what its network can't reach."
+    about: "What can talk to what? Explore the connections between systems and the rules that govern them. Anything not shown is denied."
     links:
       - { title: "The full firewall policy", url: /lab/architecture/#firewall-policy }
       - { title: "EV-002, the policy as a file", url: /evidence/#EV-002 }
   - id: logs
-    name: Log trail
+    name: Log Trail
     shows: path
     label: designed
-    about: "What happens to one sign-in, from the street to an alert."
+    about: "What gets recorded? Follow one sign-in through the lab, from the street to an alert, and see where the evidence is made."
     steps:
       - { from: street, to: reception, text: "Someone signs in to Keycloak on port 8443" }
       - { from: reception, to: server-room, text: "Keycloak writes it to the log on Pi 1" }

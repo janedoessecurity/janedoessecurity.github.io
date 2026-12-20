@@ -180,6 +180,8 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
   .xlist{display:flex;overflow-x:auto}.xroom{flex:none;width:auto;min-height:40px;white-space:nowrap}
   .xinfo{display:block}.xblock{margin-top:12px}
 }
+
+.xvlans{display:block;padding-bottom:4px;margin-bottom:4px;border-bottom:2px solid var(--w-shade)}.xvlans[hidden]{display:none}.xinfo .xnote{margin:0 0 8px;font-size:12px;font-style:italic;line-height:1.35}.xinfo .xin{font-size:13px;line-height:1.4}.xin a{color:var(--w-link)}
 /* Personnel Manager 98: personnel.js */
 .embed .stage{position:relative}
 .pm{--up:#fff #6f6880 #6f6880 #fff;--in:#6f6880 #fff #fff #6f6880;position:absolute;z-index:5;top:8px;right:8px;display:grid;grid-template:auto auto minmax(0,1fr) auto/60px minmax(0,1fr);width:min(540px,56%);height:min(620px,calc(100% - 70px));padding:3px;background:#C9C6D3;border:2px solid;border-color:var(--up);box-shadow:0 0 0 1px #1D1626,5px 6px 0 rgba(29,22,38,.35);color:var(--w-ink);font:13px/1.4 var(--body);text-align:left}
@@ -418,16 +420,16 @@ const SCENES = [
       card:{tone:'defend', title:'ATTACK FAILED', lines:['No sign-in, password reset', 'Attacker IP blocked']} }
   ]}},
   { id:'building-tour', title:'Building tour', short:'BUILDING TOUR', loop:true, beats:[
-    { phase:'tour', clock:'MON 09:00', dur:4800, caption:"Welcome to the systems behind Doe Corp: five networks, drawn as one building." },
-    { phase:'tour', clock:'MON 09:01', dur:5000, caption:"Every wall is a rule on the UniFi Gateway Lite in the comms cupboard. It decides who can talk to whom." },
-    { phase:'tour', clock:'MON 09:02', dur:5400, caption:"Staff sign in at reception. Kay on the front desk is Keycloak, the login system.",
+    { phase:'tour', clock:'MON 09:00', dur:4800, caption:"Welcome to the network behind Doe Corp. Explore five VLANs, follow the traffic and discover what gets logged." },
+    { phase:'tour', clock:'MON 09:01', dur:5000, caption:"Each wall is a firewall rule for the UniFi Gateway Lite in the comms cupboard. The rules are designed, and not on the gateway yet." },
+    { phase:'tour', clock:'MON 09:02', dur:5400, caption:"Staff sign in at reception: Keycloak, on the Servers network, VLAN 20. Sign-in is running today, on one Pi.",
       flows:[{from:'barbara', to:'reception', color:'#55c995'}, {from:'viktor', to:'reception', color:'#55c995'}, {from:'alan', to:'reception', color:'#55c995'}],
       say:[{who:'kay', text:'Morning! Passkey, please.', at:.1}] },
-    { phase:'tour', clock:'MON 09:03', dur:5000, caption:"Every sign-in is logged. Grafana Alloy sends the logs down a one-way pipe to Loki in Security, where alert rules watch for trouble.",
+    { phase:'tour', clock:'MON 09:03', dur:5000, caption:"Every sign-in is logged. The plan is a one-way pipe to Loki in Security, VLAN 40, where alert rules watch for trouble.",
       pipeGlow:true, say:[{who:'jane', text:'Logs are coming in.', at:.3}] },
-    { phase:'tour', clock:'MON 09:05', dur:5600, caption:"Doe Corp can drop logs into the evidence locker but can't open it, so an attacker can't wipe their tracks.",
+    { phase:'tour', clock:'MON 09:05', dur:5600, caption:"Doe Corp will be able to drop logs into the evidence locker but not open it, so an attacker can't wipe their tracks.",
       flows:[{from:[2,2.2,18], to:[11.5,5,10], color:'#ef6a5f', blocked:true}] },
-    { phase:'tour', clock:'MON 09:08', dur:5400, caption:"The street plays the internet. From out here you can reach the front desk and nothing else.",
+    { phase:'tour', clock:'MON 09:08', dur:5400, caption:"The street plays the internet, VLAN 66. By design it reaches the sign-in page and nothing else.",
       set:{street:true},
       flows:[{from:'van', to:'reception', color:'#cfd3dc'}, {from:'van', to:[6.5,9,6], color:'#ef6a5f', blocked:true}],
       say:[{who:'attacker', text:'Just looking.', at:.25}] },
@@ -503,7 +505,8 @@ const ZONES={
   home:{vlan:1,name:'Home',color:'#f2b84b'}
 };
 const opts={labels:true,network:false,caption:true,names:false,mark:true};
-const tint=(c,z)=>opts.network&&z?mix(c,ZONES[z].color,.45):c;
+let VSEL=null;   // a chosen VLAN, in the Infrastructure view
+const tint=(c,z)=>opts.network&&z?(VSEL&&z!==VSEL?mix(c,'#7a768c',.32):mix(c,ZONES[z].color,VSEL?.6:.45)):c;
 
 /* ================= STATIC LAYER (ground + floors) ================= */
 const ROOMS=[
@@ -1218,7 +1221,7 @@ const xStatic=drawStatic; drawStatic=function(){
 };
 
 /* ---------------- highlights, and the traffic in a map view ---------------- */
-const lit=()=>{ const on=new Map(); if(!EMBED) return on; const add1=(p,k)=>{ if(p&&there(p)&&!on.has(p)) on.set(p,k); }; add1(sel,'sel'); add1(hover,'hover');
+const lit=()=>{ const on=new Map(); if(!EMBED) return on; const add1=(p,k)=>{ if(p&&there(p)&&!on.has(p)) on.set(p,k); }; if(sel&&sel.vlan) members(sel).forEach(m=>add1(m,'sel')); else add1(sel,'sel'); add1(hover,'hover');
   if(playing&&!view&&scene.id==='building-tour') (HQ.tour[beatIdx]||[]).forEach(id=>add1(place(id),'tour')); return on; };
 function edge(p,k,t){
   if(!p.area) return; const [a,b,c,d]=p.area, C=k==='hover'?'#ffffff':colour(p), w=.13, i=.1, f=hx(colour(p));
@@ -1265,7 +1268,8 @@ const xWorld=world; world=function(t){
   for(const c of HPWALK) if(CARRY[c.carries]&&!c.hidden&&!(HIRES&&c.redrawn)) add(c.x+c.y+.02,()=>{ const [x,y]=P(c.x,c.y); CARRY[c.carries](Math.round(x),Math.round(y)); });
   for(const [p,k] of lit()) add(-98,()=>edge(p,k,t));
 };
-const xLow=overlayLow; overlayLow=function(t,b){ xLow(t,b); drawTraffic(t); if(sel&&there(sel)) brackets(sel,t); };
+const xLow=overlayLow; overlayLow=function(t,b){ xLow(t,b); drawTraffic(t); if(sel&&sel.vlan) members(sel).forEach(m=>there(m)&&brackets(m,t)); else if(sel&&there(sel)) brackets(sel,t); };
+const members=v=>places().filter(p=>p.network===v.network);
 
 /* ---------------- repainting only what changed (new art) ----------------
    Most of the building stands still, so each frame is first drawn into `note`, which paints nothing: it only notes where each thing would go and what it looks like.
@@ -1309,7 +1313,7 @@ function paintPatch([a,b,c,d],items,t,over,pat){
 }
 function paintScene(t,b,pat,fresh){   // D is this frame's list, already in order
   if(scene2.width!==cv.width||scene2.height!==cv.height){ scene2.width=cv.width; scene2.height=cv.height; fresh=true; } bctx.imageSmoothingEnabled=false; paintPatch.beat=b;
-  const key=[Z,ox,oy,opts.network].join(), all=[0,0,cv.width,cv.height];
+  const key=[Z,ox,oy,opts.network,VSEL].join(), all=[0,0,cv.width,cv.height];
   if(fresh||key!==shownKey){ shownKey=key; shown=null; return paintPatch(all,null,t,null,pat); }   // the view moved: no point taking notes yet
   G=note.ctx; const items=D.map(o=>note.one(o.fn,t)), over=note.each(()=>overlayLow(t,b)), now=items.concat(over);
   let ps=!shown||FULL?[all]:patches(shown,now); if(ps.reduce((s,[a,b,c,d])=>s+(c-a)*(d-b),0)>all[2]*all[3]*.7) ps=[all]; shown=now;
@@ -1429,7 +1433,7 @@ const tools=el('div','xtools'), views=el('div','xviews'), panel1=el('section','x
 box1.tabIndex=0; box1.setAttribute('role','group'); box1.setAttribute('aria-label','Map of Infrastructure View. Arrow keys move it, plus and minus zoom, 0 shows the whole building. The rooms are listed as buttons after the map.');
 cv.before(box1); box1.append(cv); $('ePhase').after(cap); cap.setAttribute('aria-hidden','true'); $('eLink').hidden=true;
 stage.append(panel1,told); told.setAttribute('role','status'); panel1.setAttribute('aria-label','Department inspector');
-panel1.append(list,info); list.setAttribute('role','group'); list.setAttribute('aria-label','Rooms');
+panel1.append(list,info); list.setAttribute('role','group'); list.setAttribute('aria-label','Rooms'); const vbox=el('div','xvlans'); vbox.setAttribute('role','group'); vbox.setAttribute('aria-label','VLANs');
 views.setAttribute('role','group'); views.setAttribute('aria-label','Map view'); tools.setAttribute('role','group'); tools.setAttribute('aria-label','Map controls');
 const bIn=btn('eb','+','Zoom in',()=>zoomStep(1)), bOut=btn('eb','−','Zoom out',()=>zoomStep(-1)), bFit=btn('eb xfit','Fit','Show the whole building',()=>home()),
   bNames=btn('eb xnames','Names','Show every room name',()=>{ names=!names; dirty=true; syncTools(); });
@@ -1484,11 +1488,19 @@ const linkTo=l=>{ const a=el('a','',l.title); a.href=l.url; a.target='_top'; ret
 function reach(p){   // from the firewall policy, never written by hand
   const n=p.network, nm=id=>HQ.networks[id].name, others=Object.keys(HQ.networks).filter(m=>m!==n), port=r=>r.ports==='admin'?HQ.admin_ports:r.ports;
   const li=(no,s)=>{ const b=el('span',no?'xno':'xyes',no?'✗ ':'✓ '); b.setAttribute('aria-hidden','true'); return [b,s]; };
-  return [block('Its network can reach',others.map(m=>{ const r=rule(n,m); return r?li(0,`${nm(m)}: ${port(r)}`):li(1,`${nm(m)}: denied`); })),
-    block('What can reach its network',others.map(m=>{ const r=rule(m,n); return r?li(0,`${nm(m)}: ${port(r)}`):li(1,`${nm(m)}: denied`); }))];
+  const fw=r=>r&&r.fw&&p.vlan?` (${r.fw})`:'', no=(a,b)=>{ if(!p.vlan) return ''; const d=(HQ.denies||[]).find(d=>d.to===b&&(!d.from||d.from===a)); return d?(d.note?`; ${d.fw} denies ${d.note}`:` (${d.fw})`):', by default'; };
+  const ok=(a,b,r,m)=>li(0,`${nm(m)}: ${port(r)}${fw(r)}${p.vlan&&(HQ.denies||[]).some(d=>d.from===a&&d.to===b)?no(a,b):''}`);
+  return [block('Its network can reach',others.map(m=>{ const r=rule(n,m); return r?ok(n,m,r,m):li(1,`${nm(m)}: denied${no(n,m)}`); })),
+    block('What can reach its network',others.map(m=>{ const r=rule(m,n); return r?ok(m,n,r,m):li(1,`${nm(m)}: denied${no(m,n)}`); }))];
 }
 const asides={}, asideOf=p=>Array.isArray(p.aside)?p.aside[(asides[p.id]=(asides[p.id]??-1)+1)%p.aside.length]:p.aside;   // a list takes turns, one each time it's opened
+function inspectVlan(p){ const n=HQ.networks[p.network], main=el('div','xmain'), head=el('div','xhead'); head.append(el('h2','',p.name)); main.append(head);
+  const tags=el('p','xtags'); tags.append(net(p.network),tag(n.label||'designed')); main.append(tags); if(n.role) main.append(el('p','xabout',n.role)); if(n.today) main.append(el('p','xaside',n.today));
+  const m=members(p); if(m.length){ const q=el('p','xin'); q.append(el('b','','In the building: ')); m.forEach((r,k)=>{ const a=el('a','',r.name); a.href='#'; a.onclick=e=>{ e.preventDefault(); choose(r,true); }; q.append(...(k?[', ',a]:[a])); }); main.append(q); }
+  if(n.logs){ const q=el('p','xin'); q.append(el('b','','What gets logged: '),n.logs); main.append(q); }
+  info.append(main,...reach(p)); const links=(HQ.vlan_links||[]).map(linkTo), b=block('Look closer',links); b.prepend(el('p','xnote','These are the rules as designed. Nothing has tested them yet, so none of this has been shown to work.')); info.append(b); }
 function inspect(){
+  if(sel&&sel.vlan){ info.textContent=''; info.scrollTop=0; return inspectVlan(sel); }
   const p=sel||view||HQ.overview, policy=sel&&view&&view.shows==='rules'&&sel.network; info.textContent=''; if(!p) return; info.scrollTop=0;
   const main=el('div','xmain'), head=el('div','xhead'), h=el('h2','',p.name); head.append(h); if(p.sub) head.append(el('span','xsub',p.sub)); main.append(head);
   const tags=el('p','xtags'); tags.append(net(p.network),tag(policy?view.label:p.label));   // the rules are only as real as the view says, however well tested the room is
@@ -1499,11 +1511,11 @@ function inspect(){
   const kit=(p.kit||[]).map(id=>XLAB.kit[id]).filter(Boolean); if(kit.length) info.append(block('In the real lab',kit.map(k=>[k.name,' ',el('small','xk'+(k.status==='online'?' ok':''),k.state)])));
   const links=(p.links||[]).map(linkTo); if(p===HQ.overview){ const a=linkTo({title:'Make a snapshot or GIF',url:$('eLink').href}); links.push(a); } if(links.length) info.append(block('Look closer',links));
 }
-function choose(p,tell){ sel=p&&p===sel&&!tell?null:p; if(sel&&tell) reveal(sel); dirty=true; inspect(); told.textContent=sel?`${sel.name} selected. ${sel.sub||''}`:'';
+function choose(p,tell){ sel=p&&p===sel&&!tell?null:p; if(sel&&tell&&!sel.vlan) reveal(sel); const vs=sel&&sel.vlan?sel.network:null; if(vs!==VSEL){ VSEL=vs; staticDirty=true; } vbox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!!sel&&b.dataset.id===sel.id))); dirty=true; inspect(); beat(); told.textContent=sel?`${sel.name} selected. ${sel.sub||''}`:'';
   list.querySelectorAll('button').forEach(b=>{ const on=!!sel&&b.dataset.id===sel.id; b.setAttribute('aria-pressed',String(on)); if(on&&(b.offsetTop<list.scrollTop||b.offsetTop+b.offsetHeight>list.scrollTop+list.clientHeight||b.offsetLeft<list.scrollLeft||b.offsetLeft+b.offsetWidth>list.scrollLeft+list.clientWidth)) list.scrollTo({top:b.offsetTop-list.clientHeight/2+14,left:b.offsetLeft-list.clientWidth/2+40}); }); }
-function setView(v){ view=v; if(v&&playing){ userPaused=true; playing=false; syncPlay(); } const tint1=!!(v&&v.tint); if(opts.network!==tint1){ opts.network=tint1; staticDirty=true; }
+function setView(v){ view=v; if(v&&playing){ userPaused=true; playing=false; syncPlay(); } const tint1=v?!!v.tint:true; vbox.hidden=!!v; if(v&&sel&&sel.vlan) choose(null); if(opts.network!==tint1){ opts.network=tint1; staticDirty=true; }
   views.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===(v?v.id:'')))); inspect(); beat(); dirty=true; }
-function beat(){ const b=scene.beats[beatIdx]; cap.textContent=view?view.about:b.caption; $('ePhase').hidden=!!view; dirty=true;
+function beat(){ const b=scene.beats[beatIdx]; cap.textContent=playing&&!view?b.caption:sel?sel.name+(sel.sub?': '+sel.sub:''):view?view.about:(HQ.vlan_view||{}).about||b.caption; $('ePhase').hidden=!!view; dirty=true;
   if(!follow||!playing||view||!HQ.rooms.length) return; const p=scene.id==='building-tour'&&place((HQ.tour[beatIdx]||[])[0]); if(p) reveal(p); else { const c=building(); aim(c.x+c.w/2,c.y+c.h/2); } }
 const xSync=syncUI; syncUI=function(){ xSync(); beat(); };
 const xPlay=syncPlay; syncPlay=function(){ xPlay(); dirty=true; if(playing&&view) setView(null); };
@@ -1511,9 +1523,10 @@ const xPlay=syncPlay; syncPlay=function(){ xPlay(); dirty=true; if(playing&&view
 
 onPlan=()=>{
   list.append(...HQ.rooms.map(r=>{ const b=btn('xroom','','',()=>choose(r,r!==sel)); const i=el('i'); i.style.background=colour(r); i.setAttribute('aria-hidden','true'); b.append(i,r.name); b.dataset.id=r.id; b.setAttribute('aria-pressed','false'); return b; }));
-  if(HQ.views.length) views.append(...[{id:'',name:'Rooms'},...HQ.views].map(v=>{ const b=btn('eb',v.name,'',()=>setView(v.id?v:null)); b.dataset.id=v.id; b.setAttribute('aria-pressed',String(!v.id)); return b; }));
+  vbox.append(...Object.entries(HQ.networks).map(([id,n])=>{ const v={id:'vlan-'+id,vlan:true,network:id,name:`VLAN ${n.vlan} · ${n.name}`}; const b=btn('xroom','','',()=>choose(v,v!==sel)), i=el('i'); i.style.background=n.color; i.setAttribute('aria-hidden','true'); b.append(i,v.name); b.dataset.id=v.id; b.setAttribute('aria-pressed','false'); return b; })); list.prepend(vbox);
+  if(HQ.views.length) views.append(...[{id:'',name:'VLANs'},...HQ.views].map(v=>{ const b=btn('eb',v.name,'',()=>setView(v.id?v:null)); b.dataset.id=v.id; b.setAttribute('aria-pressed',String(!v.id)); return b; }));
   if(dims){ refit=true; resize(...dims); }
-  inspect(); const r=place(qs.get('room')); if(r) choose(r,true); const v=HQ.views.find(v=>v.id===(qs.get('view')||(opts.network?'network':''))); if(v) setView(v); else beat(); pmReady();
+  inspect(); const r=place(qs.get('room')); if(r) choose(r,true); const v=HQ.views.find(v=>v.id===(qs.get('view')||(opts.network?'network':''))); if(v) setView(v); else setView(null); pmReady();
 };
 noPlan=()=>{ panel1.hidden=true; };
 placeArtButton=b=>{ const corner=el('div','xtools'); corner.style.cssText='top:54px;left:8px;right:auto;bottom:auto'; corner.append(b); tools.after(corner); };
@@ -1663,7 +1676,7 @@ const AUT=deskApp({id:'authur',win:'Authur',plain:'AUTHur',name:()=>{ const n=el
 
 const appsReady=()=>{
   if(!XLAB.apps||qs.get('stage')==='1') return; (appStore(sessionStorage,'flack-read')||'').split(',').filter(Boolean).forEach(id=>FK.read.add(id)); const p=appStore(localStorage,'flack-notify'); if(FK_MODES[p]) FK.pref=p; FK.next=performance.now()+20000;
-  views.append(appBox); box1.append(appDock); const sync=()=>Object.values(APPS).forEach(A=>A.sync()); sync(); setInterval(fkAmbient,2000);
+  box1.append(appDock); const sync=()=>Object.values(APPS).forEach(A=>A.sync()); sync();   // the launchers and Flack's notifications live in the small office now. appBox and fkAmbient are kept for later
   const sv=setView; setView=v=>{ sv(v); sync(); };
   // from somebody's personnel file
   const also=q=>{ const r=el('div','pmalso'), n=q.name.split(' ')[0]; r.append(btn('pmmore',`${n} on Flack`,'',()=>FLK.show(null,q.id)),btn('pmmore',`${n}’s identity in AUTHur`,'',()=>AUT.show(q.id)),...pmElsewhere(q)); return well('Elsewhere','lav',r); };

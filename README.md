@@ -112,7 +112,9 @@ Infrastructure View on the lab page is the systems behind Doe Corp, drawn as a b
 - **Add a person:** Doe Corp has six staff: Kay, Jane, Clive, Barbara, Alan and Viktor. For a visitor, copy an entry under `people:`, give them a route through the doorways, and add `scenes: [mfa-fatigue]` so they only appear while that scene plays.
 - **Add an everyday object:** `furniture:` takes `is: prop` with the name of a drawing. It has no label, because it isn't part of the lab. Under `equipment:`, `aside:` can be a list, and takes turns. The scene guide lists them.
 - **Add a view:** `shows: path` draws numbered steps between rooms, and `shows: rules` draws the firewall policy.
-- **If the firewall policy changes,** change `rules:` as well as the architecture page and EV-002.
+- **If the firewall policy changes,** change `rules:` (each with its `fw:` number) and `denies:` as well as the architecture page, `_data/policies.yml` and EV-002.
+- **The VLANs view** is what Infrastructure opens on. Its legend comes from `networks:`, and picking one lights every room and piece of equipment whose `network:` matches, wherever it is in the building. Each network's `role:`, `today:` and `logs:` say only what's documented: leave one out rather than guess. `vlan_view:` is the status bar wording.
+- **Flack and AUTHur** aren't on the Infrastructure toolbar. They open from the small office's Start menu, and `?flack=` and `?authur=` links to the building still work.
 
 New kinds of furniture and floor patterns go in the explorer script, with the rest of the building's drawing code in `~/janedoessecurity/doe-corp-hq/`. Run the embed build script there afterwards, and don't edit `doe-corp-hq/index.html` by hand.
 

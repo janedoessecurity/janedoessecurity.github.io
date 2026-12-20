@@ -1220,7 +1220,9 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 // One company, three views: the controls over the Doe Corp viewer on /lab/
 .dv { scroll-margin-top: 12px; .doe-corp-hq { margin-top: 0; } #dv-box { position: relative; overflow: hidden; } iframe.is-away { position: absolute; top: 0; left: -300%; visibility: hidden; } /* out of sight at its usual size, so it comes back as it was. Neither view draws while it's away */ }
 .dv-at { display: block; height: 0; }
-.dv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; a[aria-current] { color: #fff; background: var(--w-brand); border-color: #2c0f55 #a77be0 #a77be0 #2c0f55; } }
+.dv-info { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px !important; padding: 8px 12px; background: var(--w-paper); color: var(--w-ink); border: 2px solid; border-color: var(--w-shade) #fff #fff var(--w-shade); font-size: 15px; line-height: 1.5; min-height: 2.2em; }
+.dv-i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--w-brand); color: #fff; font: italic 700 13px/20px Georgia, serif; text-align: center; }
+.dv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; a[aria-current] { color: #fff; background: var(--w-brand); border-color: #2c0f55 #a77be0 #a77be0 #2c0f55; } }
 .dv-about { margin: 12px 0 20px !important; min-height: 1.6em; font-size: 16px; }
 
 // Case-file summary under the post title
