@@ -44,7 +44,7 @@ places:
     say: "An Olympia Monica S. No updates since it was made."
     go: { title: "See the real one", url: /library/ }
     shows: verdicts
-  - { id: disk, name: "A purple floppy disk", say: "1.44 MB. Nobody has ransomwared it yet." }
+  - { id: disk, name: "The original disk", say: "Lavender, 1.44 MB. The label says DOE CORP, DEC 2026, v1.0, and underneath, DO NOT FORMAT. Disk is write-protected. Some things are worth keeping." }
   - id: rack
     name: "The home lab"
     say: "Drawn from the real rack, orange robot included."
@@ -53,3 +53,47 @@ places:
     name: "Barry"
     say: "Junior Threat Detection Analyst. He likes a window seat."
     go: { title: "Meet Barry", url: "/doe-corp-hq/small/?barry=1" }
+  - { id: yubikey, name: "The YubiKey", say: "A real one. For identity research: passkeys and phishing-resistant MFA. Nothing published on it yet." }
+  - { id: flipper, name: "The Flipper Zero", say: "Also real. For hardware and physical security research, once there's something worth writing up." }
+  - { id: espresso, name: "The espresso machine", say: "System status: Operational. Last maintenance: Overdue. Business criticality: High." }
+  - { id: elsa, name: "Elsa", say: "Tabby. The one endpoint security problem I've decided to live with." }
+  - { id: gymbag, name: "The gym bag", say: "Physical security. Strength training in progress." }
+
+# A:\ on the original disk: the history of the project, opened from the disk on Jane's desk.
+# Add a file whenever something worth keeping happens, with real dates only. Never take one away.
+# Each December, add a reflection written by Jane: what I built, what I learnt, what surprised me, what I'd like to explore next.
+#   file: up to 12 characters, like an old disk. text: what it says. url and link: optional
+archive:
+  - file: README.TXT
+    text: |
+      December 2026
+
+      I wanted somewhere to learn.
+      So I built somewhere to go.
+  - file: 2026.TXT
+    text: |
+      December 2026
+
+      A Raspberry Pi, a few floppy disks and a fictional company with an unusually high number of security incidents.
+
+      This is where it started.
+    url: /building-my-home-security-lab/
+    link: The first post
+  - file: RACK.JPG
+    text: |
+      5 December 2026
+
+      The rack on its first day. A screen, a patch panel, a switch and a vent panel, and a lot of loose cable underneath.
+    url: /lab/#behind-the-pixels
+    link: See the photo
+  - file: FUTURE.TXT
+    text: |
+      December 2026
+
+      I don't know where this will take me.
+
+      I hope I'm still curious. I hope I'm still building things. I hope I've learnt something useful.
+
+      And I hope I've remembered how much I enjoyed starting.
+
+      Jane

@@ -17,5 +17,7 @@ sitemap: false
     {%- if p.shows == "cases" -%}{%- for e in site.data.evidence reversed -%}{%- if e.approved and n < 5 -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ e.name | jsonify }}, "kind": {{ e.ref | append: ", " | append: e.label | jsonify }}, "url": {{ e.ref | prepend: "/evidence/#" | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
     {%- if p.shows == "verdicts" -%}{%- for v in site.data.verdicts reversed -%}{%- if v.confirmed and n < 3 -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ v.investigation.title | jsonify }}, "kind": {{ site.data.verdict_types[v.verdict].name | jsonify }}, "url": {{ v.books[0] | prepend: "/library/#" | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
   ] }{%- endfor %} ],
+  "archive": [ {%- for a in site.data.janes_office.archive -%}{%- unless forloop.first -%},{%- endunless %}
+  { "file": {{ a.file | jsonify }}, "text": {{ a.text | strip | jsonify }}{% if a.url %}, "url": {{ a.url | relative_url | jsonify }}, "link": {{ a.link | jsonify }}{% endif %} }{%- endfor %} ],
   "books": [ {%- for b in site.data.library -%}{%- unless forloop.first -%},{%- endunless %}
   { "id": {{ b.id | jsonify }}, "title": {{ b.title | jsonify }}, "spine": {{ b.spine | jsonify }}, "colour": {{ b.colour | jsonify }}, "ink": {{ b.ink | jsonify }}, "band": {{ b.band | jsonify }}, "width": {{ b.width }}, "height": {{ b.height }}, "next": {% if b.status == "next" %}true{% else %}false{% endif %} }{%- endfor %} ] }
