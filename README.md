@@ -114,6 +114,12 @@ New kinds of furniture and floor patterns go in the explorer script, with the re
 
 The rendered look is in `doe-corp-hq/art/`, made by `~/janedoessecurity/doe-corp-hq/art/build-art.sh`. A room uses it once it has an entry in `ART_ROOMS` in `~/janedoessecurity/doe-corp-hq/art.js`, and a new one shows in the original pixel art until then. `?art=0` opens the building in the original art.
 
+### Light, weather and Quiet Company
+
+The selector at the top right of the building has four looks (Monday Morning, Rainy Afternoon, Golden Hour, Working Late), the original daylight, and Automatic, which follows the visitor's clock. It's laid over the finished art, so nothing needs redrawing. Map views, drills and alerts always use the original daylight, and so do demonstrations unless someone picks a look.
+
+**Quiet** leaves just the office, with no labels, captions or chatter. To open the building that way: `/doe-corp-hq/?embed=1&scene=building-tour&autoplay=0&quiet=1&light=rain`. `light` can be `auto`, `day`, `morning`, `rain`, `golden` or `late`.
+
 ## Make an AwareByte episode
 
 The guides and blank starters for AwareByte, Flack, AUTHur and Barry are in the private `awarebyte-studio` repo, in `~/janedoessecurity/awarebyte/`. Keep plans and unfinished scripts there.

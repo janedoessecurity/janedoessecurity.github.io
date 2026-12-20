@@ -273,6 +273,15 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
 .pm .pmrates li{display:grid;grid-template-columns:118px minmax(0,1fr) 42px;align-items:center;gap:8px;padding:2px 0}.pmten{display:flex;gap:2px;height:12px;padding:2px;background:#1B1430}.pmten i{flex:1;background:#4A3D66}.pmten .on{background:#F2C230}.pmrates b{text-align:right;font-variant-numeric:tabular-nums}
 .pm .pmfacts div{grid-template-columns:150px minmax(0,1fr)}.xi .xopen{margin-top:8px}
 @media (max-width:700px){.pm .pmfacts div{grid-template-columns:1fr 1.2fr}.pm .pmfacts dt{display:block}}
+/* Light and weather, and Quiet Company */
+.xlight{position:absolute;top:8px;right:8px;display:flex;font-family:var(--display);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.xlight select.eb{max-width:190px;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-align:left}
+.xlight select.eb option{text-transform:none;font:14px var(--body);color:#1D1626;background:#FFFEFA}
+.hush .ebar,.hush .xi,.hush .xviews,.hush .xtools>:not(.xfull){display:none!important}
+.hush .pmstrip,.hush .pmbar{display:none!important}
+.hush .xlight,.hush .xtools{opacity:.45;transition:opacity .2s}.hush .xv:hover .xlight,.hush .xlight:focus-within,.hush .xtools:hover,.hush .xtools:focus-within{opacity:1}
+@media (max-width:700px){.xlight{top:auto;bottom:54px}.xlight .eb{height:40px;padding:0 8px}.xlight select.eb{max-width:150px}.hush .xlight{top:8px;bottom:auto}}
+.embed.hush .stage{display:flex}.embed.hush .stage>.xv{position:relative;width:100%}
 /* the building as an episode's set: only the picture. The player around it has the controls */
 .staged .stage>:not(.xv){display:none!important}
 .staged .xv>:not(canvas){display:none!important}
@@ -1058,7 +1067,7 @@ function hpPoster(y,x,c,glyph){ add(-99.1, ()=>{ onL(y,x,x+.8,16,30,'#ffffff'); 
 function hpFurniture(){
   hpRadiatorL(.16,4.55,1.3); hpRadiatorL(4.09,3.3,1.2);
   hpVending(...HP.vending); if(!HP.rack){ hpExtinguisher(2.6,4.09); hpBin(2.6,4.5); } hpExtinguisher(6.3,4.09);
-  plant(6.4,3.35); plant(12.3,5.35);
+  plant(6.4,3.35);
   // a padlock poster over the server room
   hpPoster(.152,3.1,'#7536c4',x=>{ onL(.153,x+.22,x+.58,18.5,23.5,'#f2c230'); onL(.153,x+.28,x+.34,23.5,27,'#f2c230'); onL(.153,x+.46,x+.52,23.5,27,'#f2c230'); onL(.153,x+.28,x+.52,26,27.2,'#f2c230'); onL(.153,x+.37,x+.43,20,22,OUT); });
 }
@@ -1155,7 +1164,7 @@ let Z=2, ZFIT=2, ZMIN=1, ZMAX=6, U=2, moving=false;
 function bounds(areas){ const c=areas.flatMap(([a,b,x,y])=>[P(a,b,36),P(x,b),P(a,y),P(x,y)]), X=c.map(p=>p[0]), Y=c.map(p=>p[1]);
   return {x:Math.min(...X),y:Math.min(...Y),w:Math.max(...X)-Math.min(...X),h:Math.max(...Y)-Math.min(...Y)}; }
 let ox=0, oy=0;   // where the view starts, in screen pixels
-let onPlan=()=>{}, noPlan=()=>{}, placeArtButton=b=>{}, sayMore=()=>{}, castReady=()=>false;   // the embed and the snapshot page each fill these in
+let onPlan=()=>{}, noPlan=()=>{}, placeArtButton=b=>{}, sayMore=()=>{}, castReady=()=>false, mood=()=>{}, crowd=()=>{}, calm=()=>false;   // the embed and the snapshot page each fill these in
 const size=r=>(r.area[2]-r.area[0])*(r.area[3]-r.area[1]);
 
 /* ---------------- extra furniture: add(depth, draw), like the rest of the building ---------------- */
@@ -1395,7 +1404,7 @@ function nameTag(c){ const [x,y]=seen(...P(c.x,c.y,c.sit?4:0)), w=Math.ceil(tw(c
 /* ---------------- drawing a frame ---------------- */
 render=function(t,b,p){
   if(exporting) return xRender(t,b,p);
-  const gap=moving?0:reduce&&!playing?250:30; if(!dirty&&t-drawnAt<gap) return; drawnAt=t;   // about 30 frames a second is plenty for pixel art
+  const gap=moving?0:reduce&&!playing?250:calm()?62:30; if(!dirty&&t-drawnAt<gap) return; drawnAt=t;   // about 30 frames a second is plenty for pixel art
   if(reduce&&!playing) t=0;   // nothing blinks or flows until you press play
   if(view) b={...b,flows:[],say:[],buzz:null,card:null,pipeGlow:view.shows==='path'};
   const dx=goal.x-cam.x, dy=goal.y-cam.y; moving=Math.hypot(dx,dy)>.4; if(moving){ cam.x+=dx*.16; cam.y+=dy*.16; } else { cam.x=goal.x; cam.y=goal.y; }
@@ -1404,10 +1413,10 @@ render=function(t,b,p){
   // the checked backdrop carries on past the edge of the drawing
   const g=checks.getContext('2d'); g.drawImage(st,0,0,24,24,0,0,24,24); const pat=ctx.createPattern(checks,'repeat');
   if(!HIRES){ ctx.setTransform(Z,0,0,Z,-ox,-oy); ctx.fillStyle=pat; ctx.fillRect(ox/Z-1,oy/Z-1,cv.width/Z+2,cv.height/Z+2); }
-  G=HIRES?note.ctx:lctx; G.drawImage(st,0,0); D.length=0; world(t);
+  G=HIRES?note.ctx:lctx; G.drawImage(st,0,0); D.length=0; world(t); crowd();
   for(const c of Object.values(chars)) if(!c.hidden) add(c.x+c.y,()=>drawChar(c,t));
   D.sort((a,c)=>a.k-c.k);
-  if(HIRES){ paintScene(t,b,bctx.createPattern(checks,'repeat'),fresh); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(scene2,0,0); }
+  if(HIRES){ paintScene(t,b,bctx.createPattern(checks,'repeat'),fresh); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(scene2,0,0); mood(t); }
   else { for(const d of D) d.fn(t); overlayLow(t,b); ctx.drawImage(lo,0,0); } G=lctx; ctx.setTransform(1,0,0,1,0,0);
   hud(t,b,p); dirty=false;
 };
@@ -1684,6 +1693,90 @@ const barryReady=()=>{
   const o=barryCage(); if(!XLAB.canary||!o||qs.get('stage')==='1') return; FIXED.barry={x:o.at[0],y:o.at[1]};
   OPENS.canary=()=>CAN.show(); for(const [k,f] of [['file',barryFile],['access',barryAccess]]){ const was=PM_PAGES[k]; PM_PAGES[k]=p=>p.ratings?f(p):was(p); }
   if(qs.get('barry')) CAN.show(); };
+/* ================= LIGHT AND WEATHER =================
+   The time of day, laid over the finished drawing and under the words. No artwork changes: each preset is two small pictures, made once.
+   `shade` is multiplied over the building: what the daylight, or the lack of it, does to each room. `glow` is added on top: lamps, screens and sun.
+   Off means the original daylight, and then nothing here draws anything. The map views, the drill and the red alert always use the original.
+   ?light=auto, day, morning, rain, golden or late chooses one. ?quiet=1 opens Quiet Company. build-embed.sh puts this inside explore.js. */
+const LIGHT={pick:'auto',force:null,quiet:false,key:'',shade:null,glow:null,now:''};
+const LIGHTS=[['auto','Automatic'],['day','Original daylight'],['morning','Monday Morning'],['rain','Rainy Afternoon'],['golden','Golden Hour'],['late','Working Late']];
+/* out: everything outdoors. rooms: each one's own light. lamps, screens, racks: how strongly they show. sun: colour, strength, and how far it reaches across the floor. spill: warm light from the staff room falling outside */
+const MOODS={
+  morning:{out:'#f1f1fb',rooms:{'server-room':'#dfe2f6',reception:'#e9e4ea','staff-office':'#eaebf5',hr:'#ebe2dc',wiki:'#f8f3f0',security:'#eef2f2','evidence-locker':'#eceef6',kitchen:'#fff8e8'},lamps:.18,screens:.5,racks:.3,sun:['255,226,150',.42,1.7],spill:0,pane:'rgba(255,244,214,.35)'},
+  rain:{out:'#a3adc6',rooms:{'server-room':'#b9c2ea',reception:'#ecdfd2','staff-office':'#dcd6dc',hr:'#ecd8bf',wiki:'#e6d3c4',security:'#c6d2d0','evidence-locker':'#bfc3d6',kitchen:'#fbe9c6'},lamps:.8,screens:.7,racks:.6,sun:null,spill:.30,pane:'rgba(112,126,156,.62)',rain:true},
+  golden:{out:'#ffe4c6',rooms:{'server-room':'#d9d3ee',reception:'#efd9c8','staff-office':'#fbe8d8',hr:'#f0d2b0',wiki:'#f6dcc6',security:'#e4dfd4','evidence-locker':'#dcd2d8',kitchen:'#ffedc8'},lamps:.45,screens:.45,racks:.4,sun:['255,186,96',.46,2.3],spill:.10,pane:'rgba(255,190,104,.55)'},
+  late:{out:'#656d9e',rooms:{'server-room':'#8e9ad8',reception:'#a497b6','staff-office':'#958fb4',hr:'#9c8ba0',wiki:'#a48f9c',security:'#8fa3a6','evidence-locker':'#8288ac',kitchen:'#e2c6b0'},lamps:1,screens:1,racks:1,sun:null,spill:.55,pane:'rgba(26,30,66,.82)'} };
+// [room, where, how far it reaches, how strong]. The drawings with these lamps in them are in _data/hq.yml
+const LAMPS=[['reception',[2.28,5.98,14],2.3,.9],['staff-office',[8.5,5.5,13],1.7,.75],['hr',[5.72,1.72,13],1.9,.85],['wiki',[7.35,1.2,20],1.9,.9],['security',[12.43,2.1,13],2.2,.8],['kitchen',[11.2,7.6,20],3.0,.95],['staff-office',[5.9,6.2,24],2.6,.28]];
+const SCREENS=[['staff-office',[5.7,7.7,13]],['staff-office',[7.75,5.75,13]],['hr',[4.9,1.95,13]],['reception',[2.4,5.75,13]],['security',[10.6,2.6,13],'126,222,190'],['security',[11.4,.5,20],'126,222,190',2.1]];
+const LATE_HOME=['kay','barbara','alan'];   // who has gone home by then. Their files still open, and then they're back at their desk
+const lightAt=h=>h>=7&&h<10?'morning':h>=13&&h<16?'rain':h>=16&&h<19?'golden':h>=10&&h<13?'day':'late';   // it is Britain
+function lightNow(){
+  if(LIGHT.force) return MOODS[LIGHT.force]?LIGHT.force:''; if(view||SCRAM.on||!HIRES||document.body.classList.contains('staged')) return '';
+  if(LIGHT.pick!=='auto') return MOODS[LIGHT.pick]?LIGHT.pick:''; if(scene.id!=='building-tour') return ''; const m=lightAt(new Date().getHours()); return MOODS[m]?m:'';   // a demonstration keeps its daylight unless someone asks
+}
+function lightMaps(m){
+  const M=MOODS[m], sheet=()=>{ const c=document.createElement('canvas'); c.width=LW; c.height=LH; return c.getContext('2d'); }, s=sheet(), g=sheet();
+  // a room with its walls, as it stands on the screen
+  const hull=([a,b,c,d],h)=>{ const q=new Path2D(); [[a,d,0],[a,d,h],[a,b,h],[c,b,h],[c,b,0],[c,d,0]].forEach((p,i)=>i?q.lineTo(...P(...p)):q.moveTo(...P(...p))); q.closePath(); return q; };
+  const height=r=>r.area[0]<1||r.area[1]<1?34:15, room=id=>HQ.rooms.find(r=>r.id===id), inside=(G2,id,fn)=>{ const r=room(id); if(!r) return; G2.save(); G2.clip(hull(r.area,height(r))); fn(); G2.restore(); };
+  // a pool of light lying on the floor, or (flat) hanging in the air
+  const pool=(G2,[x,y,z],r,rgb,a,flat)=>{ const [X,Y]=P(x,y,z||0), R=r*22.6, f=G2.createRadialGradient(0,0,0,0,0,R); for(const [u,k] of [[0,1],[.25,.74],[.5,.36],[.75,.1],[1,0]]) f.addColorStop(u,`rgba(${rgb},${a*k})`); G2.save(); G2.translate(X,Y); if(!flat) G2.scale(1,.62); G2.globalCompositeOperation='lighter'; G2.fillStyle=f; G2.beginPath(); G2.arc(0,0,R,0,7); G2.fill(); G2.restore(); };
+  s.fillStyle=M.out; s.fillRect(0,0,LW,LH);
+  for(const r of HQ.rooms.filter(r=>M.rooms[r.id]).sort((a,b)=>a.area[0]+a.area[1]-b.area[0]-b.area[1])){ s.fillStyle=M.rooms[r.id]; s.fill(hull(r.area,height(r))); }
+  // soften where one room's light meets the next
+  { const k=6, t=document.createElement('canvas'); t.width=Math.ceil(LW/k); t.height=Math.ceil(LH/k); const c=t.getContext('2d'); c.imageSmoothingQuality='high'; c.drawImage(s.canvas,0,0,t.width,t.height); s.imageSmoothingQuality='high'; s.drawImage(t,0,0,t.width,t.height,0,0,LW,LH); }
+  for(const [id,at,r,a] of LAMPS) inside(s,id,()=>pool(s,at,r,id==='kitchen'?'120,84,64':'150,118,74',a*M.lamps)), inside(g,id,()=>pool(g,[at[0],at[1],at[2]-5],r*.85,id==='kitchen'?'255,170,104':'255,186,96',a*M.lamps*(id==='kitchen'?.13:.17)));
+  for(const [id,at,rgb,r] of SCREENS) if(!(m==='late'&&(id==='hr'||id==='reception'))) inside(s,id,()=>pool(s,at,r||1,'110,130,140',M.screens*.5)), inside(g,id,()=>pool(g,at,r||.9,rgb||'150,200,255',M.screens*.13,true));
+  inside(s,'server-room',()=>pool(s,[2.4,.9,12],2.6,'70,84,130',M.racks*.6)); inside(g,'server-room',()=>pool(g,[2.4,.9,14],2.6,'120,130,255',M.racks*.17));
+  if(M.sun){ const [rgb,a,far]=M.sun; // through the two windows, across the floor, in two panes
+    const beam=(id,q)=>inside(g,id,()=>{ const f=new Path2D(); q.forEach((p,i)=>i?f.lineTo(...P(...p)):f.moveTo(...P(...p))); f.closePath(); const A=P(...q[0]), B=P(...q[2]), k=g.createLinearGradient(A[0],A[1],B[0],B[1]); k.addColorStop(0,`rgba(${rgb},${a})`); k.addColorStop(1,`rgba(${rgb},${a*.12})`); g.globalCompositeOperation='lighter'; g.fillStyle=k; g.fill(f); });
+    for(const [u,v] of [[6.78,7.42],[7.54,8.2]]) beam('reception',[[.2,u],[.2,v],[.2+far,v+far*.22],[.2+far,u+far*.22]]);
+    for(const [u,v] of [[4.6,5.14],[5.26,5.8]]) beam('hr',[[u,.2],[v,.2],[v+far*.3,.2+far],[u+far*.3,.2+far]]);
+    const [x0,y0]=P(0,10), [x1,y1]=P(13,0), w=s.createLinearGradient(x0,y0,x1,y1); w.addColorStop(0,'rgba(255,255,255,0)'); w.addColorStop(1,m==='golden'?'rgba(112,84,150,.26)':'rgba(120,130,180,.10)'); s.save(); s.clip(hull([0,0,13,9],36)); s.globalCompositeOperation='source-over'; s.fillStyle=w; s.fillRect(0,0,LW,LH); s.restore(); }
+  if(M.spill){ pool(s,[11.1,9.7],2.2,'120,92,52',M.spill); pool(g,[11.1,9.7],2,'255,190,100',M.spill*.22); pool(s,[13.9,7.6],1.6,'120,92,52',M.spill*.7); pool(s,[1.5,9.8],1.5,'110,86,60',M.spill*.6); }
+  if(m==='late'||m==='rain'){ const k=m==='late'?1:.35; pool(s,[6.25,9.95],2,'150,120,72',k*.8); pool(g,[6.25,9.95],1.8,'255,200,110',k*.16); pool(g,[6.15,9.8,28],.5,'255,224,150',k*.8,true); pool(s,[15.9,3.3],2.4,'120,90,56',k*.5); }
+  // the bulbs themselves
+  for(const [id,[x,y,z],,a] of LAMPS) if(z<22&&id!=='kitchen') pool(g,[x,y,z],.34,'255,214,140',M.lamps*a*.75,true);
+  return [s.canvas,g.canvas];
+}
+// drops fall outside the building, never in front of it
+let rainPath=null;
+function rainfall(t){
+  const b=[[0,9,0],[0,9,36],[0,0,36],[13,0,36],[13,0,0],[13,9,0]]; ctx.save(); const c=new Path2D(); c.rect(ox/Z-2,oy/Z-2,cv.width/Z+4,cv.height/Z+4); b.forEach((p,i)=>i?c.lineTo(...P(...p)):c.moveTo(...P(...p))); c.closePath(); ctx.clip(c,'evenodd');
+  const W=cv.width/Z+40, H=cv.height/Z+40, n=Math.min(110,Math.round(W*H/2600)), hash=i=>{ const v=Math.sin(i*127.1)*43758.5; return v-Math.floor(v); }; ctx.strokeStyle='rgba(226,234,250,.34)'; ctx.lineWidth=.55; ctx.beginPath();
+  for(let i=0;i<n;i++){ const sp=.13+.05*hash(i+9), y=oy/Z-20+(hash(i)*H+t*sp)%H, x=ox/Z-20+((hash(i+50)*W-t*sp*.16)%W+W)%W; ctx.moveTo(x,y); ctx.lineTo(x-1.1,y+6.5); } ctx.stroke();
+  ctx.strokeStyle='rgba(226,234,250,.4)'; ctx.lineWidth=.45; for(let i=0;i<16;i++){ const u=(t/1300+hash(i))%1, k=Math.floor(t/1300+hash(i)), X=hash(i*7+k)*13, Y=9.6+hash(i*3+k*5)*3.6, [x,y]=P(X,Y); ctx.globalAlpha=1-u; ctx.beginPath(); ctx.ellipse(x,y,.6+u*2.6,.3+u*1.3,0,0,7); ctx.stroke(); } ctx.restore();
+}
+mood=t=>{
+  const m=lightNow(); if(m!==LIGHT.now){ LIGHT.now=m; staticDirty=dirty=true; } if(!m) return; const key=m+LW+'.'+LH+HQ.rooms.length; if(key!==LIGHT.key){ [LIGHT.shade,LIGHT.glow]=lightMaps(m); LIGHT.key=key; }
+  // both pictures, stretched to this exact view once and then only copied, for as long as the camera stays put
+  const at=[key,ox,oy,Z,cv.width,cv.height].join(); if(at!==LIGHT.at){ LIGHT.at=at; LIGHT.views=LIGHT.views||[0,1].map(()=>document.createElement('canvas')); LIGHT.views.forEach((v,i)=>{ if(v.width!==cv.width||v.height!==cv.height){ v.width=cv.width; v.height=cv.height; } const g=v.getContext('2d'); g.fillStyle=i?'#000':MOODS[m].out; g.fillRect(0,0,v.width,v.height); g.imageSmoothingEnabled=true; g.drawImage(i?LIGHT.glow:LIGHT.shade,-ox,-oy,LW*Z,LH*Z); }); }
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='multiply'; ctx.drawImage(LIGHT.views[0],0,0); ctx.globalCompositeOperation='screen'; ctx.drawImage(LIGHT.views[1],0,0); ctx.restore();
+  ctx.save(); ctx.setTransform(Z,0,0,Z,-ox,-oy); if(MOODS[m].rain&&!reduce) rainfall(t); ctx.restore();
+};
+// what shows through the windows, and who is in
+const lDot=dot; dot=(...a)=>{ if(!LIGHT.quiet) lDot(...a); };   // no log traffic on the pipes in Quiet Company
+const lWorld=world; world=t=>{ lWorld(t); const m=lightNow(), M=MOODS[m]; if(!M||!DRAW) return;
+  add(-99.2,()=>{ for(const [u,w] of [[4.6,.55],[5.23,.55]]) DRAW.led('x',u,.156,14.6,M.pane,w,12.4); for(const [u,w] of [[6.78,.66],[7.52,.66]]) DRAW.led('y',.156,u,14.6,M.pane,w,12.4); });
+  if(M.rain) add(-99.15,()=>{ const s=reduce?0:t; for(let i=0;i<7;i++){ const u=(s/(5200+i*700)+i*.37)%1; DRAW.led('y',.158,6.84+i*.19,26-u*11,'rgba(232,240,255,.75)',.016,1.3); if(i<5) DRAW.led('x',4.66+i*.24,.158,26-((u+.4)%1)*11,'rgba(232,240,255,.75)',.016,1.3); } });
+};
+crowd=()=>{ const late=LIGHT.now==='late'&&!LIGHT.force&&scene.id==='building-tour'&&!LIGHT.everyone; for(const id of LATE_HOME){ const c=chars[id]; if(!c||c.x==null) continue; const gone=late&&PM.on!==id; if(gone!==!!c.home){ c.home=gone; c.hidden=gone; } if(gone) add(c.x+c.y,()=>DRAW.put('chair',c.x,c.y)); } };
+
+/* ---- the selector, top right, and Quiet Company ---- */
+const lBox=el('div','xlight'), lPick=el('select','eb'), bQuiet=btn('eb xquiet','Quiet','Quiet Company: just the office, with nothing to do',()=>hush(!LIGHT.quiet));
+for(const [id,name] of LIGHTS) lPick.append(Object.assign(el('option','',name),{value:id})); lPick.setAttribute('aria-label','Light and weather in the office'); lPick.title='Light and weather';
+const keep=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }, setLight=id=>{ if(!LIGHTS.some(l=>l[0]===id)) return; LIGHT.pick=lPick.value=id; staticDirty=dirty=true; };
+try{ setLight(localStorage.getItem('doe-light')||'auto'); }catch(e){ lPick.value='auto'; } if(qs.get('light')) setLight(qs.get('light'));
+lPick.addEventListener('change',()=>{ setLight(lPick.value); keep('doe-light',lPick.value); told.textContent='Light: '+lPick.selectedOptions[0].textContent; });
+lBox.append(lPick,bQuiet); box1.append(lBox);
+// Quiet Company: no labels, chatter, captions, scenes or panels. They all come back afterwards
+let lWas=null; calm=()=>LIGHT.quiet; const lThought=hpThought; hpThought=b=>{ if(!LIGHT.quiet) lThought(b); };   // fewer frames: it's meant to be left running
+function hush(on){ if(on===LIGHT.quiet) return; LIGHT.quiet=on; document.body.classList.toggle('hush',on); bQuiet.textContent=on?'Back':'Quiet'; bQuiet.setAttribute('aria-label',on?'Leave Quiet Company':'Quiet Company: just the office, with nothing to do'); bQuiet.title=bQuiet.getAttribute('aria-label');
+  if(on){ lWas={labels:opts.labels,names,quiet:PM.quiet}; if(PM.on) pmClose(); if(view) setView(null); pickScene('building-tour'); playing=false; syncPlay(); sel=null; opts.labels=false; names=false; PM.quiet=true; told.textContent='Quiet Company. Nothing to do here. Press Back to return.'; }
+  else { opts.labels=lWas.labels; names=lWas.names; PM.quiet=lWas.quiet; told.textContent=''; } refit=true; follow=true; syncTools(); dirty=staticDirty=true; home(); }
+box1.addEventListener('keydown',e=>{ if(e.key==='Escape'&&LIGHT.quiet&&!document.fullscreenElement){ hush(false); bQuiet.focus(); } });
+if(document.body.classList.contains('staged')||qs.get('stage')==='1') lBox.hidden=true; else if(qs.get('quiet')==='1'){ const go=()=>HQ.rooms.length&&HIRES?hush(true):setTimeout(go,120); go(); }
 /* ================= THE STAGE: the building as a set for AwareByte episodes =================
    Only wakes up with ?stage=1, in a frame of its own, so an episode can never disturb the building on the lab page.
    This file knows nothing about any episode. It puts people in places, walks them along a route, moves the camera and
@@ -1770,6 +1863,8 @@ if(qs.get('stage')==='1'){
     object(id,st,desk){ drop(id); if(!Object.keys(st).length){ dirty=true; return; } things.set(id,{st,desk}); PROPS[id]={art:st.art,is:st.is}; PROPS.desk=deskAt; if(st.effects) Object.assign(flags,st.effects); staticDirty=dirty=true; },
     /** the building's own effects: alert, logHot, lunch, street, defended */
     effects(o){ Object.assign(flags,o); dirty=true; },
+    /** light and weather: morning, rain, golden, late, or day for the original */
+    light(m){ LIGHT.force=m||'day'; staticDirty=dirty=true; },
     pause(v){ paused=!!v; lastMove=performance.now(); if(zooming) v?zooming.pause():zooming.play(); speak(); },
     picture:()=>cv.toDataURL('image/png') };
 }
@@ -1953,7 +2048,8 @@ const KIT_ART={
   // prop: any one drawing, named in the rooms file. { is: prop, id, art, at, up (height), depth, shadow: false, box: [w, d, h] for the original look }
   // An id lets an episode change it for a while: see PROPS
   // strips: [from, to] in tiles, for something long against a wall. It's cut up like the walls, so people can stand in front of either end
-  prop:{draw:(x,y,o)=>{ const now=()=>PROPS[o.id]?.art??o.art; if(o.shadow!==false&&!o.up) add(-97.6,()=>shadowIn(areaAt(x,y),now(),x,y)); if(o.strips) for(let s=o.strips[0];s<o.strips[1]-.01;s+=.5) add(x+y+s+(o.depth||0),()=>put(now(),x,y,[s*16,s*16+8],o.up)); else add(x+y+(o.depth||0),()=>{ if(!PROPS[o.id]?.gone) put(now(),x,y,null,o.up); }); }},
+  prop:{draw:(x,y,o)=>{ if(/chair$/.test(o.art)&&Object.values(chars).some(c=>c.sit&&!c.hidden&&Math.hypot(c.x-x,c.y-y)<.2)) return;   // somebody's in it, and people are drawn with their own
+    const now=()=>PROPS[o.id]?.art??o.art; if(o.shadow!==false&&!o.up) add(-97.6,()=>shadowIn(areaAt(x,y),now(),x,y)); if(o.strips) for(let s=o.strips[0];s<o.strips[1]-.01;s+=.5) add(x+y+s+(o.depth||0),()=>put(now(),x,y,[s*16,s*16+8],o.up)); else add(x+y+(o.depth||0),()=>{ if(!PROPS[o.id]?.gone) put(now(),x,y,null,o.up); }); }},
   rack:{shadow:'server-rack-0',draw:(x,y)=>rack(x,y,Math.floor(x*3+y))},
   'air-con':{shadow:'server-aircon-0',depth:.7,draw:(x,y,o,t)=>put('server-aircon-'+(reduce?0:Math.floor(t/90)%3),x,y)},
   'comms-cabinet':{shadow:'server-cabinet',depth:.6,draw:(x,y,o,t)=>{ put('server-cabinet',x,y); const f=x+.474; led('y',f,y+.25,18.1,Math.floor(t/900)%2?'#4f8fe6':'#b9d4ff',.05,1); for(let i=0;i<8;i++) led('y',f,y+.14+i*.07,12.6,hash(i,Math.floor(t/(170+i*40)))>.35?'#3fc46c':'#8b92a3',.03,.5); }},
@@ -1982,8 +2078,10 @@ drawChar=(c,t)=>{ if(!HIRES||!figure(c)) return aChar(c,t); const n=frameOfPerso
   if(c.can&&!HP.shovel()&&!c.moving&&!reduce&&!SCRAM.on){ const f=c.face==='nw'?-1:1; for(let i=0;i<4;i++){ const u=(t/620+i/4)%1, [x,y]=P(c.x+f*(.36+.10*u),c.y-.14*f,8.2-8.2*u*u); G.fillStyle='#bfe9ff'; G.fillRect(x-.25,y-.4,.5,.9); } }   // watering
 };
 
+const atKettle=c=>!c.hidden&&!c.sit&&c.x>10.6&&c.x<12&&c.y>6.7&&c.y<7.15;   // anyone standing at the counter has put the kettle on
 const aWorld=world; world=function(t){
   aWorld(t); if(!HIRES) return;
+  if(!reduce&&[...Object.values(chars),...HPWALK].some(atKettle)) add(18.6,()=>{ for(let i=0;i<4;i++){ const u=(t/2400+i/4)%1, [x,y]=P(11.13+.05*Math.sin(u*5+i),6.36,13.2+u*8), r=.7+u*1.7; G.fillStyle=`rgba(206,200,232,${(.75*Math.sin(u*Math.PI)).toFixed(2)})`; G.beginPath(); for(let j=0;j<10;j++){ const q=j/5*Math.PI; G.lineTo(x+Math.cos(q)*r,y+Math.sin(q)*r); } G.fill(); } });
   for(const r of ART_ROOMS){ if(!isRoom(r.id)) continue; const area=areaOf(r), [a,b,c,d]=area, room=HQ.rooms.find(q=>q.id===r.id);
     for(const n of [].concat(r.shell)) add(-99.4,()=>put(n,0,0)); if(opts.network&&room.network) add(-99.3,()=>fillPoly(r.floor?r.floor.map(q=>P(...q)):[P(a+.1,b),P(c,b),P(c,d),P(a+.1,d)],`rgba(${hx(colour(room))},.58)`));
     for(const w of r.walls) for(let u=w.from;u<w.to-.01;u+=.5){ const x=w.side==='x', s=x?[(u-w.at)*16,(u+.5-w.at)*16]:[(w.at-u-.5)*16,(w.at-u)*16], first=u===w.from, last=u>=w.to-.5; if(x?first:last) s[0]-=9; if(x?last:first) s[1]+=9; add(u+.25+w.at+(w.depth||0),()=>put(w.is,0,0,s)); }
@@ -2000,11 +2098,11 @@ DRAW={put,stand,led,redone,flash,sheet(index,img){ for(const n in index) ART.mor
 const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ if(exporting) return; HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
 placeArtButton(bArt);
 // two copies of the sheet: half size is all a normal zoom can show, and the full one is only fetched for a closer look or a sharper screen
-const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=0b689503a7'; return i.decode().then(()=>i); };
+const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=3ffdedf510'; return i.decode().then(()=>i); };
 let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
 // episodes need Viktor, Barbara and Alan on their feet. Those drawings have a small sheet of their own, which the lab page never loads
-const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=0b689503a7').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
-castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=0b689503a7').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=3ffdedf510').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
+castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=3ffdedf510').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 /* ================= BARRY THE CANARY, CAN-01 =================
    The cage on the wall in Security, the four ways Barry can be, and what opens when you click him. His words are in _data/canary.yml in the blog and the Barry guide explains the rest.

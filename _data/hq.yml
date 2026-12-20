@@ -56,6 +56,7 @@ rooms:
     kit: [pi-1]
     pattern: slabs
     furniture:
+      - { is: prop, id: reception-lamp, art: ab-desk-lamp, at: [0.72, 5.72], up: 10, depth: 1.1, shadow: false }
       - { is: prop, id: telephone, art: ab-phone-0, at: [0.78, 6.02], up: 10, depth: 1.2, shadow: false }
       - { is: prop, id: visitor-book, art: ab-visitor-book, at: [2.0, 6.0], up: 10, depth: 1.2 }
       - { is: prop, id: visitor-badges, art: ab-badges-3, at: [2.42, 5.98], up: 10, depth: 1.2 }
@@ -112,6 +113,7 @@ rooms:
       - { is: chair, at: [5, 2.45] }
       - { is: prop, id: alan-poster, art: ab-do-more, at: [4.07, 1.9], up: 0.01, depth: 0.95 }
       - { is: prop, id: alan-chart, art: ab-chart, at: [4.07, 2.95], up: 0.01, depth: 0.95 }
+      - { is: prop, id: alan-lamp, art: ab-desk-lamp, at: [5.72, 1.72], up: 9.1, depth: 0.7, shadow: false }
       - { is: prop, id: alan-mug, art: ab-boss-mug, at: [5.62, 2.05], up: 9.4, depth: 0.9, shadow: false }
       - { is: prop, id: own-cards, art: ab-own-deck, at: [5.2, 2.1], up: 9.1, depth: 0.95 }
     links:
@@ -156,6 +158,8 @@ rooms:
       - { is: prop, id: lost-property, art: ab-lost, at: [7.2, 4.15], depth: 0.65, box: [0.56, 0.4, 6], colour: ["#b98a5a", "#d9b184"] }
       - { is: prop, id: viktor-desk-kit, art: ab-viktor, at: [5.4, 7.3], up: 0.01, depth: 0.95 }
       - { is: prop, id: own-miniature, art: ab-own-mini, at: [6.0, 7.83], up: 9.1, depth: 0.96 }
+      - { is: prop, id: barbara-lamp, art: ab-desk-lamp, at: [8.5, 5.5], up: 9.1, depth: 0.8, shadow: false }
+      - { is: prop, id: barbara-cup, art: ab-cup-barbara, at: [8.5, 5.82], up: 9.1, depth: 0.9, shadow: false }
       - { is: prop, id: own-ledger, art: ab-own-bookmark, at: [7.95, 5.9], up: 9.1, depth: 0.96 }
       - { is: prop, id: turned-poster, art: ab-turned-poster, at: [6.75, 8.6], depth: 0.4 }
     links:
@@ -174,6 +178,8 @@ rooms:
     pattern: inlay
     furniture:
       - { is: prop, id: jane-books, art: ab-jane-books, at: [9.2, 1.3], depth: 0.5, box: [0.36, 0.26, 6], colour: ["#7945d6", "#b98af0"] }
+      - { is: prop, id: jane-lamp, art: ab-desk-lamp, at: [12.43, 2.1], up: 9.4, depth: 1.6, shadow: false }
+      - { is: prop, id: jane-mug, art: ab-mug-jane, at: [11.72, 2.46], up: 9.4, depth: 1.6, shadow: false }
       - { is: prop, id: own-bag, art: ab-own-bag, at: [12.35, 1.2], depth: 0.5 }
       - { is: canary, id: barry, at: [9.82, 0.36], up: 6, depth: 0.05 }     # Barry. Move him here, and his `line:` under equipment below
     opens: canary        # a button in the inspector, so he can be reached without a mouse
@@ -200,19 +206,25 @@ rooms:
       - { title: "EV-003, a real sign-in log", url: /evidence/#EV-003 }
   # The kitchen isn't part of the lab, so it has no network and no status label
   - id: kitchen
-    name: Staff kitchen
+    name: Staff room
     sub: "kettle, when necessary"
     area: [9, 6, 13, 9]
     spot: [11, 7.5, 8]
     floor: ["#f6ecd6", "#a9dccb"]
     about: "Not part of the lab. It's where Doe Corp's staff make tea, and where most of the company's confidential information is discussed."
-    aside: "There are six employees and nine mugs. One of them is Kay's, and everybody knows which."
+    aside: "Six employees, nine mugs. Everybody knows whose is whose, and nobody has ever claimed the other three."
     furniture:
       - { is: prop, id: kitchen-counter, art: ab-counter, at: [9.62, 6.08], depth: 0.7, strips: [-1, 3.5], box: [2.7, 0.5, 9], colour: ["#cdb9ea", "#fdf6e6"] }
-      - { is: prop, id: kitchen-notes, art: ab-kitchen-notes, at: [0, 0], up: 0.01, depth: 12.5, strips: [4.5, 6.5] }
+      - { is: prop, id: kitchen-notes, art: ab-kitchen-notes, at: [0, 0], up: 0.01, depth: 12.5, strips: [4, 6.5] }
       - { is: prop, id: fridge, art: ab-fridge, at: [12.38, 6.08], depth: 0.6, box: [0.55, 0.5, 22], colour: ["#e9e4da", "#ffffff"] }
       - { is: prop, id: kitchen-table, art: ab-table, at: [10.95, 7.5], depth: 0.75, box: [0.8, 0.8, 8], colour: ["#c98a4e", "#e2b27a"] }
-      - { is: prop, art: ab-wood-chair, at: [11.35, 7.22] }
+      - { is: prop, art: chair, at: [11.02, 7.2] }                # Clive's. Nearest the kettle, and nobody else's
+      - { is: prop, art: ab-wood-chair, at: [11.7, 7.22] }
+      - { is: prop, id: kay-mug, art: ab-mug-kay, at: [11.08, 7.96], up: 8, depth: 0.5, shadow: false }
+      - { is: prop, id: clive-mug, art: ab-mug-clive, at: [11.36, 7.62], up: 8, depth: 0.8, shadow: false }
+      - { is: prop, id: biscuit-tin, art: ab-tin, at: [11.48, 8.0], up: 8, depth: 0.6, shadow: false }
+      - { is: prop, id: radio, art: ab-radio, at: [9.78, 6.2], up: 13.4, depth: 0.8, shadow: false }
+      - { is: prop, id: tired-plant, art: ab-tired-plant, at: [12.62, 6.34], up: 22, depth: 0.7, shadow: false }
       - { is: prop, art: chair-back, at: [11.4, 8.62], depth: 0.1 }
       - { is: prop, id: noticeboard, art: ab-noticeboard, at: [9.07, 8.1], up: 0.01, depth: 0.75 }
       - { is: prop, id: awareness-poster, art: ab-think, at: [9.07, 6.12], up: 0.01, depth: 0.75 }
@@ -377,17 +389,24 @@ equipment:
     line: [[9.07, 8.5, 9]]
     about: "A rota, a lost glove, a bicycle for sale, and a reminder that personal details on a public noticeboard can be read by the public."
     aside: "The bicycle is Clive's. It has been for sale since the last bicycle."
+  - id: plant-01
+    name: The office plant
+    sub: "PLANT-01 · support status: evergreen"
+    line: [[8.6, 8.6, 14]]
+    reach: 9
+    about: "It has survived three restructures, two office moves and the Great Printer Migration. Nobody remembers who bought it. Barbara looks after it."
+    aside: "Clive once put it in the asset register. Operating system: photosynthesis. Last watered: unknown."
   - id: kettle-notice
     name: "Staff notice: the kettle"
     sub: "laminated, by order"
     line: [[11.04, 6.07, 12], [11.25, 6.35, 12]]
     about: "'Due to rising operational costs, employees are reminded that the kettle should only be boiled when necessary. Management.' Underneath, in pen: 'Please define necessary.'"
-    aside: "Barbara laminated it. Nobody has admitted to the pen."
+    aside: "Barbara laminated it. Nobody has admitted to the pen. The note by the sink is newer, and handwritten: 'The bowl is for washing up. It is not a waiting room.'"
   - id: kays-mug
     name: Kay's mug
     sub: the purple one
-    line: [[11.13, 7.9, 10]]
-    about: "Every other mug in this kitchen is shared. This one isn't."
+    line: [[11.08, 7.96, 10]]
+    about: "Large, purple and covered in hearts. Everyone here has a mug of their own, but this is the only one you can find from the car park."
 
 # People who walk about. Kay, Jane, Viktor, Barbara and Alan sit at desks, so they're in the building's own script.
 # Doe Corp is six people. Visitors should only come for a scene: give them scenes: [mfa-fatigue] and they stay away until it plays.
@@ -395,7 +414,10 @@ equipment:
 #   looks: a finished drawing. Spare ones: analyst (clipboard), courier (parcel), coffee, hr and facilities
 people:
   - { id: clive, looks: clive, hair: short,   # his name, job and colours come from _data/staff.yml
-       start: 4, route: [[2.9, 1.5, 26], [1.5, 1.55, 18], [2.9, 1.5, 22], [1.45, 3, 0], [1.45, 4.75, 8], [1.45, 3, 0]] }
+       start: 4, route: [[2.9, 1.5, 26], [1.5, 1.55, 18], [2.9, 1.5, 22], [1.45, 3, 0], [1.45, 4.75, 8],
+         # and then a cup of tea: through reception and the office to the kettle, and back the same way
+         [2.8, 5.2, 0], [2.75, 6.5, 0], [5.95, 6.45, 0], [7.2, 6.45, 0], [8.1, 7.45, 0], [10.35, 7.45, 0], [10.85, 7.3, 0], [10.85, 6.95, 18],
+         [10.35, 7.45, 0], [8.1, 7.45, 0], [7.2, 6.45, 0], [5.95, 6.45, 0], [2.75, 6.5, 0], [2.8, 5.2, 0], [1.45, 4.75, 0], [1.45, 3, 0]] }
 
 # Which rooms the building tour lights up, one line per beat. Leave a beat as [] to light nothing
 tour:

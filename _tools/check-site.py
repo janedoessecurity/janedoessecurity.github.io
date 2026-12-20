@@ -216,7 +216,7 @@ def episodes(site):
         if not m: continue
         try: ep = json.loads(m[1])
         except ValueError: continue   # broken JSON is reported with the rest of the page
-        at = f"_awarebyte/{ep['id']}.md"; spots, objects, live = ep["spots"], ep["objects"], ep["status"] == "published"; people = set(ep["people"]) | set(ep["guests"] or {}) | (set(flack_data["workspace"]["guests"]) if flack_data else set()); chats = set(ep["chats"] or {}) | ({c["id"] for c in flack_data["workspace"]["chats"]} if flack_data else set())
+        at = f"_awarebyte/{ep['id']}.md"; spots, objects, cameras, live = ep["spots"], ep["objects"], ep["cameras"], ep["status"] == "published"; people = set(ep["people"]) | set(ep["guests"] or {}) | (set(flack_data["workspace"]["guests"]) if flack_data else set()); chats = set(ep["chats"] or {}) | ({c["id"] for c in flack_data["workspace"]["chats"]} if flack_data else set())
         if not shared:   # the marks and objects every episode uses
             shared = True; near = {}
             for a, s in spots.items():
@@ -233,6 +233,9 @@ def episodes(site):
                 if f"{p}-desk" not in spots: yield f"_data/awarebyte.yml: {p} has no mark called {p}-desk"
             for r in rooms:
                 if f"`{r}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention the room {r}"
+            for c, d in cameras.items():
+                if f"`{c}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention the camera {c}"
+                if d.get("room") and d["room"] not in rooms: yield f"_data/awarebyte.yml: the camera {c} looks at {d['room']}, which isn't a room"
             for o, d in objects.items():
                 if d["room"] not in rooms: yield f"_data/awarebyte.yml: {o} is in {d['room']}, which isn't a room"
                 for s, v in d["states"].items():
@@ -249,7 +252,8 @@ def episodes(site):
             elif s not in objects[o]["states"]: yield f"{at}: {where}: {o} has no state called {s}. It can be {', '.join(objects[o]['states'])}"
         def shot(c, where):
             c = c if isinstance(c, dict) else {"size": c}
-            if c.get("size", c.get("camera")) not in ("close", "medium", "wide", "building"): yield f"{at}: {where}: camera is close, medium, wide or building"
+            if c.get("size", c.get("camera")) in cameras: return
+            if c.get("size", c.get("camera")) not in ("close", "medium", "wide", "building"): yield f"{at}: {where}: camera is close, medium, wide, building, or one of the names under cameras: in _data/awarebyte.yml"
             if c.get("room") and c["room"] not in rooms: yield f"{at}: {where}: there's no room called {c['room']}"
             for who in ([c["of"]] if isinstance(c.get("of"), str) else c.get("of") or []) + ([c["follow"]] if c.get("follow") else []): yield from named(who, where)
         def steps(lines, where, pos, deep=False):
@@ -309,6 +313,7 @@ def episodes(site):
                 wrong.extend(named(p, w)); wrong.extend([] if m2 == "away" else stood(m2, w)); pos[p] = m2
             for o, v in (s.get("objects") or {}).items(): wrong.extend(state(o, v, w))
             if s.get("camera"): wrong.extend(shot(s["camera"], w))
+            if s.get("light", "day") not in ("day", "morning", "rain", "golden", "late"): wrong.append(f"{at}: {w}: light is day, morning, rain, golden or late")
             length += 250 + steps(s.get("dialogue"), w, pos)
         if len(set(ids)) != len(ids): wrong.append(f"{at}: two scenes have the same id")
         for name, q in (ep["decisions"] or {}).items():

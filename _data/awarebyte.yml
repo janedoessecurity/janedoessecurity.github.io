@@ -53,6 +53,9 @@ spots:
   kettle-left: { at: [10.85, 6.95], face: sw, to: [kettle-right] }      # two people can talk by the kettle
   kettle-right: { at: [11.75, 6.95], face: sw, to: [fridge] }
   fridge: { at: [12.6, 7.0], face: sw, to: [table-right] }
+  clives-chair: { at: [11.02, 7.2], sit: true, to: [kettle-left] }      # nearest the kettle. If somebody is in it, he waits
+  table-seat: { at: [11.7, 7.2], sit: true, to: [kettle-right] }
+  quiet-corner: { at: [12.4, 7.5], sit: true, to: [fridge] }            # Jane's, if there's a choice
   table-left: { at: [10.5, 8.2], face: se, to: [noticeboard] }
   table-right: { at: [12.2, 7.95], face: nw }
   barbara-side: { at: [8.75, 6.3], face: nw, to: [barbara-back] }
@@ -75,10 +78,22 @@ spots:
   server-aisle: { at: [1.45, 3], face: sw, to: [behind-reception] }
   behind-reception: { at: [1.45, 4.7], face: sw, to: [behind-counter] }
 
+# Camera positions worth coming back to, so familiar places always look familiar. In a step or a scene: camera: staff-table
+# size: close, medium, wide or building. room: looks at a room, at: looks at a place on the floor
+cameras:
+  staff-room: { room: kitchen, size: wide }
+  staff-table: { at: [11.3, 7.6], size: medium }
+  main-office: { room: staff-office, size: wide }
+  jane-console: { at: [11.3, 1.9], size: medium }
+  front-desk: { at: [1.7, 5.9], size: medium }
+  server-room: { at: [2.2, 2.0], size: medium }
+  alan-desk: { at: [5.3, 1.9], size: medium }
+  outside: { at: [2.2, 8.6], size: wide }
+
 # Objects an episode can change. In a scene: objects: { telephone: ringing }. In a step: { object: telephone, state: ringing }
 # The first state is the normal one, and every scene starts there. The full list is in the scene guide, kept privately.
 # The drawings on the lab page never change. A state only exists while an episode is playing.
-#   art:     swap the object's drawing for this one
+#   art:     swap the object's drawing for this one. Empty quotes mean it has gone
 #   add:     put an extra drawing on top: { art, at, up, depth }
 #   light:   a small light: { at: [x, y, z], side: x or y, colour, flash: true }
 #   signal:  [x, y, z] moving lines over it, for something ringing or buzzing
@@ -159,20 +174,47 @@ objects:
     desk: [4.6, 1.6]
     states: *workstation
   noticeboard:
-    name: Kitchen noticeboard
+    name: Staff room noticeboard
     room: kitchen
     states:
       normal: {}
       new-announcement: { add: { art: ab-notice-0, at: [9.07, 8.36], up: 0.01, depth: 0.8 } }
       temporary-poster: { add: { art: ab-notice-1, at: [9.07, 8.36], up: 0.01, depth: 0.8 } }
   mobile-phone:
-    name: A phone left on the kitchen table
+    name: A phone left on the staff room table
     room: kitchen
     states:
       away: {}
       unattended: { add: &phone { art: ab-mobile, at: [11.55, 8.05], up: 8, depth: 0.9 } }
       notification: { add: *phone, light: { at: [11.53, 8.05, 8.5], side: x, colour: "#b98af0", flash: true } }
       incoming-call: { add: *phone, signal: [11.55, 8.05, 10] }
+  biscuit-tin:
+    name: The communal biscuit tin
+    room: kitchen
+    states:
+      closed: {}
+      empty: { art: ab-tin-open }
+  kay-mug:
+    name: Kay's mug
+    room: kitchen
+    states:
+      on-the-table: {}
+      missing: { art: "" }
+  clive-mug:
+    name: Clive's mug
+    room: kitchen
+    states:
+      on-the-table: {}
+      missing: { art: "" }
+  other-mug:
+    name: Somebody else's mug on the staff room table
+    room: kitchen
+    states:
+      none: {}
+      janes: { add: { art: ab-mug-jane, at: &spare [11.6, 7.72], up: 8, depth: 0.8 } }
+      viktors: { add: { art: ab-mug-viktor, at: *spare, up: 8, depth: 0.8 } }
+      barbaras: { add: { art: ab-cup-barbara, at: *spare, up: 8, depth: 0.8 } }
+      alans: { add: { art: ab-boss-mug, at: *spare, up: 8, depth: 0.8 } }
   usb-stick:
     name: A USB stick nobody recognises
     room: staff-office

@@ -302,6 +302,9 @@ incidents:
 
 # Overheard in the office now and then, while nothing else is happening. [who, what they say]
 conversations:
+  - [[kay, "Has anyone seen my teaspoon?"], [clive, "Which one?"], [kay, "The purple one."], [clive, "Course it is."]]
+  - [[barbara, "Did you manage to fix it?"], [clive, "Yes."], [barbara, "What was wrong with it?"], [clive, "I'd rather not say."]]
+  - [[jane, "It's quiet today."], [viktor, "We could leave it that way."]]
   - [[viktor, "We should migrate this to the cloud."], [clive, "It's perfectly happy where it is."]]
   - [[viktor, "This entire process could be automated."], [clive, "It was. We switched it off."]]
   - [[jane, "Is anyone using those floppy disks?"], [clive, "I've been waiting twenty years for someone to ask me that."]]

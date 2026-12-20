@@ -123,7 +123,7 @@
 
   /* ---------------- doing one step ---------------- */
   function camera(s, jump) { shot = s || shot; if (!stage || !shot) return; var c = {}; for (var k in shot) c[k] = shot[k]; if ((prop || (FLACK && FLACK.isOpen()) || (AUTHUR && AUTHUR.isOpen())) && root.clientWidth > 620) c.beside = true; stage.look(c, jump); }
-  function shotOf(c, l, room) { var o = typeof c === 'object' ? c : l || {}; return { size: typeof c === 'object' ? c.size : c, room: o.room || room, on: o.of ? list(o.of) : undefined, follow: o.follow }; }
+  function shotOf(c, l, room) { var known = EP.cameras[typeof c === 'object' ? '' : c]; if (known) return { size: known.size, room: known.room, at: known.at }; var o = typeof c === 'object' ? c : l || {}; return { size: typeof c === 'object' ? c.size : c, room: o.room || room, on: o.of ? list(o.of) : undefined, follow: o.follow }; }
   function showProp(l) { over.textContent = ''; prop = l && l.show !== 'none' ? l : null; if (!prop) return; var p = SHOW[l.show](l); p.classList.add('ab-prop'); if (l.alt || l.show === 'email') { p.setAttribute('role', 'img'); p.setAttribute('aria-label', l.alt || 'An email from ' + l.from + ': ' + l.subject + '. ' + list(l.body).join(' ')); } over.append(p); fit(); }
   // a long email on a small phone shrinks a little rather than losing its last line
   function fit() { var p = over.firstChild; if (!p) return; p.style.zoom = 1; var room = over.clientHeight - 16, k = room / p.offsetHeight; if (k < 1 && room > 60) p.style.zoom = Math.max(0.6, k); }
@@ -138,7 +138,7 @@
     Object.keys(EP.people).forEach(function (id) { spot[id] = id + '-desk'; });
     Object.keys(s.cast || {}).forEach(function (id) { var m = s.cast[id]; if (m === 'away') stage.hide(id); else { stage.place(id, marked(m)); spot[id] = m; } });
     Object.keys(EP.objects).forEach(function (id) { thing(id, (s.objects || {})[id] || Object.keys(EP.objects[id].states)[0]); });
-    if (s.effects) stage.effects(s.effects); camera(shotOf(s.camera || 'wide', null, s.room), true);
+    stage.light(s.light || 'day'); if (s.effects) stage.effects(s.effects); camera(shotOf(s.camera || 'wide', null, s.room), true);
   }
   function thing(id, state) { var o = EP.objects[id]; stage.object(id, o.states[state] || {}, o.desk); }
   // does it, and says how long to stay. `now` skips to the end of anything that takes time, for jumping about
