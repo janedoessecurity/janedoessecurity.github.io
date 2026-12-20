@@ -4,7 +4,7 @@ Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
 
 Written by Jane, documenting the journey along the way.
 
-**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [change the building](#change-the-building) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
+**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a room](#open-a-room) · [change the building](#change-infrastructure-view) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-result) · [put it live](#put-it-live)
 
 **Look up:** [post settings](#post-settings) · [formatting](#formatting) · [where things live](#where-things-live) · [design system](#design-system) · [brand](#brand) · [yearly jobs](#yearly-jobs)
 
@@ -279,7 +279,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | Departments map | `_data/departments.yml` |
 | The three views of Doe Corp and what's said about them | `_data/views.yml` |
 | Infrastructure View's rooms and equipment | `_data/hq.yml` |
-| The office, DoeOS and its programs | the small office's folder in the studio repo. See `DOEOS.md` there |
+| The office, DoeOS and its programs | the small office's folder in the studio repo. Its plan is there too |
 | AwareByte episodes | `_awarebyte/` |
 | Flack conversations and statuses | `_data/flack.yml` |
 | AUTHur accounts, applications and groups | `_data/authur.yml` |

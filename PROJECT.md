@@ -45,7 +45,7 @@ Every claim has a label from `_data/labels.yml`. *Tested* means Jane ran it. Nev
 ## Privacy and security
 
 - The site is static. It has no accounts, analytics or paid services, and the demos never touch the real lab.
-- Never publish: passwords or keys, real addresses or device names, an employer, family, or where Jane lives.
+- Never publish passwords, keys, real addresses, device names, locations or anything about real people or employers.
 - Evidence is cleaned and approved first. Drafts, scripts and story plans live in private repos.
 - Never edit published evidence, or rename lab usernames.
 
