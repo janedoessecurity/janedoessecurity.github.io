@@ -1,8 +1,10 @@
 # Doe Corp's staff directory: what Personnel Manager 98 shows when you click someone in the building (doe-corp-hq/plan.json passes it on).
-# Everybody here is fictional. Keep jokes in the biography and the meter, and real things honest: anything about the lab carries a label from _data/labels.yml.
+# Everybody here is fictional. Keep jokes in the biography, quirks and traits, and real things honest: anything about the lab carries a label from _data/labels.yml.
 # Nothing has been tested unless it says so. An empty record is fine, and the window has words for it.
 #
 # Posts and evidence add themselves: put  staff: [jane, clive]  in a post's front matter, or on an item in _data/evidence.yml.
+# look: their colours, everywhere. The building, the figures and the portraits all take them from here (the last two when they're next rendered).
+# traits: three each, the last one gently funny. None of them scores intelligence or competence.
 # Portraits are doe-corp-hq/staff/<id>.webp and <id>-small.webp. Show one in a post with:  {% include staff.html id="clive" %}
 
 people:
@@ -12,17 +14,25 @@ people:
     role: Receptionist
     department: Reception and Administration
     room: reception    # from _data/hq.yml
+    look: { skin: "#c98f66", hair: "#3b2530", top: "#8f36cc", shirt: "#efd3fa" }
     biography:         # the first is shown first. The others are behind "Another entry"
-      - "Knows more about company affairs than senior management. Has never forgotten a birthday or forgiven a printer."
-      - "Maintains an extensive informal intelligence network. Refers to it as having a chat."
+      - "Has never forgotten a face, a birthday or an excuse. Usually knows about company news before the company does."
+      - "Noticed that an email wasn't from Barbara because it said 'Cheers'. Barbara has never said 'Cheers'."
       - "Has suggested changing the Wi-Fi password to something easier to remember and keeping it confidential."
-    meter: { name: Gossip acquisition, value: 99, icon: phone, tip: "Information travels faster than the corporate network." }
+    traits:
+      - { name: People skills, value: 98, icon: phone, tip: "Has already made you a cup of tea." }
+      - { name: Situational awareness, value: 96, icon: incidents, tip: "Saw you come in. Saw who you were with." }
+      - { name: Confidentiality of office gossip, value: 12, icon: file, tip: "Told in strict confidence. Several times." }
+    quote: "I'm not being funny, but that's definitely not how Barbara writes."
+    strengths: [Remembering people, Spotting odd behaviour, Social engineering detection, Putting people at ease]
+    quirks: [Owns four purple pens and can tell them apart, Asks hypothetical questions about things that have happened]
+    security: "Signs visitors in, checks their story, and tells Jane when something feels wrong."
     belongings: [Purple telephone, Purple mug, Purple stationery, Visitor registration book, Small desk mirror, An unnecessarily extensive selection of pens]
     activities: [Answering the telephone, Reviewing the visitor register, Investigating a delivery, Making a cup of tea, Gathering unofficial intelligence, "Listening to something she probably shouldn't", Reorganising the purple stationery, Offering unsolicited security advice]
-    dialogue: ["I did mention this on Tuesday.", "I'm not supposed to tell you this.", "Between you and me...", "Can't we just block the hackers?", "Have you tried putting the internet on private?", "What if we made the password a secret?", "Couldn't we just turn the internet off overnight?", "I've had another idea about cybersecurity."]
+    dialogue: ["I did mention this on Tuesday.", "I probably shouldn't know this, but...", "Between you and me...", "He's not in a meeting. He's at the dentist.", "Jane, can I just ask you something hypothetically?", "Have you tried putting the internet on private?", "What if we made the password a secret?", "Couldn't we just turn the internet off overnight?", "I've had another idea about cybersecurity."]
     kay_says: ["Yes, that's me.", "Anything else you'd like to know?", "I probably shouldn't tell you this."]
     colleagues:
-      - { id: jane, text: "Tells Jane things nobody asked about. Several have turned out to be evidence." }
+      - { id: jane, text: "Knows the part the logs can't explain. Several of her asides have turned out to be evidence." }
       - { id: barbara, text: "Kay knows what happened. Barbara has the paperwork." }
     access:
       devices: [Reception computer, Purple telephone, Visitor badge printer]
@@ -38,19 +48,29 @@ people:
     role: Security Engineer
     department: Security Operations
     room: security
+    look: { skin: "#f0c6a0", hair: "#33263f", top: "#a47cf0", shirt: "#fdfaff" }
     biography:
-      - "Prefers books to meetings. Collects floppy disks despite having considerably more efficient means of storing information."
+      - "The entire Security Department. Prefers books to meetings, and would rather hear about a mistake than find it in the logs."
+      - "Quiet in a group. Ask about logs one to one and allow forty minutes."
       - "Collects obsolete technology. Has successfully argued that this constitutes research."
-      - "Enjoys investigating unusual behaviour. Less enthusiastic about participating in it."
-    meter: { name: Research curiosity, value: 98, icon: floppy, tip: "Has opened another seventeen browser tabs." }
+    traits:
+      - { name: Log investigation, value: 97, icon: floppy, tip: "That's interesting." }
+      - { name: Research, value: 98, icon: file, tip: "Has opened another seventeen browser tabs." }
+      - { name: Meeting tolerance, value: 9, icon: leave, tip: "Could we put this in writing?" }
+    quote: "Just because nothing alerted doesn't mean nothing happened."
+    strengths: [Detection engineering, Identity and access, Investigation, Making it safe to own up]
+    quirks: [Assumes everybody finds logs this interesting, "Tries to fix it alone first, then asks Clive"]
+    security: "Watches the logs, investigates reports, and thanks people for making them."
     belongings: [Cybersecurity books, Labelled floppy disks, A miniature version of the physical homelab, Purple accessories, Retro computing equipment, Research notebooks]
     activities: [Investigating something interesting, Correlating security events, Reading an obscure security paper, Organising floppy disks, Reviewing authentication logs, Writing a technical article, Testing a security control, Enjoying a suspiciously meeting-free afternoon, Justifying another Raspberry Pi]
-    dialogue: ["Well, that's interesting.", "I've got a book about that.", "Could you send it to me in writing?", "I was only going to look at one thing.", "Technically, I do need another floppy disk.", "Has anyone checked the logs?", "I think I've found the problem."]
+    dialogue: ["Well, that's interesting.", "I've got a book about that.", "Can we put this in writing?", "I was only going to look at one thing.", "Technically, I do need another floppy disk.", "I've been looking at the logs.", "I was quite enjoying the silence.", "I think I've found the problem."]
     kay_says: ["She's brought another computer in.", "She's found another book.", "She's asked me to tell people she's unavailable unless it's interesting."]
     colleagues:
-      - { id: clive, text: "Shares his love of old technology. Often rescues the things he is made to throw away." }
-      - { id: viktor, text: "They check each other's work, and both prefer it that way." }
-      - { id: alan, text: "He suggests team-building. She suggests logging." }
+      - { id: clive, text: "She finds the risk. He knows how to contain it without taking everything else down." }
+      - { id: viktor, text: "They can work on a problem for an hour without speaking. Both call this a good meeting." }
+      - { id: alan, text: "An ongoing negotiation about how much risk is enough." }
+      - { id: kay, text: "Asks Kay about people before she asks the logs." }
+      - { id: barbara, text: "Two people who check. They get on very well." }
     access:
       devices: [Vintage control console, Security workstation, A quantity of floppy disks]
       apps: [keycloak, grafana, loki]
@@ -62,21 +82,29 @@ people:
   - id: clive
     number: DC-003
     name: Clive Doe
-    role: IT Administrator
+    role: IT Systems Administrator
     department: Infrastructure and IT
     room: server-room
+    look: { skin: "#f0bb98", hair: "#a9a7ac", top: "#7b8046", shirt: "#e9dfc8" }
     biography:
-      - "Has worked in IT since it was called Data Processing. Maintains a server nobody understands, including Clive."
-      - "Owns an adapter for a device that ceased production in 1987. Confident it will come in handy."
-      - "Has been planning to decommission the same server since 2004."
-    meter: { name: Attachment to legacy infrastructure, value: 100, icon: cable, tip: "Extended support has been extended." }
-    belongings: ["A box of cables labelled 'Might Need'", Old adapters, Printed technical manuals, A screwdriver, Spare computer components, An ancient but functioning keyboard]
-    activities: [Investigating a noise, Looking for an adapter, Checking the backup of the backup, Postponing a decommission, Labelling something, Looking for the original manual, Testing an obsolete peripheral, Explaining why something cannot be switched off]
-    dialogue: ["There's a reason we haven't switched that off.", "They don't make them like they used to.", "I've got an adapter for that.", "We had something similar in 1996.", "What's wrong with the existing one?", "That's not a fault. It does that.", "Nobody touch anything.", "It was perfectly secure before we connected it to anything."]
+      - "Has looked after Doe Corp's systems longer than anybody can remember. Knows what depends on what, and which switch not to touch."
+      - "One administrator, forty systems. Has asked about a second administrator in every budget since 2011."
+      - "Owns an adapter for a device that ceased production in 1987. Was right to keep it."
+    traits:
+      - { name: Infrastructure knowledge, value: 97, icon: cable, tip: "Most of it isn't written down. He knows." }
+      - { name: Legacy system survival, value: 100, icon: mug, tip: "Extended support has been extended." }
+      - { name: Tolerance for unticketed requests, value: 6, icon: stamp, tip: "Have you raised a ticket?" }
+    quote: "I wouldn't unplug that if I were you."
+    strengths: [Infrastructure troubleshooting, Incident containment, Business continuity, Knowing why it was done that way]
+    quirks: [Loves a properly completed support ticket, Distrusts anything that calls itself seamless]
+    security: "Disables accounts, contains incidents and keeps the backups working. Holds more access than he'd like."
+    belongings: ["A box of cables labelled 'Might Need'", Old adapters, Printed technical manuals, A screwdriver, "An enormous keyring",  Spare computer components, An ancient but functioning keyboard]
+    activities: [Investigating a noise, Reading a support ticket, Looking for an adapter, Checking the backup of the backup, Postponing a decommission, Labelling something, Looking for the original manual, Testing an obsolete peripheral, Explaining why something cannot be switched off]
+    dialogue: ["There's a reason we haven't switched that off.", "They don't make them like they used to.", "I've got an adapter for that.", "That server was temporary in 2009.", "Nobody told me he'd left.", "Have we considered employing another person?", "That's been working perfectly well for fifteen years.", "Have you raised a ticket?", "That's not a fault. It does that.", "Nobody touch anything.", "It was perfectly secure before we connected it to anything."]
     kay_says: ["He's looking for a cable. This may take some time.", "He's asked that nobody touch the beige computer."]
     colleagues:
       - { id: viktor, text: "Disagree about everything except that the other one is good at it. Neither has said so." }
-      - { id: jane, text: "The only person who has ever asked to see the adapters." }
+      - { id: jane, text: "The only person who has ever asked to see the adapters. He'll stay late if she needs something contained." }
     access:
       devices: [Admin workstation, Server room console, Beige computer (do not touch)]
       apps: [keycloak, hr-portal, wiki, gateway]
@@ -91,18 +119,27 @@ people:
     role: Finance Manager
     department: Finance
     room: staff-office
+    look: { skin: "#f3cbb0", hair: "#cfced8", top: "#8c2842", shirt: "#f6efe2" }
     biography:
-      - "Once rejected her own expense claim due to insufficient supporting documentation. Resubmitted it correctly the following morning."
-      - "Has never knowingly rounded down. Considers three pence a perfectly valid reason to reopen an investigation."
-      - "Remembers the reference number of every invoice issued since joining the company."
-    meter: { name: Procedural compliance, value: 100, icon: stamp, tip: "All supporting documentation received." }
+      - "Once rejected her own expense claim for insufficient documentation. Resubmitted it correctly the following morning."
+      - "Considers three pence a perfectly valid reason to reopen an investigation. Has twice been right."
+      - "Asks what a technical term means instead of nodding. Others are usually grateful."
+    traits:
+      - { name: Attention to detail, value: 100, icon: file, tip: "Has noticed the full stop." }
+      - { name: Financial controls, value: 99, icon: stamp, tip: "It still requires two approvals." }
+      - { name: Tolerance for missing receipts, value: 1, icon: briefcase, tip: "The one was a rounding error." }
+    quote: "I appreciate that it's urgent. It still requires two approvals."
+    strengths: [Fraud prevention, Verification, Record keeping, Saying no to senior people]
+    quirks: [Keeps the original, "Takes lunch until precisely 13:00"]
+    security: "Checks every change of bank details on a number she already has, however urgent it is."
     belongings: [Calculator, Labelled folders, Reading glasses, Date stamp, Immaculate filing trays, Printed financial procedures]
     activities: [Reconciling accounts, Reviewing an invoice, Requesting supporting documentation, Questioning an expense, Verifying payment instructions, Rejecting a purchase request, Investigating a discrepancy of three pence, Consulting the original procedure]
-    dialogue: ["I'll need that in writing.", "That's not the correct form.", "Have you obtained approval?", "There's a discrepancy of three pence.", "We have a procedure for this.", "Urgency does not constitute authorisation.", "Who authorised this?"]
+    dialogue: ["Could somebody explain that in actual English?", "I've kept the original.", "That's interesting. We've never paid them into that account before.", "Alan, you signed the procedure.", "Have you obtained approval?", "There's a discrepancy of three pence.", "We have a procedure for this.", "Urgency does not constitute authorisation.", "Who authorised this?"]
     kay_says: ["She'll need that in writing.", "Have you kept the receipt?"]
     colleagues:
       - { id: alan, text: "He finds savings. She finds out what they would have cost." }
-      - { id: kay, text: "Kay knows what happened. Barbara has the paperwork." }
+      - { id: kay, text: "Kay knows what happened. Barbara has the paperwork. Very little gets past both." }
+      - { id: jane, text: "Trusts Jane to explain things in plain English, and tells her when she hasn't." }
     access:
       devices: [Finance workstation, Calculator (not networked)]
       apps: [keycloak, hr-portal, wiki]
@@ -117,21 +154,29 @@ people:
     role: Managing Director
     department: Executive Management
     room: hr
+    look: { skin: "#74492c", hair: "#1c151a", top: "#2f3f78", shirt: "#faf8ff" }
     biography:
-      - "Has identified several opportunities to reduce costs, including the removal of processes he didn't know existed. Considers himself a people person."
-      - "Reduced the staff wellbeing budget by 40% and introduced a weekly morale meeting."
+      - "Very good at running a business. Can read a balance sheet, a boardroom and a customer, though not always a room full of his own staff."
       - "Recently discovered artificial intelligence. The staff have yet to recover."
-      - "Describes the company as a family. Has recently been exploring opportunities to automate several relatives."
+      - "Won the company's largest contract over a sandwich. Has recommended working lunches ever since."
       - "Believes his door is always open. It is usually closed because he is in a meeting."
-    meter: { name: Corporate enthusiasm, value: 99, icon: briefcase, tip: "Employee enthusiasm measured separately." }
+    traits:
+      - { name: Commercial awareness, value: 95, icon: briefcase, tip: "What's the upside?" }
+      - { name: Corporate enthusiasm, value: 99, icon: phone, tip: "Employee enthusiasm measured separately." }
+      - { name: Meetings avoided, value: 2, icon: leave, tip: "Both were double-booked with other meetings." }
+    quote: "Could we make that dashboard a little greener before Thursday?"
+    strengths: [Commercial judgement, Negotiation, Board communication, Finding the money]
+    quirks: [Calls everybody the Dream Team, Suggests AI before hearing the problem]
+    security: "Decides how much risk the business will accept, and pays for the controls. Asks what security costs, and is sometimes right to."
     belongings: [Oversized executive chair, Large computer monitor, Framed motivational poster, Expensive pen, Business strategy books, "A mug reading 'World's Best Boss'", A colourful productivity graph with unclear axes]
     activities: [Attending a meeting about meetings, Discovering another AI tool, Identifying efficiency savings, Reviewing headcount projections, Organising compulsory fun, Preparing a motivational speech, Asking AI how to increase productivity, Exploring synergies, Requesting administrator access, Scheduling an optional mandatory meeting, Calculating the return on investment of the kettle, Drafting an email to the dream team]
-    dialogue: ["Morning, dream team!", "How are we all doing, superstars?", "Remember, my door is always open.", "Can we do more with less?", "Could AI do this?", "Have we explored the AI angle?", "Let's work smarter, not harder.", "I think we need a bit of organised fun.", "We're more than colleagues. We're a family.", "Fantastic energy in here today.", "I don't want to micromanage, but...", "Can we automate that?", "I've had a little think over the weekend.", "Let's get everyone together to discuss reducing the number of meetings."]
+    dialogue: ["Morning, dream team!", "What's the commercial upside?", "Remember, my door is always open.", "Fantastic work. How do we achieve the same thing with half the budget?", "Could we get AI to do that?", "Have we explored the AI angle?", "Let's work smarter, not harder.", "I think we need a bit of organised fun.", "Let's get everyone together for a quick thirty minutes.", "Fantastic energy in here today.", "I don't want to micromanage, but...", "Can we automate that?", "I've had a little think over the weekend.", "Let's get everyone together to discuss reducing the number of meetings."]
     kay_says: ["He's had another idea.", "He's discovered another AI tool.", "He's in a meeting about improving staff morale. Attendance is compulsory."]
     colleagues:
       - { id: viktor, text: "Takes his deadpan remarks as support for the AI strategy." }
       - { id: barbara, text: "Has never got round her approval process. Secretly rather glad of it." }
-      - { id: jane, text: "Would like less security friction. Listens when she explains what the friction is for." }
+      - { id: jane, text: "Would like less security friction. Pays for it when she explains what it's for." }
+      - { id: kay, text: "Announces things. Kay is kind enough to look surprised." }
     access:
       devices: [Executive laptop, Large computer monitor, Company phone]
       apps: [keycloak, hr-portal, wiki]
@@ -143,21 +188,29 @@ people:
   - id: viktor
     number: DC-006
     name: Viktor Doe
-    role: Software Engineer
+    role: Software Developer
     department: Software Development
     room: staff-office
+    look: { skin: "#eec5a6", hair: "#2c232b", top: "#1f6c72", shirt: "#2c2a38" }
     biography:
       - "Has automated several aspects of his job. Declines to specify which ones."
+      - "Wants to know how it works, where it breaks and who agreed to it. Applies this equally to software and team lunches."
       - "Spent six weeks automating a four-minute task. Considers the matter closed."
-      - "Has read the documentation. Remains unconvinced."
-      - "Recently replaced fourteen dependencies with seventeen more appropriate dependencies."
-    meter: { name: Tolerance for unnecessary complexity, value: 4, icon: mug, tip: "Critically low. Within normal operating parameters." }
+      - "Stays late to help when something is properly broken. Asks that nobody mention it."
+    traits:
+      - { name: Technical knowledge, value: 97, icon: floppy, tip: "Has read the documentation. Remains unconvinced." }
+      - { name: Automation, value: 94, icon: cable, tip: "It works. He would like to establish why." }
+      - { name: Enthusiasm for small talk, value: 4, icon: mug, tip: "Within normal operating parameters." }
+    quote: "Technically, yes. Sensibly, no."
+    strengths: [Software engineering, Troubleshooting, Automation and AI, Helping Jane with the hard ones]
+    quirks: [Says the funniest thing in the meeting without moving his face, "Underestimates how much still depends on Clive's old server"]
+    security: "Builds sign-in and checks into the software from the start, and helps Jane take incidents apart."
     belongings: [Mechanical keyboard, Multiple monitors, Black coffee, Development documentation, Handwritten architecture diagrams, Experimental AI tools]
     activities: [Reading the documentation, Questioning an architectural decision, Investigating something that works in production, Removing an unnecessary dependency, Reproducing an unreproducible issue, Automating something, Evaluating an AI model, Explaining the limitations of artificial intelligence to management, "Reviewing Clive's infrastructure diagram"]
-    dialogue: ["Technically possible. Unfortunately.", "That's certainly one way of doing it.", "I admire the optimism.", "Well, that was almost a good idea.", "I've asked the AI. We're both concerned.", "Interesting definition of production-ready.", "Excellent. We've automated the problem.", "Have we considered reading the documentation?", "We could also just not do that.", "Bold assumption."]
+    dialogue: ["Technically, yes. Sensibly, no.", "An ambitious interpretation of the word secure.", "That's certainly one way of implementing authentication.", "I admire the optimism.", "Well, that was almost a good idea.", "I've asked the AI. We're both concerned.", "Interesting definition of production-ready.", "I have automated the process. Unfortunately, it is still a meeting.", "It works. I would like to establish why.", "Have we considered reading the documentation?", "We could also just not do that.", "Bold assumption."]
     kay_says: ["He has asked me to clarify that it was working before the meeting.", "I think he was joking."]
     colleagues:
-      - { id: clive, text: "A friendly rivalry, conducted mainly through infrastructure diagrams." }
+      - { id: clive, text: "New against proven. Each has quietly borrowed the other's idea." }
       - { id: jane, text: "Argue about the design, then build the better version together." }
       - { id: alan, text: "Explains what AI can't do. Is thanked for his enthusiasm." }
     access:

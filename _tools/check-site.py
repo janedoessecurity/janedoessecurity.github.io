@@ -185,6 +185,9 @@ def floor_plan(site):
     for p in support:
         if p["id"] in who: yield None, f"{p['name']} is in _data/staff.yml twice"
         if any(not 1 <= n <= 10 for n in p["ratings"].values()): yield None, f"{p['name']} (staff files) has a rating that isn't from 1 to 10"
+    for p in staff["people"]:
+        if gone := [k for k in ("look", "biography", "quote", "strengths", "quirks", "security", "dialogue") if not p.get(k)]: yield None, f"{p['name']} (staff files) needs {', '.join(gone)}"
+        if len(p.get("traits") or []) != 3 or any(not 0 <= t["value"] <= 100 for t in p["traits"]): yield None, f"{p['name']} (staff files) should have three traits, from 0 to 100"
     for p in staff["people"] + support:
         if p["room"] not in ids: yield None, f"{p['name']} (staff files) works in {p['room']}, which isn't in the building"
         for kind in ("apps", "controls"):

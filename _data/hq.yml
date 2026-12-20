@@ -378,7 +378,8 @@ equipment:
 #   route: [x, y, seconds to stop there]. start: how many seconds into their round they begin. hair: short, long or hood. carries: parcel or clipboard
 #   looks: a finished drawing. Spare ones: analyst (clipboard), courier (parcel), coffee, hr and facilities
 people:
-  - { id: clive, name: "Clive Doe · IT administrator", looks: clive, hair: short, colours: { h: "#a8744f", s: "#f0bb98", t: "#6f948e" }, start: 4, route: [[2.9, 1.5, 26], [1.5, 1.55, 18], [2.9, 1.5, 22], [1.45, 3, 0], [1.45, 4.75, 8], [1.45, 3, 0]] }
+  - { id: clive, looks: clive, hair: short,   # his name, job and colours come from _data/staff.yml
+       start: 4, route: [[2.9, 1.5, 26], [1.5, 1.55, 18], [2.9, 1.5, 22], [1.45, 3, 0], [1.45, 4.75, 8], [1.45, 3, 0]] }
 
 # Which rooms the building tour lights up, one line per beat. Leave a beat as [] to light nothing
 tour:

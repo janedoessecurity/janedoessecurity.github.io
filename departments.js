@@ -69,7 +69,7 @@
   var COLOURS = { white: WHITE, wood: WOOD, purple: PURPLE, steel: STEEL }, BLANKETS = { green: '#3fb57a', blue: '#6f9fe0' };
   var TILES = { lavender: ['#e2d4f7', '#d6c5f1'], mint: ['#c9ece2', '#b9e2d6'], blue: ['#cbe3fa', '#b9d6f4'], peach: ['#fbdcc0', '#f5cda9'], concrete: ['#c9c5cf', '#c0bbc7'] };
   var LOOKS = {   // hair style, hair, skin, top
-    'kay-twin': [LONG, '#5b3f8c', '#e9b98f', '#ffffff'], analyst: [LONG, '#2b2033', '#f0c6a0', '#a47cf0'], archivist: [BODY, '#6b4a2e', '#f0c6a0', '#e0a43a'], medic: [BODY, '#2a2230', '#8d5a3b', '#7fb89a'], receptionist: [BODY, '#c2873e', '#f3d0b0', '#4f7fd0'],
+    'kay-twin': [LONG, '#3b2530', '#c98f66', '#ffffff'], analyst: [LONG, '#2b2033', '#f0c6a0', '#a47cf0'], archivist: [BODY, '#6b4a2e', '#f0c6a0', '#e0a43a'], medic: [BODY, '#2a2230', '#8d5a3b', '#7fb89a'], receptionist: [BODY, '#c2873e', '#f3d0b0', '#4f7fd0'],
     'builder-orange': [HAT, '#6b4a2e', '#c98d5f', '#ee7a2c'], 'builder-yellow': [HAT, '#2a2230', '#8d5a3b', '#f2b84b'], porter: [BODY, '#7a2f2a', '#a8744f', '#8f55d6']
   };
   var PATIENTS = {

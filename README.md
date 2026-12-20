@@ -139,7 +139,8 @@ AUTHur 98 is Doe Corp's identity program: accounts, sign-in methods and who can 
 
 Clicking someone in Doe Corp HQ opens their file in Personnel Manager 98. It all comes from `_data/staff.yml`.
 
-- **Change a file:** edit the person's entry. The biography, activities and quotes take turns, so add as many as you like.
+- **Change a file:** edit the person's entry. The biography, activities and quotes take turns, so add as many as you like. Each person has three `traits:`, and the last one is the joke.
+- **Change their colours:** edit `look:`. The original drawing changes straight away, and the figures and portraits when they're next rendered.
 - **Link a post or evidence to someone:** put `staff: [jane, clive]` in the post's front matter, or on the item in `_data/evidence.yml`. It appears under their incident history.
 - **Add an incident:** add it under `incidents:`, with a label and what each person did. Only add what's really on the site.
 - **Add a conversation:** add lines under `conversations:`. Visitors can turn these off with the Chatter button.

@@ -226,6 +226,9 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
 .pm .pmmore,.pm .pmmute{padding:3px 9px;background:#D8D5E0;border:2px solid;border-color:var(--up);font-size:12px;font-weight:600}
 .pm .pmmore{margin-top:6px}.pm .pmmore:active,.pm .pmmute:active{border-color:var(--in)}
 .pmdial{position:relative;display:flex;align-items:center;gap:9px;padding:4px 9px;background:#1B1430;border:2px solid;border-color:#3a3548 #fff #fff #3a3548}
+.pmtraits{display:grid;gap:4px}
+.pmdial b{flex:0 0 38%;color:#E9D6FF;font-weight:500;line-height:1.2}
+.pm .pmquote{margin:0;padding:3px 10px;border-left:4px solid #8E62CF;color:#3A1670;font:italic 500 15px/1.35 var(--body)}
 .pmsegs{display:flex;flex:1;gap:2px;height:16px}
 .pmsegs i{flex:1;background:#35294f}
 .pmsegs .on{background:linear-gradient(#E9D6FF,#A66BF0 45%,#7E3FD6);box-shadow:0 0 5px rgba(183,124,255,.65);animation:pmlit .12s calc(var(--i)*18ms) both}
@@ -253,7 +256,7 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
   .pmbar{cursor:default}.pm .pmx{width:34px;height:30px}
   .pmtools{justify-content:space-between}.pmb{flex:1;max-width:64px}.pmb:last-child{margin-left:0}
   .pmstrip{flex-direction:row;justify-content:space-between;overflow:visible;padding:5px 3px 0}.pmwho{flex:1 1 0;width:auto;max-width:64px;height:52px}
-  .pmtop{grid-template-columns:112px minmax(0,1fr)}.pm dl div{grid-template-columns:minmax(0,1fr);gap:0}.pm-file dt{display:none}
+  .pmtop{grid-template-columns:112px minmax(0,1fr)}.pmdial .pmi{display:none}.pm dl div{grid-template-columns:minmax(0,1fr);gap:0}.pm-file dt{display:none}
   .pm .pmmore,.pm .pmmute{min-height:36px}
 }
 @media (max-height:520px) and (min-width:560px){.pm{top:0;right:0;width:min(470px,62%);height:100%;box-shadow:-1px 0 #1D1626}.pmb{height:36px}.pmbar{cursor:default}}
@@ -685,14 +688,14 @@ const SPR={
 const WALK=[[".op..po.",".bb..bb."],[".op.po..",".bb.bb.."]];
 const CHAR_DEFS={
   // Doe Corp's permanent staff. looks: which finished drawing they use. Clive walks, so is under people: in the blog's _data/hq.yml
-  kay:     {name:'Kay Doe · Receptionist', x:1.55, y:5.35, sit:true, hair:'long',  pal:{h:'#5b3f8c', s:'#e9b98f', t:'#f2b84b'}},
-  viktor:  {name:'Viktor Doe · Software engineer', looks:'viktor', x:5.95, y:7.05, sit:true, hair:'short', pal:{h:'#2c232b', s:'#eec5a6', t:'#46669e'}},
-  barbara: {name:'Barbara Doe · Finance manager', looks:'barbara', x:7.95, y:5.15, sit:true, hair:'long', pal:{h:'#c9c7d4', s:'#f3cbb0', t:'#6b3f72'}},
-  alan:    {name:'Alan Doe · Managing director', looks:'alan', x:5.15, y:1.35, sit:true, hair:'short', pal:{h:'#2a1f25', s:'#9c6845', t:'#34416e'}},
+  kay:     {name:'Kay Doe · Receptionist', x:1.55, y:5.35, sit:true, hair:'long',  pal:{h:'#3b2530', s:'#c98f66', t:'#8f36cc'}},
+  viktor:  {name:'Viktor Doe · Software developer', looks:'viktor', x:5.95, y:7.05, sit:true, hair:'short', pal:{h:'#2c232b', s:'#eec5a6', t:'#1f6c72'}},
+  barbara: {name:'Barbara Doe · Finance manager', looks:'barbara', x:7.95, y:5.15, sit:true, hair:'long', pal:{h:'#cfced8', s:'#f3cbb0', t:'#8c2842'}},
+  alan:    {name:'Alan Doe · Managing director', looks:'alan', x:5.15, y:1.35, sit:true, hair:'short', pal:{h:'#1c151a', s:'#74492c', t:'#2f3f78'}},
   jane:    {name:'Jane Doe · Security engineer', x:11.55, y:1.75, sit:true, hair:'long', pal:{h:'#2b2033', s:'#f0c6a0', t:'#a47cf0'}},
   // only here when a scene needs them. The attacker comes and goes with the van: set:{street:true} in a beat brings both
   attacker:{name:'Attacker', x:4.4, y:11.55, sit:false, hidden:true, hair:'hood', laptop:true, bad:true, pal:{h:'#34343f', s:'#6e5a50', t:'#34343f', p:'#22222b', b:'#111116', e:'#ff6b5e'}},
-  impostor:{name:'"Viktor"', looks:'fakeviktor', x:1.5, y:9.8, sit:false, hidden:true, hair:'short', bad:true, pal:{h:'#2c232b', s:'#eec5a6', t:'#46669e', o:'#d8433a'}}
+  impostor:{name:'"Viktor"', looks:'fakeviktor', x:1.5, y:9.8, sit:false, hidden:true, hair:'short', bad:true, pal:{h:'#2c232b', s:'#eec5a6', t:'#1f6c72', o:'#d8433a'}}
 };
 function buildPal(p){ const t=p.t, h=p.h; return {o:p.o||OUT, e:p.e||OUT, h, H:dk(h,.72), s:p.s, t, T:dk(t,.78), p:p.p||'#34384d', b:p.b||'#25222e'}; }
 function drawChar(c,t){
@@ -1551,13 +1554,14 @@ const named=(x,url)=>{ if(!url) return el('b','',x); const a=linkTo({title:x,url
 const rated=x=>[named(x.name||x.title,x.url),' ',tag(x.label),el('span','pmnote',x.about||'')];
 const PM_PAGES={
   file(p){
-    const top=el('div','pmtop'), pic=el('div','pmpic'), id=el('div','pmid'), dl=el('dl'), lcd=el('p','pmlcd'), bio=el('p','',turn(p.id,'bio',p.biography)), m=p.meter;
+    const top=el('div','pmtop'), pic=el('div','pmpic'), id=el('div','pmid'), dl=el('dl'), lcd=el('p','pmlcd'), bio=el('p','',turn(p.id,'bio',p.biography));
     pic.append(picture(p.id,false,162,192)); dl.append(field('File',p.number),field('Position',p.role),field('Department',p.department)); lcd.append(el('small','','Current activity'),turn(p.id,'now',p.activities)); id.append(el('h3','',p.name),dl,lcd); top.append(pic,id);
     const more=btn('pmmore','Another entry','',()=>{ bio.textContent=turn(p.id,'bio',p.biography); told.textContent=bio.textContent; }), notes=well('Biography','mint',bio); if(p.biography.length>1) notes.append(more);
-    const dial=el('div','pmdial'), bar=el('div','pmsegs'), on=Math.max(1,Math.round(m.value/5)); for(let i=0;i<20;i++){ const s=el('i',i<on?'on':''); s.style.setProperty('--i',i); bar.append(s); }
-    dial.tabIndex=0; dial.setAttribute('role','meter'); dial.setAttribute('aria-label',m.name); dial.setAttribute('aria-valuemin','0'); dial.setAttribute('aria-valuemax','100'); dial.setAttribute('aria-valuenow',m.value); dial.setAttribute('aria-valuetext',`${m.value}%. ${m.tip}`); dial.dataset.tip=m.tip; dial.append(icon(m.icon),bar,el('output','',m.value+'%'));
+    const meter=m=>{ const dial=el('div','pmdial'), bar=el('div','pmsegs'), on=Math.max(1,Math.round(m.value/5)); for(let i=0;i<20;i++){ const s=el('i',i<on?'on':''); s.style.setProperty('--i',i); bar.append(s); }
+      dial.tabIndex=0; dial.setAttribute('role','meter'); dial.setAttribute('aria-label',m.name); dial.setAttribute('aria-valuemin','0'); dial.setAttribute('aria-valuemax','100'); dial.setAttribute('aria-valuenow',m.value); dial.setAttribute('aria-valuetext',`${m.value}%. ${m.tip}`); dial.dataset.tip=m.tip; dial.append(icon(m.icon),el('b','',m.name),bar,el('output','',m.value+'%')); return dial; };
+    const says=el('blockquote','pmquote','“'+p.quote+'”'), plain=x=>[x];
     const pals=el('ul','pmpals'); (p.colleagues||[]).forEach(c=>{ const q=staffOf(c.id), li=el('li'), b=btn('pmpal','','',()=>{ pmOpen(q.id); pmBody.scrollTop=0; pmBody.focus({preventScroll:true}); }); b.setAttribute('aria-label',`Open ${q.name}'s file`); b.append(picture(q.id,true,34,40)); li.append(b,el('span','',c.text)); pals.append(li); });
-    return [top,notes,well(m.name,'lav',dial),well('Belongings','',listed(p.belongings,x=>[x])),well('Works with','mint',pals)];
+    return [top,says,notes,well('Assessment','lav pmtraits',...p.traits.map(meter)),well('Strengths','',listed(p.strengths,plain)),well('Keeps Doe Corp secure by','mint',el('p','',p.security)),well('Quirks','',listed(p.quirks,plain)),well('Belongings','',listed(p.belongings,plain)),well('Works with','mint',pals)];
   },
   access(p){
     const S=XLAB.staff, a=p.access, dl=el('dl'), room=place(p.room); dl.append(field('Account','Active'),field('Privileges',a.privileged),field('Groups',a.groups.join(', ')),field('Devices',a.devices.join(', '))); if(room) dl.append(field('Workstation',room.name));
@@ -1696,7 +1700,7 @@ if(qs.get('stage')==='1'){
   beat=()=>{};
 
   /* people */
-  const STAGE_CAST={clive:{name:'Clive',looks:'clive',hair:'short',pal:{h:'#a8744f',s:'#f0bb98',t:'#6f948e'}}};   // he usually wanders, so he only gets a part when a scene gives him one
+  const STAGE_CAST={clive:{name:'Clive',looks:'clive',hair:'short',pal:{h:'#a9a7ac',s:'#f0bb98',t:'#7b8046'}}};   // he usually wanders, so he only gets a part when a scene gives him one
   const actor=id=>{ if(!chars[id]&&STAGE_CAST[id]){ const d=STAGE_CAST[id]; chars[id]={id,...d,palFull:buildPal(d.pal),x:2.9,y:1.5,sit:false,hidden:false,path:null,moving:false}; } return chars[id]; };
   const put1=(c,s)=>{ c.x=c.lx=s.at[0]; c.y=c.ly=s.at[1]; c.sit=!!s.sit; c.moving=false; c.hidden=false; if(s.face) c.face=s.face; };
   updatePaths=()=>{
@@ -1778,7 +1782,10 @@ function load(d){
   // make the drawing bigger if the plan has outgrown it
   const m=EMBED?20:8, b=bounds([GROUND,...HQ.rooms.map(r=>r.area)]), l=Math.max(0,Math.ceil(m-b.x)), u=Math.max(0,Math.ceil(16-b.y));
   OX+=l; OY+=u; LW=Math.max(LW+l,Math.ceil(b.x+b.w+l+m)); LH=Math.max(LH+u,Math.ceil(b.y+b.h+u+m)); lo.width=st.width=LW; lo.height=st.height=LH; staticDirty=true;
-  for(const q of HQ.people||[]){ const c={id:q.id,name:q.name,hair:q.hair,carries:q.carries,looks:q.looks,scenes:q.scenes,at:q.start||0,path:q.route,palFull:buildPal(q.colours)}; let s=0;
+  // the six: names, jobs and colours come from the staff files, so they only need changing there
+  const six=Object.fromEntries((d.staff&&d.staff.people||[]).filter(p=>p.look).map(p=>[p.id,{name:`${p.name} · ${p.role}`,pal:{h:p.look.hair,s:p.look.skin,t:p.look.top}}]));
+  for(const id in six) for(const c of [CHAR_DEFS[id],chars[id]]) if(c){ c.name=six[id].name; c.pal={...c.pal,...six[id].pal}; c.palFull=buildPal(c.pal); }
+  for(const q of HQ.people||[]){ if(six[q.id]){ q.name=six[q.id].name; q.colours=six[q.id].pal; } const c={id:q.id,name:q.name,hair:q.hair,carries:q.carries,looks:q.looks,scenes:q.scenes,at:q.start||0,path:q.route,palFull:buildPal(q.colours)}; let s=0;
     c.legs=c.path.map((p,i)=>{ const n=c.path[(i+1)%c.path.length], g={p,q:n,s,d:Math.max(.01,Math.hypot(n[0]-p[0],n[1]-p[1])/.95)}; s+=p[2]+g.d; return g; }); c.total=s; HPWALK.push(c); }
   onPlan();
 }
@@ -1960,10 +1967,10 @@ for(const [is,k] of Object.entries(KIT_ART)){ const was=HQ_KIT[is]||(()=>{}); HQ
 
 /* people: walk frames follow the distance covered, so feet don't slide */
 const STAND=[0,0,0,0,3,0,0,1,1,1,1,0,0,0,2,2,2,0,3,0], rest=n=>Array(n).fill(0);
-const TYPE=[0,1,2,3,0,1,2,3,5,1,2,3,0,1,2,3,...rest(16),5,...rest(14),4,4,4,4,4,4,4,0,1,2,3,0,1,2,...rest(20),5,...rest(12)];   // a burst of typing, then a quiet moment
+const TYPE=[0,1,2,3,0,1,2,3,5,1,2,3,0,1,2,3,...rest(16),5,...rest(14),4,4,4,4,4,4,4,0,1,2,3,0,1,2,...rest(12),...Array(16).fill(6),...rest(6),5,...rest(12)];   // a burst of typing, then a quiet moment. 6 is their own habit: a book, a phone call, two invoices
 function frameOfPerson(c,t){
   const n=figure(c); if(c.sit){ const b=scene.beats[beatIdx], p=elapsed/b.dur, talks=!view&&(b.say||[]).some(s=>s.who===c.id&&p>=(s.at||0)&&p<(s.until??1.01)); const late=n.length*700+n.charCodeAt(1)*370;   // so they don't all move together
-    return talks?(n==='kay'?'kay-wave-'+Math.floor(t/130)%6:n+'-talk-'+Math.floor(t/190)%4):n+'-type-'+(t?TYPE[Math.floor((t+late)/170)%TYPE.length]:0); }
+    return talks?(n==='kay'?'kay-wave-'+Math.floor(t/130)%6:n+'-talk-'+Math.floor(t/190)%4):still(n+'-type-',t?TYPE[Math.floor((t+late)/170)%TYPE.length]:0); }
   const dx=c.x-(c.lx??c.x), dy=c.y-(c.ly??c.y), d=Math.hypot(dx,dy); c.lx=c.x; c.ly=c.y; if(d>.001&&d<1){ c.went=(c.went||0)+d; c.face=Math.abs(dx)>Math.abs(dy)?(dx>0?'se':'nw'):(dy>0?'sw':'ne'); }
   return c.moving?`${n}-walk-${c.face||'sw'}-${Math.floor((c.went||0)/.8*8)%8}`:still(`${n}-stand-${c.face||'sw'}-`,STAND[Math.floor(t/330)%STAND.length]);
 }
@@ -1992,11 +1999,11 @@ DRAW={put,stand,led,redone,flash,sheet(index,img){ for(const n in index) ART.mor
 const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ if(exporting) return; HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
 placeArtButton(bArt);
 // two copies of the sheet: half size is all a normal zoom can show, and the full one is only fetched for a closer look or a sharper screen
-const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=ed32cbe189'; return i.decode().then(()=>i); };
+const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=2b7c303fae'; return i.decode().then(()=>i); };
 let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
 // episodes need Viktor, Barbara and Alan on their feet. Those drawings have a small sheet of their own, which the lab page never loads
-const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=ed32cbe189').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
-castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=ed32cbe189').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=2b7c303fae').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
+castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=2b7c303fae').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 /* ================= BARRY THE CANARY, CAN-01 =================
    The cage on the wall in Security, the four ways Barry can be, and what opens when you click him. His words are in _data/canary.yml in the blog and BARRY_GUIDE.md explains the rest.
