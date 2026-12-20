@@ -26,6 +26,8 @@ button,.menu a{font:inherit;cursor:pointer}
 #guide{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(660px,94vw);box-sizing:border-box;padding:12px 14px;border:2px solid;border-color:#f4ecfb #6b5c86 #6b5c86 #f4ecfb;background:#cfc3e2;color:#241b35}#guide p{margin:0 0 10px;min-height:2.9em;font-size:16px}#guide div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#step{margin:0 auto 0 6px;font-size:14px}.touring #start{display:none}
 #tip{position:fixed;pointer-events:none;padding:4px 9px;background:#fff9dc;color:#241b35;border:1px solid #241b35;font-size:13px;white-space:nowrap}
 [hidden]{display:none!important}
+canvas{transition:opacity 1.5s}.ambient #start,.ambient #back,.ambient #menu,.ambient #who,.ambient #tip,.ambient #guide,.ambient #staff{display:none!important}.ambient{cursor:none}.ambient.stirring{cursor:default}
+#bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:94vw;opacity:0;pointer-events:none;transition:opacity .5s}.stirring #bar{opacity:1;pointer-events:auto}#bar select{min-height:40px;font:inherit;color:#241b35;background:#fbf7ff;border:2px solid;border-color:#6b5c86 #f4ecfb #f4ecfb #6b5c86;border-radius:0;padding:4px 6px;max-width:94vw}
 :focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
 #who{left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 16px;border-radius:8px;background:rgba(32,28,50,.90);max-width:min(560px,78vw);box-sizing:border-box}
 #who[hidden]{display:none}
@@ -45,6 +47,7 @@ button,.menu a{font:inherit;cursor:pointer}
 <button type="button" data-view="main"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#6b5c86" d="M1 2h9v9H1z"/><path fill="#fff3cf" d="M2 3h2v2H2zM5 3h2v2H5zM8 3h1v2H8zM2 6h2v2H2zM8 6h1v2H8z"/><path fill="#5b3f94" d="M5 7h2v4H5z"/></svg>Doe Corp</button>
 <button type="button" data-view="jane"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#5b3f94" d="M2 0h7v11H2z"/><path fill="#b9a2de" d="M3 1h5v4H3zM3 6h5v4H3z"/><path fill="#f2b84b" d="M7 5h1v1H7z"/></svg>Jane&rsquo;s Office</button>
 <button type="button" id="tour"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#5b3f94" d="M2 1h1v10H2z"/><path fill="#f2b84b" d="M3 1h6v1H8v1H7v1h1v1h1v1H3z"/></svg>Take the tour</button>
+<button type="button" id="ambient"><svg class="px" viewBox="0 0 11 11" aria-hidden="true"><path fill="#3c405e" d="M0 1h11v7H0z"/><path fill="#7d88ac" d="M1 2h9v5H1z"/><path fill="#ffd98a" d="M7 5h2v2H7z"/><path fill="#6b5c86" d="M4 8h3v1H4zM3 9h5v1H3z"/></svg>Ambient mode</button>
 <hr>
 <label>Time of day <select id="day"></select></label>
 <label>Light and weather <select id="light"><option value="">Follow the clock</option></select></label>
@@ -54,6 +57,7 @@ button,.menu a{font:inherit;cursor:pointer}
 <div id="tip" hidden></div>
 <div class="over" id="who" aria-live="polite" hidden></div>
 <section id="guide" aria-label="The tour" hidden><p id="line" aria-live="polite"></p><div><button class="bev" type="button" id="prev">Back</button><button class="bev" type="button" id="hold">Pause</button><button class="bev" type="button" id="next">Next</button><span id="step"></span><button class="bev" type="button" id="end">End tour</button></div></section>
+<div id="bar" role="group" aria-label="Ambient mode" hidden><select id="mood" aria-label="Setting"></select><button class="bev" type="button" id="hear"></button><button class="bev" type="button" id="talk"></button><button class="bev" type="button" id="leave">Leave</button></div>
 <nav id="staff" aria-label="Staff files"></nav>
 <script>
 /* THE SMALL OFFICE. One room, six people, some weather. The source is doe-corp-hq/small/ in the studio repo; build.sh puts it in the blog.
@@ -79,7 +83,7 @@ desk('viktor',.75,1.3,'so-desk-viktor','so-screens-viktor',[['desk-lamp',1.15,.1
 desk('clive',2.75,1.3,'staff-desk-4','so-monitor-clive',[['desk-lamp',1.15,.1,.95],['mug-clive',.35,.42,.97]]);
 desk('barbara',.85,2.75,'so-desk-barbara','so-monitor-barbara',[['desk-lamp',.1,.12,.94],['cup-barbara',.42,.2,.96]],true);
 desk('alan',3.3,2.85,'so-desk-alan','so-monitor-alan',[['desk-lamp',.1,.12,.94],['boss-mug',.42,.2,.96]],true);
-desk('kay',2.45,5.05,'staff-desk-2','staff-monitor-0',[['phone-0',1.0,.35,.96],['desk-lamp',1.15,.1,.95],['mug-kay',.35,.42,.97]]);
+desk('kay',2.45,5.05,'staff-desk-2','so-monitor-kay',[['phone-0',1.0,.35,.96],['desk-lamp',1.15,.1,.95],['mug-kay',.35,.42,.97]]);
 solid('server-rack-0',4.83,.25,.2,.8,.74); thing('radiator',.95,.18); solid('printer',.2,4.35,.5,.7,.63); thing('prn-tag',.2,4.35,.52,.01,[.2,4.35,.9,5]); thing('noticeboard',.17,5.45,.1,10); Object.assign(thing('boss-mug',.5,4.55,.53,17,[.2,4.35,.9,5]),{mug:'alan',where:'printer'});
 solid('plant',4.45,.5,.1,.1,.1); BLOCKS.push([4.25,.3,4.7,.75]);
 thing('so-wall-side',0,0,5.5,0,[5.63,0,5.77,2.7]); thing('so-wall-front',0,0,9.15,0,[5.63,2.63,9,2.77]); thing('so-wall-low',0,0,40,0,[0,6.4,9,6.5]);
@@ -93,12 +97,17 @@ into=JANE; { const n=BLOCKS.length; JANES(true); BLOCKS.length=n; }
 const recall=(k,d)=>{ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } }, keep=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
 const WARM='255,178,88', GREEN='70,214,140', COOL='77,140,242', VIOLET='138,77,255';
 const LOOKS={
-  evening:{name:'Rainy evening',sky:['#3c405e','#262640'],pane:['#7d88ac','#4b5680'],roof:['#39405f','#4d5679'],amb:'#8f8294',lamps:.5,halo:.30,floor:.66,hall:.34,rack:.40,win:.05,day:'120,140,200',crt:.20,brass:.42,wet:1,far:1},
+  evening:{name:'Rainy evening',sky:['#3c405e','#262640'],pane:['#7d88ac','#4b5680'],roof:['#39405f','#4d5679'],amb:'#8f8294',lamps:.5,halo:.30,floor:.66,hall:.34,rack:.40,win:.05,day:'120,140,200',crt:.20,brass:.42,wet:1,far:1,dark:1},
   day:{name:'Rainy afternoon',sky:['#7d899c','#566271'],pane:['#b4bfcd','#8f9db0'],roof:['#6b7789','#8995a6'],amb:'#a3a6b6',lamps:.40,halo:.24,floor:.40,hall:.22,rack:.20,win:.44,day:'196,214,236',crt:.15,brass:.30,wet:1,far:.35},
-  bright:{name:'Brighter spell',sky:['#a9c0d4','#8aa2b8'],pane:['#d3e2ee','#b1c8dc'],roof:['#8793a3','#a3b0bf'],amb:'#c2bec4',lamps:.24,halo:.14,floor:.22,hall:.14,rack:.12,win:.42,day:'255,240,214',crt:.10,brass:.22,wet:0,far:0,sun:.95}};
-let look='evening', sky=[qs.get('light'),recall('doe-office-light','')].find(n=>LOOKS[n])||null, SHADE=null, GLOW=null, BACK=null, SUN=null;
+  bright:{name:'Brighter spell',sky:['#a9c0d4','#8aa2b8'],pane:['#d3e2ee','#b1c8dc'],roof:['#8793a3','#a3b0bf'],amb:'#c2bec4',lamps:.24,halo:.14,floor:.22,hall:.14,rack:.12,win:.42,day:'255,240,214',crt:.10,brass:.22,wet:0,far:0,sun:.95},
+  // these four belong to ambient mode, so they aren't in the menu
+  november:{own:1,name:'November',sky:['#5f6b80','#3f4a5c'],pane:['#93a0b2','#6f7d92'],roof:['#545f72','#6d7a8d'],amb:'#8d8fa4',lamps:.48,halo:.28,floor:.56,hall:.30,rack:.26,win:.28,day:'176,196,224',crt:.18,brass:.36,wet:1.6,far:.7},
+  winter:{own:1,name:'Winter',sky:['#39415f','#232741'],pane:['#8b96b8','#525c84'],roof:['#4a5272','#7d88a8'],amb:'#8b8396',lamps:.54,halo:.33,floor:.74,hall:.38,rack:.36,win:.07,day:'150,170,226',crt:.20,brass:.46,wet:0,snow:1,far:1,dark:1},
+  dawn:{own:1,name:'Dawn',sky:['#8f8ba8','#c9a6a0'],pane:['#f0cdb8','#a7a3c4'],roof:['#5d5c78','#7b7893'],amb:'#908fa8',lamps:.44,halo:.28,floor:.46,hall:.26,rack:.28,win:.30,day:'255,206,186',crt:.17,brass:.34,wet:0,far:.5},
+  golden:{own:1,name:'Golden',sky:['#e2b98c','#a88f9c'],pane:['#ffe2ac','#f2bd86'],roof:['#8d7474','#a98d86'],amb:'#b7a49e',lamps:.26,halo:.16,floor:.26,hall:.16,rack:.12,win:.44,day:'255,206,140',crt:.10,brass:.26,wet:0,far:.15,sun:1,beam:'255,176,88'}};
+let look='evening', sky=[qs.get('light'),recall('doe-office-light','')].find(n=>LOOKS[n]&&!LOOKS[n].own)||null, SHADE=null, GLOW=null, BACK=null, SUN=null;
 // most days are wet. About one in five cheers up
-const outside=h=>sky||(h<8||h>=16?'evening':Math.floor(Date.now()/864e5)*7%5===2?'bright':'day');
+const outside=h=>AMB.on?AMB.set.look:sky||(h<8||h>=16?'evening':Math.floor(Date.now()/864e5)*7%5===2?'bright':'day');
 // cloud going over: 0 is a break in it, 1 is the thickest
 const cloud=()=>still?.5:.5+.3*Math.sin(now/41)+.2*Math.sin(now/17+1.3);
 const VIEWS={
@@ -135,7 +144,7 @@ function prepare(){ SHARP=S; shelve(); LAMPS=lamplight();
   const [[fx,fy],[tx,ty]]=V.floor; g.save(); path(g,[P(fx,fy),P(tx,fy),P(tx,ty),P(fx,ty)]); g.clip(); for(const t of V.things){ if(t.n==='so-rug') put(g,t.n,t.x,t.y); if(!t.chair) put(g,/^staff-desk/.test(t.n)?'staff-desk-0~':t.n+'~',t.x,t.y); } g.restore();
   const [mask,m]=buffer(); put(m,V.shell,0,0); if(V.low) put(m,V.low,0,0); for(const [a,c] of V.wins){ path(m,[onWall(a,c-.95,12),onWall(a,c+.95,12),onWall(a,c+.95,29),onWall(a,c-.95,29)]); m.fill(); } if(jane){ path(m,[P(5.7,1.5),P(5.7,2.5),P(5.7,2.5,28),P(5.7,1.5,28)]); m.fill(); }
   const inRoom=g=>screen(g,g=>{ g.globalCompositeOperation='destination-in'; g.drawImage(mask,0,0); }), floorOnly=g=>{ path(g,[P(fx,fy),P(tx,fy),P(tx,ty),P(fx,ty)]); g.clip(); };
-  [SHADE,g]=buffer(); screen(g,g=>{ g.fillStyle=jane&&look!=='evening'?(L.sun?'#c6c2c4':'#b3b0b5'):L.amb; g.fillRect(0,0,g.canvas.width,g.canvas.height); }); g.globalCompositeOperation='lighter';
+  [SHADE,g]=buffer(); screen(g,g=>{ g.fillStyle=jane&&!L.dark?(L.sun?'#c6c2c4':'#b3b0b5'):L.amb; g.fillRect(0,0,g.canvas.width,g.canvas.height); }); g.globalCompositeOperation='lighter';
   // daylight comes from the windows, and falls away into the room
   for(const [a,c] of V.wins){ const k=L.win*(a==='y'&&c===3.4?.6:1)*(jane?.8:1); for(const [out,z,r,m] of [[.15,18,.95,.42],[.95,0,1.45,.85],[2.1,0,2.2,.42]]) a==='y'?pool(g,out,c,z,r,k*m,L.day,.62):pool(g,c,out,z,r,k*m,L.day,.62); }
   const some=STAFF.some(p=>lit(p.id)), on=Object.entries(DESKS).filter(([w])=>lit(w)&&(!jane||w==='jane')); for(const [w,d] of on){ const [x,y]=d.lamp, mine=w==='jane'; pool(g,x,y+.1,6,mine?1.35:1.55,L.lamps*(jane?.8:1),WARM); if(mine) pool(g,x,y-.05,9,.6,L.lamps*.5,WARM,.5); }
@@ -147,7 +156,7 @@ function prepare(){ SHARP=S; shelve(); LAMPS=lamplight();
   [GLOW,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [w,d] of on){ const [x,y]=d.lamp, mine=w==='jane'; pool(g,x,y,14,.5,L.halo*(jane?.5:1)*(mine?.6:1),WARM,.8); if(mine) pool(g,x,y,13.4,.34,L.halo*.95,GREEN,.7); pool(g,...d.screen,14,.42,L.crt,w==='jane'?'196,178,255':w==='viktor'||w==='kay'?'120,235,200':'170,205,255',.9); }
   if(!jane){ if(some) pool(g,5.5,5.95,27,.8,L.halo*1.15,WARM,.8); pool(g,5.2,.7,14,.8,L.rack*.3,COOL,.8); } else pool(g,5.82,1.11,30.5,.30,L.brass*.75,WARM,.8); pool(g,8.6,.6,16,.6,L.rack*.6,VIOLET,.9);
   // sunshine: the shape of each back window on the floor, and a faint shaft on the way down. It comes and goes with the cloud
-  SUN=null; if(L.sun){ [SUN,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [a,c] of V.wins) if(a==='x'){ const at=(u,z)=>[u+.034*z,.12+.078*z]; g.save(); floorOnly(g); soft(g,1.7,m=>{ m.fillStyle=`rgba(255,208,132,${L.sun})`; for(const [u0,u1] of [[c-.8,c-.06],[c+.06,c+.8]]) for(const [z0,z1] of [[14,22],[23.6,27.4]]){ path(m,[at(u0,z0),at(u1,z0),at(u1,z1),at(u0,z1)].map(q=>P(...q))); m.fill(); } }); g.restore();
+  SUN=null; if(L.sun){ [SUN,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [a,c] of V.wins) if(a==='x'){ const at=(u,z)=>[u+.034*z,.12+.078*z]; g.save(); floorOnly(g); soft(g,1.7,m=>{ m.fillStyle=`rgba(${L.beam||'255,208,132'},${L.sun})`; for(const [u0,u1] of [[c-.8,c-.06],[c+.06,c+.8]]) for(const [z0,z1] of [[14,22],[23.6,27.4]]){ path(m,[at(u0,z0),at(u1,z0),at(u1,z1),at(u0,z1)].map(q=>P(...q))); m.fill(); } }); g.restore();
       const [x0,y0]=P(c,.1,21), [x1,y1]=P(...at(c,21)), f=g.createLinearGradient(x0,y0,x1,y1); f.addColorStop(0,`rgba(255,232,186,${L.sun*.30})`); f.addColorStop(1,'rgba(255,232,186,0)'); g.fillStyle=f; path(g,[P(c-.8,.1,27.4),P(c+.8,.1,27.4),P(...at(c+.8,27.4)),P(...at(c+.8,14)),P(...at(c-.8,14)),P(c-.8,.1,14)]); g.fill(); } inRoom(g); }
 }
 const DROPS=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),v:rnd(.55,.95),l:rnd(8,20),a:rnd(.10,.26)})), PANES=Array.from({length:60},(_,i)=>({w:i%5,u:rnd(-.85,.85),z:rnd(0,15),v:rnd(1.5,7),l:rnd(1,3.5)}));
@@ -157,17 +166,19 @@ const BEADS=Array.from({length:130},(_,i)=>({w:i%5,u:rnd(-.88,.88),z:rnd(13,28.4
 const ROOFS=[0,1].map(f=>Array.from({length:6},(_,i)=>({u:i*.36-.98+f*.17,w:.37,h:(f?17.4:14.9)+((i*5+f*3)%4)*.45,p:1.3+((i*3+f)%3)*.35,c:(i+f)%2===0})));
 function weather(t){
   const L=LOOKS[look]; screen(G,g=>{ const a=g.createLinearGradient(0,0,0,cv.height); a.addColorStop(0,L.sky[0]); a.addColorStop(1,L.sky[1]); g.fillStyle=a; g.fillRect(0,0,cv.width,cv.height); g.lineWidth=Math.max(1,S*.22);
-    if(L.wet) for(const d of DROPS){ const y=(d.y+t/1000*d.v)%1.1*cv.height, x=((d.x-(y/cv.height)*.05)%1+1)%1*cv.width, l=d.l*S*.22; g.strokeStyle=`rgba(200,212,244,${d.a})`; g.beginPath(); g.moveTo(x,y); g.lineTo(x-l*.18,y+l); g.stroke(); } });
-  if(V===VIEWS.jane){ path(G,[P(5.7,1.5),P(5.7,2.5),P(5.7,2.5,28),P(5.7,1.5,28)]); const f=G.createLinearGradient(0,P(5.7,1.5,28)[1],0,P(5.7,2.5)[1]); for(const [o,c] of look!=='evening'?[[0,'#a79db6'],[.62,'#9a8ca8'],[.64,'#76928a'],[1,'#85a097']]:[[0,'#a5815f'],[.62,'#c79a68'],[.64,'#8c9a7c'],[1,'#6f8a7e']]) f.addColorStop(o,c); G.fillStyle=f; G.fill(); }   // the office, through the door
+    if(L.snow) for(const d of DROPS){ const y=(d.y+t/1000*d.v*.055)%1.05*cv.height, x=((d.x+Math.sin(t/1000*.35*d.v+d.l)*.012)%1+1)%1*cv.width; g.fillStyle=`rgba(236,240,255,${d.a*2})`; g.beginPath(); g.arc(x,y,d.l*S*.026,0,7); g.fill(); }
+    if(L.wet) for(const d of DROPS){ const y=(d.y+t/1000*d.v*(L.wet>1?1.15:1))%1.1*cv.height, x=((d.x-(y/cv.height)*.05)%1+1)%1*cv.width, l=d.l*S*.22; g.strokeStyle=`rgba(200,212,244,${d.a})`; g.beginPath(); g.moveTo(x,y); g.lineTo(x-l*.18,y+l); g.stroke(); } });
+  if(V===VIEWS.jane){ path(G,[P(5.7,1.5),P(5.7,2.5),P(5.7,2.5,28),P(5.7,1.5,28)]); const f=G.createLinearGradient(0,P(5.7,1.5,28)[1],0,P(5.7,2.5)[1]); for(const [o,c] of !L.dark?[[0,'#a79db6'],[.62,'#9a8ca8'],[.64,'#76928a'],[1,'#85a097']]:[[0,'#a5815f'],[.62,'#c79a68'],[.64,'#8c9a7c'],[1,'#6f8a7e']]) f.addColorStop(o,c); G.fillStyle=f; G.fill(); }   // the office, through the door
   V.wins.forEach(([a,c],w)=>{ const hi=onWall(a,c,29)[1], lo=onWall(a,c,12)[1], f=G.createLinearGradient(0,hi,0,lo); f.addColorStop(0,L.pane[1]); f.addColorStop(1,L.pane[0]); path(G,[onWall(a,c-.92,12.6),onWall(a,c+.92,12.6),onWall(a,c+.92,28.9),onWall(a,c-.92,28.9)]); G.fillStyle=f; G.fill();
     G.save(); path(G,[onWall(a,c-.92,12.6),onWall(a,c+.92,12.6),onWall(a,c+.92,28.9),onWall(a,c-.92,28.9)]); G.clip();
-    for(let i=0;i<3;i++){ const u=((i*.83+w*.37+t/1000*.006)%2.6)-1.3, [x,y]=onWall(a,c+u,24.6+i*1.1); G.fillStyle=`rgba(${look==='evening'?'120,130,170':look==='day'?'226,232,240':'255,255,255'},${look==='bright'?.5:.20})`; G.beginPath(); G.ellipse(x,y,9,1.7,a==='y'?-.46:.46,0,7); G.fill(); }
+    for(let i=0;i<3;i++){ const u=((i*.83+w*.37+t/1000*.006)%2.6)-1.3, [x,y]=onWall(a,c+u,24.6+i*1.1); G.fillStyle=`rgba(${L.dark?'120,130,170':look==='day'?'226,232,240':'255,255,255'},${look==='bright'?.5:.20})`; G.beginPath(); G.ellipse(x,y,9,1.7,a==='y'?-.46:.46,0,7); G.fill(); }
     for(const f of [1,0]){ G.fillStyle=L.roof[f]; for(const b of ROOFS[f]){ const u=c+b.u, m=u+b.w/2; path(G,[onWall(a,u,12),onWall(a,u+b.w,12),onWall(a,u+b.w,b.h),onWall(a,m,b.h+b.p),onWall(a,u,b.h)]); G.fill(); if(b.c){ path(G,[onWall(a,m+.06,b.h),onWall(a,m+.15,b.h),onWall(a,m+.15,b.h+b.p+1),onWall(a,m+.06,b.h+b.p+1)]); G.fill(); for(const k of [.075,.125]){ path(G,[onWall(a,m+k-.012,b.h+b.p+.9),onWall(a,m+k+.012,b.h+b.p+.9),onWall(a,m+k+.012,b.h+b.p+1.6),onWall(a,m+k-.012,b.h+b.p+1.6)]); G.fill(); } } } }
     // a few other people are still at work, a long way off
     if(L.far) for(let i=0;i<4;i++){ const u=c-.78+((i*7+w*5)%11)*.15, z=13.4+(i*3+w)%3*.5; G.fillStyle=`rgba(255,212,140,${L.far*(.8+.2*((i+w)%2))})`; path(G,[onWall(a,u,z),onWall(a,u+.035,z),onWall(a,u+.035,z+.55),onWall(a,u,z+.55)]); G.fill(); }
     if(L.wet){ G.strokeStyle='rgba(226,234,250,.30)'; G.lineWidth=.26; G.beginPath(); for(const p of PANES) if(p.w===w){ const z=28.6-(p.z+t/1000*p.v)%15.6, u=c+p.u; G.moveTo(...onWall(a,u,z)); G.lineTo(...onWall(a,u,Math.max(12.7,z-p.l))); } G.stroke();
-      G.fillStyle=look==='evening'?'rgba(206,218,246,.34)':'rgba(244,249,255,.50)'; G.beginPath(); for(const b of BEADS) if(b.w===w){ const [x,y]=onWall(a,c+b.u,b.z); G.moveTo(x+b.r,y); G.arc(x,y,b.r,0,7); } G.fill();
+      G.fillStyle=L.dark?'rgba(206,218,246,.34)':'rgba(244,249,255,.50)'; G.beginPath(); for(const b of BEADS) if(b.w===w){ const [x,y]=onWall(a,c+b.u,b.z); G.moveTo(x+b.r,y); G.arc(x,y,b.r,0,7); } G.fill();
       for(const r of RUNS) if(r.w===w){ const k=((t/1000+r.o)%r.t)/r.t, e=Math.min(1,k*1.5), z=r.z-e*e*(r.z-12.8), f=k>.67?(1-k)*3:1; G.strokeStyle=`rgba(236,243,255,${.30*f})`; G.lineWidth=.24; G.beginPath(); G.moveTo(...onWall(a,c+r.u,r.z)); G.lineTo(...onWall(a,c+r.u,z)); G.stroke(); const [x,y]=onWall(a,c+r.u,z); G.fillStyle=`rgba(240,246,255,${.65*f})`; G.beginPath(); G.arc(x,y,.28,0,7); G.fill(); } }
+    if(L.snow){ G.fillStyle='rgba(240,244,255,.80)'; G.beginPath(); for(const p of PANES) if(p.w===w){ const z=28.6-(p.z+t/1000*p.v*.16)%15.6, u=c+p.u+Math.sin(t/1000*.4+p.l*9)*.05, [x,y]=onWall(a,u,z), k=.10+p.l*.05; G.moveTo(x+k,y); G.arc(x,y,k,0,7); } G.fill(); }
     G.restore(); });
 }
 
@@ -186,7 +197,12 @@ function route(from,to,id,avoid){ const mine=Object.keys(DESKS).indexOf(id)+1, s
 const PARTS={clock:['Follow the clock'],early:['First thing',7.5,.0095,10.2],work:['A working day',10,1/3600,16.4],lunch:['Lunchtime',12.4,1/3600,13.4],home:['Going home',16.9,.0095,19.6],late:['After hours',21.5,1/3600,23.9]};
 const HOURS={clive:[7.6,17.1],barbara:[8,17.1],kay:[8.3,17.4],alan:[8.7,18],jane:[8.9,18.4],viktor:[9.5,19.2]};
 const DAY={part:[qs.get('day'),recall('doe-office-day','clock')].find(n=>PARTS[n])||'clock',from:0}; let chat=recall('doe-office-chat','on')!=='off';
-const hour=()=>{ const [,a,rate,b]=PARTS[DAY.part]; if(a) return Math.min(b,a+(now-DAY.from)*rate); const d=new Date(); return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600; };
+/* ---- ambient mode: the office with nothing else on the screen. For a second monitor. Each setting has its own hours, and goes round again when they run out ---- */
+const MOODS={
+  november:{name:'Rainy November Afternoon',h:[14.1,17],look:'november'}, winter:{name:'Winter Evening',h:[15.9,19.1],look:'winter'}, sunday:{name:'Quiet Sunday',h:[13,16.6],look:'day',only:['jane']},   // closed. Jane is looking into something nobody asked her to look into
+  early:{name:'Early Morning',h:[7.45,9.6],look:'dawn'}, golden:{name:'Golden Afternoon',h:[14.6,16.9],look:'golden'}, late:{name:'After Hours',h:[21.2,23.9],look:'evening'}, december:{name:'December at Doe Corp',h:[14.5,17.6],look:'winter',festive:1}};
+const AMB={on:false,set:null,id:'',from:0,talk:recall('doe-ambient-chat','off')==='on'}, MOOD=()=>AMB.on&&AMB.set, DPR=()=>{ const d=Math.min(devicePixelRatio||1,2); return AMB.on?Math.min(d,1.5,2560/innerWidth):d; };
+const hour=()=>{ if(AMB.on) return Math.min(AMB.set.h[1],AMB.set.h[0]+(now-AMB.from)/3600); const [,a,rate,b]=PARTS[DAY.part]; if(a) return Math.min(b,a+(now-DAY.from)*rate); const d=new Date(); return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600; };
 
 /* ---- the staff. Mostly they work. Now and then somebody gets up ---- */
 const PLACES={ kettle:{at:[7.3,3.55],face:'ne',for:[7,12]}, fridge:{at:[8.65,3.65],face:'ne',for:[4,6]}, printer:{at:[1.15,4.7],face:'nw',for:[5,9]}, printer2:{at:[1.15,5.25],face:'nw',for:[5,9]}, barry:{at:[6.75,1.1],face:'ne',for:[7,13]}, rain:{at:[4.1,.85],face:'ne',for:[8,15]}, plant:{at:[4.5,1.1],face:'ne',for:[5,7]}, board:{at:[.5,5.7],face:'nw',for:[5,8]}, racks:{at:[5.2,1.3],face:'ne',for:[8,16]},
@@ -201,7 +217,7 @@ const STAFF=Object.keys(HABITS).map((id,i)=>({id,x:DESKS[id].seat[0],y:DESKS[id]
 const person=id=>STAFF.find(p=>p.id===id), here=p=>p.is!=='gone', apart=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 // at work today, even if they've popped out for a sandwich
 const lit=id=>{ const p=person(id); return here(p)||p.act||p.back>now; };
-const onShift=p=>{ const h=hour(), [a,b]=HOURS[p.id]; return TOUR.on||h>=a&&h<b; };
+const onShift=p=>{ const h=hour(), [a,b]=HOURS[p.id]; if(MOOD()?.only&&!AMB.set.only.includes(p.id)) return false; return TOUR.on||h>=a&&h<b; };
 const MUG={}; const idle=p=>{ p.is='desk'; p.plan=[]; p.act=false; p.back=0; p.stuck=0; p.aside=0; p.where=null; [p.x,p.y]=DESKS[p.id].seat; p.stretch=now+rnd(60,300); if(p.holds==='tea') MUG[p.id]='desk'; p.holds=null; };
 let now=0, nextUp=0, nextDoor=0, nextScene=0, SCENE=null, SAYING=null, LATEST=[];
 const roomFor=n=>!taken[n], leave=p=>{ for(const k in taken) if(taken[k]===p.id) delete taken[k]; };
@@ -296,29 +312,33 @@ function barry(){ if(!STAFF.some(p=>lit(p.id))) return {n:'canary-bird-asleep',x
 /* ---- drawing ---- */
 const wide=(n,x,y)=>{ const s=ART[n]; if(!s) return [0,0]; const X=(x-y)*16-s[4]/K; return [X,X+s[2]/K]; };
 function clock(g){ const h=hour(), o=P(.2,4.75,27); g.strokeStyle='#2b2340'; g.lineCap='round'; for(const [a,l,w] of [[h%12/12,.055,.6],[h%1,.088,.4]]){ const r=a*Math.PI*2; g.lineWidth=w; g.beginPath(); g.moveTo(...o); g.lineTo(...P(.2,4.75-Math.sin(r)*l,27+Math.cos(r)*l*19.6)); g.stroke(); } }
+// one string along the back wall. Clive put it up, so it's level
+function fairyLights(g){ const cols=['255,206,120','255,140,120','150,220,170','170,170,255'], runs=V===VIEWS.jane?[[6.75,7.7],[7.7,8.65]]:[[.5,1.55],[1.55,2.6],[2.6,3.9],[3.9,5.0],[6.75,7.7],[7.7,8.65]]; let n=0;
+  for(const [a,b] of runs){ const at=u=>P(a+(b-a)*u,.19,31.4-4*u*(1-u)*1.5); g.strokeStyle='rgba(40,52,48,.8)'; g.lineWidth=.22; g.beginPath(); for(let i=0;i<=10;i++) g[i?'lineTo':'moveTo'](...at(i/10)); g.stroke();
+    for(let i=0;i<6;i++,n++){ const [x,y]=at((i+.5)/6), k=still?.8:.66+.34*Math.sin(now*.7+n*2.1), c=cols[n%4], f=g.createRadialGradient(x,y+.4,0,x,y+.4,2.6); f.addColorStop(0,`rgba(${c},${.55*k})`); f.addColorStop(1,`rgba(${c},0)`); g.fillStyle=f; g.fillRect(x-2.6,y-2.2,5.2,5.2); g.fillStyle=`rgba(${c},${.55+.45*k})`; g.beginPath(); g.arc(x,y+.4,.42,0,7); g.fill(); } } }
 function steam(g){ const k=STAFF.find(p=>p.where==='kettle'); if(!k||still) return; for(let i=0;i<4;i++){ const u=(now*.35+i/4)%1, [x,y]=P(7.25,3.02,19+u*9); g.fillStyle=`rgba(255,255,255,${.20*Math.sin(u*Math.PI)})`; g.beginPath(); g.arc(x+Math.sin(u*5+i)*1.1,y,.7+u*1.5,0,7); g.fill(); } }
 // somebody who isn't drawn at the larger size yet, like a visitor, comes from the ordinary sheet
 function guest(g,n,x,y,up=0){ if(ART[n]||V===VIEWS.main) return put(g,n,x,y,up); const a=ART,i=IMG,k=K,f=q; [ART,IMG,K,q]=[SHEETS.office.art,SHEETS.office.img,6,SHEETS.office.q]; put(g,n,x,y,up); [ART,IMG,K,q]=[a,i,k,f]; }
 function draw(){
-  G.setTransform(S,0,0,S,OX,OY); G.imageSmoothingQuality='high'; weather(now*1000); G.drawImage(BACK,...bounds()); if(V===VIEWS.main) clock(G); if(TOUR.on) tourFloor(G);
-  const inside=V===VIEWS.jane, L=LOOKS[look], list=V.things.filter(t=>t.n!=='so-rug'&&!(t.chair&&person(t.chair).is==='desk')&&!(t.mug&&(MUG[t.mug]||'desk')!==t.where)), folk=STAFF.filter(p=>here(p)&&(!inside||(p.x>5.75&&p.y<2.65))).map(p=>({p,n:frameOf(p),x:p.x,y:p.y})).concat(DOG.is==='gone'||inside&&!(DOG.x>5.75&&DOG.y<2.65)?[]:[{p:DOG,n:dogFrame(),x:DOG.x,y:DOG.y}]).sort((a,b)=>a.x+a.y-b.x-b.y), slot=new Map();
+  G.setTransform(S,0,0,S,OX,OY); G.imageSmoothingQuality='high'; weather(now*1000); G.drawImage(BACK,...bounds()); if(V===VIEWS.main) clock(G); if(MOOD()?.festive) fairyLights(G); if(TOUR.on) tourFloor(G);
+  const inside=V===VIEWS.jane, L=LOOKS[look], list=V.things.filter(t=>t.n!=='so-rug'&&(!t.festive||MOOD()?.festive)&&!(t.chair&&person(t.chair).is==='desk')&&!(t.mug&&(MUG[t.mug]||'desk')!==t.where)), folk=STAFF.filter(p=>here(p)&&(!inside||(p.x>5.75&&p.y<2.65))).map(p=>({p,n:frameOf(p),x:p.x,y:p.y})).concat(DOG.is==='gone'||inside&&!(DOG.x>5.75&&DOG.y<2.65)?[]:[{p:DOG,n:dogFrame(),x:DOG.x,y:DOG.y}]).sort((a,b)=>a.x+a.y-b.x-b.y), slot=new Map();
   for(const f of folk){ const [l,r]=wide(f.n,f.x,f.y); let i=list.findIndex(t=>{ if(f.p.is==='sit'&&t.n==='so-sofa') return false; if(f.p.is==='desk'&&t.chair) return false; const [a,b]=wide(t.n,t.x,t.y); return a<r&&b>l&&(f.x<=t.box[0]+.02||f.y<=t.box[1]+.02)&&!(f.x>t.box[2]||f.y>t.box[3]); }); if(i<0) i=list.length-1; if(!slot.has(i)) slot.set(i,[]); slot.get(i).push(f); f.box=[l,r]; }
   list.forEach((t,i)=>{ for(const f of slot.get(i)||[]){ const [X,Y]=P(f.x,f.y); G.globalAlpha=Math.max(0,Math.min(1,(6.9-f.y)/.5)); if(f.p.is!=='desk'&&f.p.is!=='sit'){ const nap=f.p.is==='nap'; G.fillStyle='rgba(42,22,74,.30)'; G.beginPath(); G.ellipse(X+.6,Y+(nap?.5:0),nap?5.2:4.2,nap?2.7:2.1,0,0,7); G.fill(); } guest(G,f.n,f.x,f.y); G.globalAlpha=1; }
-    if(t.chair) put(G,t.n+'~',t.x,t.y); if(t.bird){ const b=barry(); guest(G,b.n,t.x+b.x,t.y-b.x,t.up+b.up); } else guest(G,t.mon?DARK(t):t.n,t.x,t.y,t.up); if(t.n==='counter') steam(G); else if(BOOKS&&t.n==='jo-bookcase') G.drawImage(BOOKS,...bounds()); });
+    if(t.chair) put(G,t.n+'~',t.x,t.y); if(t.bird){ const b=barry(); guest(G,b.n,t.x+b.x,t.y-b.x,t.up+b.up); } else guest(G,t.mon?DARK(t):t.festive?'rk-tree-'+(still?0:(now/2.4|0)%2):t.n,t.x,t.y,t.up); if(t.n==='counter') steam(G); else if(BOOKS&&t.n==='jo-bookcase') G.drawImage(BOOKS,...bounds()); });
   G.save(); G.globalCompositeOperation='multiply'; G.drawImage(SHADE,...bounds()); G.globalCompositeOperation='screen'; G.drawImage(GLOW,...bounds()); if(SUN){ G.globalAlpha=1-.6*cloud(); G.drawImage(SUN,...bounds()); G.globalAlpha=1; } G.restore();
-  if(look!=='evening') screen(G,g=>{ g.fillStyle=`rgba(44,54,82,${.13*cloud()})`; g.fillRect(0,0,cv.width,cv.height); }); if(TOUR.on) tourOver(G); else if(SAYING){ const f=folk.find(f=>f.p.id===SAYING.id); if(f) bubble(G,SAYING.text,P(f.x,f.y,f.p.is==='desk'||f.p.is==='sit'?23:27)); }
+  if(!L.dark) screen(G,g=>{ g.fillStyle=`rgba(44,54,82,${.13*cloud()})`; g.fillRect(0,0,cv.width,cv.height); }); if(TOUR.on) tourOver(G); else if(SAYING){ const f=folk.find(f=>f.p.id===SAYING.id); if(f) bubble(G,SAYING.text,P(f.x,f.y,f.p.is==='desk'||f.p.is==='sit'?23:27)); }
   if(picked&&folk.some(f=>f.p.id===picked)){ const p=person(picked), f=folk.find(f=>f.p===p), [X,Y]=P(p.x,p.y,21); G.fillStyle='#ffd98a'; path(G,[[X-1.8,Y-2.6],[X+1.8,Y-2.6],[X,Y]]); G.fill(); } }
 let picked=null, last=0, SHARP=0;
-function tick(t){ requestAnimationFrame(tick); if(!ART||document.hidden) return; if(TOUR.on) tourTick(t); if(still||moving||GLIDE||t-last<80) return; const gap=t-last, dt=Math.min(.2,gap/1000); last=t; now+=dt; if(gap>60000&&!TOUR.on) settle(); live(dt); relight(); draw(); }
-function frame(view){ const d=Math.min(devicePixelRatio||1,2), w=innerWidth, h=innerHeight, [cx,cy,W,H]=view.frame, s=Math.max(Math.min(w/W,h/H),Math.min(h*.6/H,w*1.9/W)), r=Math.max(0,(W*s-w)/2), p=Math.max(-r,Math.min(r,pan));
+function tick(t){ if(AMB.on) setTimeout(()=>requestAnimationFrame(tick),still?1000:105); else requestAnimationFrame(tick); if(!ART||document.hidden) return; if(TOUR.on) tourTick(t); if(still||moving||GLIDE||t-last<80) return; const gap=t-last, dt=Math.min(.2,gap/1000); last=t; now+=dt; if(gap>60000&&!TOUR.on) settle(); if(AMB.on&&hour()>=AMB.set.h[1]) return again(); live(dt); relight(); draw(); }
+function frame(view){ const d=DPR(), w=innerWidth, h=innerHeight, [cx,cy,W,H]=view.frame, s=Math.max(Math.min(w/W,h/H),Math.min(h*.6/H,w*1.9/W)), r=Math.max(0,(W*s-w)/2), p=Math.max(-r,Math.min(r,pan));
   if(TOUR.on&&view===VIEWS.main){ const [x,y,span]=TOUR_STOPS[TOUR.i].look, z=span?Math.min(w/span,h*.72/(span*.62)):Math.min(w/W,h*.80/H), [X,Y]=span?[x,y]:[cx,cy]; return {S:z*d,OX:(w/2-X*z)*d,OY:(h*(span?.42:.41)-Y*z)*d,room:0,pan:0}; } return {S:s*d,OX:(w/2-cx*s+p)*d,OY:(h/2-cy*s)*d,room:r,pan:p}; }
-function fit(){ const d=Math.min(devicePixelRatio||1,2); cv.width=innerWidth*d; cv.height=innerHeight*d; ({S,OX,OY,room,pan}=frame(V)); if(ART){ prepare(); draw(); } }
+function fit(){ const d=DPR(); cv.width=innerWidth*d; cv.height=innerHeight*d; ({S,OX,OY,room,pan}=frame(V)); if(ART){ prepare(); draw(); } }
 let GLIDE=null;
 function glide(){ const to=frame(V), from={S,OX,OY}; GLIDE=null; if(still){ fit(); return; } const t0=performance.now(), me=GLIDE={}; const step=()=>{ if(GLIDE!==me) return; const u=Math.min(1,(performance.now()-t0)/900), e=u*u*(3-2*u), z=from.S*Math.pow(to.S/from.S,e), k=Math.abs(to.S-from.S)<.01?e:(z-from.S)/(to.S-from.S), w=k*to.S/z, mid=(f,n,o)=>(n/2-f[o])/f.S;
     const X=mid(from,cv.width,'OX')+(mid(to,cv.width,'OX')-mid(from,cv.width,'OX'))*w, Y=mid(from,cv.height,'OY')+(mid(to,cv.height,'OY')-mid(from,cv.height,'OY'))*w; S=z; OX=cv.width/2-X*z; OY=cv.height/2-Y*z; room=to.room; pan=to.pan; if(u<1){ draw(); requestAnimationFrame(step); } else { GLIDE=null; ({S,OX,OY}=to); if(Math.abs(SHARP/S-1)>.08) prepare(); draw(); } }; requestAnimationFrame(step); }
 const SHEETS={};
-async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=2d1df96c4e`;
-  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=2d1df96c4e`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
+async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=8d0eb4b001`;
+  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=8d0eb4b001`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
 async function ready(view){ const o=await sheet('office',frame(VIEWS.main).S<=3.4), s=view===VIEWS.jane?await sheet('close'):o; return s; }
 const wear=(view,s)=>{ V=view; ART=s.art; IMG=s.img; K=s.k; q=s.q; };
 // from one view to the other: both share the same floor plan, so the camera moves in and the closer drawing fades up in exactly the same place
@@ -352,7 +372,7 @@ function tourTick(t){ const dt=TOUR.t?Math.min(200,t-TOUR.t):0; TOUR.t=t; if(TOU
 $('prev').onclick=()=>tourStep(-1); $('next').onclick=()=>tourStep(1); $('end').onclick=()=>tourEnd(); $('hold').onclick=()=>{ TOUR.held=!TOUR.held; if(!TOUR.held&&TOUR.left<=0) tourStep(-TOUR.i); holding(); };
 function tourFloor(g){ if(!TOUR_STOPS[TOUR.i].zones) return; for(const [,c,pts] of ZONES){ path(g,pts.map(p=>P(...p))); g.fillStyle=`rgba(${c},.42)`; g.fill(); g.strokeStyle=`rgba(${c},.95)`; g.lineWidth=.7; g.stroke(); } }
 // words stay the same size on the screen however close the camera is
-const type=(g,px)=>{ const d=Math.min(devicePixelRatio||1,2); g.font=`${px*d/S}px "Trebuchet MS",Verdana,sans-serif`; return d/S; };
+const type=(g,px)=>{ const d=DPR(); g.font=`${px*d/S}px "Trebuchet MS",Verdana,sans-serif`; return d/S; };
 function bubble(g,t,[x,y]){ g.save(); g.textBaseline='middle'; g.textAlign='center'; const u=type(g,14), w=g.measureText(t).width+20*u, X=Math.max((10*SCALE()-OX)/S+w/2,Math.min((cv.width-10*SCALE()-OX)/S-w/2,x)), tail=Math.max(X-w/2+8*u,Math.min(X+w/2-8*u,x)); path(g,[[X-w/2,y-34*u],[X+w/2,y-34*u],[X+w/2,y-7*u],[tail+6*u,y-7*u],[tail,y],[tail-6*u,y-7*u],[X-w/2,y-7*u]]); g.fillStyle='#fffaf0'; g.fill(); g.strokeStyle='#2b2340'; g.lineWidth=1.5*u; g.stroke(); g.fillStyle='#241b35'; g.fillText(t,X,y-20*u); g.restore(); }
 function tourOver(g){ const s=TOUR_STOPS[TOUR.i], clk=still?.5:now; g.save(); g.textBaseline='middle'; g.textAlign='center';
   if(s.zones) for(const [n,c,,at] of ZONES){ const u=type(g,14), [X,Y]=P(...at), w=g.measureText(n).width+14*u, [x,y]=[Math.max((6*SCALE()-OX)/S+w/2+u*2,Math.min((cv.width-6*SCALE()-OX)/S-w/2-u*2,X)),Y]; g.fillStyle=`rgb(${c})`; g.fillRect(x-w/2-u*2,y-13*u,w+u*4,26*u); g.fillStyle='#1d1730'; g.fillRect(x-w/2,y-11*u,w,22*u); g.fillStyle='#fff'; g.fillText(n,x,y+u); }
@@ -361,7 +381,7 @@ function tourOver(g){ const s=TOUR_STOPS[TOUR.i], clk=still?.5:now; g.save(); g.
     if(stop){ const [x,y]=pt(end); g.lineCap='round'; for(const [k,w] of [['#1d1730',2.3],[`rgb(${c})`,1.2]]){ g.strokeStyle=k; g.lineWidth=w; g.beginPath(); g.moveTo(x-2.4,y-2.4); g.lineTo(x+2.4,y+2.4); g.moveTo(x+2.4,y-2.4); g.lineTo(x-2.4,y+2.4); g.stroke(); } } }
   if(s.talk){ const [who,t]=s.talk; bubble(g,t,typeof who==='string'?P(...DESKS[who].seat,23):P(who[0],who[1],12)); }
   g.restore(); }
-const SCALE=()=>Math.min(devicePixelRatio||1,2);
+const SCALE=DPR;
 
 /* ---- things to press ---- */
 // what's in Jane's Office: where it is and how big a target. What it says is in the data. Only true things go there
@@ -390,24 +410,61 @@ addEventListener('hashchange',()=>enter(wanted())); addEventListener('popstate',
 const menu=open=>{ $('menu').hidden=!open; $('start').firstChild.setAttribute('aria-expanded',open); };
 $('start').firstChild.onclick=()=>menu($('menu').hidden); $('back').firstChild.onclick=()=>visit('main'); for(const b of document.querySelectorAll('#menu [data-view]')) b.onclick=()=>{ menu(false); visit(b.dataset.view); };
 $('tour').onclick=()=>{ menu(false); tourStart(); };
-for(const k in LOOKS) $('light').add(new Option(LOOKS[k].name,k)); $('light').value=sky||''; $('light').onchange=()=>{ sky=$('light').value||null; keep('doe-office-light',sky||''); if(ART&&!moving){ relight(); draw(); } };
+for(const k in LOOKS) if(!LOOKS[k].own) $('light').add(new Option(LOOKS[k].name,k)); $('light').value=sky||''; $('light').onchange=()=>{ sky=$('light').value||null; keep('doe-office-light',sky||''); if(ART&&!moving){ relight(); draw(); } };
 $('chat').onclick=()=>{ chat=!chat; keep('doe-office-chat',chat?'on':'off'); if(!chat) SAYING=null; say(); };
 for(const k in PARTS) $('day').add(new Option(PARTS[k][0],k)); $('day').value=DAY.part; $('day').onchange=()=>{ DAY.part=$('day').value; DAY.from=now; LATEST=[]; keep('doe-office-day',DAY.part); if(TOUR.on) tourEnd(true); settle(); if(ART&&!moving){ relight(); draw(); } }; $('still').onclick=()=>{ still=!still; say(); if(ART&&!moving) draw(); };
+// in and out. Everything on the page goes, and a small bar comes back when the mouse moves, the screen is touched or a key is pressed
+let WAS=null, barOff; const showBar=()=>{ document.body.classList.add('stirring'); clearTimeout(barOff); barOff=setTimeout(()=>{ if(!$('bar').matches(':focus-within')||!$('bar').querySelector(':focus-visible')) document.body.classList.remove('stirring'); },3200); };
+const address=id=>{ const u=new URL(location.href); id?u.searchParams.set('ambient',id):u.searchParams.delete('ambient'); history.replaceState(null,'',u.pathname+u.search+u.hash); };
+function mood(id){ AMB.id=id; AMB.set=MOODS[id]; AMB.from=now; LATEST=[]; $('mood').value=id; keep('doe-ambient',id); address(id); settle(); look=outside(hour()); if(ART&&!moving){ fit(); } }
+function ambient(id,ask){ if(TOUR.on) tourEnd(true); menu(false); choose(null); $('tip').hidden=true; if(!AMB.on){ WAS={chat,from:DAY.from}; AMB.on=true; } chat=AMB.talk; document.body.classList.add('ambient'); $('bar').hidden=false; mood(MOODS[id]?id:'november'); barSays(); showBar(); if(ask) document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{}); }
+function unambient(){ if(!AMB.on) return; AMB.on=false; chat=WAS.chat; document.body.classList.remove('ambient','stirring'); $('bar').hidden=true; hush(); address(null); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); DAY.from=now; settle(); say(); look=outside(hour()); if(ART&&!moving) fit(); $('start').firstChild.focus({preventScroll:true}); }
+// the end of the hours: fade out, start again, fade back
+let turning=false; function again(){ if(turning) return; turning=true; cv.style.opacity=0; setTimeout(()=>{ if(AMB.on) mood(AMB.id); cv.style.opacity=1; turning=false; },1600); }
+const barSays=()=>{ $('hear').textContent='Sound: '+['off','quiet','louder'][SOUND.level]; $('talk').textContent='Conversations: '+(AMB.talk?'on':'off'); };
+for(const k in MOODS) $('mood').add(new Option(MOODS[k].name,k)); $('mood').onchange=()=>{ mood($('mood').value); showBar(); };
+$('ambient').onclick=()=>ambient(recall('doe-ambient','november'),true); $('leave').onclick=unambient; $('hear').onclick=()=>{ hear((SOUND.level+1)%3); barSays(); showBar(); }; $('talk').onclick=()=>{ AMB.talk=chat=!AMB.talk; keep('doe-ambient-chat',AMB.talk?'on':'off'); if(!chat) SAYING=null; barSays(); showBar(); };
+for(const e of ['pointermove','pointerdown','keydown','focusin']) addEventListener(e,v=>{ if(AMB.on&&!(e==='pointermove'&&!v.movementX&&!v.movementY)) showBar(); });
+let wasFull=false; document.addEventListener('fullscreenchange',()=>{ if(wasFull&&!document.fullscreenElement) unambient(); wasFull=!!document.fullscreenElement; });
+
+/* ---- sound. Nothing is recorded: rain, wind, keys and the kettle are all made from noise as they're needed, by chance, so there's no loop to notice.
+   Off until somebody asks for it, every time, and the keys only go when somebody is really typing ---- */
+const SOUND={level:0,ctx:null};
+function hear(level){ SOUND.level=level; if(!level) return hush(); if(!SOUND.ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C){ SOUND.level=0; return; } SOUND.ctx=new C(); SOUND.room=soundscape(SOUND.ctx); } clearTimeout(SOUND.off); SOUND.ctx.resume(); const g=SOUND.room.out.gain, t=SOUND.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime([0,.45,1][level],t,.8); clearInterval(SOUND.beat); SOUND.beat=setInterval(SOUND.room.beat,250); }
+function hush(){ SOUND.level=0; if(!SOUND.ctx) return; clearInterval(SOUND.beat); SOUND.room.out.gain.setTargetAtTime(0,SOUND.ctx.currentTime,.3); clearTimeout(SOUND.off); SOUND.off=setTimeout(()=>SOUND.ctx.suspend(),1800); }
+function soundscape(x){
+  const out=x.createGain(), soft=x.createDynamicsCompressor(); out.gain.value=0; out.connect(soft); soft.connect(x.destination);
+  // pink noise, in lengths that don't divide into each other, so the layers never line up the same way twice
+  const pink=sec=>{ const n=sec*x.sampleRate|0, b=x.createBuffer(1,n,x.sampleRate), d=b.getChannelData(0); let a=0,c=0,e=0; for(let i=0;i<n;i++){ const w=Math.random()*2-1; a=.99765*a+w*.0990460; c=.963*c+w*.2965164; e=.57*e+w*1.0526913; d[i]=(a+c+e+w*.1848)*.16; } const m=.08*x.sampleRate|0; for(let i=0;i<m;i++){ const k=i/m; d[i]=d[i]*Math.sqrt(k)+d[n-m+i]*Math.sqrt(1-k); } const t=x.createBuffer(1,n-m,x.sampleRate); t.copyToChannel(d.subarray(0,n-m),0); return t; };
+  const A=pink(11.3), B=pink(17.9), layer=(buf,type,f,q,rate=1)=>{ const s=x.createBufferSource(), l=x.createBiquadFilter(), g=x.createGain(); s.buffer=buf; s.loop=true; s.playbackRate.value=rate; l.type=type; l.frequency.value=f; l.Q.value=q; g.gain.value=0; s.connect(l); l.connect(g); g.connect(out); s.start(0,Math.random()*buf.duration); return {g:g.gain,f:l.frequency}; };
+  const far=layer(A,'lowpass',900,.3), near=layer(B,'highpass',2600,.4,.93), wind=layer(B,'bandpass',260,1.4,.71), hum=layer(A,'lowpass',130,.5,.5), boil=layer(A,'bandpass',700,.8,1.13);
+  const to=(p,v,s=2)=>p.setTargetAtTime(v,x.currentTime,s);
+  const tap=(f,q,v,len,when=0,pan=0)=>{ const t=x.currentTime+when, s=x.createBufferSource(), l=x.createBiquadFilter(), g=x.createGain(), w=x.createStereoPanner?.(); s.buffer=A; l.type='bandpass'; l.frequency.value=f; l.Q.value=q; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.002); g.gain.exponentialRampToValueAtTime(.0001,t+len); s.connect(l); l.connect(g); if(w){ w.pan.value=pan; g.connect(w); w.connect(out); } else g.connect(out); s.start(t,Math.random()*9,len+.03); };
+  const chirp=()=>{ const n=2+(Math.random()*3|0); for(let i=0;i<n;i++){ const t=x.currentTime+i*rnd(.13,.19), o=x.createOscillator(), g=x.createGain(), f=rnd(3100,3900); o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*rnd(1.12,1.3),t+.05); o.frequency.exponentialRampToValueAtTime(f*.94,t+.10); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.010,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.11); o.connect(g); g.connect(out); o.start(t); o.stop(t+.13); } };
+  let gust=0, nextGust=0, nextBird=x.currentTime+rnd(25,70), hot=0;
+  const beat=()=>{ const L=LOOKS[look], t=x.currentTime, wet=L.wet||0, jane=V===VIEWS.jane; if(t>nextGust){ gust=Math.random(); nextGust=t+rnd(5,16); }
+    to(far.g,wet*(.30+.16*gust),3); to(near.g,wet*(.040+.045*gust),2.5); to(far.f,700+500*gust,4); to(wind.g,L.snow?.10+.22*gust:wet?.03+.06*gust:.02,3); to(wind.f,190+190*gust,4); to(hum.g,jane?.16:.22,2);
+    // a drop on the glass, now and then
+    if(wet&&Math.random()<.5*wet) tap(rnd(900,2600),rnd(4,11),rnd(.02,.09),rnd(.02,.05),rnd(0,.25),rnd(-.8,.8));
+    const k=STAFF.find(p=>p.where==='kettle'); hot=k&&!document.hidden?Math.min(1,hot+.035):Math.max(0,hot-.12); to(boil.g,hot*.085*(jane?.4:1),.5); to(boil.f,420+hot*520,.6);
+    if(!document.hidden&&!still) for(const p of STAFF) if(p.is==='desk'&&here(p)&&/-type-[0-3]$/.test(frameOf(p))&&(!jane||p.id==='jane')&&Math.random()<.62) tap(p.id==='jane'?rnd(1500,2100):rnd(2300,3300),2.2,rnd(.015,.045)*(jane?1.5:1),.028,rnd(0,.22),(p.x-p.y)/9);
+    if(t>nextBird){ nextBird=t+rnd(50,190); if(STAFF.some(p=>lit(p.id))&&!document.hidden) chirp(); } };
+  beat(); return {out,beat}; }
 const spot=e=>{ const d=cv.width/innerWidth; return [(e.clientX*d-OX)/S,(e.clientY*d-OY)/S]; };
 const at=e=>{ const [x,y]=spot(e); let best=null, bd=1e9; const jane=V===VIEWS.jane; if(DOG.is!=='gone'&&(!jane||DOG.x>5.75&&DOG.y<2.65)){ const [X,Y]=P(DOG.x,DOG.y,3), v=Math.hypot((x-X)/6,(y-Y)/5); if(v<1){ bd=v; best={thing:THEDOG,tip:THEDOG.name}; } }
   for(const p of STAFF){ if(!here(p)||jane&&!(p.x>5.75&&p.y<2.65)) continue; const [X,Y]=P(p.x,p.y,10), v=Math.hypot((x-X)/6,(y-Y)/11); if(v<1&&v<bd){ bd=v; best={who:p.id,tip:FILES[p.id]?.name}; } }
   if(jane) for(const o of PLACED()){ const [X,Y]=P(...o.at), v=Math.hypot((x-X)/o.r[0],(y-Y)/o.r[1]); if(v<1&&v<bd){ bd=v; best={thing:o,tip:o.name}; } }
   else if(!best){ const u=(y/8+x/16)/2, w=(y/8-x/16)/2; const inRoom=u>5.7&&u<9&&w>0&&w<2.7, onBack=x>P(5.7,0)[0]&&x<P(9,0)[0]&&y<(x/2)&&y>x/2-36; if(inRoom||onBack) best={door:true,tip:"Visit Jane's Office"}; }
   return best; };
-let drag=null; cv.addEventListener('pointerdown',e=>{ if(GLIDE) return; menu(false); drag={x:e.clientX,pan,moved:false}; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener('pointermove',e=>{ if(!ART||moving) return; if(drag){ const dx=e.clientX-drag.x; if(Math.abs(dx)>6) drag.moved=true; if(drag.moved&&room){ pan=drag.pan+dx; cancelAnimationFrame(drag.f); drag.f=requestAnimationFrame(fit); } return; }
+let drag=null; cv.addEventListener('pointerdown',e=>{ if(GLIDE||AMB.on) return; menu(false); drag={x:e.clientX,pan,moved:false}; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove',e=>{ if(!ART||moving||AMB.on) return; if(drag){ const dx=e.clientX-drag.x; if(Math.abs(dx)>6) drag.moved=true; if(drag.moved&&room){ pan=drag.pan+dx; cancelAnimationFrame(drag.f); drag.f=requestAnimationFrame(fit); } return; }
   const h=at(e), t=$('tip'); cv.style.cursor=h?'pointer':''; t.hidden=!h?.tip||e.pointerType==='touch'; if(!t.hidden){ t.textContent=h.tip; t.style.left=Math.min(innerWidth-t.offsetWidth-8,e.clientX+14)+'px'; t.style.top=e.clientY+18+'px'; } });
 cv.addEventListener('pointerleave',()=>$('tip').hidden=true);
 cv.addEventListener('pointerup',e=>{ if(drag&&!drag.moved&&ART&&!moving){ const h=at(e); if(TOUR.on&&!h?.door) return drag=null; if(h?.door) visit('jane'); else if(h?.thing) show(h.thing); else choose(h?.who||null); } drag=null; }); cv.addEventListener('pointercancel',()=>drag=null);
-addEventListener('keydown',e=>{ if(TOUR.on&&(e.key==='ArrowRight'||e.key==='ArrowLeft')) return tourStep(e.key==='ArrowRight'?1:-1); if(e.key!=='Escape') return; if(TOUR.on) return tourEnd(); if(!$('menu').hidden){ menu(false); $('start').firstChild.focus(); } else if(!$('who').hidden) choose(null); else if(V===VIEWS.jane) visit('main'); });
+addEventListener('keydown',e=>{ if(TOUR.on&&(e.key==='ArrowRight'||e.key==='ArrowLeft')) return tourStep(e.key==='ArrowRight'?1:-1); if(e.key!=='Escape') return; if(AMB.on) return unambient(); if(TOUR.on) return tourEnd(); if(!$('menu').hidden){ menu(false); $('start').firstChild.focus(); } else if(!$('who').hidden) choose(null); else if(V===VIEWS.jane) visit('main'); });
 let wait; addEventListener('resize',()=>{ clearTimeout(wait); wait=setTimeout(async()=>{ if(!ART||moving) return; const s=await ready(V); wear(V,s); fit(); },120); });
-OFFICE.sort((a,b)=>a.k-b.k); JANE.sort((a,b)=>a.k-b.k); settle(); if(!still&&onShift(person('clive'))&&DAY.part!=='home'){ const c=person('clive'); takeMug(c); [c.x,c.y]=PLACES.kettle.at; c.to='kettle'; taken.kettle='clive'; arrive(c); c.until=14; }
-{ const h=hour(); look=outside(h); } say(); V=VIEWS[wanted()]; fit(); enter(wanted(),true).then(()=>{ if(!ART) return; requestAnimationFrame(tick); if(qs.get('tour')==='1'&&V===VIEWS.main) tourStart(); });
+into=OFFICE; thing('rk-tree-0',.50,.52,.1).festive=1; OFFICE.sort((a,b)=>a.k-b.k); JANE.sort((a,b)=>a.k-b.k); settle(); if(!still&&onShift(person('clive'))&&DAY.part!=='home'){ const c=person('clive'); takeMug(c); [c.x,c.y]=PLACES.kettle.at; c.to='kettle'; taken.kettle='clive'; arrive(c); c.until=14; }
+{ const h=hour(); look=outside(h); } say(); V=VIEWS[wanted()]; fit(); enter(wanted(),true).then(()=>{ if(!ART) return; requestAnimationFrame(tick); if(qs.has('ambient')) ambient(qs.get('ambient')); else if(qs.get('tour')==='1'&&V===VIEWS.main) tourStart(); });
 fetch('/doe-corp-hq/plan.json').then(r=>r.ok?r.json():null).then(d=>{ for(const p of d?.staff?.people||[]) if(person(p.id)) FILES[p.id]=p; list(); }).catch(()=>{});
 </script>
 </body>

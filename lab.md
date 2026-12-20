@@ -30,7 +30,7 @@ Doe Corp may be fictional, but its infrastructure is very real. Explore the phys
 {% include label.html id="simulated" %} A small fictional office where everybody is called Doe. Click the staff to see who they are, or click the room at the back to visit Jane&rsquo;s Office, where the things on the shelves lead to the real work.
 
 <div class="doe-corp-hq doe-corp-hq-wide">
-    <iframe id="office" src="{{ '/doe-corp-hq/small/' | relative_url }}" title="The Doe Corp office on a rainy day: desks with lamps, a kitchenette with a sofa, and Jane's security room" loading="lazy"></iframe>
+    <iframe id="office" src="{{ '/doe-corp-hq/small/' | relative_url }}" title="The Doe Corp office on a rainy day: desks with lamps, a kitchenette with a sofa, and Jane's security room" allow="fullscreen; autoplay" loading="lazy"></iframe>
 </div>
 
 [Open the office on its own page]({{ '/doe-corp-hq/small/' | relative_url }}), or go straight to [Jane&rsquo;s Office]({{ '/doe-corp-hq/small/' | relative_url }}#janes-office).
