@@ -2099,11 +2099,11 @@ DRAW={put,stand,led,redone,flash,sheet(index,img){ for(const n in index) ART.mor
 const bArt=btn('eb xart','Original art','Switch between the original and the new drawing',()=>{ if(exporting) return; HIRES=!HIRES; bArt.textContent=HIRES?'Original art':'New art'; staticDirty=dirty=true; }); bArt.hidden=true;
 placeArtButton(bArt);
 // two copies of the sheet: half size is all a normal zoom can show, and the full one is only fetched for a closer look or a sharper screen
-const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=3ffdedf510'; return i.decode().then(()=>i); };
+const sheetOf=n=>{ const i=new Image(); i.src='/doe-corp-hq/art/'+n+'.webp?v=6387ea5e98'; return i.decode().then(()=>i); };
 let asked=false; function wantFull(){ if(asked) return; asked=true; sheetOf('sprites').then(i=>{ ART.img=i; ART.q=1; ART.z=0; staticDirty=dirty=true; }).catch(()=>setTimeout(()=>{ asked=false; },9000)); }
 // episodes need Viktor, Barbara and Alan on their feet. Those drawings have a small sheet of their own, which the lab page never loads
-const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=3ffdedf510').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
-castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=3ffdedf510').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
+const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.json?v=6387ea5e98').then(r=>r.json()),sheetOf('cast')]):Promise.resolve(null);
+castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=6387ea5e98').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 /* ================= BARRY THE CANARY, CAN-01 =================
    The cage on the wall in Security, the four ways Barry can be, and what opens when you click him. His words are in _data/canary.yml in the blog and the Barry guide explains the rest.

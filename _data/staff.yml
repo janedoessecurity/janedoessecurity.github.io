@@ -48,7 +48,7 @@ people:
     role: Security Engineer
     department: Security Operations
     room: security
-    look: { skin: "#f0c6a0", hair: "#33263f", top: "#a47cf0", shirt: "#fdfaff" }
+    look: { skin: "#f0c6a0", hair: "#402a1f", top: "#2d2d35", shirt: "#2d2d35" }
     biography:
       - "The entire Security Department, and the first to say she couldn't do it alone. Prefers books to meetings, and would rather hear about a mistake than find it in the logs."
       - "Quiet in a group. Ask about logs one to one and allow forty minutes."
