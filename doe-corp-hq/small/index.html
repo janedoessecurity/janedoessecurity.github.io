@@ -62,9 +62,9 @@ function desk(who,x,y,art,monitor,bits,turned){
   const w=turned?.66:1.21, h=turned?1.22:.66, b=[x,y,x+w,y+h]; BLOCKS.push(b); thing(art,x,y,.925,0,b); thing(monitor,x,y,.93,0,b);
   for(const [n,dx,dy,d] of bits) thing(n,x+dx,y+dy,d,9.1,b);
   const seat=turned?[x-.25,y+.66]:[x+.55,y-.25]; DESKS[who]={seat,turned,lamp:turned?[x+.3,y+.3]:[x+.65,y+.2],out:turned?[x-.3,y+1.5]:[x+1.5,y-.3]}; into.push({chair:who,n:turned?'so-chair':'chair',x:seat[0],y:seat[1],k:seat[0]+seat[1],up:0,box:[seat[0]-.2,seat[1]-.2,seat[0]+.2,seat[1]+.2]}); }
-const JANES=()=>{ desk('jane',7,1.15,'staff-desk-0','staff-monitor-1',[['desk-lamp',1.15,.1,.95],['mug-jane',.35,.42,.97]]); thing('so-rug',7.55,2.22,-3); solid('bookcase-0',5.84,.2,.2,.8,.45); solid('so-lab-rack',8.36,.22,.2,.56,.44); solid('so-low-table',5.85,.82,.3,.5,.66); thing('so-typewriter',5.87,.86,.5,9.5,[5.85,.82,6.35,1.48]);
+const JANES=mine=>{ desk('jane',7,1.15,'staff-desk-0','staff-monitor-1',[['desk-lamp',1.15,.1,.95],['mug-jane',.35,.42,.97]]); thing('so-rug',7.55,2.22,-3); solid('bookcase-0',5.84,.2,.2,.8,.45); solid(mine?'so-lab-rack':'so-plain-rack',8.36,.22,.2,.56,.44); solid('so-low-table',5.85,.82,.3,.5,.66); if(mine) thing('so-typewriter',5.87,.86,.5,9.5,[5.85,.82,6.35,1.48]); else thing('jane-books',5.92,.98,.5,9.5,[5.85,.82,6.35,1.48]);   // her own things stay in her own room
   const b=[6.75,.2,7.2,.6]; thing('canary-cage',6.9,.38,.05,13,b); into.push({bird:true,n:'canary-bird-left',x:6.9,y:.38,k:7.34,up:13,box:b}); thing('canary-bars',6.9,.38,.07,13,b); };
-JANES();
+JANES(false);
 desk('viktor',.75,1.3,'staff-desk-1','staff-monitor-0',[['desk-lamp',1.15,.1,.95],['own-mini',.6,.53,.97],['mug-viktor',.35,.42,.97]]);
 desk('clive',2.75,1.3,'staff-desk-4','staff-monitor-1',[['desk-lamp',1.15,.1,.95],['mug-clive',.35,.42,.97]]);
 desk('barbara',.85,2.75,'so-desk-barbara','so-monitor-barbara',[['desk-lamp',.1,.12,.94],['cup-barbara',.42,.2,.96]],true);
@@ -76,7 +76,7 @@ thing('so-wall-side',0,0,5.5,0,[5.63,0,5.77,2.7]); thing('so-wall-front',0,0,9.1
 BLOCKS.push([5.6,0,5.8,1.55],[5.6,2.45,5.8,2.8],[5.6,2.6,9,2.8],[5.83,2.8,8.35,3.35]); thing('counter',5.83,2.8,.9,0,[5.83,2.8,8.35,3.35]); thing('radio',6,2.9,1,13.4,[5.83,2.8,8.35,3.35]); solid('fridge',8.43,2.8,1.1,.5,.6);
 solid('sofa',5.45,4.2,1.05,.6,1.5); thing('wiki-lamp',5.5,5.95,.2); BLOCKS.push([5.35,5.8,5.65,6.1]); solid('table',6.95,4.55,.75,.9,.9); thing('tin',7.45,5.05,.7,8,[6.95,4.55,7.85,5.45]); solid('wood-chair',7.95,4.3,.1,.35,.35);
 // Jane's Office: the same furniture in the same places, then the things you'd only notice once you were inside
-into=JANE; { const n=BLOCKS.length; JANES(); BLOCKS.length=n; }
+into=JANE; { const n=BLOCKS.length; JANES(true); BLOCKS.length=n; }
 { const t=[5.85,.82,6.35,1.48], d=[7,1.15,8.21,1.81]; thing('jo-certs',0,0,5.8,0,[5.6,0,5.8,1.5]); thing('jo-disk',6.2,1.36,.35,9.5,t); thing('jo-notebook',7.62,1.5,.4,9.2,d); thing('jane-books',6.72,.62,.1,0,[6.72,.62,7,.9]); thing('jo-files',8.45,.85,.1,0,[8.45,.85,8.85,1.15]); into.push({dog:true,n:'jo-dog-0',x:8.35,y:2.1,k:10.2,up:0,box:[8,1.8,8.7,2.4]}); }
 
 /* ---- weather and light ---- */
@@ -168,8 +168,8 @@ function tick(t){ requestAnimationFrame(tick); if(!ART||document.hidden||still||
 function frame(view){ const d=Math.min(devicePixelRatio||1,2), w=innerWidth, h=innerHeight, [cx,cy,W,H]=view.frame, s=Math.max(Math.min(w/W,h/H),Math.min(h*.6/H,w*1.9/W)), r=Math.max(0,(W*s-w)/2), p=Math.max(-r,Math.min(r,pan)); return {S:s*d,OX:(w/2-cx*s+p)*d,OY:(h/2-cy*s)*d,room:r,pan:p}; }
 function fit(){ const d=Math.min(devicePixelRatio||1,2); cv.width=innerWidth*d; cv.height=innerHeight*d; ({S,OX,OY,room,pan}=frame(V)); if(ART){ prepare(); draw(); } }
 const SHEETS={};
-async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=15fecd92a5`;
-  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=15fecd92a5`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
+async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=1eafed5523`;
+  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=1eafed5523`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
 async function ready(view){ const o=await sheet('office',frame(VIEWS.main).S<=3.4), s=view===VIEWS.jane?await sheet('close'):o; return s; }
 const wear=(view,s)=>{ V=view; ART=s.art; IMG=s.img; K=s.k; q=s.q; };
 // from one view to the other: both share the same floor plan, so the camera moves in and the closer drawing fades up in exactly the same place
