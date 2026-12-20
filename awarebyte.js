@@ -76,7 +76,7 @@
   var steps = [{ type: 'title' }], starts = [];
   EP.scenes.forEach(function (s, i) { starts.push(steps.length); steps.push({ type: 'scene', scene: s, n: i }); s.dialogue.forEach(function (d) { steps.push({ type: 'line', line: d, n: i }); }); });
   steps.push({ type: 'credits' });
-  var heard = false, OPEN = [4.3, 3.2, 10]; try { heard = localStorage.getItem('awarebyte-sound') === 'on'; } catch (e) {}
+  var heard = false, OPEN = [4.3, 3.2, 10]; try { heard = localStorage.getItem('awarebyte-sound') !== 'off'; } catch (e) {}   // on, unless the viewer turned it off. It still only starts when they press Watch
   var PACES = [['Normal', 1], ['Relaxed', 1.5], ['Brisk', 0.75], ['My own', 0]], pace = 0;
   try { pace = Math.max(0, PACES.findIndex(function (p) { return p[0] === localStorage.getItem('awarebyte-pace'); })); } catch (e) {}
   var speed = function () { return PACES[pace][1] || 1; };
@@ -107,7 +107,7 @@
     frame = el('iframe'); frame.src = BASE + (EP.set === 'small' ? 'doe-corp-hq/small/?stage=1&' : 'doe-corp-hq/?embed=1&autoplay=0&stage=1&') + VER; frame.allow = 'autoplay'; frame.title = 'Animated picture of the Doe Corp office'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); stageBox.append(frame);
     loading = new Promise(function (ok, no) {
       var late = setTimeout(function () { no(Error('slow')); }, 25000);
-      (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; if (stage.sound && heard) stage.sound(1); ok(w); }); })();
+      (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; if (stage.sound) { stage.sound(0, { rain: !!EP.rain_sound }); } ok(w); }); })();
     });
     return loading;
   }

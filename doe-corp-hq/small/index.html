@@ -590,7 +590,7 @@ let wasFull=false; document.addEventListener('fullscreenchange',()=>{ if(wasFull
 
 /* ---- sound. Nothing is recorded: rain, wind, keys and the kettle are all made from noise as they're needed, by chance, so there's no loop to notice.
    Off until somebody asks for it, every time, and the keys only go when somebody is really typing ---- */
-const SOUND={level:0,ctx:null};
+const SOUND={level:0,ctx:null,rain:true};
 function hear(level){ SOUND.level=level; if(!level) return hush(); if(!SOUND.ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C){ SOUND.level=0; return; } SOUND.ctx=new C(); SOUND.room=soundscape(SOUND.ctx); } clearTimeout(SOUND.off); SOUND.ctx.resume(); const g=SOUND.room.out.gain, t=SOUND.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime([0,.45,1][level],t,.8); clearInterval(SOUND.beat); SOUND.beat=setInterval(SOUND.room.beat,250); }
 function hush(){ SOUND.level=0; if(!SOUND.ctx) return; clearInterval(SOUND.beat); SOUND.room.out.gain.setTargetAtTime(0,SOUND.ctx.currentTime,.3); clearTimeout(SOUND.off); SOUND.off=setTimeout(()=>SOUND.ctx.suspend(),1800); }
 function soundscape(x){
@@ -603,7 +603,7 @@ function soundscape(x){
   const tap=(f,q,v,len,when=0,pan=0)=>{ const t=x.currentTime+when, s=x.createBufferSource(), l=x.createBiquadFilter(), g=x.createGain(), w=x.createStereoPanner?.(); s.buffer=A; l.type='bandpass'; l.frequency.value=f; l.Q.value=q; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.002); g.gain.exponentialRampToValueAtTime(.0001,t+len); s.connect(l); l.connect(g); if(w){ w.pan.value=pan; g.connect(w); w.connect(out); } else g.connect(out); s.start(t,Math.random()*9,len+.03); };
   const chirp=()=>{ const n=2+(Math.random()*3|0); for(let i=0;i<n;i++){ const t=x.currentTime+i*rnd(.13,.19), o=x.createOscillator(), g=x.createGain(), f=rnd(3100,3900); o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*rnd(1.12,1.3),t+.05); o.frequency.exponentialRampToValueAtTime(f*.94,t+.10); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.010,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.11); o.connect(g); g.connect(out); o.start(t); o.stop(t+.13); } };
   let gust=0, nextGust=0, nextBird=x.currentTime+rnd(25,70), hot=0;
-  const beat=()=>{ const L=LOOKS[look], t=x.currentTime, wet=L.wet||0, jane=V===VIEWS.jane; if(t>nextGust){ gust=Math.random(); nextGust=t+rnd(5,16); }
+  const beat=()=>{ const L=LOOKS[look], t=x.currentTime, wet=SOUND.rain?L.wet||0:0, jane=V===VIEWS.jane; if(t>nextGust){ gust=Math.random(); nextGust=t+rnd(5,16); }
     to(far.g,wet*(.30+.16*gust),3); to(near.g,wet*(.040+.045*gust),2.5); to(far.f,700+500*gust,4); to(wind.g,L.snow?.10+.22*gust:wet?.03+.06*gust:.02,3); to(wind.f,190+190*gust,4); to(hum.g,jane?.16:.22,2);
     // a drop on the glass, now and then
     if(wet&&Math.random()<.5*wet) tap(rnd(900,2600),rnd(4,11),rnd(.02,.09),rnd(.02,.05),rnd(0,.25),rnd(-.8,.8));
@@ -713,7 +713,7 @@ if(STAGE){
     light(m){ sky=LIGHTS[m]||'morning'; relight(); redraw(); },
     pause(v){ STG.paused=!!v; if(v&&anim){ cancelAnimationFrame(anim); anim=0; frameShot(true); } if(SAYING&&v) SAYING=null; else if(!v&&talker) SAYING={id:talker,text:'• • •',until:1e12}; if(SOUND.ctx){ if(v) SOUND.ctx.suspend(); else if(SOUND.level) SOUND.ctx.resume(); } redraw(); },
     /** 0 is off, 1 the office's own quiet sound. Off unless the viewer asks, and it stops whenever the episode does */
-    sound(level){ if(level) hear(1); else hush(); return SOUND.level; },
+    sound(level,o){ if(o&&'rain' in o) SOUND.rain=!!o.rain; if(level) hear(1); else hush(); return SOUND.level; },
     cue(n){ if(SOUND.level&&SOUND.room&&!STG.paused) SOUND.room.cue(n); } };
   addEventListener('resize',()=>setTimeout(()=>frameShot(true),160));
 }
