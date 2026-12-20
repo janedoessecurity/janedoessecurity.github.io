@@ -12,7 +12,7 @@ Written by Jane, documenting the journey along the way.
 
 ## Copyright
 
-The MIT licence in `LICENSE` covers the parts that came from the Jekyll Now template, by Barry Clark. Everything else is all rights reserved unless a file says otherwise, including AwareByte, Doe Corp, the characters, the artwork and the articles. `COPYRIGHT.md` has the details, and credits for other people's work.
+The MIT licence in `LICENSE` covers the parts that came from the Jekyll Now template, by Barry Clark. Everything else is all rights reserved unless a file says otherwise, including AwareByte, Doe Corp, the characters, the artwork and the articles. `COPYRIGHT.md` has the details, and credits for other people's work. `copyright-page.md` is the same thing for visitors, at `/copyright/`: change both together.
 
 # How to
 

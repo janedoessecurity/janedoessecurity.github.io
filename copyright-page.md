@@ -1,0 +1,51 @@
+---
+layout: page
+title: Copyright
+permalink: /copyright/
+lede: What you can use from this site, what to ask about first, and whose work it's built on.
+---
+
+## The short version
+
+Read anything, link to anything, and quote a short passage with credit. For anything more, [ask me first](mailto:{{ site.footer-links.email }}).
+
+## What's mine
+
+Unless it says otherwise, everything here is © 2025–2026 Jane Does Security, all rights reserved. That includes:
+
+- AwareByte: its episodes, scripts, name and wordmark
+- Doe Corp: the building, the story, and Kay, Jane, Clive, Barbara, Alan, Viktor and Barry, with their portraits and artwork
+- Flack, AUTHur, Personnel Manager 98 and Canary Monitor 98
+- the articles, diagrams and photographs
+- the code written for this site
+
+The source is public on GitHub, but being able to read it isn't permission to reuse it.
+
+## What I'd like you to ask about
+
+- Using the characters, artwork or episodes anywhere else, including in training at work
+- Republishing or translating an article
+- Reusing the code
+- Anything commercial
+
+## Other people's work
+
+| What | Whose | Terms |
+|---|---|---|
+| Jekyll Now, the template this site started from | © 2015 Barry Clark | [MIT](https://github.com/barryclark/jekyll-now/blob/master/LICENSE) |
+| CSS reset | Eric Meyer | Public domain |
+| Inter. The AwareByte wordmark is drawn from it | © 2020 The Inter Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| JetBrains Mono | © 2020 The JetBrains Mono Project Authors | SIL Open Font License 1.1 |
+| Silkscreen | © 2001 The Silkscreen Project Authors | SIL Open Font License 1.1 |
+| Pixelify Sans | © 2021 The Pixelify Sans Project Authors | SIL Open Font License 1.1 |
+| gifenc, which makes the GIFs | © 2017 Matt DesLauriers | MIT |
+
+The parts that came from Jekyll Now are still MIT licensed, and you can use those under its terms.
+
+Product names, logos, book covers and artwork in articles and photographs belong to their owners. They're there to describe something, and don't mean anybody endorses this site. If something of yours is here and shouldn't be, [tell me](mailto:{{ site.footer-links.email }}).
+
+## The small print
+
+This page doesn't withdraw any permission already given, or limit anything the law or GitHub's terms allow. The notice in the source is [`COPYRIGHT.md`](https://github.com/{{ site.footer-links.github }}/{{ site.footer-links.github }}.github.io/blob/main/COPYRIGHT.md).
+
+Doe Corp and everyone who works there is fictional.
