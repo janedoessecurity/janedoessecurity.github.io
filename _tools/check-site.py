@@ -13,7 +13,7 @@ LEAKS = {"IP address": r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])", "MAC addre
          "private key": r"BEGIN [A-Z ]*PRIVATE KEY", "access token": r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[\w-]{10,})"}
 FINE = {"ping@janedoessecurity.com", "security@janedoessecurity.com", "/home/jane", "/home/guest", "127.0.0.1", "0.0.0.0"}   # public on purpose
 NEEDED = ["title", "date", "description", "tags", "volume", "image", "image_alt"]
-BINARY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".pdf"}
+BINARY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".pdf", ".mp3"}
 
 def tracked():
     out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True).stdout
