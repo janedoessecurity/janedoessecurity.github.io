@@ -34,6 +34,8 @@ Doe Corp may be fictional, but its infrastructure is very real. Explore the phys
 
 {% include hq-doors.html %}
 
+**New:** Doe Corp is moving somewhere smaller. [Look round the new office]({{ '/doe-corp-hq/small/' | relative_url }}), or go straight to [Jane's Office]({{ '/doe-corp-hq/small/' | relative_url }}#janes-office). The tour, the scenes and the drill are still in this building for now.
+
 ## Architecture
 
 The design: five networks, with traffic between them denied by default. Nothing in the lab will be able to reach my home network, and Doe Corp will send its logs to Security without being able to read or delete them.
