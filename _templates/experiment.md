@@ -39,7 +39,7 @@ TODO The steps, in order.
 
 ## What I saw
 
-TODO Logs, screenshots and numbers. Say which parts are simulated.
+TODO Logs, screenshots and numbers, including what failed or surprised me. Say which parts are simulated.
 
 ## What I changed
 

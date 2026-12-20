@@ -10,6 +10,14 @@ Written by Jane, documenting the journey along the way.
 
 **This repo is public.** No IP addresses, serial numbers, credentials, locations or real people, in files, photos or commit messages. Real results only.
 
+## What it's for
+
+Learning, and enjoying it. The lab, the articles and Doe Corp can each stand alone: a small discovery is enough for a post, and an experiment doesn't need an episode.
+
+- **Failure counts.** An experiment that didn't work is still `label: tested`, and its `result` says what happened. Wrong assumptions, abandoned designs and fixes are worth writing up.
+- **The lab leads.** The building can show something new once it's real. Until then it's labelled planned or simulated.
+- **Keep it easy.** No deadlines or points. If a new idea would make publishing harder, leave it out.
+
 ## Copyright
 
 The MIT licence in `LICENSE` covers the parts that came from the Jekyll Now template, by Barry Clark. Everything else is all rights reserved unless a file says otherwise, including AwareByte, Doe Corp, the characters, the artwork and the articles. `COPYRIGHT.md` has the details, and credits for other people's work. `copyright-page.md` is the same thing for visitors, at `/copyright/`: change both together.

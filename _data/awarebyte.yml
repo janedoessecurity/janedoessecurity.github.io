@@ -3,7 +3,7 @@
 # The six staff come from _data/staff.yml and the rooms from _data/hq.yml, so nothing about them is repeated here.
 
 tagline: "Security awareness worth watching."
-supporting: "Real security lessons. Fictional employees. Questionable management."
+supporting: "Fictional incidents. Real security lessons. Strangely familiar colleagues."
 welcome: "Welcome to Doe Corp."
 intro:
   - "A perfectly ordinary company with a slightly above-average number of security incidents."
