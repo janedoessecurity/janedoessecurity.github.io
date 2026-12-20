@@ -27,14 +27,22 @@ Doe Corp may be fictional, but its infrastructure is very real. Explore the phys
 
 ## Doe Corp HQ
 
-{% include label.html id="simulated" %} The same lab, drawn as a building. The scenes are scripted, not live. Pick a room to see what it stands for, click the staff to meet them, and switch views to see the firewall policy or follow a sign-in through the logs. Hold the AZ-5 button for two seconds to run an emergency shutdown drill.
+{% include label.html id="simulated" %} A small fictional office where everybody is called Doe. Click the staff to see who they are, or click the room at the back to visit Jane&rsquo;s Office, where the things on the shelves lead to the real work.
+
+<div class="doe-corp-hq doe-corp-hq-wide">
+    <iframe id="office" src="{{ '/doe-corp-hq/small/' | relative_url }}" title="The Doe Corp office on a rainy day: desks with lamps, a kitchenette with a sofa, and Jane's security room" loading="lazy"></iframe>
+</div>
+
+[Open the office on its own page]({{ '/doe-corp-hq/small/' | relative_url }}), or go straight to [Jane&rsquo;s Office]({{ '/doe-corp-hq/small/' | relative_url }}#janes-office).
+
+### The original building
+
+{% include label.html id="simulated" %} The first version of Doe Corp, with a room for every part of the lab. The scenes are scripted, not live. Pick a room to see what it stands for, click the staff to meet them, and switch views to see the firewall policy or follow a sign-in through the logs. Hold the AZ-5 button for two seconds to run an emergency shutdown drill.
 
 {% include doe-corp-hq.html name="hq" scene="building-tour" drill=true wide=true autoplay=false title="Animated tour of Doe Corp HQ: each room is a network, each wall is a firewall rule, with reception as the login page, a security room receiving logs through a one-way pipe, the street playing the internet and my home kept behind a fence" %}
 {% include kay.html page="lab" %}
 
 {% include hq-doors.html %}
-
-**New:** Doe Corp is moving somewhere smaller. [Look round the new office]({{ '/doe-corp-hq/small/' | relative_url }}), or go straight to [Jane's Office]({{ '/doe-corp-hq/small/' | relative_url }}#janes-office). The tour, the scenes and the drill are still in this building for now.
 
 ## Architecture
 
