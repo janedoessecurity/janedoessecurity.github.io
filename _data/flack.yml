@@ -38,6 +38,7 @@ people:
     - { presence: online, text: "Reading the logs." }
     - { presence: online, text: "Researching something interesting." }
     - { presence: away, text: "Available asynchronously." }
+    - { presence: online, text: "Please feel free to include the question." }
   clive:
     - { presence: away, text: "In the cupboard." }
     - { presence: away, text: "Investigating a noise." }
@@ -64,6 +65,7 @@ people:
     - { presence: online, text: "Available under protest." }
     - { presence: busy, text: "Reproducing the unreproducible." }
     - { presence: online, text: "Technically available." }
+    - { presence: online, text: "This user requires a payload with their greeting." }
     - { presence: online, text: "Reading the documentation." }
     - { presence: busy, text: "In a meeting with my debugger." }
     - { presence: online, text: "It works locally." }
@@ -81,6 +83,7 @@ chats:
     unread: 2
     messages:
       - { day: Monday, at: "08:56", from: kay, text: "Morning everyone! There's a delivery at the front desk for whoever ordered a single envelope.", react: { eyes: [viktor] } }
+      - { at: "08:59", from: alan, text: "Happy Monday, everyone! Remember, pressure creates diamonds. Let's make this our most productive week yet! P.S. Due to budget constraints, we won't be recruiting this quarter.", react: { thumbs-up: [alan] } }
       - { at: "09:04", from: barbara, text: "That is mine. It contains an envelope." }
       - { at: "14:20", from: clive, text: "The lights in the corridor will flicker at three. If they don't flicker, please let me know." }
       - { day: Tuesday, at: "09:30", from: alan, text: "Fantastic news. Following feedback regarding the number of notifications, we've created a dedicated channel to address this.", notify: all, react: { party: [alan] } }
@@ -279,6 +282,30 @@ chats:
       - { at: "09:29", from: jane, text: "What about?" }
       - { at: "09:46", from: alan, text: "Might be easier to jump on a call." }
       - { at: "09:46", system: "Jane has enabled Do Not Disturb." }
+      - { at: "17:20", from: alan, text: "What I was going to say this morning: the board wanted to cut your logging budget. I've told them no." }
+      - { at: "17:22", from: jane, text: "Thank you, Alan. Really." }
+      - { at: "17:22", from: jane, text: "You could have opened with that.", react: { heart: [alan] } }
+
+  - id: kay-clive
+    with: [kay, clive]
+    messages:
+      - { day: Monday, at: "10:05", from: kay, text: "Any update on my keyboard?" }
+      - { at: "10:11", from: clive, text: "What's the ticket number?" }
+      - { at: "10:12", from: kay, text: "I mentioned it to you on Friday." }
+      - { at: "10:13", from: clive, text: "Right. The verbal ticketing system." }
+      - { day: Tuesday, at: "15:40", from: clive, text: "There's a new keyboard on your desk." }
+      - { at: "15:41", from: kay, text: "But I never raised the ticket!" }
+      - { at: "15:43", from: clive, text: "You've had a long day." }
+      - { at: "15:55", from: kay, text: "There's a cup of tea outside the server room. Outside, not in. I remembered.", react: { heart: [clive] } }
+
+  - id: barbara-alan
+    with: [barbara, alan]
+    messages:
+      - { day: Monday, at: "16:32", from: barbara, text: "Slide 6 of your board presentation says we grew by 40%. It was 4.0%." }
+      - { at: "16:35", from: alan, text: "You read the whole thing?" }
+      - { at: "16:36", from: barbara, text: "There is a corrected copy in your folder." }
+      - { day: Tuesday, at: "17:05", from: alan, text: "They loved slide 6." }
+      - { at: "17:06", from: barbara, text: "It had the advantage of being true.", react: { heart: [alan] } }
 
   - id: kay-jane
     with: [kay, jane]

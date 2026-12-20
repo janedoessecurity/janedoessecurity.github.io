@@ -8,6 +8,8 @@ div.kay p{display:grid;flex:1;min-width:0;margin:0;font:15px/1.45 'JetBrains Mon
 .kay p span,.kay p i{grid-area:2/1;font-style:normal}
 .kay p i{visibility:hidden}
 .kay b{font-size:13px;color:var(--w-brand)}
+.kay b small{margin-left:6px;font-size:12px;font-weight:400;color:var(--w-ink-2)}
 div.kay.is-on p{color:var(--w-ink)}
 :root .kay button{flex:none;min-width:52px;min-height:32px}
+@media (max-width:520px){ .kay{flex-wrap:wrap} div.kay p{flex:1 1 calc(100% - 70px)} .kay button:first-of-type{margin-left:auto} }
 .doe-corp-hq+.kay,.doe-corp-hq+link+.kay{margin:-1em 0 1.5em}

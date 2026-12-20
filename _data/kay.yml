@@ -1,5 +1,7 @@
 # Kay's reception announcements, on /departments/ and /lab/ only (never in posts).
-# At most one per visit, on about one visit in three. Add ?kay to the address to hear one straight away.
+# On about one visit in three, and then up to three in a visit, four minutes apart. Never the same one twice in a visit.
+# Add ?kay to the address to hear one straight away, and the next ones ten seconds apart.
+# They're all made up, and the bar says so. Real progress on the lab goes in _data/lab.yml.
 # room + state: only while that room in departments.yml is in that state (open or building)
 # when: night (midnight to 6am) | friday (Friday from noon), by the reader's own clock. These are picked first.
 # page: departments | lab. Leave it out for both.
@@ -24,3 +26,13 @@
 - { text: "Security are investigating. I've already got a theory." }
 - { text: "It's quiet. I'm sure that's fine." }
 - { text: "Alan has called a brief meeting. Lunch arrangements may need to be reconsidered." }
+- { text: "Staff are reminded that making eye contact with Clive does not constitute raising a support ticket." }
+- { text: "The meeting to discuss meeting fatigue has been extended by thirty minutes." }
+- { text: "Staff are reminded that Barry cannot approve annual leave." }
+- { text: "The anonymous employee survey closes today. Management knows who has yet to respond." }
+- { text: "The paperless office initiative has been postponed due to a shortage of toner." }
+- { text: "Please stop replying all to the email asking staff to stop replying all." }
+- { text: "Clive would like to establish who moved his cable." }
+- { text: "Barbara has requested that the word 'urgent' be used responsibly." }
+- { text: "Viktor has requested clarification on what management means by a quick technical change." }
+- { text: "Jane has declined a meeting. No further action is required." }

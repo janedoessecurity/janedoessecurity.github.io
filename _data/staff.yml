@@ -324,10 +324,16 @@ conversations:
   - [[alan, "The AI supplier says they take security very seriously."], [viktor, "Excellent. Did they mention what they actually do?"]]
   - [[kay, "There's a man at the door who says he's from IT."], [clive, "I'm from IT."], [kay, "That's what I told him."]]
 
+  - [[alan, "The survey is completely anonymous."], [jane, "How many security engineers do we employ?"]]
+  - [[kay, "I thought you knew everything about AI?"], [viktor, "I did. On Wednesday."]]
+  - [[viktor, "That was a good hour."], [jane, "We didn't say anything."], [viktor, "Exactly."]]
+  - [[clive, "Do you remember when there was only one form?"], [barbara, "I designed it."]]
+
 # Much rarer: two of these join the list above each time round
 rarely:
   - [[jane, "I've spent forty minutes trying to find out why that account was disabled."], [clive, "He left."], [jane, "Ah."], [clive, "In March."]]
   - [[clive, "The printer's working."], [jane, "Should I be worried?"]]
+  - [[kay, "Is this about the laminator again?"], [barbara, "We agreed never to discuss the laminator."]]
   - [[clive, "That bird's been more reliable than the printer."]]
   - [[viktor, "An impressive amount of observability for something that eats seeds."]]
   - [[kay, "Has anyone remembered Barry's birthday?"], [barbara, "I still haven't received his mandatory training certificate."]]

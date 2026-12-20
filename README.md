@@ -257,7 +257,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml` |
 | Book verdicts and the typewriter | `_data/verdicts.yml` |
-| Kay's announcements | `_data/kay.yml`. Add `?kay` to the address to hear one straight away |
+| Kay's announcements | `_data/kay.yml`. Jokes only, never lab status. Add `?kay` to the address to hear one straight away |
 | Volumes (the floppies) | `_data/volumes.yml` |
 | Terminal (the `>_` button, or the backtick key) | `terminal.js`. Posts, volumes and `status` update themselves |
 | Lab Defragmenter | nothing: it counts posts, the status list, attacks and books |
