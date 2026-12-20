@@ -1,0 +1,26 @@
+{%- comment -%} Detection records, from _data/detections.yml. A missing field has no row. {%- endcomment -%}
+{% for r in site.data.detections %}{% assign src = site.data.telemetry | where: "id", r.source | first %}<details class="rec retro-win" id="{{ r.ref }}">
+<summary><span class="rec-ref">{{ r.ref }}</span> <b>{{ r.name }}</b> <span class="rec-tags">{% include label.html id=r.label %} {% include check.html id=r.check %}</span></summary>
+<div class="retro-well rec-in"><dl class="rec-dl">
+<div><dt>Objective</dt><dd>{{ r.objective }}</dd></div>
+<div><dt>Hypothesis</dt><dd>{{ r.hypothesis }}</dd></div>
+<div><dt>ATT&amp;CK</dt><dd>{% for t in r.attack %}{% include attack-badge.html id=t %} {% endfor %}</dd></div>
+<div><dt>Data source</dt><dd><a href="{{ '/lab/architecture/' | relative_url }}#telemetry">{{ src.name }}</a>: {% for e in r.events %}<code>{{ e }}</code> {% endfor %}events, using {{ r.fields | join: ", " }}</dd></div>
+<div><dt>Logic</dt><dd>{{ r.logic }}</dd></div>
+{% if r.severity %}<div><dt>Severity</dt><dd>{{ r.severity }}</dd></div>
+{% endif %}<div><dt>Expected</dt><dd>{{ r.expected }}</dd></div>
+{% if r.observed %}<div><dt>Observed</dt><dd>{{ r.observed }}</dd></div>
+{% endif %}{% if r.tests %}<div><dt>Tests</dt><dd><ul>{% for t in r.tests %}<li><b>{{ t.kind }}.</b> {{ t.what }}. {{ t.result }}. {% if t.evidence %}{% include rec.html id=t.evidence %}{% endif %}</li>{% endfor %}</ul></dd></div>
+{% endif %}<div><dt>False positives</dt><dd>{{ r.false_positives }}</dd></div>
+<div><dt>Limitations</dt><dd>{{ r.limitations }}</dd></div>
+{% if r.guidance %}<div><dt>When it fires</dt><dd>{{ r.guidance }}</dd></div>
+{% endif %}{% if r.data_quality %}<div><dt>Data quality</dt><dd>{{ r.data_quality }}</dd></div>
+{% endif %}{% if r.maintenance %}<div><dt>Maintenance</dt><dd>{{ r.maintenance }}</dd></div>
+{% endif %}{% if r.history %}<div><dt>History</dt><dd><ul>{% for h in r.history %}<li>Version {{ h.version }}, {{ h.date | date: "%d %b %Y" }}. {{ h.what }}</li>{% endfor %}</ul></dd></div>
+{% endif %}{% if r.evidence %}<div><dt>Evidence</dt><dd>{% for e in r.evidence %}{% include rec.html id=e name=true %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}{% if r.cases %}<div><dt>Case file</dt><dd>{% for e in r.cases %}{% include rec.html id=e name=true %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}{% if r.posts %}<div><dt>Write-up</dt><dd>{% include lab-posts.html list=r.posts %}</dd></div>
+{% endif %}{% if r.reviewed %}<div><dt>Last reviewed</dt><dd>{{ r.reviewed | date: "%d %B %Y" }}</dd></div>
+{% endif %}</dl></div>
+</details>
+{% endfor %}

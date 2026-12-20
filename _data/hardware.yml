@@ -21,6 +21,7 @@ racks:
 # For the stack table:  phase, kit, job (leave out phase to keep something off the table)
 # For the rack:         rack, name, art, at, status, note, purpose, doe_corp, concepts, links, blueprint
 #   (YAML reads a bare on, off, yes or no as true or false, so don't use those as names)
+#   spec, needs, limits: optional lines in the inspector. records: decisions, detections and control tests it goes with, such as [ADR-001, CV-001]
 #   at:      { unit: 1, height: 2 } = screwed in, counting down from the top; halves are fine
 #            { place: top, x: 33 } or { place: tray, x: 47 } = standing on the top or the bottom tray, x is % across
 #            { place: tray, x: 25, back: true } = at the back of the tray.   { place: side } = the lighting strip
@@ -35,6 +36,8 @@ items:
     at: { unit: 1, height: 2 }
     status: online
     note: "Running Doe Corp HQ, driven by Pi 1."
+    needs: "Pi 1, and Keycloak's sign-in log."
+    records: [DR-001, DR-002]
     purpose: "Shows what's happening in the lab at a glance. It follows Keycloak's sign-in log and changes when something does."
     doe_corp: "The window into the office. Staff arrive when they sign in, and a red panel appears when a detection rule fires."
     concepts: [Security monitoring, Alert design, Failed sign-in detection, Password spray detection]
@@ -63,6 +66,8 @@ items:
     at: { place: tray, x: 47 }
     status: online
     note: "Online behind my home router. The firewall rules come next."
+    limits: "No built-in controller, and double NAT behind the home router."
+    records: [ADR-001, ADR-002, ADR-003]
     purpose: "Routes traffic between the lab's networks, and will enforce the firewall rules that keep them apart."
     doe_corp: "Security on every door. If no rule says you can come in, you can't."
     concepts: [Default deny, Firewall policy, Intrusion detection and prevention, Keeping the lab away from home]
@@ -81,6 +86,8 @@ items:
     at: { unit: 3.5, height: 1 }
     status: fitted
     note: "In the rack. The five networks still have to be set up on it."
+    spec: "8 ports, with PoE saved for an access point later."
+    records: [ADR-004, ADR-008]
     purpose: "Connects everything in the lab, and keeps each device on the network it's meant to be on."
     doe_corp: "The corridors between the rooms. Each network is a separate room, even though they all share one switch."
     concepts: [Network segmentation, VLANs, Limiting lateral movement]
@@ -107,6 +114,9 @@ items:
     at: { place: tray, x: 26, back: true }
     status: online
     note: "Running Keycloak on its own for the early experiments, until the networks are up."
+    spec: "8GB of memory, a 64GB microSD card and the official 27W power supply."
+    limits: "Everything tested so far depends on this one Pi."
+    records: [ADR-006, ADR-009, CV-001, CV-002]
     purpose: "Runs Keycloak, the sign-in system that the first attacks and detections are tested on."
     doe_corp: "The front door. Every member of staff signs in here, and so does anyone pretending to be one."
     concepts: [Identity and access management, Password spraying, Account lockout, Passkeys and MFA]

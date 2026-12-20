@@ -2,12 +2,20 @@
   The lab's own menu, on /lab/ and every page that belongs to it. Say which tab is lit: {% raw %}{% include lab-nav.html at="evidence" %}{% endraw %}
   On /lab/ the tab follows the section you're reading.
 {%- endcomment -%}
-{%- assign tabs = "overview:Overview,behind-the-pixels:The Rack,doe-corp-hq:Doe Corp,architecture:Architecture,experiments:Experiments,case-files:Case Files,evidence:Evidence,build-log:Build Log" | split: "," -%}
+{%- assign tabs = "overview:Overview,behind-the-pixels:The Rack,doe-corp-hq:Doe Corp HQ,architecture:Architecture,experiments:Experiments,evidence:Evidence,build-log:Build Log" | split: "," -%}
 <nav class="lab-nav{% if page.url == '/lab/' %} lab-nav-follow{% endif %}" id="lab-nav" aria-label="The lab">
 {%- for t in tabs %}{% assign b = t | split: ":" %}
 <a href="{{ '/lab/' | relative_url }}#{{ b[0] }}"{% if include.at == b[0] %} aria-current="true"{% endif %}>{{ b[1] }}</a>
 {%- endfor %}
 </nav>
+<script>
+// A link to something folded away opens it
+(function () {
+  function open() { var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))), d = t; if (!t) return; for (; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true; if (t.matches('details, details *')) t.scrollIntoView(); }
+  addEventListener('hashchange', open); document.addEventListener('DOMContentLoaded', open);
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname && a.hash === location.hash) setTimeout(open); });
+})();
+</script>
 {%- if page.url == '/lab/' %}
 <script>
 // Light up the section being read

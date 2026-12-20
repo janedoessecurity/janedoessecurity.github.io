@@ -125,7 +125,7 @@ def source():
     lab = (ROOT / "_data/lab.yml").read_text()   # the status list at the top of /lab/
     for what, label in re.findall(r"(?m)^  - \{ what: ([\w-]+), label: ([\w-]+)", lab):
         if label not in labels: yield f"_data/lab.yml: {what} has label {label}, which isn't in _data/labels.yml"
-    if len(re.findall(r"(?m)^  - \{ what:", lab)) != len(re.findall(r"(?m)^  - \{ what: [\w-]+, label: [\w-]+, detail: \S", lab)): yield "_data/lab.yml: every line needs what, label and detail, in that order"
+    if not re.search(r"(?m)^updated: \d{4}-\d\d-\d\d$", lab): yield "_data/lab.yml needs `updated:`"
     for line in re.findall(r"(?m)^  - (.*)$", lab.split("\nlog:\n")[1].split("\nideas:")[0].split("\n#")[0]):
         if not re.match(r"\{ date: \d{4}-\d\d-\d\d, what: \S", line): yield f"_data/lab.yml: each line under `log:` needs a date and then what, not: {line[:50]}"
     for name in re.findall(r"(?m)^  (?:post:|-) (/[\w-]+/)$", (ROOT / "_data/home.yml").read_text()):
@@ -512,6 +512,69 @@ def canary(site):
     for text in re.findall(r'"((?:[^"\\\\]|\\\\.)*)"', json.dumps(c)):
         if re.search(r"\b\d{1,3}(?:\.\d{1,3}){3}\b|\b(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\b|@[\w-]+\.|\bVLAN \d", text): yield f"{at}: {text[:60]!r} looks like a real network detail"
 
+def records(site):
+    """The lab's numbered records: they point at real things, agree with each other, and claim nothing without evidence."""
+    try: d = json.loads((site / "lab/records.json").read_text())
+    except (OSError, ValueError) as e: yield f"lab/records.json is missing or broken ({e})"; return
+    labels, checks = d["labels"], d["checks"]; proof = {e["ref"] for e in d["evidence"] if e.get("approved")}; tested = {e["ref"] for e in d["evidence"] if e.get("approved") and e["label"] == "tested"}
+    cases = {c["ref"]: c for c in d["cases"]}; logs = {t["id"] for t in d["telemetry"]}; home = lambda kind: {r["ref"] for r in d[kind]}
+    known = proof | set(cases) | home("detections") | home("validations") | home("decisions") | home("policies") | home("exercises")
+    need = {"detections": ("DR", "name version label check objective hypothesis attack source events fields logic expected false_positives limitations"), "validations": ("CV", "control objective label scenario expected check"),
+            "decisions": ("ADR", "title date status decision why"), "policies": ("FW", "from to service action why label check"), "exercises": ("EX", "name date label scenario real")}
+    for kind, (code, keys) in need.items():
+        seen = set()
+        for r in d[kind]:
+            at = f"_data/{kind}.yml: {r.get('ref')}"
+            if not re.fullmatch(code + r"-\d{3}", str(r.get("ref"))): yield f"{at} should look like {code}-001"
+            if r.get("ref") in seen: yield f"{at} is used twice"
+            seen.add(r.get("ref"))
+            if gone := [k for k in keys.split() if not r.get(k)]: yield f"{at} needs {', '.join(gone)}"
+            if "label" in r and r["label"] not in labels: yield f"{at}: {r['label']} isn't in _data/labels.yml"
+            if "check" in r and r["check"] not in checks: yield f"{at}: {r['check']} isn't in _data/validation.yml"
+            if re.search(r"\bTODO\b", json.dumps(r)): yield f"{at} still has a TODO"
+            for e in (r.get("evidence") or []) + ([r["design"]] if r.get("design") else []):
+                if e not in proof: yield f"{at}: {e} isn't approved evidence"
+            for c in (r.get("cases") or []) + ([r["case"]] if r.get("case") else []):
+                if c not in cases: yield f"{at}: there's no case {c}"
+            if r.get("by") and r["by"] not in known: yield f"{at}: there's no {r['by']}"
+            for u in r.get("posts") or []:
+                if not any(f"/{p.stem[11:]}/" == u.split("#")[0] for p in (ROOT / "_posts").glob("*.md")): yield f"{at}: there's no post at {u}"
+            for ref in re.findall(r"\b(?:ADR|DR|CV|FW|EX|EV|CF)-\d{3}\b", json.dumps(r)):
+                if ref not in known: yield f"{at} mentions {ref}, which doesn't exist"
+            if r.get("check", "not-evaluated") != "not-evaluated":
+                if not set(r.get("evidence") or []) & tested: yield f"{at} says it's been tested, so it needs tested evidence"
+                if kind == "detections" and not (r.get("tests") and r.get("observed")): yield f"{at} says it's been tested, so it needs `tests:` and `observed:`"
+                if kind == "validations" and not (r.get("actual") and r.get("tested") and r.get("limitations")): yield f"{at} says it's been tested, so it needs actual, tested and limitations"
+            elif r.get("actual") or r.get("tested") or r.get("observed"): yield f"{at} isn't evaluated, so it can't have results"
+            if kind == "exercises" and r.get("measured") and not r.get("timeline"): yield f"{at} has measurements, so it needs the timeline they came from"
+    for r in d["detections"]:
+        if r.get("source") not in logs: yield f"_data/detections.yml: {r['ref']}: {r.get('source')} isn't in _data/telemetry.yml"
+    same = {"worked": "validated", "no effect": "failed", "to try": "not-evaluated"}   # a case and its control test have to tell the same story
+    for v in d["validations"]:
+        if v.get("case") in cases and v.get("mitigation"):
+            o = [c.get("outcome") for c in cases[v["case"]].get("controls") or [] if c["id"] == v["mitigation"]]
+            if not o: yield f"_data/validations.yml: {v['ref']}: {v['case']} has no control {v['mitigation']}"
+            elif same.get(o[0]) != v["check"]: yield f"_data/validations.yml: {v['ref']} is {v['check']}, but {v['case']} says `{o[0]}` for {v['mitigation']}"
+    for c in d["cases"]:
+        if c.get("detected") and not any(c["ref"] in (r.get("cases") or []) for r in d["detections"]): yield f"_data/cases.yml: {c['ref']} was detected, so a record in _data/detections.yml should say by what"
+    lab = d["lab"]
+    if cases.get(lab["featured"], {}).get("progress") != "tested": yield f"_data/lab.yml: featured has to be a tested case, not {lab['featured']}"
+    for s in lab["status"]:
+        if s.get("label") not in labels or s.get("check") not in checks or not s.get("detail"): yield f"_data/lab.yml: {s.get('what')} needs a label, a check and a detail that exist"
+    for s in lab["system"]:
+        if not s.get("value") or s.get("label") and s["label"] not in labels: yield f"_data/lab.yml: system line {s.get('what') or s.get('value')} needs a value, and a label that exists"
+    for e in lab["log"]:
+        if e.get("photo") and not (e.get("alt") and e.get("width") and e.get("height") and (ROOT / e["photo"].lstrip("/")).is_file()): yield f"_data/lab.yml: the photo for {e['date']} needs alt, width, height and a real file"
+    for t in d["telemetry"]:
+        if t.get("label") not in labels: yield f"_data/telemetry.yml: {t['id']} needs a label from _data/labels.yml"
+    for flows in d["topology"].values():
+        for p in flows:
+            for b in (b for f in p["flows"] for b in f):
+                if b.get("label") and b["label"] not in labels: yield f"_data/topology.yml: {b['what']} has label {b['label']}, which isn't in _data/labels.yml"
+    for i in d["hardware"]:
+        for r in i.get("records") or []:
+            if r not in known: yield f"_data/hardware.yml: {i['id']} lists {r}, which doesn't exist"
+
 def built(site):
     pages = {}
     for f in sorted(site.rglob("*.html")):
@@ -527,7 +590,7 @@ def built(site):
     for link, wrong in janes_office(site):
         if wrong: yield f"doe-corp-hq/small/shelves.json: {wrong}"
         elif site / "doe-corp-hq/small/index.html" in pages: pages[site / "doe-corp-hq/small/index.html"].links.append(link)
-    yield from flack(site); yield from authur(site); yield from canary(site)
+    yield from records(site); yield from flack(site); yield from authur(site); yield from canary(site)
     if (site / "awarebyte").is_dir(): yield from episodes(site)
     art = site / "doe-corp-hq/art"; stamp = hashlib.sha256(b"".join((art / n).read_bytes() for n in ("cast.json", "cast.webp", "sprites-half.webp", "sprites.json", "sprites.webp"))).hexdigest()[:10]
     if (site / "doe-corp-hq/index.html").read_text().count(f"?v={stamp}'") != 3: yield "doe-corp-hq/index.html was built before its art changed, so returning visitors would see the wrong people. Run build-embed.sh again"

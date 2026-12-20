@@ -1,0 +1,2 @@
+{%- comment -%} Whether something's been shown to work, from _data/validation.yml. Usage: {% raw %}{% include check.html id="partial" %}{% endraw %} {%- endcomment -%}
+{%- assign ck = site.data.validation[include.id] -%}{%- if ck -%}<b class="retro-tag {{ ck.tag }} ck-{{ include.id }}" title="{{ ck.about }}">{{ ck.name }}</b>{%- endif -%}

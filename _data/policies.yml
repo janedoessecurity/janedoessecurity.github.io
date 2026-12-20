@@ -1,0 +1,8 @@
+# The firewall policy, one record per rule. Shown under the matrix on /lab/architecture/#firewall-policy. The same policy is published as EV-002.
+# label: how far it's been built. check: whether it's been shown to work, from _data/validation.yml. When one is tested, add evidence: [EV-0XX]
+- { ref: FW-001, from: Home, to: Every lab network, service: "TCP 22, 443, 8443, 3000", action: allow, why: "SSH, the apps, Keycloak and Grafana, for managing the lab", label: designed, check: not-evaluated }
+- { ref: FW-002, from: Staff, to: Pi 1 on Servers, service: "TCP 443, 8443", action: allow, why: "Staff use the apps and sign in through Keycloak", label: designed, check: not-evaluated }
+- { ref: FW-003, from: Outside, to: Pi 1 on Servers, service: TCP 8443, action: allow, why: "The attacker sees the sign-in page and nothing else", label: designed, check: not-evaluated }
+- { ref: FW-004, from: Servers, to: Loki on Security, service: "TCP 3100, push only", action: allow, why: "Logs flow one way into Security", label: designed, check: not-evaluated }
+- { ref: FW-005, from: Any lab network, to: Home, service: Everything, action: deny, why: "The lab can never reach my own devices", label: designed, check: not-evaluated }
+- { ref: FW-006, from: Servers, to: The rest of Security, service: Everything, action: deny, why: "A compromised Pi 1 can't reach Grafana or the dashboard", label: designed, check: not-evaluated }

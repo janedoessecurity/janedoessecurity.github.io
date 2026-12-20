@@ -1,0 +1,10 @@
+{%- comment -%} The firewall rules one by one, from _data/policies.yml. {%- endcomment -%}
+<div class="sec-wrap retro-win" tabindex="0" role="region" aria-label="Firewall rules, a wide table">
+<p class="retro-bar"><span>Rule by rule</span></p>
+<table class="sec-table">
+<thead><tr><th scope="col">Rule</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Service</th><th scope="col">Why</th><th scope="col">Built?</th><th scope="col">Shown to work?</th></tr></thead>
+<tbody>
+{% for f in site.data.policies %}<tr id="{{ f.ref }}"><th scope="row">{{ f.ref }}<small>{{ f.action | capitalize }}</small></th><td data-th="From">{{ f.from }}</td><td data-th="To">{{ f.to }}</td><td data-th="Service">{{ f.service }}</td><td data-th="Why">{{ f.why }}</td><td data-th="Built?">{% include label.html id=f.label %}</td><td data-th="Shown to work?">{{ site.data.validation[f.check].name }}{% for e in f.evidence %} {% include rec.html id=e %}{% endfor %}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>

@@ -1,0 +1,37 @@
+# Where the lab's evidence comes from. Shown on /lab/architecture/#telemetry. Detection records name a source by its id.
+# label: operational means it's being collected now. Leave out anything that isn't known, and it isn't shown
+- id: keycloak
+  name: Keycloak sign-in events
+  category: Authentication
+  label: operational
+  purpose: "Who tried to sign in, whether it worked, and when an account locked."
+  today: "Read on Pi 1 by the rack screen, which runs both detection rules."
+  later: "Grafana Alloy sends them to Loki on Pi 2."
+  fields: [event type, username, error, time]
+  gaps: "It records the attempt, and not the password or whether the person is who they say. If it stopped, nothing would tell me yet."
+  evidence: [EV-003]
+- id: drill
+  name: Incident drill record
+  category: Incident response
+  label: operational
+  purpose: "When an incident was declared, with the sign-in log saved at that moment."
+  today: "Started by the first red button."
+  gaps: "It has only recorded drills."
+- id: pi-logs
+  name: Pi system logs
+  category: Operating system
+  label: planned
+  purpose: "What happened on Pi 1 itself, and not only at its front door."
+  later: "Grafana Alloy sends them to Loki on Pi 2."
+- id: canary
+  name: Barry, deception and early warning
+  category: Deception
+  label: planned
+  purpose: "Somebody touched a service nobody has a reason to touch."
+  later: "OpenCanary on a Pi Zero 2 W sends an alert to Loki."
+- id: sensor
+  name: Network sensor
+  category: Network
+  label: planned
+  purpose: "A copy of the traffic between networks, read by Zeek and Suricata."
+  later: "Alerts sent to Loki."

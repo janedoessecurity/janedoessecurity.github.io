@@ -46,11 +46,12 @@ The office is the desktop, and DoeOS is the taskbar, Start menu and windows over
 - People: `_data/staff.yml`. Every program uses the same ids, and first names only.
 - Posts: one Markdown file. Lists, tags, the build log, related posts and Jane's Office find it themselves.
 - Evidence, attacks, hardware, books: one file each in `_data/`. Name a post there and the link works both ways.
+- Decisions (ADR), detections (DR), control tests (CV), firewall rules (FW) and exercises (EX): numbered records, one file each in `_data/`. The ATT&CK table is made from them, so it has no file of its own.
 - Human and technical sides: an episode lists its posts under `behind:`, a post or piece of evidence lists `staff:`, and cases in `_data/cases.yml` connect them. Only link what's accurate.
 
 ## Honesty
 
-Every claim has a label from `_data/labels.yml`. *Tested* means Jane ran it. A case has three separate statuses, for the investigation, the detection and the mitigation, because spotting an attack isn't stopping it. Never invent a result, number or achievement, and never let a scripted scene look live. AI suggestions aren't results until they've been checked in the lab.
+Every claim has a label from `_data/labels.yml`, which says how far it's been built. `_data/validation.yml` says whether it's been shown to work, and the two are never mixed. *Tested* means Jane ran it. A case has three separate statuses, for the investigation, the detection and the mitigation, because spotting an attack isn't stopping it. Never invent a result, number or achievement, and never let a scripted scene look live. AI suggestions aren't results until they've been checked in the lab.
 
 ## Privacy and security
 

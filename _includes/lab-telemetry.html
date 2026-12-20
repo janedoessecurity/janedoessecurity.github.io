@@ -1,0 +1,16 @@
+{%- comment -%} The telemetry inventory, from _data/telemetry.yml. {%- endcomment -%}
+{% for t in site.data.telemetry %}<details class="rec retro-win" id="log-{{ t.id }}">
+<summary><b>{{ t.name }}</b> <span class="rec-tags">{{ t.category }} {% include label.html id=t.label %}</span></summary>
+<div class="retro-well rec-in"><dl class="rec-dl">
+<div><dt>Shows</dt><dd>{{ t.purpose }}</dd></div>
+{% if t.today %}<div><dt>Today</dt><dd>{{ t.today }}</dd></div>
+{% endif %}{% if t.later %}<div><dt>Planned</dt><dd>{{ t.later }}</dd></div>
+{% endif %}{% if t.fields %}<div><dt>Fields used</dt><dd>{{ t.fields | join: ", " | capitalize }}</dd></div>
+{% endif %}{% if t.time_format %}<div><dt>Time format</dt><dd>{{ t.time_format }}</dd></div>
+{% endif %}{% if t.retention %}<div><dt>Kept for</dt><dd>{{ t.retention }}</dd></div>
+{% endif %}{% capture t_dr %}{% for r in site.data.detections %}{% if r.source == t.id %}{% include rec.html id=r.ref name=true %}<br>{% endif %}{% endfor %}{% endcapture %}{% if t_dr contains "<a" %}<div><dt>Detections</dt><dd>{{ t_dr }}</dd></div>
+{% endif %}{% if t.gaps %}<div><dt>Blind spots</dt><dd>{{ t.gaps }}</dd></div>
+{% endif %}{% if t.evidence %}<div><dt>Evidence</dt><dd>{% for e in t.evidence %}{% include rec.html id=e name=true %}{% endfor %}</dd></div>
+{% endif %}</dl></div>
+</details>
+{% endfor %}

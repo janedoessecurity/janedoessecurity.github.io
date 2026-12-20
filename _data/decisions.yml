@@ -1,0 +1,101 @@
+# Architecture decision records. They show on /lab/architecture/#decisions, and the rack links to them.
+# Every reason here is one Jane has already published. Never fill a gap with a guess: leave the line out.
+# status: accepted, replaced or proposed. To change your mind, add a new record and set the old one to replaced, with by: ADR-0XX
+# Copy the decision part of _templates/lab-records.yml to add one. Only ref, title, date, status, decision and why are needed.
+- ref: ADR-001
+  title: UniFi Gateway Lite as the firewall
+  date: 2026-12-01
+  status: accepted
+  context: "The lab needs VLANs, firewall rules between them, and intrusion detection and prevention."
+  options: ["Cloud Gateway Ultra: the first choice, but sold out everywhere in the UK", "Cloud Gateway Max: more than this lab needs", "Gateway Lite: does the jobs that matter, at a lower price"]
+  decision: "Use the Gateway Lite."
+  why: "It covers the VLANs, the rules between them and IDS/IPS, for less."
+  tradeoffs: "It has no built-in controller, so that has to run somewhere else. See ADR-002."
+  posts: ["/building-my-home-security-lab/#decisions-worth-explaining"]
+- ref: ADR-002
+  title: The UniFi controller never runs on Pi 1
+  date: 2026-12-01
+  status: accepted
+  context: "The Gateway Lite is set up through the UniFi Network Application, which needs a home."
+  decision: "Start it on my laptop, then move it to Pi 2 on the Security network."
+  why: "Pi 1 is the machine I attack. The box that controls the network shouldn't be the one I'm trying to compromise."
+  security: "Taking over Pi 1 shouldn't hand anyone the firewall."
+  posts: ["/building-my-home-security-lab/#decisions-worth-explaining"]
+- ref: ADR-003
+  title: The gateway sits behind my home router
+  date: 2026-12-01
+  status: accepted
+  options: ["Replace the home router", "Plug the gateway in behind it"]
+  decision: "Put it behind the router."
+  why: "Breaking the lab doesn't break the internet at home."
+  tradeoffs: "Double NAT. That's fine for a lab that isn't exposed to the internet."
+  revisit: "If the lab ever needs to be reached from the internet."
+  posts: ["/building-my-home-security-lab/#decisions-worth-explaining"]
+- ref: ADR-004
+  title: Official power supplies, not PoE
+  date: 2026-12-01
+  status: accepted
+  context: "The switch could power the Pis over their network cables."
+  options: ["A PoE board for each Pi", "The official 27W supplies"]
+  decision: "Use the official supplies, and save PoE for the access point."
+  why: "Simpler and cheaper than buying a board for every Pi."
+  posts: ["/building-my-home-security-lab/#decisions-worth-explaining"]
+- ref: ADR-005
+  title: A high-endurance card for Pi 2, not an SSD yet
+  date: 2026-12-01
+  status: accepted
+  context: "Loki writes logs all day, and constant small writes wear out ordinary SD cards."
+  options: ["An ordinary microSD card", "A high-endurance card, made for dashcams and CCTV", "An SSD"]
+  decision: "Start on a 128GB high-endurance card."
+  why: "An SSD is the proper fix, but prices are high at the moment."
+  tradeoffs: "A card can still die. The configuration is kept in git, so that means a rebuild and not lost work."
+  revisit: "When SSD prices fall. The rack mount already has NVMe boards."
+  posts: ["/building-my-home-security-lab/#decisions-worth-explaining"]
+- ref: ADR-006
+  title: One Pi first
+  date: 2026-12-01
+  status: accepted
+  decision: "Run phase one on a single Pi, and add more as the setup proves itself."
+  why: "Each new Pi is a chance to check the firewall rules still do what I think they do."
+  limitations: "Until then, everything tested so far has run on one machine with no separate networks."
+  posts: ["/building-my-home-security-lab/#decisions-worth-explaining"]
+- ref: ADR-007
+  title: Logs only go one way
+  date: 2026-12-01
+  status: accepted
+  context: "Doe Corp has to send its logs to Security. If an attacker takes over Doe Corp, the evidence should survive."
+  problem: "Loki takes new logs and answers queries on the same port, 3100. A firewall rule can't make it write-only."
+  decision: "Allow only port 3100 from Servers to Security, with a small reverse proxy in front of Loki that accepts the push address and refuses everything else."
+  why: "A network rule decides who can connect. It can't decide what they're allowed to ask for, so the application layer has to."
+  security: "Somebody on Pi 1 could still send false logs. They shouldn't be able to read or delete the real ones."
+  limitations: "Designed, and not built yet. See CV-005."
+  posts: ["/building-my-home-security-lab/#the-networks"]
+- ref: ADR-008
+  title: Five networks, denied by default
+  date: 2026-12-01
+  status: accepted
+  context: "The attacker, the company, its staff, the security tools and my own devices all share one switch."
+  decision: "Give each its own VLAN, and block everything between them unless a rule allows it."
+  why: "Every connection in the lab is then one I've chosen."
+  limitations: "Designed, and not built yet. A written rule isn't proof of isolation. See CV-004."
+  posts: ["/building-my-home-security-lab/#the-networks"]
+- ref: ADR-009
+  title: Sign-in and the apps use different ports
+  date: 2026-12-01
+  status: accepted
+  context: "Outside should see the sign-in page and nothing behind it."
+  problem: "Keycloak's admin console shares port 8443 with the sign-in page."
+  decision: "Keep Keycloak on 8443 and the apps on 443, and only let Home reach the admin paths."
+  why: "Different ports let the firewall show Outside the sign-in page without the apps."
+  limitations: "The port split is a firewall job. The admin paths need a proxy as well."
+  posts: ["/building-my-home-security-lab/#the-networks"]
+- ref: ADR-010
+  title: The emergency button starts life as a drill
+  date: 2026-12-18
+  status: accepted
+  context: "A containment button that cuts off the wrong thing can make an incident worse."
+  decision: "Both buttons start a drill first. Real containment needs the two held together for two seconds, and undoing it takes a separate command."
+  why: "I want to know how it fails before it's connected to anything that matters."
+  security: "Containment should keep my admin access, the evidence and the logs."
+  limitations: "Nothing real is cut off yet. See CV-006."
+  posts: ["/is-your-kill-switch-safe-to-press/#the-button"]

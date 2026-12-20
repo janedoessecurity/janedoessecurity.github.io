@@ -1,0 +1,11 @@
+# Incident exercises, newest first. Shown on /lab/#incident-response. Copy the exercise part of _templates/lab-records.yml to add one.
+# Times go under `measured:` only when they come from a real, recorded exercise.
+- ref: EX-001
+  name: First drill with the real buttons
+  date: 2026-12-20
+  label: simulated
+  scenario: "Declare an incident with one button, then contain it with the other."
+  real: "The buttons, the clock they start and the copy of the sign-in log."
+  pretend: "The containment. Nothing was cut off."
+  followup: "Make containment real for one test account, then run the seven tests in the post."
+  posts: [/is-your-kill-switch-safe-to-press/]

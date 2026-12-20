@@ -4,7 +4,7 @@ Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
 
 Written by Jane, documenting the journey along the way.
 
-**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [add hardware](#add-hardware) · [open a case file](#open-a-case-file) · [change the building](#change-infrastructure-view) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-or-a-verdict-on-one) · [put it live](#put-it-live)
+**How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [keep the lab's records](#keep-the-labs-records) · [add hardware](#add-hardware) · [open a case file](#open-a-case-file) · [change the building](#change-infrastructure-view) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-or-a-verdict-on-one) · [put it live](#put-it-live)
 
 **Look up:** [post settings](#post-settings) · [formatting](#formatting) · [where things live](#where-things-live) · [design system](#design-system) · [brand](#brand) · [yearly jobs](#yearly-jobs)
 
@@ -188,6 +188,33 @@ The people are fictional, but the controls are real claims about the lab. When o
 
 The window itself is the personnel script and stylesheet in `~/janedoessecurity/doe-corp-hq/`, and the portraits come from the portraits script in its `art` folder. Run the embed build script and the small office's build script after changing the window, because both views use it.
 
+## Keep the lab's records
+
+The Lab and Architecture pages fill themselves from small files in `_data/`. Say something once, and every table, case file, rack panel and post that needs it picks it up. Starters for all of them are in `_templates/lab-records.yml`.
+
+| To | Change |
+|---|---|
+| Add equipment | `_data/hardware.yml`. Use `records:` to list the decisions and tests it goes with |
+| Change how far something's been built | `label:` on its line in `_data/lab.yml`, then `updated:` at the top. Move its box in `_data/topology.yml` from target to today |
+| Say what you're working on | `now:` in `_data/lab.yml` |
+| Record a decision | `_data/decisions.yml`, as ADR-011 and so on |
+| Document a detection | `_data/detections.yml`, as DR-003 and so on |
+| Record a control test | `_data/validations.yml`, one for each control and scenario |
+| Record an incident exercise | `_data/exercises.yml` |
+| Add a log source | `_data/telemetry.yml` |
+| Add or test a firewall rule | `_data/policies.yml` |
+| Update ATT&CK | nothing. The table is built from tested cases, detections and control tests |
+| Choose the featured investigation | `featured:` in `_data/lab.yml` |
+| Add a build milestone or a dated photo | `log:` in `_data/lab.yml` |
+| Say what's different in a real company | `beyond:` on the case in `_data/cases.yml` |
+| Connect it to Doe Corp | `staff:` on the post or evidence, and `behind:` in an AwareByte episode |
+
+**Publish an investigation, in order:** run it, then [log the evidence](#log-evidence), write the post and label it `tested`, update the case in `_data/cases.yml`, add the detection and the control test, and change `updated:` in `_data/lab.yml`.
+
+**Built and proven are different questions.** `label:` says how far something's been built, from `_data/labels.yml`. `check:` says whether anyone has shown that it works, from `_data/validation.yml`. The site checks refuse a result with no tested evidence behind it, and a control test that disagrees with its case.
+
+Numbers never change and are never reused. If a line is missing nothing is shown, so leave out what you don't know.
+
 ## Add a book, or a verdict on one
 
 Each book is one entry in `_data/library.yml`. It fills the shelf at `/library/`, the book's catalogue card and the bookcase in Jane's Office.
@@ -276,11 +303,13 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | Homepage words, lab section and selected posts | `_data/home.yml` |
 | Main menu | `_layouts/default.html`. Keep it to five places, and put new features inside one of them |
 | Lab menu | `_includes/lab-nav.html`. A Markdown page joins it with `parent: /lab/` and `lab_tab: architecture` |
-| Lab status list, and build log lines with no post | `_data/lab.yml` |
-| Experiments on the lab page | nothing: it lists every post labelled `tested` |
+| The lab's System Properties, status list and build log | `_data/lab.yml` |
+| Experiments on the lab page | nothing: it lists every post labelled `tested`, after the one under `featured:` |
+| Decisions, detections, control tests, exercises, telemetry, firewall rules | [Keep the lab's records](#keep-the-labs-records) |
+| Today and target diagrams | `_data/topology.yml` |
 | What the status labels mean | `_data/labels.yml` |
 | Buttons under the viewer | `_includes/hq-doors.html` |
-| Diagram, networks, firewall policy, decisions | `architecture.md` |
+| Big diagram, networks, firewall matrix, threat model | `architecture.md` |
 | Rack and stack table | `_data/hardware.yml` |
 | Case Files and background notes | `_data/cases.yml`. Security disciplines are in `_data/disciplines.yml`, and the cabinet is drawn in `case-files.js` |
 | Evidence Locker | `_data/evidence.yml` and `evidence/files/` |

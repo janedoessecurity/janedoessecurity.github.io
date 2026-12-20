@@ -1,9 +1,9 @@
-{%- comment -%} The lab's history, oldest first: every post tagged doe-corp, and the lines under `log:` in _data/lab.yml. {%- endcomment -%}
+{%- comment -%} The engineering diary, newest first: every post tagged doe-corp, and the lines under `log:` in _data/lab.yml. {%- endcomment -%}
 {%- assign lines = "" | split: "" -%}
 {%- for e in site.data.lab.log -%}{%- capture l -%}{{ e.date | date: "%Y%m%d" }}~000~{{ forloop.index0 }}{%- endcapture -%}{%- assign lines = lines | push: l -%}{%- endfor -%}
 {%- for p in site.posts reversed -%}{%- if p.tags contains "doe-corp" -%}{%- capture l -%}{{ p.date | date: "%Y%m%d" }}~{{ forloop.index | prepend: "00" | slice: -3, 3 }}~{{ p.url }}{%- endcapture -%}{%- assign lines = lines | push: l -%}{%- endif -%}{%- endfor -%}
-{%- assign lines = lines | sort -%}
+{%- assign lines = lines | sort | reverse -%}
 <ol class="post-list build-log">
-{% for l in lines %}{% assign bit = l | split: "~" %}{% if bit[1] == "000" %}{% assign n = bit[2] | plus: 0 %}{% assign e = site.data.lab.log[n] %}<li class="log-note"><span>{{ e.what }}</span> <time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ e.date | date: "%d %b %Y" }}</time></li>
+{% for l in lines %}{% assign bit = l | split: "~" %}{% if bit[1] == "000" %}{% assign n = bit[2] | plus: 0 %}{% assign e = site.data.lab.log[n] %}<li class="log-note"><span>{{ e.what }}{% if e.more %}<small>{{ e.more }}</small>{% endif %}{% if e.photo %}<a class="log-photo" href="{{ e.photo | relative_url }}"><img src="{{ e.photo | relative_url }}" width="{{ e.width }}" height="{{ e.height }}" alt="{{ e.alt | escape }}" loading="lazy" /></a>{% endif %}</span> <time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ e.date | date: "%d %b %Y" }}</time></li>
 {% else %}{% assign p = site.posts | where: "url", bit[2] | first %}<li>{% if p.case %}<span class="case-id">DC-{{ p.case | prepend: "00" | slice: -3, 3 }}</span> {% endif %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a> {% include label.html id=p.label %} <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d %b %Y" }}</time></li>
 {% endif %}{% endfor %}</ol>

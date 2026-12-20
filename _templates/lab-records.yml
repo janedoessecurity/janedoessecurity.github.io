@@ -1,0 +1,117 @@
+# Starters for the lab's records. Copy one part into the file named above it, and delete any line you don't need. Nothing shows for a missing line.
+# Use the next free number, and never change or reuse one. Real results only.
+
+# ---- _data/decisions.yml
+- ref: ADR-011
+  title: "What was decided"
+  date: 2027-01-31
+  status: accepted                # accepted, proposed or replaced
+  decision: "What I'm doing."
+  why: "The reason that mattered most."
+  context: "What was going on."
+  problem: "What made it hard."
+  constraints: "Money, time, space, noise."
+  options: ["One: what's good and bad about it", "Two"]
+  tradeoffs: "What I gave up."
+  security: "What it means for an attacker."
+  limitations: "What it doesn't solve."
+  revisit: "What would change my mind."
+  posts: ["/a-post/#a-heading"]
+
+# ---- _data/detections.yml
+- ref: DR-003
+  name: "What it spots"
+  version: 1
+  label: designed                 # from _data/labels.yml
+  check: not-evaluated            # from _data/validation.yml
+  objective: "What it's for."
+  hypothesis: "What I think the attack looks like."
+  attack: [T1110]
+  source: keycloak                # an id from _data/telemetry.yml
+  events: [LOGIN_ERROR]
+  fields: [username, time]
+  logic: "The rule in one plain sentence."
+  severity: "How bad it is when it fires, and why."
+  expected: "What should happen."
+  observed: "What did."           # once it's been run
+  tests:                          # kind: Should fire, Should stay quiet, Ordinary activity or Known miss
+    - { kind: Should fire, what: "What was run", result: "What happened", evidence: EV-004 }
+  false_positives: "What else would set it off."
+  limitations: "How to get past it."
+  guidance: "What to check first when it fires."
+  data_quality: "Missing events, odd times, anything assumed."
+  maintenance: "What would break it."
+  history:
+    - { version: 1, date: 2027-01-31, what: "What changed, and why." }
+  evidence: [EV-004]
+  cases: [CF-003]
+  posts: [/a-post/]
+  reviewed: 2027-01-31
+
+# ---- _data/validations.yml       one for each control AND scenario
+- ref: CV-007
+  control: "The control"
+  objective: "What it's meant to stop."
+  label: operational
+  mitigation: M1032               # optional, with case: ties it to that control in _data/cases.yml
+  case: CF-001
+  cis: "6.3"                      # optional CIS Control, if it really fits
+  scenario: "What was tried."
+  expected: "What should happen."
+  check: validated
+  actual: "What did."
+  evidence: [EV-004]
+  tested: 2027-01-31
+  limitations: "What this doesn't show."
+
+# ---- _data/exercises.yml
+- ref: EX-002
+  name: "The exercise"
+  date: 2027-01-31
+  label: simulated                # or tested, if containment really happened
+  scenario: "What was meant to be going on."
+  source: "How it was noticed."
+  assessment: "What I first thought."
+  scope: "What was in it."
+  real: "What really happened."
+  pretend: "What was acted out."
+  timeline:
+    - { at: "00:00", what: "The first alert." }
+  decisions: ["What I decided, and why."]
+  objectives: "What containment was meant to achieve."
+  effects: "What it did, including what broke."
+  recovery: "How I knew it was safe to reopen."
+  measured:                       # only from the recorded timeline
+    - { what: Time to verified containment, value: "4 minutes 10 seconds" }
+  lessons: "What I learnt."
+  followup: "What happens next."
+  evidence: [EV-004]
+  posts: [/a-post/]
+
+# ---- _data/telemetry.yml
+- id: short-name
+  name: "The source"
+  category: "Network"
+  label: planned
+  purpose: "What it shows."
+  today: "Where it goes now."
+  later: "Where it will go."
+  fields: [time, source]
+  time_format: "UTC, to the second"
+  retention: "30 days"
+  gaps: "What it can't see."
+  evidence: [EV-004]
+
+# ---- _data/policies.yml
+- { ref: FW-007, from: Staff, to: Servers, service: TCP 443, action: allow, why: "Why it's needed", label: designed, check: not-evaluated }
+
+# ---- _data/lab.yml, under log:
+  - { date: 2027-01-31, what: "What happened", more: "What went wrong, or what it taught me.", photo: /images/rack-2027-01-31-640.jpg, width: 640, height: 967, alt: "What the photo shows" }
+
+# ---- _data/cases.yml: extra lines for a case, all optional
+    question: "What I wanted to know."
+    hypothesis: "What I thought would happen."
+    expected: "What should have happened."
+    improvement: "What I changed because of it."
+    beyond:                       # Beyond the Lab: what would be different in a real company. Theory, and shown as theory
+      - "Something specific to this investigation."

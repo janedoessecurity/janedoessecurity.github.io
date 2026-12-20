@@ -1,18 +1,41 @@
-# Where the lab has got to. Shown at the top of /lab/, by `status` in the terminal, and in the Lab Defragmenter. Real progress only.
-# label: from _data/labels.yml. Change `updated:` whenever you change a line
+# The front of the lab page: what it is, where it's got to and what happened. Also read by `status` in the terminal and the Lab Defragmenter. Real progress only.
+# Change `updated:` whenever you change anything above the log
 updated: 2026-12-20
+# What's on the bench at the moment. One to three lines
+now:
+  - "Setting up the UniFi controller, the five networks and their firewall rules, then proving each rule blocks what it should"
+  - "Making the second red button contain something real"
+# The investigation shown first under Experiments. Any tested case from _data/cases.yml
+featured: CF-001
+# The System Properties window. label is optional, and comes from _data/labels.yml. Only what's been checked against the real thing
+system:
+  - { what: Type, value: "Physical lab in a 10-inch rack, at home" }
+  - { what: Phase, value: "One: the gateway, the switch and the first Pi" }
+  - { what: Compute, value: "Raspberry Pi 5, 8GB", label: operational }
+  - { what: "", value: "Second Raspberry Pi 5. It's here, but not in the rack", label: planned }
+  - { what: Firewall, value: "UniFi Gateway Lite", label: operational }
+  - { what: Switching, value: "UniFi Switch Lite 8 PoE", label: installed }
+  - { what: Identity, value: "Keycloak", label: operational }
+  - { what: Monitoring, value: "Two detection rules on the rack screen", label: operational }
+  - { what: "", value: "Grafana and Loki", label: planned }
+  - { what: Storage, value: "64GB microSD in Pi 1", label: operational }
+  - { what: Networks, value: "Five VLANs, denied by default", label: designed }
+# Where each part has got to, with how far it's built (label, from _data/labels.yml) kept apart from whether it's been shown to work (check, from _data/validation.yml)
 status:
-  - { what: gateway, label: operational, detail: "the UniFi gateway is online behind my home router" }
-  - { what: sign-in, label: operational, detail: "Keycloak runs on a single Pi for the early experiments" }
-  - { what: attacks, label: tested, detail: "password guessing and password spraying" }
-  - { what: networks, label: in-progress, detail: "next: the controller, the five networks and their firewall rules, then proving each one blocks what it should" }
-  - { what: az-5, label: in-progress, detail: "the two buttons run a drill; next: making containment real" }
-  - { what: policy, label: designed, detail: "who can reach what, denied by default" }
-  - { what: lockdown, label: planned, detail: "harden Pi 1, and see what the Outside network can see when it scans it" }
-  - { what: canary, label: planned, detail: "a decoy that nobody should ever touch" }
-# Things that happened in the lab, for the build log on /lab/. Posts add themselves, so this is only for what has no post
+  - { what: gateway, label: operational, check: not-evaluated, detail: "online behind my home router, with none of the lab's rules on it yet" }
+  - { what: switch, label: installed, check: not-evaluated, detail: "in the rack, waiting for its five networks" }
+  - { what: sign-in, label: operational, check: partial, detail: "Keycloak on a single Pi. Lockout has been tested against two attacks" }
+  - { what: detection, label: operational, check: partial, detail: "two rules, each shown to catch the attack it was written for" }
+  - { what: buttons, label: operational, check: not-evaluated, detail: "they start a clock and save the sign-in log, as a drill" }
+  - { what: networks, label: designed, check: not-evaluated, detail: "five of them, and who can reach what" }
+  - { what: containment, label: designed, check: not-evaluated, detail: "nothing real is cut off yet" }
+  - { what: logging, label: planned, check: not-evaluated, detail: "Grafana and Loki on the second Pi" }
+  - { what: lockdown, label: planned, check: not-evaluated, detail: "harden Pi 1, and see what Outside can see when it scans it" }
+  - { what: canary, label: planned, check: not-evaluated, detail: "a decoy that nobody should ever touch" }
+# The engineering diary on /lab/#build-log. Posts add themselves, so this is only for what has no post. Failures belong here too
+# more: and a dated photo: are optional. See _templates/lab-records.yml
 log:
-  - { date: 2026-12-05, what: "The gateway and the switch arrived, and the build started" }
+  - { date: 2026-12-05, what: "The gateway and the switch arrived, and the build started", photo: /images/rack-2026-12-05-640.jpg, width: 640, height: 968, alt: "The rack on its first day: a screen, a patch panel, a switch and a vent panel at the top, and loose cables, a Pi and the gateway underneath" }
   - { date: 2026-12-06, what: "The gateway came online, behind my home router" }
   - { date: 2026-12-18, what: "The second Pi, the rack mount and the power supplies arrived" }
   - { date: 2026-12-20, what: "Ran the first incident drill with the real buttons. Nothing real is cut off yet" }

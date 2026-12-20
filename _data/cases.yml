@@ -7,6 +7,7 @@
 # detected:  true only if a rule caught it in the lab. Detected doesn't mean prevented
 # controls:  ATT&CK mitigations. `outcome` is worked, no effect or to try, with a `note`. One that worked makes the case "Mitigation tested"
 # posts:     the write-ups, by address. Their titles are looked up. Evidence joins by itself, when _data/evidence.yml lists the same technique
+# question, hypothesis, expected, improvement, beyond: optional, for the featured investigation and the case file. beyond is theory, and shown as theory
 # A planned case has no results, so leave out everything from `opened` to `next`. The site check makes sure, and that a claim has evidence behind it
 checked: "ATT&CK v20.1, 18 December 2026"
 tactics:   # in ATT&CK order
@@ -39,6 +40,14 @@ cases:
     updated: 2026-12-18
     lab: "On the single Pi: [caught](/watching-sign-ins-password-spray/), but [lockout missed it](/what-account-lockout-stops/). To repeat from Outside once the networks are up"
     summary: "One wrong password tried against each of six staff accounts. Counting failures per account missed it. Counting how many accounts fail together caught it."
+    question: "Would my sign-in alert notice one password tried against everybody?"
+    hypothesis: "Counting failures per account would be enough. That's what my first rule did, and it felt complete."
+    expected: "An alert while the spray was running."
+    improvement: "A second rule that asks a different question: how many accounts are failing at once?"
+    beyond:
+      - "Four accounts in five minutes suits six fictional staff. A real company needs a number taken from its own sign-ins."
+      - "Detection stops nothing by itself. Somebody has to own the alert, and know what to do when it fires."
+      - "A spray only needs one person to have reused a weak password, so a second factor matters more than a better rule."
     observations: "One wrong password on every staff account. No account fails more than once, so each one looks like an ordinary typo."
     detection: "Count how many different accounts fail together, not how often one account fails. The alert fired at the fourth account."
     controls:
@@ -62,6 +71,11 @@ cases:
     updated: 2026-12-18
     lab: "On the single Pi: [lockout stopped it](/what-account-lockout-stops/)"
     summary: "Five wrong passwords against one account. Keycloak locked it on the fifth, and after that even the right password was refused."
+    question: "Does account lockout really end a guessing attack?"
+    expected: "The account locks on the fifth wrong password."
+    beyond:
+      - "Lockout has a blast radius. Aimed at every account at once, five bad guesses each could shut a whole company out of its own systems."
+      - "The stricter the limit, the easier it is to use against you. Lowering it trades the risk of a break-in for the risk of an outage."
     observations: "Wrong password after wrong password, all on one account."
     detection: "Five failed sign-ins on one account within five minutes."
     controls:

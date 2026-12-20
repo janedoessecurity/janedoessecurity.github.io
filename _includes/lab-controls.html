@@ -1,0 +1,22 @@
+{%- comment -%} The control validation matrix, from _data/validations.yml. Tested ones in the table, the rest folded away. {%- endcomment -%}
+{%- assign cv_todo = site.data.validations | where: "check", "not-evaluated" -%}
+<div class="sec-wrap retro-win" tabindex="0" role="region" aria-label="Control validation, a wide table">
+<p class="retro-bar"><span>Control validation</span></p>
+<table class="sec-table">
+<thead><tr><th scope="col">Control</th><th scope="col">Tried against</th><th scope="col">Expected</th><th scope="col">What happened</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+<tbody>
+{% for v in site.data.validations %}{% unless v.check == "not-evaluated" %}<tr id="{{ v.ref }}">
+<th scope="row">{{ v.control }}<small>{{ v.ref }}{% if v.mitigation %}, {% include attack-badge.html id=v.mitigation %}{% endif %}{% if v.cis %}, CIS {{ v.cis }}{% endif %}</small></th>
+<td data-th="Tried against">{{ v.scenario }}</td><td data-th="Expected">{{ v.expected }}</td>
+<td data-th="What happened">{{ v.actual }}<small>{{ v.limitations }}</small></td>
+<td data-th="Result">{% include check.html id=v.check %}<small>{{ v.tested | date: "%d %b %Y" }}</small></td>
+<td data-th="Evidence">{% for e in v.evidence %}{% include rec.html id=e %} {% endfor %}{% if v.case %}{% include rec.html id=v.case %}{% endif %}</td>
+</tr>
+{% endunless %}{% endfor %}</tbody>
+</table>
+</div>
+{% if cv_todo.size > 0 %}<details class="fold"><summary>{{ cv_todo.size }} controls with a test designed, and not run</summary>
+<ul class="cv-todo">
+{% for v in cv_todo %}<li id="{{ v.ref }}"><b>{{ v.ref }}: {{ v.control }}</b> {% include label.html id=v.label %}<br>{{ v.objective }} <br>The test: {{ v.scenario }}.<br>A pass: {{ v.expected }}.{% if v.design %} The design is {% include rec.html id=v.design %}.{% endif %}</li>
+{% endfor %}</ul>
+</details>{% endif %}

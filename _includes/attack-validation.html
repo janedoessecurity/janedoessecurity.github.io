@@ -1,0 +1,28 @@
+{%- comment -%}
+  ATT&CK validation on /lab/. Nothing is written here: the scenario comes from _data/cases.yml, what saw it from _data/detections.yml,
+  and what stopped it (or didn't) from _data/validations.yml. A case appears once it's been worked on. The rest are folded away.
+{%- endcomment -%}
+{%- assign planned = site.data.cases.cases | where: "progress", "planned" -%}
+<div class="sec-wrap retro-win" tabindex="0" role="region" aria-label="ATT&amp;CK validation, a wide table">
+<p class="retro-bar"><span>ATT&amp;CK validation</span><span>{{ site.data.cases.checked | split: "," | first }}</span></p>
+<table class="sec-table">
+<thead><tr><th scope="col">Technique</th><th scope="col">Scenario</th><th scope="col">Logs needed</th><th scope="col">Detected?</th><th scope="col">Prevented?</th><th scope="col">Evidence</th><th scope="col">Last run</th></tr></thead>
+<tbody>
+{% for c in site.data.cases.cases %}{% unless c.progress == "planned" %}{% assign av_tac = site.data.cases.tactics | where: "id", c.tactic | first %}{% assign av_last = "" %}<tr>
+<th scope="row">{% include attack-badge.html id=c.technique %} <br>{{ c.official | split: ": " | last }}<small>{{ av_tac.name }}</small></th>
+<td data-th="Scenario">{% include rec.html id=c.ref name=true %}<small>{{ site.data.labels[c.progress].name }}</small>{% include attack-episode.html id=c.was %}</td>
+<td data-th="Logs needed">{% assign av_seen = "" %}{% for r in site.data.detections %}{% if r.attack contains c.technique %}{% unless av_seen contains r.source %}{% assign av_seen = av_seen | append: r.source %}{% assign av_src = site.data.telemetry | where: "id", r.source | first %}<a href="{{ '/lab/architecture/' | relative_url }}#telemetry">{{ av_src.name }}</a>{% endunless %}{% endif %}{% endfor %}</td>
+<td data-th="Detected?">{% if c.detected %}<b class="sec-yes">Yes</b>{% else %}<b class="sec-no">Not yet</b>{% endif %}, {% for r in site.data.detections %}{% if r.cases contains c.ref %}by {% include rec.html id=r.ref %}<small>{{ r.name }}</small>{% endif %}{% endfor %}</td>
+<td data-th="Prevented?">{% for v in site.data.validations %}{% if v.case == c.ref %}{% if v.tested %}{% assign av_last = v.tested %}{% endif %}<span class="sec-line">{% case v.check %}{% when "validated" %}<b class="sec-yes">Yes</b>{% when "failed" %}<b class="sec-no">No</b>{% when "not-evaluated" %}<b>Not tested</b>{% else %}<b>{{ site.data.validation[v.check].name }}</b>{% endcase %}, {{ v.control | downcase }} {% include rec.html id=v.ref %}</span>{% endif %}{% endfor %}</td>
+<td data-th="Evidence">{% for e in site.data.evidence %}{% if e.approved and e.attack contains c.technique %}{% include rec.html id=e.ref %} {% endif %}{% endfor %}</td>
+<td data-th="Last run">{% if av_last != "" %}{{ av_last | date: "%d %b %Y" }}{% endif %}</td>
+</tr>
+{% endunless %}{% endfor %}</tbody>
+</table>
+</div>
+<p class="sec-note">One scenario in one small lab isn&rsquo;t coverage of a technique. Each row says what was tried, and the records say what wasn&rsquo;t.</p>
+{% if planned.size > 0 %}<details class="fold"><summary>{{ planned.size }} being planned, with nothing tested yet</summary>
+<ul>
+{% for c in planned %}<li>{% include rec.html id=c.ref name=true %} {% include attack-badge.html id=c.technique %}{% include attack-episode.html id=c.was %}</li>
+{% endfor %}</ul>
+</details>{% endif %}

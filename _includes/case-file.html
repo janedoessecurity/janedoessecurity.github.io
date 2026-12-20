@@ -23,7 +23,10 @@
 <div><dt>Opened</dt><dd>{{ c.opened | date: "%d %B %Y" }}{% if c.updated %}, last updated {{ c.updated | date: "%d %B %Y" }}{% endif %}</dd></div>
 {% endif %}<div><dt>Discipline</dt><dd>{% for d in c.disciplines %}{% assign ds = site.data.disciplines[d] %}<span title="{{ ds.about }}">{{ ds.name }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>
 <div><dt>ATT&amp;CK</dt><dd><a href="https://attack.mitre.org/techniques/{{ c_path }}/">{{ c.technique }}</a> {{ c.official }}<br>Tactic: <a href="https://attack.mitre.org/tactics/{{ c_tac.id }}/">{{ c_tac.name }}</a></dd></div>
-{% if c.happened %}<div><dt>What happened</dt><dd>{{ c.happened }}</dd></div>
+{% if c.question %}<div><dt>Question</dt><dd>{{ c.question }}</dd></div>
+{% endif %}{% if c.hypothesis %}<div><dt>Hypothesis</dt><dd>{{ c.hypothesis }}</dd></div>
+{% endif %}{% if c.expected %}<div><dt>Expected</dt><dd>{{ c.expected }}</dd></div>
+{% endif %}{% if c.happened %}<div><dt>What happened</dt><dd>{{ c.happened }}</dd></div>
 {% endif %}{% if c.observations %}<div><dt>Observations</dt><dd>{{ c.observations }}</dd></div>
 {% endif %}{% if c.detection %}<div><dt>Detection and analysis</dt><dd>{{ c.detection }}</dd></div>
 {% endif %}{% if c.controls %}<div><dt>Controls and mitigations</dt><dd>{% if c.progress == "planned" %}What MITRE suggests, among others:{% endif %}<ul>
@@ -31,12 +34,15 @@
 {% endfor %}</ul></dd></div>
 {% endif %}{% if c.worked %}<div><dt>What worked</dt><dd>{{ c.worked }}</dd></div>
 {% endif %}{% if c.failed %}<div><dt>What didn&rsquo;t</dt><dd>{{ c.failed }}</dd></div>
+{% endif %}{% if c.improvement %}<div><dt>What I changed</dt><dd>{{ c.improvement }}</dd></div>
 {% endif %}{% if c.limitations %}<div><dt>Limitations</dt><dd>{{ c.limitations }}</dd></div>
 {% endif %}{% if c.next %}<div><dt>Further investigation</dt><dd>{{ c.next }}</dd></div>
+{% endif %}{% capture c_rec %}{% for r in site.data.detections %}{% if r.cases contains c.ref %}{% include rec.html id=r.ref name=true %}<br>{% endif %}{% endfor %}{% for r in site.data.validations %}{% if r.case == c.ref and r.check != "not-evaluated" %}{% include rec.html id=r.ref name=true %} ({{ site.data.validation[r.check].name | downcase }})<br>{% endif %}{% endfor %}{% endcapture %}{% if c_rec contains "<a" %}<div><dt>Rules and tests</dt><dd>{{ c_rec }}</dd></div>
 {% endif %}{% if c.progress != "planned" %}{% capture c_ev %}{% for e in site.data.evidence %}{% if e.approved and e.attack contains c.technique %}<a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if c_ev contains "<a" %}<div><dt>Evidence</dt><dd>{{ c_ev }}</dd></div>
 {% endif %}{% endif %}{% if c.posts %}<div><dt>Investigation notes</dt><dd>{% for u in c.posts %}{% assign q = site.posts | where: "url", u | first %}<a href="{{ u | relative_url }}">{{ q.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
 {% endif %}{% capture c_bk %}{% for b in site.data.library %}{% if b.cases contains c.ref %}<a href="{{ '/library/' | relative_url }}#{{ b.id }}">{{ b.title }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if c_bk contains "<a" %}<div><dt>In the Library</dt><dd>{{ c_bk }}</dd></div>
 {% endif %}{% capture c_ep %}{% include attack-episode.html id=c.was %}{% endcapture %}{% if c_ep contains "<a" %}<div><dt>On AwareByte</dt><dd>{{ c_ep }}</dd></div>
+{% endif %}{% if c.beyond %}<div><dt>Beyond the Lab</dt><dd>In theory, in a real company:<ul>{% for b in c.beyond %}<li>{{ b }}</li>{% endfor %}</ul></dd></div>
 {% endif %}</dl>
 </div>
 </section>

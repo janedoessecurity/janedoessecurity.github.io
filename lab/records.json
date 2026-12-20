@@ -1,0 +1,7 @@
+---
+layout: null
+sitemap: false
+permalink: /lab/records.json
+---
+{%- comment -%} Every lab record in one file, so _tools/check-site.py can make sure they agree with each other. {%- endcomment -%}
+{ "labels": {{ site.data.labels | jsonify }}, "checks": {{ site.data.validation | jsonify }}, "lab": { "featured": {{ site.data.lab.featured | jsonify }}, "system": {{ site.data.lab.system | jsonify }}, "status": {{ site.data.lab.status | jsonify }}, "now": {{ site.data.lab.now | jsonify }}, "log": {{ site.data.lab.log | jsonify }} }, "cases": {{ site.data.cases.cases | jsonify }}, "evidence": {{ site.data.evidence | jsonify }}, "detections": {{ site.data.detections | jsonify }}, "validations": {{ site.data.validations | jsonify }}, "decisions": {{ site.data.decisions | jsonify }}, "policies": {{ site.data.policies | jsonify }}, "telemetry": {{ site.data.telemetry | jsonify }}, "exercises": {{ site.data.exercises | jsonify }}, "topology": {{ site.data.topology | jsonify }}, "hardware": {{ site.data.hardware.items | jsonify }} }

@@ -1,0 +1,29 @@
+{%- comment -%} The System Properties window on /lab/, from _data/lab.yml. The numbers count themselves from the records; nothing is typed in. {%- endcomment -%}
+{%- assign lab = site.data.lab -%}
+{%- assign n_up = lab.status | where: "label", "operational" | size -%}
+{%- assign ran = site.data.cases.cases | where: "progress", "tested" -%}
+{%- assign n_att = ran | map: "technique" | uniq | size -%}
+{%- assign n_dr = 0 %}{% for r in site.data.detections %}{% unless r.check == "not-evaluated" %}{% assign n_dr = n_dr | plus: 1 %}{% endunless %}{% endfor -%}
+{%- assign cv_ok = site.data.validations | where: "check", "validated" | size -%}
+{%- assign cv_no = site.data.validations | where: "check", "failed" | size -%}
+{%- assign n_ev = site.data.evidence | where: "approved", true | size -%}
+<section class="sys retro-win" aria-labelledby="sys-h">
+<h3 class="retro-bar" id="sys-h">System Properties: DOE-CORP</h3>
+<div class="sys-body">
+<dl class="sys-spec retro-well">
+{% for s in lab.system %}<div{% if s.what == "" %} class="is-more"{% endif %}><dt>{{ s.what }}</dt><dd>{{ s.value }} {% include label.html id=s.label %}</dd></div>
+{% endfor %}</dl>
+<div class="sys-side">
+<div class="retro-well sys-now"><h4>Currently working on</h4><ul>{% for n in lab.now %}<li>{{ n }}</li>{% endfor %}</ul></div>
+<dl class="retro-well sys-count">
+<div><dt>Parts operational</dt><dd>{{ n_up }} of {{ lab.status | size }}</dd></div>
+<div><dt>Investigations finished</dt><dd>{{ ran | size }}</dd></div>
+<div><dt>ATT&amp;CK techniques tried</dt><dd>{{ n_att }}</dd></div>
+<div><dt>Detection rules tested</dt><dd>{{ n_dr }}</dd></div>
+<div><dt>Control tests</dt><dd>{{ cv_ok }} passed, {{ cv_no }} failed</dd></div>
+<div><dt>Evidence records</dt><dd>{{ n_ev }}</dd></div>
+<div><dt>Decisions written down</dt><dd>{{ site.data.decisions | size }}</dd></div>
+</dl>
+</div>
+</div>
+</section>

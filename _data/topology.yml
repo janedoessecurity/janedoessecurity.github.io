@@ -1,0 +1,32 @@
+# The simple diagrams on /lab/architecture/: what's there today, and what's planned. Each flow is a row of boxes, left to right.
+# label: from _data/labels.yml.  wall: true puts a trust boundary before that box, with `rule` written on it.
+# Public file: no addresses, device names or locations. Move a box from target to today when it's really running.
+today:
+  - name: Physical
+    about: "What's plugged into what."
+    flows:
+      - [{ what: Internet }, { what: Home router }, { what: UniFi Gateway Lite, label: operational }, { what: UniFi Switch Lite 8 PoE, label: installed }]
+      - [{ what: Home network }, { what: "Pi 1: Keycloak", label: operational }, { what: Rack screen and buttons, label: operational }]
+  - name: Logical
+    about: "One network. The five VLANs and their rules are designed, and not built, so nothing separates Pi 1 from anything else yet."
+    flows:
+      - [{ what: "My own devices and Pi 1, together on the home network", label: operational }]
+  - name: Data
+    about: "How a sign-in becomes something I can act on."
+    flows:
+      - [{ what: Sign-in }, { what: Keycloak event, label: operational }, { what: "DR-001 and DR-002", label: operational }, { what: Alert on the rack screen, label: operational }, { what: Me }]
+      - [{ what: Red button }, { what: Clock starts and the sign-in log is saved, label: operational }, { what: Containment, label: simulated }]
+target:
+  - name: Physical
+    about: "Everything behind the gateway, one switch port per network."
+    flows:
+      - [{ what: Internet }, { what: Home router }, { what: UniFi Gateway Lite, label: operational }, { what: UniFi Switch Lite 8 PoE, label: installed }, { what: "Pi 1, Pi 2, the canary and two laptops", label: planned }]
+  - name: Logical
+    about: "Five zones, denied by default. Each wall only opens for the rule written on it."
+    flows:
+      - [{ what: "Outside: the attacker", label: planned }, { what: "Servers: Keycloak and the apps", label: planned, wall: true, rule: "8443 only" }, { what: "Security: the logs", label: planned, wall: true, rule: "3100, push only" }]
+      - [{ what: "Home: where it's managed from" }, { what: Every lab network, label: planned, wall: true, rule: "admin ports, never back" }]
+  - name: Data
+    about: "The same journey, with the evidence kept somewhere the attacker can't reach."
+    flows:
+      - [{ what: Keycloak events and Pi logs, label: planned }, { what: Grafana Alloy on Pi 1, label: planned }, { what: Loki on Pi 2, label: planned, wall: true, rule: "proxy: push only" }, { what: Grafana alert rules, label: planned }, { what: Rack screen, label: planned }, { what: Me }]

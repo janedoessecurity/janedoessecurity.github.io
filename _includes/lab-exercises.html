@@ -1,0 +1,23 @@
+{%- comment -%} Incident exercises, from _data/exercises.yml. A missing field has no row. {%- endcomment -%}
+{% for x in site.data.exercises %}<details class="rec retro-win" id="{{ x.ref }}">
+<summary><span class="rec-ref">{{ x.ref }}</span> <b>{{ x.name }}</b> <span class="rec-tags">{% include label.html id=x.label %} <time datetime="{{ x.date | date: '%Y-%m-%d' }}">{{ x.date | date: "%d %b %Y" }}</time></span></summary>
+<div class="retro-well rec-in"><dl class="rec-dl">
+<div><dt>Scenario</dt><dd>{{ x.scenario }}</dd></div>
+{% if x.source %}<div><dt>Noticed by</dt><dd>{{ x.source }}</dd></div>
+{% endif %}{% if x.assessment %}<div><dt>First assessment</dt><dd>{{ x.assessment }}</dd></div>
+{% endif %}{% if x.scope %}<div><dt>Scope</dt><dd>{{ x.scope }}</dd></div>
+{% endif %}<div><dt>What was real</dt><dd>{{ x.real }}</dd></div>
+{% if x.pretend %}<div><dt>What was acted out</dt><dd>{{ x.pretend }}</dd></div>
+{% endif %}{% if x.timeline %}<div><dt>Timeline</dt><dd><ul>{% for t in x.timeline %}<li><b>{{ t.at }}</b> {{ t.what }}</li>{% endfor %}</ul></dd></div>
+{% endif %}{% if x.decisions %}<div><dt>Decisions</dt><dd><ul>{% for t in x.decisions %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+{% endif %}{% if x.objectives %}<div><dt>Containment aim</dt><dd>{{ x.objectives }}</dd></div>
+{% endif %}{% if x.effects %}<div><dt>What it did</dt><dd>{{ x.effects }}</dd></div>
+{% endif %}{% if x.recovery %}<div><dt>Recovery</dt><dd>{{ x.recovery }}</dd></div>
+{% endif %}{% if x.measured %}<div><dt>Measured</dt><dd><ul>{% for t in x.measured %}<li>{{ t.what }}: <b>{{ t.value }}</b></li>{% endfor %}</ul></dd></div>
+{% endif %}{% if x.lessons %}<div><dt>Lessons</dt><dd>{{ x.lessons }}</dd></div>
+{% endif %}{% if x.followup %}<div><dt>Next</dt><dd>{{ x.followup }}</dd></div>
+{% endif %}{% if x.evidence %}<div><dt>Evidence</dt><dd>{% for e in x.evidence %}{% include rec.html id=e name=true %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}{% if x.posts %}<div><dt>Write-up</dt><dd>{% include lab-posts.html list=x.posts %}</dd></div>
+{% endif %}</dl></div>
+</details>
+{% endfor %}

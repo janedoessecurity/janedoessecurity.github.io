@@ -1,0 +1,11 @@
+{%- comment -%} A link to any numbered record, by its reference: {% raw %}{% include rec.html id="ADR-001" name=true %}{% endraw %} {%- endcomment -%}
+{%- assign rc_kind = include.id | split: "-" | first -%}{%- assign rc_name = "" -%}
+{%- case rc_kind -%}
+{%- when "ADR" -%}{%- assign rc_to = "/lab/architecture/" -%}{%- assign rc_x = site.data.decisions | where: "ref", include.id | first -%}{%- assign rc_name = rc_x.title -%}
+{%- when "FW" -%}{%- assign rc_to = "/lab/architecture/" -%}
+{%- when "DR" -%}{%- assign rc_to = "/lab/" -%}{%- assign rc_x = site.data.detections | where: "ref", include.id | first -%}{%- assign rc_name = rc_x.name -%}
+{%- when "CV" -%}{%- assign rc_to = "/lab/" -%}{%- assign rc_x = site.data.validations | where: "ref", include.id | first -%}{%- assign rc_name = rc_x.control -%}
+{%- when "EX" -%}{%- assign rc_to = "/lab/" -%}{%- assign rc_x = site.data.exercises | where: "ref", include.id | first -%}{%- assign rc_name = rc_x.name -%}
+{%- when "EV" -%}{%- assign rc_to = "/evidence/" -%}{%- assign rc_x = site.data.evidence | where: "ref", include.id | first -%}{%- assign rc_name = rc_x.name -%}
+{%- when "CF" -%}{%- assign rc_to = "/case-files/" -%}{%- assign rc_x = site.data.cases.cases | where: "ref", include.id | first -%}{%- assign rc_name = rc_x.name -%}
+{%- endcase -%}<a class="rec-link" href="{{ rc_to | relative_url }}#{{ include.id }}"{% if rc_name != "" and include.name != true %} title="{{ rc_name | escape }}"{% endif %}>{{ include.id }}{% if include.name and rc_name != "" %}: {{ rc_name }}{% endif %}</a>

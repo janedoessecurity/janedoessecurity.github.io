@@ -1,0 +1,7 @@
+# Whether something has been shown to do its job. Kept apart from _data/labels.yml, which only says how far it's been built.
+# Show one with:  {% include check.html id="partial" %}
+not-evaluated: { name: Not evaluated, tag: is-plan, about: "Nobody has checked whether it does its job." }
+partial:       { name: Partially tested, tag: is-warn, about: "Some of it has been tested. The record says which parts." }
+validated:     { name: Validated within scope, tag: is-ok, about: "It did what was expected, under the conditions in the record and no others." }
+failed:        { name: Failed, tag: is-bad, about: "It didn't do what was needed, under the conditions in the record." }
+inconclusive:  { name: Inconclusive, tag: is-warn, about: "It was tested, and the result didn't settle it." }

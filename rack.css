@@ -40,7 +40,7 @@
 .entry .rk .rk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .entry .rk .rk-tags li{padding:1px 8px;background:#EFE7FA;font:14px/1.6 'JetBrains Mono',monospace}
 .entry .rk .rk-links li{padding:3px 0}
-.entry .rk .rk-links a{color:var(--w-brand)}
+.entry .rk .rec-link,.entry .rk .rk-links a{color:var(--w-brand)}
 .entry .rk .rk-go{margin:18px 0 0}
 :root .rk .rk-go a{padding:7px 16px;background:var(--w-brand);color:#fff;border-color:#B58BE8 #2E1057 #2E1057 #B58BE8}
 :root .rk .rk-go a:hover{background:var(--w-focus);color:#fff}

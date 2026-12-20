@@ -1,0 +1,62 @@
+# Security controls, and what happened when they were tested. One record per control AND scenario, so the same control can pass one and fail another.
+# They show on /lab/#control-validation, and fill the Prevention column of the ATT&CK table. Copy the part you need from _templates/lab-records.yml.
+# check: from _data/validation.yml. Anything but not-evaluated needs actual, tested and evidence.
+# mitigation + case: ties it to that control in _data/cases.yml. The site checks make sure both say the same thing.
+- ref: CV-001
+  control: Account lockout
+  objective: "Stop somebody guessing their way into one account."
+  label: operational
+  mitigation: M1036
+  case: CF-002
+  scenario: "Wrong passwords against one account, with lockout set to five"
+  expected: "The account locks at the fifth failure"
+  actual: "It locked at the fifth. After that, even the right password was refused"
+  check: validated
+  evidence: [EV-003]
+  tested: 2026-12-03
+  limitations: "One Pi and one account. Anyone can lock a colleague out on purpose with five bad guesses."
+- ref: CV-002
+  control: Account lockout
+  objective: "Stop one password being tried on everybody."
+  label: operational
+  mitigation: M1036
+  case: CF-001
+  scenario: "One wrong password on each of six accounts, with the same lockout switched on"
+  expected: "To count as a defence here, it would have to trigger before the spray finished"
+  actual: "It never triggered. Every account stopped at one failure"
+  check: failed
+  evidence: [EV-003]
+  tested: 2026-12-03
+  limitations: "Lockout isn't built for this. A single round of one password was tried."
+- ref: CV-003
+  control: Second factor at sign-in
+  objective: "Make a correct password worthless on its own."
+  label: planned
+  mitigation: M1032
+  case: CF-001
+  scenario: "Repeat the spray with a password that works"
+  expected: "A correct password alone opens nothing"
+  check: not-evaluated
+- ref: CV-004
+  control: Denied by default between networks
+  objective: "Keep the five networks apart, and the lab away from home."
+  label: designed
+  scenario: "From each network, try every other one on allowed and denied ports"
+  expected: "Only the connections in the policy get through"
+  check: not-evaluated
+  design: EV-002
+- ref: CV-005
+  control: One-way logging
+  objective: "Keep the evidence safe if Pi 1 is taken over."
+  label: designed
+  scenario: "From Servers, try to send, read and delete logs"
+  expected: "Sending works. Reading and deleting are refused"
+  check: not-evaluated
+  design: EV-002
+- ref: CV-006
+  control: Emergency containment
+  objective: "End an attacker's access without ending the investigation."
+  label: designed
+  scenario: "Contain a compromised account, then try the session it already had"
+  expected: "The session stops working in the application, and not only in Keycloak"
+  check: not-evaluated

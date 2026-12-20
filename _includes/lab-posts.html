@@ -1,0 +1,2 @@
+{%- comment -%} Links to posts by address, with their real titles. A #heading on the end is kept. {% raw %}{% include lab-posts.html list=x.posts %}{% endraw %} {%- endcomment -%}
+{%- for u in include.list %}{% assign lp_at = u | split: "#" | first %}{% assign lp = site.posts | where: "url", lp_at | first %}<a href="{{ u | relative_url }}">{{ lp.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor -%}

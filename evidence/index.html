@@ -12,7 +12,7 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
   {% include lab-nav.html at="evidence" %}
   <header class="page-header">
     <h1>Evidence Locker</h1>
-    <p class="page-lede">The files behind the <a href="{{ '/case-files/' | relative_url }}">case files</a>: detection rules, sanitised logs and configuration from the lab. Read them here, or download them and check my working.</p>
+    <p class="page-lede">The rules, logs and configurations behind my <a href="{{ '/case-files/' | relative_url }}">investigations</a>. Sanitised where necessary, and available for anyone who wants to check my working.</p>
   </header>
 
 <div class="ev-win retro-win">
@@ -40,6 +40,7 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
       {% if i.attack %}<div><dt>ATT&amp;CK</dt><dd>{% for t in i.attack %}{% include attack-badge.html id=t %} {% endfor %}</dd></div>{% endif %}
       <div><dt>Used in</dt><dd>{% for p in i.posts %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
       {% capture ev_cf %}{% for c in site.data.cases.cases %}{% if c.progress != "planned" and i.attack contains c.technique %}<a href="{{ '/case-files/' | relative_url }}#{{ c.ref }}">{{ c.ref }}: {{ c.name }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if ev_cf contains "<a" %}<div><dt>Case files</dt><dd>{{ ev_cf }}</dd></div>{% endif %}
+      {% capture ev_rec %}{% for r in site.data.detections %}{% if r.evidence contains i.ref %}{% include rec.html id=r.ref name=true %}<br>{% endif %}{% endfor %}{% for r in site.data.validations %}{% if r.evidence contains i.ref %}{% include rec.html id=r.ref name=true %}<br>{% endif %}{% endfor %}{% endcapture %}{% if ev_rec contains "<a" %}<div><dt>Supports</dt><dd>{{ ev_rec }}</dd></div>{% endif %}
       <div><dt>SHA-256</dt><dd class="ev-hash">{{ i.sha256 }}</dd></div>
     </dl>
     <p class="ev-do"><a class="ev-btn retro-btn" href="{{ '/evidence/files/' | append: i.file | relative_url }}" download>Download</a> <span>{{ i.file }}</span></p>

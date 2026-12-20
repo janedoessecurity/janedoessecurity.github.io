@@ -21,11 +21,15 @@
     <div class="rk-panel retro-well">
       {% for i in rk_items %}{% if i.at %}<section class="rk-info" data-id="{{ i.id }}" aria-labelledby="rk-h-{{ i.id }}">
         <h3 id="rk-h-{{ i.id }}" class="rk-name">{{ i.name }}</h3>
-        <p class="rk-state"><b class="retro-tag {% case i.status %}{% when "online" %}is-ok{% when "fitted" %}is-info{% else %}is-plan{% endcase %}">{{ i.status_label | default: i.status | capitalize }}</b> {{ i.note }}</p>
+        <p class="rk-state"><b class="retro-tag {% case i.status %}{% when "online" %}is-ok{% when "fitted" %}is-info{% else %}is-plan{% endcase %}">{% case i.status %}{% when 'online' %}{{ i.status_label | default: 'Operational' }}{% when 'fitted' %}Installed{% else %}{{ i.status | capitalize }}{% endcase %}</b> {{ i.note }}</p>
         <dl>
           <dt>In the lab</dt><dd>{{ i.purpose }}</dd>
-          <dt>At Doe Corp</dt><dd>{{ i.doe_corp }}</dd>
+          {% if i.spec %}<dt>Details</dt><dd>{{ i.spec }}</dd>
+          {% endif %}<dt>At Doe Corp</dt><dd>{{ i.doe_corp }}</dd>
           {% if i.concepts %}<dt>Security ideas it supports</dt><dd><ul class="rk-tags">{% for c in i.concepts %}<li>{{ c }}</li>{% endfor %}</ul></dd>{% endif %}
+          {% if i.needs %}<dt>Depends on</dt><dd>{{ i.needs }}</dd>{% endif %}
+          {% if i.limits %}<dt>Limitations</dt><dd>{{ i.limits }}</dd>{% endif %}
+          {% if i.records %}<dt>Decisions and tests</dt><dd>{% for r in i.records %}{% include rec.html id=r %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>{% endif %}
           {% if i.links %}<dt>Read more</dt><dd><ul class="rk-links">{% for l in i.links %}<li><a href="{{ l.url | relative_url }}">{{ l.title }}</a></li>{% endfor %}</ul></dd>{% endif %}
         </dl>
         {% if i.blueprint %}<p class="rk-go"><a class="retro-btn" href="{{ '/lab/architecture/' | relative_url }}#{{ i.blueprint }}">View Blueprints</a></p>{% endif %}

@@ -1,0 +1,52 @@
+# Detection rules, one record each. They show on /lab/#detection-engineering, and the ATT&CK table, the case files and the evidence link to them.
+# Real results only. Copy the detection part of _templates/lab-records.yml to add one. Anything left out isn't shown.
+- ref: DR-001
+  name: Repeated failures on one account
+  version: 1
+  label: operational
+  check: partial
+  objective: "Spot somebody guessing passwords at a single account."
+  hypothesis: "Guessing looks like many failures on one account in a short time."
+  attack: [T1110.001]
+  source: keycloak
+  events: [LOGIN_ERROR]
+  fields: [event type, username, time]
+  logic: "Five or more failed sign-ins on one account within five minutes."
+  expected: "Fires on the fifth wrong password."
+  observed: "Fired on the fifth. The same rule stayed silent during a spray, where no account failed more than once."
+  tests:
+    - { kind: Should fire, what: "Guessing at one account, eight events", result: "Fired at the fifth failure, eight seconds in", evidence: EV-003 }
+    - { kind: Known miss, what: "A spray across six accounts", result: "Silent. This is why DR-002 exists", evidence: EV-003 }
+  false_positives: "Not measured. It hasn't been checked against ordinary working days."
+  limitations: "Anyone who keeps to four tries in five minutes stays under it. The threshold suits six fictional staff, and a real company needs numbers from its own sign-ins."
+  history:
+    - { version: 1, date: 2026-12-03, what: "The first rule I wrote. It felt complete. It wasn't." }
+  evidence: [EV-001, EV-003]
+  cases: [CF-002]
+  posts: [/watching-sign-ins-password-spray/, /what-account-lockout-stops/]
+  reviewed: 2026-12-18
+- ref: DR-002
+  name: Several accounts failing together
+  version: 1
+  label: operational
+  check: partial
+  objective: "Spot one password being tried across many accounts."
+  hypothesis: "A spray is invisible per account, but obvious across the whole sign-in page."
+  attack: [T1110.003]
+  source: keycloak
+  events: [LOGIN_ERROR]
+  fields: [event type, username, time]
+  logic: "Four or more different accounts with a failed sign-in within the same five minutes, however few times each."
+  expected: "Fires once enough different accounts have failed, even with one try each."
+  observed: "Fired at the fourth account. Lockout was on at the time and never triggered."
+  tests:
+    - { kind: Should fire, what: "A spray across six accounts, one try each", result: "Fired at the fourth account, five seconds in", evidence: EV-003 }
+    - { kind: Should stay quiet, what: "Guessing at one account, eight events", result: "Silent, as it should be", evidence: EV-003 }
+  false_positives: "Not measured. It hasn't been checked against ordinary working days."
+  limitations: "A slow spray that keeps to three accounts in five minutes gets past it. It counts failures only, so it won't say whether the spray found a password that works. It notices a spray and stops nothing."
+  history:
+    - { version: 1, date: 2026-12-03, what: "Added after DR-001 missed a spray completely. I had been counting the wrong thing." }
+  evidence: [EV-001, EV-003]
+  cases: [CF-001]
+  posts: [/watching-sign-ins-password-spray/, /what-account-lockout-stops/]
+  reviewed: 2026-12-18

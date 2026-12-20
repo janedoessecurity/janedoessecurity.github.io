@@ -1,7 +1,7 @@
-{%- comment -%} Every post labelled tested, newest first, with the evidence that names it. Nothing to add by hand. {%- endcomment -%}
-{%- assign ran = site.posts | where: "label", "tested" -%}
+{%- comment -%} Every post labelled tested, newest first, with the evidence that names it. The featured one has its own window above, so it isn't repeated. Nothing to add by hand. {%- endcomment -%}
+{%- assign ran = site.posts | where: "label", "tested" -%}{%- assign x_case = site.data.cases.cases | where: "ref", site.data.lab.featured | first -%}
 <ul class="runs">
-{% for p in ran %}{% assign vol = site.data.volumes | where: "num", p.volume | first %}<li>
+{% for p in ran %}{% if p.url == x_case.posts[0] %}{% continue %}{% endif %}{% assign vol = site.data.volumes | where: "num", p.volume | first %}<li>
 <p class="runs-top">{% include label.html id="tested" %} <span>{{ vol.name | capitalize }}</span> <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d %b %Y" }}</time></p>
 <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
 <p>{{ p.result }}</p>

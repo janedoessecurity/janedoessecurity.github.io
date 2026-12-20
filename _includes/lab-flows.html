@@ -1,0 +1,7 @@
+{%- comment -%} The simple diagrams, from _data/topology.yml: {% raw %}{% include lab-flows.html show="today" %}{% endraw %} Each row of boxes is an ordered list, so it reads in order without the picture. {%- endcomment -%}
+{%- assign fl_set = site.data.topology[include.show] -%}
+{% for p in fl_set %}{% if include.only == nil or include.only == p.name %}<div class="flow-set">
+<p class="flow-name"><b>{{ p.name }}</b> {{ p.about }}</p>
+{% for f in p.flows %}<ol class="flow">{% for b in f %}<li class="flow-{{ b.label | default: 'plain' }}{% if b.wall %} has-wall{% endif %}">{% if b.wall %}<i class="flow-rule">{{ b.rule }}</i>{% endif %}<span>{{ b.what }}{% if b.label %}<small>{{ site.data.labels[b.label].name }}</small>{% endif %}</span></li>{% endfor %}</ol>
+{% endfor %}</div>
+{% endif %}{% endfor %}

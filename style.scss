@@ -1519,7 +1519,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   li {
     display: grid;
-    grid-template-columns: 9ch 16ch 1fr;
+    grid-template-columns: 11ch 16ch 1fr;
     gap: 12px;
     margin: 0;
     padding: 5px 0;
@@ -1527,13 +1527,15 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
     color: $textSecondary;
 
     @include mobile {
-      grid-template-columns: 9ch 1fr;
+      grid-template-columns: 11ch 1fr;
 
-      .lab-detail { grid-column: 1 / -1; padding-left: 2ch; }
+      .lab-about { grid-column: 1 / -1; padding-left: 2ch; }
     }
   }
 
   .lab-step { color: $text; }
+  .lab-check { display: block; font-size: 13px; color: $textMuted; }
+  .lab-rest { margin: 12px 0 0; font-size: 13px; color: $textMuted; }
 
   .lab-updated {
     margin: 6px 0 0;

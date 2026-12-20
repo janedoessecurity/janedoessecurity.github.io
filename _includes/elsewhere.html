@@ -6,6 +6,8 @@
 {%- assign p = include.post -%}
 {%- capture rows -%}
 {%- for e in site.data.evidence %}{% if e.approved %}{% for q in e.posts %}{% if q.url == p.url %}<li><b>Evidence</b> <span><a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a> {% include label.html id=e.label %}</span></li>{% endif %}{% endfor %}{% endif %}{% endfor -%}
+{%- for r in site.data.detections %}{% if r.posts contains p.url %}<li><b>Detection</b> <span>{% include rec.html id=r.ref name=true %}</span></li>{% endif %}{% endfor -%}
+{%- for r in site.data.exercises %}{% if r.posts contains p.url %}<li><b>Exercise</b> <span>{% include rec.html id=r.ref name=true %}</span></li>{% endif %}{% endfor -%}
 {%- for c in site.data.cases.cases %}{% if c.posts contains p.url %}<li><b>Case file</b> <span><a href="{{ '/case-files/' | relative_url }}#{{ c.ref }}">{{ c.ref }}: {{ c.name }}</a></span></li>{% endif %}{% endfor -%}
 {%- capture kit %}{% for i in site.data.hardware.items %}{% if i.rack and i.at %}{% for l in i.links %}{% assign to = l.url | split: "#" | first %}{% if to == p.url %}{{ i.name }}~{% break %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture -%}
 {%- if kit != "" %}{% assign kit = kit | split: "~" %}<li><b>In the rack</b> <span><a href="{{ '/lab/' | relative_url }}#behind-the-pixels">{{ kit | join: ", " }}</a></span></li>{% endif -%}

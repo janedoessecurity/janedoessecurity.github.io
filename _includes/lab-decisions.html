@@ -1,0 +1,18 @@
+{%- comment -%} Architecture decision records, from _data/decisions.yml. A missing field has no row. {%- endcomment -%}
+{% for a in site.data.decisions %}<details class="rec retro-win" id="{{ a.ref }}">
+<summary><span class="rec-ref">{{ a.ref }}</span> <b>{{ a.title }}</b> <span class="rec-tags">{{ a.status | capitalize }}{% if a.by %} by {% include rec.html id=a.by %}{% endif %}, {{ a.date | date: "%b %Y" }}</span></summary>
+<div class="retro-well rec-in"><dl class="rec-dl">
+{% if a.context %}<div><dt>Context</dt><dd>{{ a.context }}</dd></div>
+{% endif %}{% if a.problem %}<div><dt>Problem</dt><dd>{{ a.problem }}</dd></div>
+{% endif %}{% if a.constraints %}<div><dt>Constraints</dt><dd>{{ a.constraints }}</dd></div>
+{% endif %}{% if a.options %}<div><dt>Options</dt><dd><ul>{% for o in a.options %}<li>{{ o }}</li>{% endfor %}</ul></dd></div>
+{% endif %}<div><dt>Decision</dt><dd><b>{{ a.decision }}</b></dd></div>
+<div><dt>Why</dt><dd>{{ a.why }}</dd></div>
+{% if a.tradeoffs %}<div><dt>Trade-offs</dt><dd>{{ a.tradeoffs }}</dd></div>
+{% endif %}{% if a.security %}<div><dt>Security</dt><dd>{{ a.security }}</dd></div>
+{% endif %}{% if a.limitations %}<div><dt>Limitations</dt><dd>{{ a.limitations }}</dd></div>
+{% endif %}{% if a.revisit %}<div><dt>I&rsquo;d revisit it</dt><dd>{{ a.revisit }}</dd></div>
+{% endif %}{% if a.posts %}<div><dt>Written up in</dt><dd>{% include lab-posts.html list=a.posts %}</dd></div>
+{% endif %}</dl></div>
+</details>
+{% endfor %}

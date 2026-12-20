@@ -3,10 +3,17 @@
 <div class="lab-status">
 <p class="lab-status-cmd">doecorp status</p>
 <ul>
-{% for s in lab.status %}<li><span class="lab-step">{{ s.what }}</span><span class="lab-state {% case s.label %}{% when "operational", "tested" %}lab-state-done{% when "in-progress" %}lab-state-next{% else %}lab-state-planned{% endcase %}">{% include label.html id=s.label %}</span><span class="lab-detail">{{ s.detail }}</span></li>
+{% for s in lab.status %}<li><span class="lab-step">{{ s.what }}</span><span class="lab-state {% case s.label %}{% when "operational", "tested" %}lab-state-done{% when "in-progress", "installed", "configured" %}lab-state-next{% else %}lab-state-planned{% endcase %}">{% include label.html id=s.label %}</span><span class="lab-about"><span class="lab-detail">{{ s.detail }}</span>{% unless s.check == "not-evaluated" %} <small class="lab-check">{{ site.data.validation[s.check].name }}</small>{% endunless %}</span></li>
 {% endfor %}</ul>
+<p class="lab-rest">Anything without a test result hasn&rsquo;t been evaluated.</p>
 <p class="lab-updated" id="labUpdated" data-updated="{{ lab.updated | date: '%Y-%m-%d' }}">last updated {{ lab.updated | date: "%d %b %Y" }}</p>
 </div>
-<details class="fold"><summary>What the labels mean</summary>
+<details class="fold"><summary>What the labels and numbers mean</summary>
+<p>There are two separate questions. How far has something been built?</p>
 {% include label-key.html %}
+<p>And has anyone shown that it works? Running isn&rsquo;t the same as working.</p>
+<ul class="label-key" aria-label="Whether something has been shown to work">
+{% for l in site.data.validation %}{% assign l_id = l[0] %}<li>{% include check.html id=l_id %} {{ l[1].about }}</li>
+{% endfor %}</ul>
+<p>The numbers count the records on this site. A technique counts once I&rsquo;ve run it in the lab and written it up, which isn&rsquo;t the same as being covered against it. A control test is one control against one scenario, so the same control can pass one and fail another.</p>
 </details>
