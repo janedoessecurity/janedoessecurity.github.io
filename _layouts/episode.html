@@ -30,9 +30,11 @@ layout: default
 "scenes": {{ page.scenes | jsonify | replace: "</", "<\/" }},
 "decisions": {{ page.decisions | jsonify | replace: "</", "<\/" }},
 "summary": {{ page.summary | jsonify | replace: "</", "<\/" }},
-"spots": {{ site.data.awarebyte.spots | jsonify }},
-"cameras": {{ site.data.awarebyte.cameras | jsonify }},
-"objects": {{ site.data.awarebyte.objects | jsonify }},
+{%- assign ab_set = site.data.awarebyte -%}{%- if page.set == "small" -%}{%- assign ab_set = site.data.awarebyte.small -%}{%- endif %}
+"set": {{ page.set | default: "building" | jsonify }}, "light": {{ page.light | jsonify }}, "locations": {{ ab_set.locations | jsonify }},
+"spots": {{ ab_set.spots | jsonify }},
+"cameras": {{ ab_set.cameras | jsonify }},
+"objects": {{ ab_set.objects | jsonify }},
 "people": { {% for p in site.data.staff.people %}{{ p.id | jsonify }}: { "name": {{ p.name | split: " " | first | jsonify }}, "role": {{ p.role | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %} }
 }</script>
 {%- assign ep_steps = page.scenes | jsonify | append: page.decisions -%}{%- if ep_steps contains 'flack' %}

@@ -7,4 +7,5 @@
     <div><h3>Why does it matter?</h3><p>{{ sm.matters }}</p></div>
     <div><h3>What should you do?</h3><ul>{% for d in sm.do %}<li>{{ d }}</li>{% endfor %}</ul></div>
   </div>
+  {%- if include.episode.behind %}<p class="ab-sum-more"><a href="#behind-the-byte">Behind the Byte</a>: the technical side, for anyone curious.</p>{% endif %}
 </div>

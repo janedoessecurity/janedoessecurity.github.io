@@ -257,11 +257,14 @@ def private_guide(name):
     p = pathlib.Path.home() / "janedoessecurity/awarebyte/guides" / name
     return p.read_text() if p.is_file() else Anything()
 
+SOUNDS = ("sting", "mail", "click", "key", "question", "mug", "printer", "step", "end")   # made by the small office's sound, in small.html
+LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "late", "evening", "winter", "november", "dawn")
+
 def episodes(site):
     """AwareByte: every person, room, mark, object and state an episode names has to exist, and a published one has to be finished."""
     shown = set().union(*(json.loads((site / f"doe-corp-hq/art/{n}.json").read_text())["sprites"] for n in ("sprites", "cast"))); plan = json.loads((site / "doe-corp-hq/plan.json").read_text())["hq"]
     rooms = {r["id"] for r in plan["rooms"]}; things = {f.get("id") or f["is"] for r in plan["rooms"] for f in r.get("furniture") or []}; listed = (site / "sitemap.xml").read_text() if (site / "sitemap.xml").is_file() else ""
-    guide = private_guide("AWAREBYTE_SCENE_GUIDE.md"); shared = False
+    guide = private_guide("AWAREBYTE_SCENE_GUIDE.md"); seen = set()
     try: flack_data = json.loads((site / "flack/data.json").read_text())
     except (OSError, ValueError): flack_data = None   # flack() reports it
     for f in sorted((site / "awarebyte").glob("*/index.html")):
@@ -269,9 +272,9 @@ def episodes(site):
         if not m: continue
         try: ep = json.loads(m[1])
         except ValueError: continue   # broken JSON is reported with the rest of the page
-        at = f"_awarebyte/{ep['id']}.md"; spots, objects, cameras, live = ep["spots"], ep["objects"], ep["cameras"], ep["status"] == "published"; people = set(ep["people"]) | set(ep["guests"] or {}) | (set(flack_data["workspace"]["guests"]) if flack_data else set()); chats = set(ep["chats"] or {}) | ({c["id"] for c in flack_data["workspace"]["chats"]} if flack_data else set())
-        if not shared:   # the marks and objects every episode uses
-            shared = True; near = {}
+        at = f"_awarebyte/{ep['id']}.md"; spots, objects, cameras, live = ep["spots"], ep["objects"], ep["cameras"], ep["status"] == "published"; small = ep.get("set") == "small"; rooms = set(ep.get("locations") or {}) if small else {r["id"] for r in plan["rooms"]}; people = set(ep["people"]) | set(ep["guests"] or {}) | (set(flack_data["workspace"]["guests"]) if flack_data else set()); chats = set(ep["chats"] or {}) | ({c["id"] for c in flack_data["workspace"]["chats"]} if flack_data else set())
+        if (small, True) not in seen:   # the marks and objects every episode on this set uses
+            seen.add((small, True)); near = {}
             for a, s in spots.items():
                 if f"`{a}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention the mark {a}"
                 for b in s.get("to") or []:
@@ -281,7 +284,8 @@ def episodes(site):
             while todo:
                 k = todo.pop()
                 if k not in reach: reach.add(k); todo += near.get(k, ())
-            for a in spots.keys() - reach: yield f"_data/awarebyte.yml: nobody can walk to {a}"
+            for a in spots.keys() - reach:
+                if not small: yield f"_data/awarebyte.yml: nobody can walk to {a}"   # in the small office people find their own way
             for p in ep["people"]:
                 if f"{p}-desk" not in spots: yield f"_data/awarebyte.yml: {p} has no mark called {p}-desk"
             for r in rooms:
@@ -290,12 +294,12 @@ def episodes(site):
                 if f"`{c}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention the camera {c}"
                 if d.get("room") and d["room"] not in rooms: yield f"_data/awarebyte.yml: the camera {c} looks at {d['room']}, which isn't a room"
             for o, d in objects.items():
-                if d["room"] not in rooms: yield f"_data/awarebyte.yml: {o} is in {d['room']}, which isn't a room"
+                if not small and d["room"] not in rooms: yield f"_data/awarebyte.yml: {o} is in {d['room']}, which isn't a room"
                 for s, v in d["states"].items():
                     if f"`{s}`" not in guide or f"`{o}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention {o}: {s}"
                     for art in (v.get("art"), v.get("screen"), (v.get("add") or {}).get("art")):
                         if art and art not in shown: yield f"_data/awarebyte.yml: {o} ({s}) uses the drawing {art}, which hasn't been made"
-                    if (v.get("art") or v.get("is")) and o not in things: yield f"_data/awarebyte.yml: {o} isn't furniture in _data/hq.yml, so its drawing can't be swapped"
+                    if not small and (v.get("art") or v.get("is")) and o not in things: yield f"_data/awarebyte.yml: {o} isn't furniture in _data/hq.yml, so its drawing can't be swapped"
         def named(who, where):
             if who not in people: yield f"{at}: {where} names {who}, who isn't in _data/staff.yml or `guests:`"
         def stood(m, where):
@@ -306,13 +310,14 @@ def episodes(site):
         def shot(c, where):
             c = c if isinstance(c, dict) else {"size": c}
             if c.get("size", c.get("camera")) in cameras: return
-            if c.get("size", c.get("camera")) not in ("close", "medium", "wide", "building"): yield f"{at}: {where}: camera is close, medium, wide, building, or one of the names under cameras: in _data/awarebyte.yml"
+            sizes = ("office", "wide", "medium", "close", "closer", "object") if small else ("close", "medium", "wide", "building")
+            if c.get("size", c.get("camera")) not in sizes: yield f"{at}: {where}: camera is {', '.join(sizes)}, or one of the names under cameras: in _data/awarebyte.yml"
             if c.get("room") and c["room"] not in rooms: yield f"{at}: {where}: there's no room called {c['room']}"
             for who in ([c["of"]] if isinstance(c.get("of"), str) else c.get("of") or []) + ([c["follow"]] if c.get("follow") else []): yield from named(who, where)
         def steps(lines, where, pos, deep=False):
             total = 0
             for n, l in enumerate(lines or [], 1):
-                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur") if k in l]
+                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur") if k in l]
                 if len(kinds) != 1: wrong.append(f"{at}: {w} should do one thing, and does {' and '.join(kinds) or 'nothing the player knows'}"); continue
                 k = kinds[0]
                 if k == "speaker":
@@ -321,13 +326,14 @@ def episodes(site):
                 if k in ("speaker", "action"): total += 900 + len(l.get("text") or l.get("action") or "") * 60 + (l.get("hold") or 0)
                 if k == "caption": total += 2600
                 if k == "pause": total += l["pause"]
+                if k == "sound" and l["sound"] not in SOUNDS: wrong.append(f"{at}: {w}: there's no sound called {l['sound']}. There's {', '.join(SOUNDS)}")
                 if k == "camera": wrong.extend(shot(l["camera"] if isinstance(l["camera"], dict) else l, w))
                 if k == "object": wrong.extend(state(l["object"], l.get("state"), w))
                 if k in ("turn", "place", "hide", "move"): wrong.extend(named(l[k], w))
                 if k == "turn" and l.get("face") not in ("ne", "se", "sw", "nw"): wrong.append(f"{at}: {w}: face is ne, se, sw or nw")
                 if k in ("place", "move"):
                     bad = list(stood(l.get("to"), w)); wrong.extend(bad)
-                    if not bad and k == "move" and l.get("wait") is not False and pos.get(l["move"]) in spots: a, b = spots[pos[l["move"]]]["at"], spots[l["to"]]["at"]; total += (abs(a[0] - b[0]) + abs(a[1] - b[1])) / 1.9 / (l.get("speed") or 1) * 1000
+                    if not bad and k == "move" and l.get("wait") is not False and pos.get(l["move"]) in spots: a, b = spots[pos[l["move"]]]["at"], spots[l["to"]]["at"]; total += (abs(a[0] - b[0]) + abs(a[1] - b[1])) / (0.8 if small else 1.9) / (l.get("speed") or 1) * 1000
                     pos[l[k]] = l.get("to")
                 if k == "show":
                     if l["show"] not in ("email", "document", "picture", "keys", "chat", "phone", "notice", "none"): wrong.append(f"{at}: {w} shows {l['show']}, which the player can't draw")
@@ -357,16 +363,18 @@ def episodes(site):
                     used.append(l["decision"]); total += 15000
                     if deep or l["decision"] not in (ep["decisions"] or {}): wrong.append(f"{at}: {w} asks {l['decision']}, which isn't under `decisions:`")
             return total
-        wrong, used, length, ids = [], [], 7400, []
+        wrong, used, length, ids = [], [], 10000 if small else 7400, []   # the opening and the ending
         for p in ep["cast"] or []: wrong.extend(named(p, "`cast:`"))
         for s in ep["scenes"] or []:
             w = f"scene {s.get('id')}"; ids.append(s.get("id")); pos = {p: f"{p}-desk" for p in ep["people"]}
-            if s.get("room") not in rooms: wrong.append(f"{at}: {w} is in {s.get('room')}, which isn't a room in _data/hq.yml")
+            if s.get("room") not in rooms: wrong.append(f"{at}: {w} is in {s.get('room')}, which isn't {'a place under small: locations: in _data/awarebyte.yml' if small else 'a room in _data/hq.yml'}")
             for p, m2 in (s.get("cast") or {}).items():
                 wrong.extend(named(p, w)); wrong.extend([] if m2 == "away" else stood(m2, w)); pos[p] = m2
             for o, v in (s.get("objects") or {}).items(): wrong.extend(state(o, v, w))
             if s.get("camera"): wrong.extend(shot(s["camera"], w))
-            if s.get("light", "day") not in ("day", "morning", "rain", "golden", "late"): wrong.append(f"{at}: {w}: light is day, morning, rain, golden or late")
+            lights = LIGHTS_SMALL if small else ("day", "morning", "rain", "golden", "late")
+            for lt in (s.get("light"), ep.get("light")):
+                if lt and lt not in lights: wrong.append(f"{at}: {w}: light is {', '.join(lights)}")
             length += 250 + steps(s.get("dialogue"), w, pos)
         if len(set(ids)) != len(ids): wrong.append(f"{at}: two scenes have the same id")
         for name, q in (ep["decisions"] or {}).items():

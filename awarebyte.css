@@ -166,3 +166,14 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 /* Flack, when an episode uses it. flack/flack.css draws the window */
 .ab-flack{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:2.5% 3.5%;pointer-events:none}.ab-flack>.fl-toast{position:absolute;right:3.5%;bottom:6%}
 @media (max-width:640px){.ab-flack{padding:6px}.ab-flack .fl-scene .fl-bar{min-height:24px;font-size:11px}.ab-flack .fl-scene .fl-head{padding:3px 10px}.ab-flack .fl-scene .fl-body{padding:4px 8px 8px;font-size:14px}}
+
+/* the series' opening and ending, in the small office */
+.ab-card.is-title{justify-content:flex-end;padding-bottom:9%;background:linear-gradient(rgba(40,18,74,0) 35%,rgba(40,18,74,.86));animation:ab-open 1.1s ease-out both}
+.ab-card.is-title .ab-mark{width:min(40%,330px)}
+@keyframes ab-open{from{opacity:0}to{opacity:1}}
+.ab-card-r{margin:0;max-width:30em;font-size:clamp(17px,2.4vw,24px);font-weight:600;line-height:1.3}.ab-card-r span{display:block;margin-bottom:4px;font-size:13px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--ab-lav)}
+.ab-sound[aria-pressed=true]{font-weight:700}
+@media (prefers-reduced-motion:reduce){.ab-card.is-title{animation:none}}
+.ab-sum-more{margin:14px 0 0}.ab-sum-more a{color:var(--ab-ivory);font-weight:600}
+.ab-where{top:6%;bottom:auto}   /* above the office: the people are lower down, and a caption never covers them */
+@media (max-width:620px){.ab-where{top:0;padding:7px 14px;font-size:15px}}

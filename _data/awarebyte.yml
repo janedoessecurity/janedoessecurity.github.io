@@ -238,3 +238,57 @@ objects:
       normal: {}
       investigating: { effects: { logHot: true } }
       alert: { effects: { logHot: true, alert: true } }
+
+# The small office: AwareByte's usual set, at /doe-corp-hq/small/. An episode with `set: small` uses everything below instead of the building's spots, cameras and objects.
+# Same grid as the small office: x runs down to the right, y down to the left, in floor tiles. People find their own way round the furniture, so a spot needs no `to:`.
+small:
+  # The recurring places. camera: { room: kay-desk } or a scene's room: looks here. What each is for is in the private series bible
+  locations:
+    kay-desk: { name: "Kay's desk", at: [3.1, 5.1, 12] }
+    kitchenette: { name: The kitchenette, at: [7.4, 3.9, 12] }
+    alan-desk: { name: "Alan's desk", at: [3.6, 3.4, 12] }
+    viktor-desk: { name: "Viktor's desk", at: [1.4, 1.6, 12] }
+    janes-office: { name: "Jane's office", at: [7.3, 1.4, 12] }
+    printer: { name: The printer, at: [0.8, 4.7, 12] }
+  spots:
+    kay-desk: { at: [3.0, 4.8], sit: true }
+    jane-desk: { at: [7.55, 0.9], sit: true }
+    viktor-desk: { at: [1.3, 1.05], sit: true }
+    clive-desk: { at: [3.3, 1.05], sit: true }
+    barbara-desk: { at: [0.6, 3.41], sit: true }
+    alan-desk: { at: [3.05, 3.51], sit: true }
+    beside-kay: { at: [3.85, 4.85], face: nw }        # standing at Kay's shoulder, where her screen can be seen
+    counter: { at: [3.05, 6.0], face: ne }            # across the desk from Kay: where visitors and parcels wait
+    behind-counter: { at: [2.3, 4.5], face: se }      # behind Kay, looking over
+    office-left: { at: [4.6, 4.3], face: sw }         # in the room, out of the way
+    office-middle: { at: [4.5, 2.3], face: sw }
+    alan-front: { at: [4.35, 3.4], face: nw }         # across Alan's desk
+    viktor-front: { at: [1.5, 2.2], face: ne }        # across Viktor's desk
+    jane-visitor: { at: [7.6, 2.1], face: ne }        # in Jane's doorway, across her desk
+    kettle: { at: [7.3, 3.55], face: ne }
+    kettle-side: { at: [7.9, 3.75], face: nw }        # two can talk by the kettle
+    fridge: { at: [8.65, 3.65], face: ne }
+    printer: { at: [1.15, 4.7], face: nw }
+    printer-queue: { at: [1.15, 5.3], face: nw }
+    door: { at: [1.9, 5.9], face: ne }
+  # size: office (all of it), wide, medium, close, closer or object. The bible has the conventions
+  cameras:
+    office: { size: office }
+    kay-desk: { room: kay-desk, size: wide }
+    kitchenette: { room: kitchenette, size: wide }
+    alan-desk: { room: alan-desk, size: medium }
+    viktor-desk: { room: viktor-desk, size: medium }
+    janes-office: { room: janes-office, size: wide }
+    printer: { room: printer, size: medium }
+  # the same names and states as the building's, where the small office has them
+  objects:
+    parcel:
+      name: Parcel on Kay's desk
+      states:
+        collected: {}
+        awaiting-collection: { box: { at: [3.45, 5.2, 9.4] } }
+    printer:
+      name: "PRN-01, the shared printer"
+      states:
+        idle: {}
+        fault: { light: { at: [0.62, 4.52, 11.5], colour: "rgba(255,176,64,.95)", flash: true } }

@@ -163,7 +163,7 @@ canvas{transition:opacity 1.5s}.ambient #back,.ambient #who,.ambient #tip,.ambie
 #os-desk{--display:Tahoma,Verdana,"DejaVu Sans",sans-serif;--pixel:var(--display);--body:var(--display);--w-ink:#1D1626;--w-brand:#5A25A0;--w-link:#5a25a0}.pm a{color:#5a25a0}.xtag{padding:1px 7px;color:#fff;background:#5B6780;font-weight:600}.xtag.ok{background:#0E7A46}.xtag.info{background:#5A25A0}.xtag.warn{background:#8A5A00}.pm .pmbar button{margin-left:2px}.os-kept:not(.is-active) :is(.pmbar,.cn-bar){filter:saturate(.25) brightness(1.12)}
 @media(prefers-reduced-motion:reduce){#taskbar{transition:none}}
 .os-a{display:flex;gap:10px}.os-disk{display:flex;flex-direction:column;gap:4px;flex:0 0 120px}.os-disk .b{text-align:left;font-family:monospace}.os-file{flex:1;margin:0;padding:10px;overflow:auto;white-space:pre-wrap;font:13px/1.5 monospace;background:#fffdf6;color:#1f1830}
-@media(min-width:900px){#who.aside{left:16px;right:auto;transform:none;margin-left:0;max-width:min(400px,34vw)}} /* out of the way of the open drawer */
+.staged>*:not(#janes-office):not(script){display:none!important}.staged canvas{pointer-events:none;transition:none}@media(min-width:900px){#who.aside{left:16px;right:auto;transform:none;margin-left:0;max-width:min(400px,34vw)}} /* out of the way of the open drawer */
 </style>
 </head>
 <body>
@@ -185,6 +185,7 @@ canvas{transition:opacity 1.5s}.ambient #back,.ambient #who,.ambient #tip,.ambie
 'use strict';
 const KEPT={}, $=id=>KEPT[id]||(KEPT[id]=document.getElementById(id)), qs=new URLSearchParams(location.search), cv=$('c'), G=cv.getContext('2d'), FW=9, FD=6.4;
 const P=(x,y,z=0)=>[(x-y)*16,(x+y)*8-z], rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+const STAGE=qs.get('stage')==='1', STG={paused:false,put:null};   // AwareByte's set: see THE STAGE, at the end
 let S=1, OX=0, OY=0, ART=null, IMG=null, q=1, K=6, V=null, moving=false, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- what's in the room: name, x, y, depth, height off the floor. `box` is the floor it covers, so people know whether they're behind it ---- */
@@ -224,7 +225,8 @@ const LOOKS={
   evening:{name:'Rainy evening',sky:['#3c405e','#262640'],pane:['#7d88ac','#4b5680'],roof:['#39405f','#4d5679'],amb:'#8f8294',lamps:.5,halo:.30,floor:.66,hall:.34,rack:.40,win:.05,day:'120,140,200',crt:.20,brass:.42,wet:1,far:1,dark:1},
   day:{name:'Rainy afternoon',sky:['#7d899c','#566271'],pane:['#b4bfcd','#8f9db0'],roof:['#6b7789','#8995a6'],amb:'#a3a6b6',lamps:.40,halo:.24,floor:.40,hall:.22,rack:.20,win:.44,day:'196,214,236',crt:.15,brass:.30,wet:1,far:.35},
   bright:{name:'Brighter spell',sky:['#a9c0d4','#8aa2b8'],pane:['#d3e2ee','#b1c8dc'],roof:['#8793a3','#a3b0bf'],amb:'#c2bec4',lamps:.24,halo:.14,floor:.22,hall:.14,rack:.12,win:.42,day:'255,240,214',crt:.10,brass:.22,wet:0,far:0,sun:.95},
-  // these four belong to ambient mode, so they aren't in the menu
+  // these belong to ambient mode and AwareByte, so they aren't in the menu
+  morning:{own:1,name:'Rainy morning',sky:['#6f7d93','#4d586b'],pane:['#a9b6c9','#8291a8'],roof:['#5f6b7e','#7d8a9c'],amb:'#9c9fb2',lamps:.46,halo:.27,floor:.46,hall:.25,rack:.24,win:.36,day:'186,204,230',crt:.17,brass:.33,wet:1.2,far:.5},
   november:{own:1,name:'November',sky:['#5f6b80','#3f4a5c'],pane:['#93a0b2','#6f7d92'],roof:['#545f72','#6d7a8d'],amb:'#8d8fa4',lamps:.48,halo:.28,floor:.56,hall:.30,rack:.26,win:.28,day:'176,196,224',crt:.18,brass:.36,wet:1.6,far:.7},
   winter:{own:1,name:'Winter',sky:['#39415f','#232741'],pane:['#8b96b8','#525c84'],roof:['#4a5272','#7d88a8'],amb:'#8b8396',lamps:.54,halo:.33,floor:.74,hall:.38,rack:.36,win:.07,day:'150,170,226',crt:.20,brass:.46,wet:0,snow:1,far:1,dark:1},
   dawn:{own:1,name:'Dawn',sky:['#8f8ba8','#c9a6a0'],pane:['#f0cdb8','#a7a3c4'],roof:['#5d5c78','#7b7893'],amb:'#908fa8',lamps:.44,halo:.28,floor:.46,hall:.26,rack:.28,win:.30,day:'255,206,186',crt:.17,brass:.34,wet:0,far:.5},
@@ -354,7 +356,7 @@ const roomFor=n=>!taken[n], leave=p=>{ for(const k in taken) if(taken[k]===p.id)
 function go(p,place,avoid){ leave(p); p.aside=0; const spot=place==='desk'?DESKS[p.id].seat:place==='away'?[1.3,6.1]:PLACES[place].at, from=p.is==='sit'?PLACES[p.where].at:[p.x,p.y], way=route(from,spot,p.id,avoid); if(!way){ if(avoid) return false; return idle(p); }
   if(p.is==='sit') [p.x,p.y]=from; way.push(spot); if(place==='away') way.push([1.3,6.95]); p.way=way; p.to=place; p.where=null; p.is='walk'; p.step=p.step||0; if(PLACES[place]) taken[place]=p.id; return true; }
 function comeIn(p,place='desk'){ const at=[1.7,6.1]; [p.x,p.y]=at; p.is='walk'; p.back=0; go(p,place); p.y=6.95; if(p.way) p.way.unshift(at); }
-function arrive(p){ if(p.to==='desk') return idle(p); if(p.to==='away'){ p.is='gone'; p.where=null; return; } const s=PLACES[p.to]; p.where=p.to; p.until=p.act?1e9:now+rnd(...s.for); if(s.sit){ p.is='sit'; [p.x,p.y]=s.sit; } else { p.is='stand'; p.dir=s.face; } }
+function arrive(p){ if(p.end&&STG.put){ const e=p.end; p.end=null; return STG.put(p,e); } if(p.to==='desk') return idle(p); if(p.to==='away'){ p.is='gone'; p.where=null; return; } const s=PLACES[p.to]; p.where=p.to; p.until=p.act?1e9:now+rnd(...s.for); if(s.sit){ p.is='sit'; [p.x,p.y]=s.sit; } else { p.is='stand'; p.dir=s.face; } }
 const takeMug=p=>{ if((MUG[p.id]||'desk')==='desk'){ p.holds='tea'; MUG[p.id]='hand'; } };
 function getUp(p){ const h=hour(), extra=h>=10&&h<11.3||h>=15&&h<15.8?['tea','tea','tea']:h>=12&&h<14?['lunch','lunch','lunch','out']:h>=14&&h<17?['rain']:[], what=pick([...HABITS[p.id],...extra]); p.plan=[];
   if(what==='out'){ p.back=now+rnd(70,160); return go(p,'away'); } const first=what==='tea'?'kettle':what==='lunch'?'fridge':what; if(!roomFor(first)) return false; if(what==='lunch'||what==='tea'&&Math.random()<.6) p.plan.push('sofa'); if(what==='tea'||what==='lunch') takeMug(p); return go(p,first); }
@@ -384,7 +386,7 @@ PLACES.byAlan={at:[4.3,3.5],face:'nw',for:[3,4]};
 function begin(name){ const s=SCENES[name]; for(const id of s.who) person(id).act=true; SCENE={name,who:s.who,run:s.run(),wait:()=>true}; LATEST=[name,...LATEST].slice(0,5); }
 function endScene(){ if(!SCENE) return; for(const id of SCENE.who){ const p=person(id); p.act=false; if(p.is==='stand'||p.is==='sit') p.until=now; } for(const id in MUG) if(MUG[id]!=='desk'&&person(id).holds!=='tea') MUG[id]='desk'; SCENE=null; SAYING=null; nextScene=now+rnd(60,140); }
 function scenes(){ if(SAYING&&now>=SAYING.until) SAYING=null; if(SCENE){ while(SCENE&&SCENE.wait()){ const r=SCENE.run.next(); if(r.done) return endScene(); SCENE.wait=r.value; } return; }
-  if(TOUR.on||now<nextScene) return; nextScene=now+20; const h=hour(), can=Object.keys(SCENES).filter(n=>{ const s=SCENES[n]; return !s.due&&!LATEST.includes(n)&&(chat||!s.talk)&&h>=s.h[0]&&h<s.h[1]&&s.who.every(id=>person(id).is==='desk'&&h<HOURS[id][1]-.15); }); if(can.length&&!STAFF.some(p=>here(p)&&p.is!=='desk')) begin(pick(can)); }
+  if(STAGE||TOUR.on||now<nextScene) return; nextScene=now+20; const h=hour(), can=Object.keys(SCENES).filter(n=>{ const s=SCENES[n]; return !s.due&&!LATEST.includes(n)&&(chat||!s.talk)&&h>=s.h[0]&&h<s.h[1]&&s.who.every(id=>person(id).is==='desk'&&h<HOURS[id][1]-.15); }); if(can.length&&!STAFF.some(p=>here(p)&&p.is!=='desk')) begin(pick(can)); }
 
 // everybody straight to where they should be, with no walking: on loading, after a long absence, or when somebody picks another part of the day
 function settle(){ SCENE=null; SAYING=null; for(const k in taken) delete taken[k]; for(const k in MUG) MUG[k]='desk'; for(const p of STAFF){ p.holds=null; idle(p); if(!onShift(p)) p.is='gone'; } nextUp=now+rnd(6,12); nextDoor=now+2; nextScene=now+rnd(35,70); settleDog(); }
@@ -398,7 +400,7 @@ function live(dt){
     else if(now>p.until){ const n=p.plan.shift(), seat=n==='sofa'?SEATS[p.id].find(roomFor):n; go(p,seat||'desk'); } }
   scenes(); dogLives(dt);
   // never more than two away at once, so the room stays quiet
-  if(TOUR.on) nextUp=now+8; else if(now>nextUp){ nextUp=now+rnd(12,26); const ready=STAFF.filter(p=>p.is==='desk'&&!p.act&&onShift(p)), away=STAFF.filter(p=>p.is!=='desk'&&lit(p.id)).length; if(ready.length&&away<2&&!SCENE) getUp(pick(ready)); } }
+  if(TOUR.on||STAGE) nextUp=now+8; else if(now>nextUp){ nextUp=now+rnd(12,26); const ready=STAFF.filter(p=>p.is==='desk'&&!p.act&&onShift(p)), away=STAFF.filter(p=>p.is!=='desk'&&lit(p.id)).length; if(ready.length&&away<2&&!SCENE) getUp(pick(ready)); } }
 function goHome(p){ if(SCENE?.who.includes(p.id)) return; const n=p.id==='kay'?'minute':p.id==='barbara'||p.id==='clive'?'together':null;
   if(n&&!(SCENES[n].talk&&!chat)&&!LATEST.includes(n)){ if(SCENE) return; if(SCENES[n].who.every(id=>person(id).is==='desk')) return begin(n); if(SCENES[n].who.every(here)) return; } nextDoor=now+rnd(4,8); go(p,'away'); }
 // walking, and not walking into each other: whoever is second gives way, and goes round if it takes too long
@@ -406,7 +408,7 @@ const ahead=(p,o)=>{ const d=DIRS.find(d=>d[2]===p.dir); return (o.x-p.x)*d[0]+(
 // no way past: back out to the nearest spot that isn't on the other person's way, let them by, then carry on
 function aside(p,o){ const theirs=[o,...(o.way||[]).map(([x,y])=>({x,y}))], spots=[]; for(let k=0;k<free.length;k++) if(free[k]&&!chairAt[k]){ const c={x:MID(k%NX),y:MID(k/NX|0)}, d=apart(c,p); if(d<6&&!theirs.some(t=>apart(t,c)<.55)&&!STAFF.some(q=>q!==p&&here(q)&&apart(q,c)<.55)) spots.push([d,c.x,c.y]); }
   for(const [,x,y] of spots.sort((a,b)=>a[0]-b[0]).slice(0,60)){ const way=route([p.x,p.y],[x,y],p.id,[o]); if(way&&way.length<45){ p.way=way; p.aside=1; p.stuck=0; return true; } } return false; }
-function step(p,dt){ if(p.aside===2){ if(now<p.until) return; p.aside=0; go(p,p.to); } const [v,feet]=PACE[p.id], o=STAFF.find(o=>o!==p&&(o.is==='walk'||o.is==='stand')&&apart(p,o)<.52&&ahead(p,o));
+function step(p,dt){ if(p.aside===2){ if(now<p.until) return; p.aside=0; go(p,p.to); } const [v,feet]=PACE[p.id], o=STAGE?null:STAFF.find(o=>o!==p&&(o.is==='walk'||o.is==='stand')&&apart(p,o)<.52&&ahead(p,o));
   if(o&&p.stuck<9){ const facing=o.is==='walk'&&ahead(o,p); if(o.is==='walk'&&!facing||facing&&STAFF.indexOf(p)<STAFF.indexOf(o)&&p.stuck<2.5||p.stuck>0&&p.stuck%1<.8){ p.stuck+=dt; return; } p.stuck+=dt; if(o.is==='stand'&&!o.act&&p.stuck>2) o.until=Math.min(o.until,now);   // somebody chatting to Barry is in the only way through, so they finish up
     if(p.to==='away'&&p.y>6||!go(p,p.to,STAFF.filter(q=>q!==p&&(q.is==='walk'||q.is==='stand')&&apart(p,q)<1.6))){ if(p.stuck>1.6&&o.is==='walk'&&!o.aside&&!p.aside) aside(p,o); return; } }
   else if(!o) p.stuck=0;
@@ -415,7 +417,8 @@ function frameOf(p){ const t=now+p.beat*7, h=p.holds==='lent'?'tea':p.holds;
   if(p.is==='walk'){ const f=(p.step|0)%8; if(p.stuck||p.aside===2) return h?`so-${p.id}-${h}-${p.dir}`:`${p.id}-stand-${p.dir}`; return h?`so-${p.id}-${h}-${p.dir}-${f}`:`${p.id}-walk-${p.dir}-${f}`; } if(p.is==='stand') return h?`so-${p.id}-${h}-${p.dir}`:`${p.id}-stand-${p.dir}`;
   if(p.is==='sit'){ const u=t%11; return `so-${p.id}-sofa-${u>8.2&&u<9.9?3:u>4&&u<5.6?1:(u*10|0)%37===0?2:0}`; }
   if(!still&&now>p.stretch&&now<p.stretch+2.8) return `so-${p.id}-stretch`;
-  // typing comes in bursts, with a pause to read, a glance and a blink. Nobody keeps time with anybody else
+  // typing comes in bursts, with a pause to read, a glance and a blink. Nobody keeps time with anybody else. In an episode, somebody in the conversation looks up instead
+  if(p.listen){ const v=t%4.7; return `${DESKS[p.id].turned||p.id==='clive'||p.id==='jane'?'so-':''}${p.id}-type-${v<.16?5:p.listen===2?6:4}`; }
   const u=t%p.reads, f=u<6?(t*5|0)%4:u<8.4?0:u<8.55?5:u<10.6?4:u<14&&p.id!=='clive'?6:u<14.2?5:0; return `${DESKS[p.id].turned||p.id==='clive'||p.id==='jane'?'so-':''}${p.id}-type-${f}`; }
 // Jane's screen: monitoring most of the time, engineering now and then. When she's away it locks, and after hours it's off
 const DARK=t=>t.mon==='jane'&&ART?.['so-saver-jane-0']?(lit('jane')?((now/300|0)%3===2?'so-screens-jane-1':t.n):onShift(person('jane'))?'so-saver-jane-'+(still?0:(now/3|0)%2):'so-dark-jane'):lit(t.mon)?t.n:t.n.startsWith('so-')?'so-dark-'+t.mon:'rk-monitor-off';
@@ -466,15 +469,15 @@ let ROOM='', allAt=-9, WERE=[]; const stir=()=>{ const L=LOOKS[look], out=[], t=
   for(const [a,c] of V.wins){ const p=[onWall(a,c-1.05,35),onWall(a,c+1.05,35),onWall(a,c-1.05,11),onWall(a,c+1.05,11)], x=Math.min(...p.map(q=>q[0])), y=Math.min(...p.map(q=>q[1])); add(x,y,Math.max(...p.map(q=>q[0]))-x,Math.max(...p.map(q=>q[1]))-y); }
   if(STAFF.some(p=>p.where==='kettle')){ const [X,Y]=P(7.25,3.02,19); add(X-5,Y-14,10,18); } if(!jane){ const [X,Y]=P(0,2.45,24); add(X-8,Y-9,16,18); } if(MOOD()?.festive){ const [X,Y]=P(.5,.52); add(X-16,Y-52,32,58); for(const [a,u] of [['x',3.2],['x',5],['x',7.7]]){ const [x,y]=onWall(a,u,29); add(x-26,y-19,52,38); } }
   if(L.wet) for(const d of DROPS){ const [x,y]=drip(d,t,L), l=d.l*far*.22; out.push([x-l*.2-2,y-2,l*.2+4,l+4]); } if(L.snow) for(const d of DROPS){ const [x,y]=flake(d,t), k=d.l*far*.026+2; out.push([x-k,y-k,2*k,2*k]); } return out; };
-function paint(){ const state=STAFF.map(p=>p.is+p.where+p.holds+(MUG[p.id]||'')).join()+LAMPS+DOG.is+V.name+S+OX+OY, slow=LOOKS[look].sun?1:3, all=state!==ROOM||TOUR.on||SAYING||SPOKE||picked||GOAL||now-allAt>slow, at=stir(); SPOKE=SAYING; if(all){ ROOM=state; allAt=now; WERE=at; return draw(); }
+function paint(){ const state=STAFF.map(p=>p.is+p.where+p.holds+(MUG[p.id]||'')).join()+LAMPS+DOG.is+V.name+S+OX+OY, slow=LOOKS[look].sun?1:3, all=state!==ROOM||STAGE||TOUR.on||SAYING||SPOKE||picked||GOAL||now-allAt>slow, at=stir(); SPOKE=SAYING; if(all){ ROOM=state; allAt=now; WERE=at; return draw(); }
   G.save(); G.setTransform(1,0,0,1,0,0); G.beginPath(); for(const [x,y,w,h] of WERE.concat(at)){ const a=Math.floor(x), b=Math.floor(y); G.rect(a,b,Math.ceil(x+w)-a,Math.ceil(y+h)-b); } G.clip(); draw(); G.restore(); WERE=at; }
 // the top drawer of Jane's filing cabinet. It slides out when somebody looks inside, and shuts when they've finished
 const DRAWER={at:0,to:0}; function drawer(open){ const to=open?3:0; if(DRAWER.to===to) return; DRAWER.to=to; if(SOUND.level&&V===VIEWS.jane) SOUND.room.drawer(open); clearInterval(DRAWER.by); const step=()=>{ DRAWER.at+=Math.sign(to-DRAWER.at); if(still||V!==VIEWS.jane) DRAWER.at=to; if(DRAWER.at===to) clearInterval(DRAWER.by); if(ART&&!moving&&V===VIEWS.jane) draw(); }; DRAWER.by=setInterval(step,70); step(); }
 let SPOKE=null, picked=null, last=0, SHARP=0, SEEN=true; if('IntersectionObserver' in window) new IntersectionObserver(es=>{ SEEN=es[es.length-1].isIntersecting; }).observe(cv);
 /* how long the browser took over the last frame. A slow computer gets fewer of them, and some time to do something else */
 let DREW=0, LAG=16;
-function tick(t){ if(DREW){ LAG+=(Math.min(300,t-DREW)-LAG)*.3; DREW=0; } if(AMB.on) setTimeout(()=>requestAnimationFrame(tick),still?1000:STAFF.some(p=>p.is==='walk')||DOG.is==='walk'?105:180); else requestAnimationFrame(tick); if(!ART||document.hidden||!SEEN) return; if(TOUR.on) tourTick(t); if(still||moving||GLIDE||t-last<Math.max(80,Math.min(250,LAG*2))) return; const gap=t-last, dt=Math.min(.35,gap/1000); last=t; now+=dt; if(gap>60000&&!TOUR.on) settle(); if(AMB.on&&AMB.set.h&&hour()>=AMB.set.h[1]) return again(); live(dt); relight(); paint(); if(!AMB.on) DREW=t; }
-const CAM={z:1,px:0,py:0}, HIGH=()=>innerHeight-(typeof OS==='undefined'?0:OS.height()), baseOf=view=>{ const w=innerWidth, h=HIGH(), [,,W,H]=view.frame; return Math.max(Math.min(w/W,h/H),Math.min(h*.6/H,w*1.9/W)); }, ZOOM=()=>V===VIEWS.jane?2:3, WIDEST=()=>Math.min(1,Math.min(innerWidth/V.frame[2],HIGH()/V.frame[3])/baseOf(V));
+function tick(t){ if(DREW){ LAG+=(Math.min(300,t-DREW)-LAG)*.3; DREW=0; } if(AMB.on) setTimeout(()=>requestAnimationFrame(tick),still?1000:STAFF.some(p=>p.is==='walk')||DOG.is==='walk'?105:180); else requestAnimationFrame(tick); if(!ART||document.hidden||!SEEN) return; if(TOUR.on) tourTick(t); if(still||moving||GLIDE||t-last<Math.max(80,Math.min(250,LAG*2))) return; const gap=t-last, dt=STG.paused?0:Math.min(.35,gap/1000); last=t; now+=dt; if(gap>60000&&!TOUR.on&&!STAGE) settle(); if(AMB.on&&AMB.set.h&&hour()>=AMB.set.h[1]) return again(); live(dt); relight(); paint(); if(!AMB.on) DREW=t; }
+const CAM={z:1,px:0,py:0}, HIGH=()=>innerHeight-(STAGE||typeof OS==='undefined'?0:OS.height()), baseOf=view=>{ const w=innerWidth, h=HIGH(), [,,W,H]=view.frame; return Math.max(Math.min(w/W,h/H),Math.min(h*.6/H,w*1.9/W)); }, ZOOM=()=>V===VIEWS.jane?2:3, WIDEST=()=>Math.min(1,Math.min(innerWidth/V.frame[2],HIGH()/V.frame[3])/baseOf(V));
 // never so far that the office leaves the screen
 const held=(view,c)=>{ const s=baseOf(view)*c.z, x=Math.max(0,(view.frame[2]*s-innerWidth)/2), y=Math.max(0,(view.frame[3]*s-HIGH())/2); return {z:c.z,px:Math.max(-x,Math.min(x,c.px)),py:Math.max(-y,Math.min(y,c.py))}; };
 function frame(view){ const d=DPR(), w=innerWidth, h=HIGH(), [cx,cy,W,H]=view.frame;
@@ -608,7 +611,23 @@ function soundscape(x){
     if(!document.hidden&&!still) for(const p of STAFF) if(p.is==='desk'&&here(p)&&/-type-[0-3]$/.test(frameOf(p))&&(!jane||p.id==='jane')&&Math.random()<.62) tap(p.id==='jane'?rnd(1500,2100):rnd(2300,3300),2.2,rnd(.015,.045)*(jane?1.5:1),.028,rnd(0,.22),(p.x-p.y)/9);
     if(t>nextBird){ nextBird=t+rnd(50,190); if(STAFF.some(p=>lit(p.id))&&!document.hidden) chirp(); } };
   const drawer=open=>{ tap(420,.8,.10,.22,0,.4); tap(1500,2,.025,.16,.03,.4); tap(open?260:190,1.2,open?.10:.16,.09,.20,.4); };   // a steel runner, then a soft stop
-  beat(); return {out,beat,drawer}; }
+  // AwareByte's sounds, made here like the rest: a note is a sine and a soft triangle, so nothing borrows anybody's chime
+  const fx=x.createGain(); fx.gain.value=.9; fx.connect(soft);
+  const note=(f,when,len,v=.10,type='triangle')=>{ const t=x.currentTime+when, o=x.createOscillator(), o2=x.createOscillator(), g=x.createGain(); o.type=type; o2.type='sine'; o.frequency.value=f; o2.frequency.value=f*2; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+len); const h=x.createGain(); h.gain.value=.18; o.connect(g); o2.connect(h); h.connect(g); g.connect(fx); o.start(t); o2.start(t); o.stop(t+len+.05); o2.stop(t+len+.05); };
+  const hit=(f,q,v,len,when=0)=>{ const t=x.currentTime+when, s=x.createBufferSource(), l=x.createBiquadFilter(), g=x.createGain(); s.buffer=A; l.type='bandpass'; l.frequency.value=f; l.Q.value=q; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.003); g.gain.exponentialRampToValueAtTime(.0005,t+len); s.connect(l); l.connect(g); g.connect(fx); s.start(t,Math.random()*8,len+.05); };
+  const CUES={
+    // the opening: five notes, rising and settling, on something like an old office computer's speaker
+    sting(){ [[523.25,0,.34],[659.25,.16,.34],[783.99,.32,.34],[1046.5,.5,.5],[880,.86,.9]].forEach(([f,w,l],i)=>note(f,w,l,i===4?.085:.075,'triangle')); hit(3200,1.5,.03,.25,.86); },
+    mail(){ note(1318.5,0,.22,.07); note(987.77,.13,.42,.075); },   // two notes down: you've got something
+    click(){ hit(2600,3,.09,.035); hit(1400,2,.05,.03,.045); },
+    key(){ hit(3600,9,.06,.05); hit(2400,7,.08,.07,.09); hit(900,3,.10,.11,.22); hit(4200,12,.04,.06,.24); },   // in, round, and the bolt
+    question(){ note(659.25,0,.16,.05,'sine'); note(987.77,.1,.3,.055,'sine'); },
+    mug(){ hit(210,1.6,.22,.16); hit(1300,4,.03,.06,.01); },
+    printer(){ for(let i=0;i<9;i++) hit(rnd(500,900),2.5,.05,.09,i*.11); hit(160,1.2,.16,.2,1.05); },   // it tries, and gives up
+    step(){ hit(rnd(240,320),1.4,.08,.07); },
+    end(){ note(783.99,0,.3,.06); note(1046.5,.18,.7,.065); } };
+  const cue=n=>{ if(CUES[n]) CUES[n](); };
+  beat(); return {out,beat,drawer,cue}; }
 const spot=e=>{ const d=cv.width/innerWidth; return [(e.clientX*d-OX)/S,(e.clientY*d-OY)/S]; };
 const at=e=>{ const [x,y]=spot(e); let best=null, bd=1e9; const jane=V===VIEWS.jane; if(DOG.is!=='gone'&&(!jane||DOG.x>5.75&&DOG.y<2.65)){ const [X,Y]=P(DOG.x,DOG.y,3), v=Math.hypot((x-X)/6,(y-Y)/5); if(v<1){ bd=v; best={thing:THEDOG,tip:THEDOG.name}; } }
   for(const p of STAFF){ if(!here(p)||jane&&!(p.x>5.75&&p.y<2.65)) continue; const [X,Y]=P(p.x,p.y,10), v=Math.hypot((x-X)/6,(y-Y)/11); if(v<1&&v<bd){ bd=v; best={who:p.id,tip:FILES[p.id]?.name}; } }
@@ -631,6 +650,74 @@ addEventListener('keydown',e=>{ if(TOUR.on&&(e.key==='ArrowRight'||e.key==='Arro
 let wait; addEventListener('resize',()=>{ clearTimeout(wait); wait=setTimeout(async()=>{ if(!ART||moving) return; const s=await ready(V); wear(V,s); fit(); },120); });
 into=OFFICE; thing('rk-tree-0',.50,.52,.1).festive=1; OFFICE.sort((a,b)=>a.k-b.k); JANE.sort((a,b)=>a.k-b.k); settle(); if(!still&&onShift(person('clive'))&&DAY.part!=='home'){ const c=person('clive'); takeMug(c); [c.x,c.y]=PLACES.kettle.at; c.to='kettle'; taken.kettle='clive'; arrive(c); c.until=14; }
 { const h=hour(); look=outside(h); } say(); V=VIEWS[wanted()]; fit(); enter(wanted(),true).then(()=>{ if(!ART) return; requestAnimationFrame(tick); if(qs.has('ambient')) ambient(qs.get('ambient')); else if(qs.get('tour')==='1'&&V===VIEWS.main) tourStart(); });
+/* ================= THE STAGE: the small office as the set for AwareByte episodes =================
+   Only with ?stage=1, in a frame of its own, so an episode never disturbs the office on the lab page. It knows nothing about any episode:
+   the player on the page around it (awarebyte.js in the blog) says who stands where, who walks, where the camera looks, which light it is and which sound plays.
+   The calls are the same as the big building's stage, so one player drives either. Nothing here talks to the lab, and nothing it shows is live */
+if(STAGE){
+  document.body.classList.add('staged'); cv.tabIndex=-1; cv.setAttribute('aria-hidden','true'); DAY.part='work'; DAY.from=now; settle();
+  // the episode's names for the light. rain is the series' usual: a wet weekday morning
+  const LIGHTS={rain:'morning',morning:'morning',day:'morning',afternoon:'day',sunny:'bright',bright:'bright',golden:'golden',late:'evening',evening:'evening',winter:'winter',november:'november',dawn:'dawn'};
+  // how close, against the whole office: the series' framing conventions, in the bible
+  const SIZE={building:1,office:1,wide:1.3,medium:1.5,two:1.5,close:1.8,closer:2.0,object:2.1};
+  let shot=null, talker=null, anim=0; const props=new Map();
+  const redraw=()=>{ if(ART&&!moving){ ROOM=''; draw(); } };
+  const castOf=()=>STAFF.filter(p=>p.act&&here(p));
+  const put1=(p,s)=>{ p.act=true; p.way=[]; p.end=null; p.aside=0; p.stuck=0; p.holds=s.holds||null; p.to=null; const seat=DESKS[p.id].seat;
+    if(s.sit&&Math.hypot(s.at[0]-seat[0],s.at[1]-seat[1])<.35){ p.is='desk'; [p.x,p.y]=seat; p.where=null; }
+    else if(s.sofa&&PLACES[s.sofa]){ p.is='sit'; p.where=s.sofa; [p.x,p.y]=PLACES[s.sofa].sit; }
+    else { p.is='stand'; [p.x,p.y]=s.at; p.where=null; p.until=1e9; if(s.face) p.dir=s.face; } };
+  STG.put=(p,e)=>{ if(e.leave){ p.is='gone'; return; } put1(p,e); };
+  // everybody near whoever is talking looks at them, unless the script has turned them on purpose. Somebody at a desk stops typing
+  function attend(){ const sp=talker&&person(talker);
+    for(const p of STAFF){ const near=sp&&here(sp)&&p!==sp&&apart(p,sp)<2.6;
+      if(p.is==='desk') p.listen=sp&&(p===sp||near)?(p===sp?1:(now+p.beat)%9<1.2?2:1):0;
+      else if(p.is==='stand'&&near&&!p.fixed){ const dx=sp.x-p.x, dy=sp.y-p.y; p.dir=DIRS[Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3)][2]; } } }
+  /* the camera. A shot is who or what to look at, and how close. It glides, slowly, unless it's a cut */
+  function aim(s){ let pts=(s.on||[]).map(id=>person(id)).filter(p=>p&&here(p)).map(p=>[p.x,p.y,p.is==='desk'||p.is==='sit'?14:19]); if(!pts.length&&s.at) pts=[[s.at[0],s.at[1],s.at[2]??12]]; return pts.map(q=>P(...q)); }
+  function glideTo(c,jump){ const g=held(V,{...c,z:Math.max(WIDEST(),Math.min(ZOOM(),c.z))}); cancelAnimationFrame(anim); GOAL=null;
+    if(jump||still||STG.paused){ setCam(g); redraw(); clearTimeout(camAt); camAt=setTimeout(sharpen,120); return; }
+    const a={...CAM}, t0=performance.now(), T=(shot&&shot.ms)||1300, step=t=>{ const u=Math.min(1,(t-t0)/T), e=u*u*(3-2*u), z=a.z*Math.pow(g.z/a.z,e), k=Math.abs(g.z-a.z)<1e-4?e:(z-a.z)/(g.z-a.z); setCam({z,px:a.px+(g.px-a.px)*k,py:a.py+(g.py-a.py)*k}); redraw(); if(u<1) anim=requestAnimationFrame(step); else { anim=0; sharpen(); } }; anim=requestAnimationFrame(step); }
+  function frameShot(jump){ if(!shot||!ART) return; const Q=aim(shot), w=innerWidth, h=HIGH(); let z=typeof shot.z==='number'?shot.z:SIZE[shot.size]??1.3; if(w<640&&z>1.05) z*=1.5;   // on a phone the whole office is small, so every shot comes closer
+    if(!Q.length||z<=1) return glideTo({z:Math.max(1,z),px:0,py:0},jump);
+    const X=Q.reduce((a,q)=>a+q[0],0)/Q.length, Y=Q.reduce((a,q)=>a+q[1],0)/Q.length, xs=Q.map(q=>q[0]), ys=Q.map(q=>q[1]);
+    // everybody in the shot stays in it, with room round them, on a phone as well as a wide screen
+    const roomX=Math.max(...xs)-Math.min(...xs)+44, roomY=Math.max(...ys)-Math.min(...ys)+58, b=baseOf(V); z=Math.max(1,Math.min(z,w*(shot.beside?.46:.88)/(roomX*b),h*.84/(roomY*b)));
+    const s=b*z, [cx,cy]=V.frame; glideTo({z,px:(cx-X)*s-(shot.beside?w*.2:0),py:(cy-Y)*s+h*.04},jump); }
+  // props an episode adds: drawn in place, after the room and before the light, so they belong to it
+  const plain=draw; draw=function(){ plain(); if(!props.size) return; G.save(); G.setTransform(S,0,0,S,OX,OY);
+    for(const st of props.values()){ if(st.box){ const [x,y,z=9.2]=st.box.at, c=st.box.colour||'#b98a57', [X,Y]=P(x,y,z), u=st.box.size||3.4, hgt=u*.9;
+        const face=(pts,col)=>{ path(G,pts); G.fillStyle=col; G.fill(); }; face([[X,Y-hgt],[X+u,Y+u/2-hgt],[X+u,Y+u/2],[X,Y+u]],c); face([[X,Y-hgt],[X-u,Y+u/2-hgt],[X-u,Y+u/2],[X,Y+u]],'#8f6438'); face([[X,Y-hgt-u],[X+u,Y-hgt-u/2],[X,Y-hgt],[X-u,Y-hgt-u/2]],'#d9ab74'); G.fillStyle='rgba(255,246,226,.85)'; G.fillRect(X+u*.25,Y-hgt*.55,u*.5,u*.32); }
+      if(st.light){ const [x,y,z]=st.light.at, on=!st.light.flash||still||STG.paused||Math.floor(now*2.2)%2===0; if(on){ const [X,Y]=P(x,y,z), r=G.createRadialGradient(X,Y,0,X,Y,3.2); r.addColorStop(0,st.light.colour); r.addColorStop(1,'rgba(0,0,0,0)'); G.fillStyle=r; G.fillRect(X-3.2,Y-3.2,6.4,6.4); G.fillStyle='#fff6e0'; G.fillRect(X-.45,Y-.45,.9,.9); } } }
+    G.restore(); };
+  STG.cut=()=>{};
+  window.DoeStage={ set:'small', ready:new Promise(done=>{ const go=()=>ART&&!moving?done():setTimeout(go,60); go(); }),
+    /** everybody back at their own desk, no props, nobody talking */
+    reset(){ props.clear(); talker=null; SAYING=null; for(const p of STAFF){ p.holds=null; idle(p); p.act=true; p.fixed=false; p.listen=0; p.end=null; } settleDog(); redraw(); },
+    has:id=>!!person(id), rooms:()=>[], free:(x,y)=>!!free[Math.floor(y/C)*NX+Math.floor(x/C)],
+    where:id=>{ const p=person(id); return p?[p.x,p.y]:null; },
+    place(id,s){ const p=person(id); if(p){ p.fixed=false; put1(p,s); attend(); redraw(); } },
+    hide(id){ const p=person(id); if(p){ p.act=true; p.is='gone'; p.way=[]; redraw(); } },
+    /** walks there by the office's own route, round the furniture. pts from the player are ignored. Returns how long it takes, in milliseconds */
+    walk(id,pts,end,o={}){ const p=person(id); if(!p) return 0; p.act=true; p.fixed=false; p.listen=0; const from=p.is==='desk'?DESKS[p.id].seat:p.is==='sit'?PLACES[p.where].at:[p.x,p.y];
+      if(still||o.now){ put1(p,end); if(o.leave) p.is='gone'; redraw(); return 0; }
+      if(!here(p)){ [p.x,p.y]=[1.7,6.6]; } else [p.x,p.y]=from; const way=route([p.x,p.y],end.at,p.id); if(!way){ put1(p,end); redraw(); return 0; }
+      way.push(end.at); p.way=way; p.is='walk'; p.where=null; p.end={...end,leave:o.leave}; p.step=p.step||0; let L=0, a=[p.x,p.y]; for(const q of way){ L+=Math.hypot(q[0]-a[0],q[1]-a[1]); a=q; } return L/PACE[p.id][0]*1000; },
+    settle(){ for(const p of STAFF) if(p.end){ const e=p.end; p.end=null; STG.put(p,e); } attend(); redraw(); },
+    face(id,f){ const p=person(id); if(p&&f){ p.dir=f; p.fixed=true; redraw(); } },
+    speaker(id){ talker=id&&person(id)?id:null; SAYING=talker&&!STG.paused?{id:talker,text:'• • •',until:1e12}:null; attend(); redraw(); },
+    /** { on: [ids], at: [x, y, z], size: office | wide | medium | close | closer | object, z, beside, ms } */
+    look(s,jump){ shot=s; frameShot(jump); },
+    object(id,st){ props.delete(id); if(st&&Object.keys(st).length) props.set(id,st); redraw(); },
+    effects(){}, picture:()=>cv.toDataURL('image/png'),
+    light(m){ sky=LIGHTS[m]||'morning'; relight(); redraw(); },
+    pause(v){ STG.paused=!!v; if(v&&anim){ cancelAnimationFrame(anim); anim=0; frameShot(true); } if(SAYING&&v) SAYING=null; else if(!v&&talker) SAYING={id:talker,text:'• • •',until:1e12}; if(SOUND.ctx){ if(v) SOUND.ctx.suspend(); else if(SOUND.level) SOUND.ctx.resume(); } redraw(); },
+    /** 0 is off, 1 the office's own quiet sound. Off unless the viewer asks, and it stops whenever the episode does */
+    sound(level){ if(level) hear(1); else hush(); return SOUND.level; },
+    cue(n){ if(SOUND.level&&SOUND.room&&!STG.paused) SOUND.room.cue(n); } };
+  addEventListener('resize',()=>setTimeout(()=>frameShot(true),160));
+}
+
 const PLAN=fetch('/doe-corp-hq/plan.json').then(r=>r.ok?r.json():Promise.reject(r.status)); PLAN.then(d=>{ for(const p of d.staff.people) if(person(p.id)) FILES[p.id]=p; list(); }).catch(e=>console.warn('No staff files:',e));
 </script>
 <script>

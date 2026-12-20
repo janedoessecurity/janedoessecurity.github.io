@@ -13,22 +13,26 @@ description: "Kay's shopping account has been hacked. She isn't worried. It was 
 objective: "Understand why using one password for several accounts is risky, and what to do about it."
 remember: "Use a different password for every account."
 image: /awarebyte/one-size-fits-all.webp
-image_alt: "The front desk at Doe Corp. Kay and Jane sit side by side behind the purple counter while Viktor waits in front of it"
+image_alt: "The Doe Corp office on a rainy morning. Kay is at her desk with Jane beside her, and Viktor waits across the desk for his parcel"
 reviewed: 2026-12-19      # the date you last checked the advice. Needed before it can be published
 cast: [kay, jane, viktor, alan, barbara]
+set: small               # the small office, where the series lives. Its marks, places and cameras are under small: in _data/awarebyte.yml
+light: rain              # a wet weekday morning, however late somebody watches it
 
 scenes:
   - id: an-important-notice
     name: "An important notice"
-    room: reception
-    cast: { jane: beside-kay, viktor: viktor-desk }
+    room: kay-desk
+    cast: { jane: beside-kay, viktor: viktor-desk, clive: printer }
     objects: { printer: fault, parcel: awaiting-collection }
-    camera: building
+    camera: office
     dialogue:
       - caption: "Tuesday morning. Doe Corp."
       - camera: wide
       - pause: 700
       - { speaker: jane, text: "Try printing a badge now." }
+      - sound: printer
+      - pause: 900
       - { speaker: kay, text: "It says there's a paper jam." }
       - { speaker: jane, text: "There isn't any paper in it." }
       - { speaker: kay, text: "I think that's what it's upset about." }
@@ -52,7 +56,7 @@ scenes:
 
   - id: a-very-good-password
     name: "A very good password"
-    room: reception
+    room: kay-desk
     cast: { jane: beside-kay, viktor: office-left }
     objects: { parcel: awaiting-collection }
     camera: { size: close, of: [kay, jane] }
@@ -65,6 +69,8 @@ scenes:
       - pause: 1400
       - { speaker: jane, text: "How many places?" }
       - { speaker: kay, text: "Would you like them alphabetically?" }
+      - { camera: close, of: jane }
+      - pause: 1400
       - { camera: medium, of: [kay, jane, viktor] }
       - { turn: viktor, face: sw }
       - pause: 900
@@ -82,7 +88,7 @@ scenes:
 
   - id: one-key
     name: "One key"
-    room: reception
+    room: kay-desk
     cast: { jane: beside-kay, viktor: counter }
     objects: { parcel: awaiting-collection }
     camera: { size: medium, of: [kay, jane, viktor] }
@@ -123,7 +129,7 @@ scenes:
 
   - id: consistency
     name: "Consistency"
-    room: reception
+    room: kay-desk
     cast: { jane: beside-kay, viktor: counter, alan: office-middle }
     objects: { parcel: awaiting-collection }
     camera: wide
@@ -137,6 +143,8 @@ scenes:
       - { speaker: alan, text: "Couldn't we get AI to remember them all?" }
       - { speaker: viktor, text: "You want a password manager. We already have one." }
       - { speaker: alan, text: "Does it have AI?" }
+      - { camera: close, of: viktor }
+      - pause: 1200
       - { speaker: viktor, text: "It has passwords." }
       - pause: 1000
       - { speaker: alan, text: "Well, mine's completely different from Kay's." }
@@ -151,7 +159,7 @@ scenes:
 
   - id: what-kay-does-next
     name: "What should Kay do?"
-    room: reception
+    room: kay-desk
     cast: { jane: beside-kay, viktor: counter, alan: behind-counter }
     objects: { parcel: awaiting-collection }
     camera: { size: close, of: [kay, jane] }
@@ -161,7 +169,7 @@ scenes:
 
   - id: properly
     name: "Doing it properly"
-    room: reception
+    room: kay-desk
     cast: { jane: beside-kay, viktor: counter, alan: behind-counter }
     objects: { parcel: awaiting-collection }
     camera: { size: close, of: [kay, jane] }
@@ -173,8 +181,12 @@ scenes:
       - { speaker: jane, text: "Security. How can I help?" }
       - { speaker: kay, text: "My work password might have got out. I'd used it for shopping as well." }
       - { speaker: jane, text: "Thank you for telling us. We'll change that one first, and I'll check your account." }
+      - { camera: closer, of: [kay, jane] }
+      - pause: 500
       - { speaker: kay, text: "Am I in trouble?" }
+      - pause: 900
       - { speaker: jane, text: "No. You told me straight away. That's the bit that really helps." }
+      - pause: 1600
       - { camera: medium, of: [kay, jane, viktor, alan] }
       - { speaker: viktor, text: "I'll show Alan the password manager." }
       - { speaker: alan, text: "And then it goes faster?" }
@@ -185,8 +197,8 @@ scenes:
 
   - id: separate-keys
     name: "Separate keys"
-    room: reception
-    cast: { jane: beside-kay, viktor: viktor-desk, barbara: office-left }
+    room: kay-desk
+    cast: { jane: beside-kay, viktor: viktor-desk, barbara: office-left, alan: kettle }
     camera: { size: medium, of: [kay, jane] }
     dialogue:
       - caption: "Eleven accounts and two cups of tea later."
@@ -215,18 +227,23 @@ scenes:
 
   - id: good-news
     name: "Good news"
-    room: reception
-    cast: { jane: beside-kay }
+    room: kay-desk
+    cast: { jane: beside-kay, clive: printer-queue }
     objects: { printer: fault }
-    camera: wide
+    camera: office
     dialogue:
       - caption: "Thursday. The printer is still upset."
+      - { camera: printer }
+      - sound: printer
+      - pause: 1200
       - { camera: close, of: [kay, jane] }
       - { speaker: kay, text: "Good news. I've got a different password for everything." }
       - { speaker: jane, text: "Excellent." }
       - { speaker: kay, text: "And I've started using a password manager." }
       - { action: "Jane smiles.", by: jane }
       - { speaker: kay, text: "Do you want to know what I've called it?" }
+      - { camera: close, of: jane }
+      - pause: 1800
 
 decisions:
   next-step:

@@ -132,6 +132,8 @@ The guides and blank starters for AwareByte, Flack, AUTHur and Barry are in the 
 
 AwareByte is the animated series at `/awarebyte/`. Each episode is one file in `_awarebyte/`, and the player, summary, transcript and catalogue entry are all made from it. One episode, one lesson.
 
+Episodes are set in the small office (`set: small`), on the light they choose (`light: rain` is the usual). Its places, marks, cameras and props are under `small:` in `_data/awarebyte.yml`, and the stage that plays them is the end of `small.html` in the studio. It never changes the office on the lab page. The series' conventions, the voices and the sounds are in the private `AWAREBYTE_SERIES_BIBLE.md`. Sound is off until a viewer turns it on. A spoken line can carry `audio:` (a prepared recording) and `ms:` (its length) once there are voices; without them the words are timed as usual.
+
 1. **Start:** `python3 _tools/new-post.py awarebyte "My title"`. `_awarebyte/one-size-fits-all.md` is the worked example.
 2. **Write the scenes.** The scene guide lists every place, mark, object, state and pretend screen.
 3. **Write the question** under `decisions:`. One answer has `correct: true`, and every answer has `feedback:`. Add `then:` to show what would have happened.
