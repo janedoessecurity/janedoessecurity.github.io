@@ -1,20 +1,21 @@
 # Where the lab has got to. Shown at the top of /lab/, by `status` in the terminal, and in the Lab Defragmenter. Real progress only.
 # label: from _data/labels.yml. Change `updated:` whenever you change a line
-updated: 2026-12-19
+updated: 2026-12-20
 status:
   - { what: gateway, label: operational, detail: "the UniFi gateway is online behind my home router" }
   - { what: sign-in, label: operational, detail: "Keycloak runs on a single Pi for the early experiments" }
   - { what: attacks, label: tested, detail: "password guessing and password spraying" }
   - { what: networks, label: in-progress, detail: "next: the controller, the five networks and their firewall rules, then proving each one blocks what it should" }
+  - { what: az-5, label: in-progress, detail: "the two buttons run a drill; next: making containment real" }
   - { what: policy, label: designed, detail: "who can reach what, denied by default" }
   - { what: lockdown, label: planned, detail: "harden Pi 1, and see what the Outside network can see when it scans it" }
   - { what: canary, label: planned, detail: "a decoy that nobody should ever touch" }
-  - { what: az-5, label: planned, detail: "the emergency shutdown buttons are here, but not wired up" }
 # Things that happened in the lab, for the build log on /lab/. Posts add themselves, so this is only for what has no post
 log:
   - { date: 2026-12-05, what: "The gateway and the switch arrived, and the build started" }
   - { date: 2026-12-06, what: "The gateway came online, behind my home router" }
   - { date: 2026-12-18, what: "The second Pi, the rack mount and the power supplies arrived" }
+  - { date: 2026-12-20, what: "Ran the first incident drill with the real buttons. Nothing real is cut off yet" }
 # My own list of posts I might write. It isn't shown anywhere on the site
 ideas:
   - "The build"

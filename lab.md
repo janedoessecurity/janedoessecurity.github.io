@@ -22,7 +22,7 @@ Doe Corp may be fictional, but its infrastructure is very real. Explore the phys
 
 <figure class="lab-photo">
   <img src="{{ '/images/lab-buttons-1200.jpg' | relative_url }}" srcset="{{ '/images/lab-buttons-640.jpg' | relative_url }} 640w, {{ '/images/lab-buttons-1200.jpg' | relative_url }} 1200w" sizes="(max-width: 600px) 92vw, 520px" alt="Two big red 8BitDo buttons on a desk, one with a radiation symbol and one with a padlock. Their cable is coiled up and unplugged. Around them are a red joystick, a retro keyboard, a JaneDoesSecurity floppy disk and the corner of the rack" width="1200" height="1180" loading="lazy" />
-  <figcaption>{% include label.html id="planned" %} The buttons for Doe Corp&rsquo;s emergency shutdown have arrived, but they aren&rsquo;t wired up yet. First I want to know: <a href="{{ '/is-your-kill-switch-safe-to-press/' | relative_url }}">is your kill switch safe to press?</a></figcaption>
+  <figcaption>{% include label.html id="in-progress" %} Doe Corp&rsquo;s emergency shutdown buttons. Radiation declares an incident, and the padlock contains it. For now it&rsquo;s a drill: the clock and the saved log are real, but nothing gets cut off. First I want to know: <a href="{{ '/is-your-kill-switch-safe-to-press/' | relative_url }}">is your kill switch safe to press?</a></figcaption>
 </figure>
 
 ## Doe Corp HQ

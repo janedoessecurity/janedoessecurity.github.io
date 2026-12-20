@@ -169,7 +169,7 @@ items:
     status: planned
     phase: Two
     kit: "Replica Chernobyl AZ-5 button, 8BitDo Retro keyboard with two big programmable buttons"
-    job: "Doe Corp's emergency shutdown, on the front of the rack. The replica is for show and the keyboard's buttons do the work. It will start with a drill that only changes the rack screen; the plan is for it to end every Keycloak session and disable the account under attack, while Pi 1 stays on and keeps sending its logs"
+    job: "Doe Corp's emergency shutdown, on the front of the rack. The replica is for show and the keyboard's buttons do the work. One declares an incident, which starts a clock and saves the sign-in log, and the other contains it. Containing is a drill for now and only changes the rack screen; the plan is for it to end every Keycloak session and disable the account under attack, while Pi 1 stays on and keeps sending its logs"
 
   - { id: u6, phase: Later, kit: UniFi U6+, job: Staff Wi-Fi }
   - { id: ad, phase: Later, kit: Second spare laptop, job: Windows Server with Active Directory }
