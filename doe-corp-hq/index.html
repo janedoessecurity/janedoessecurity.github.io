@@ -737,7 +737,8 @@ const SHIELD=[".ooooo.","oGGGGGo","oGGWGGo","oGWWWGo","oGGWGGo",".oGGGo.","..oGo
 function phonePos(bz,t){ const c=chars[bz.who]; const [sx,sy]=P(c.x,c.y,c.sit?4:0); const shake=Math.floor(t/60)%2?1:-1; return [Math.round(sx)+6+shake, Math.round(sy)-31]; }
 function overlayLow(t,b){
   const hot=flags.logHot, glow=b.pipeGlow, n=hot?12:8;
-  for(let i=0;i<n;i++){ const u=((t/(hot?2600:4200))+i/n)%1, w=alongPipe(u), s=P(w[0],w[1],w[2]); dot(s[0],s[1],hot?'#ff6b5e':glow?'#e4f9ff':'#7fd8ef',glow?3:2); }
+  // the log pipe is quiet unless the scene is about logs
+  if(hot||glow) for(let i=0;i<n;i++){ const u=((t/(hot?2600:4200))+i/n)%1, w=alongPipe(u), s=P(w[0],w[1],w[2]); dot(s[0],s[1],hot?'#ff6b5e':glow?'#e4f9ff':'#7fd8ef',glow?3:2); }
   (b.flows||[]).forEach(f=>drawFlow(f,t));
   if(b.buzz){ const [x,y]=phonePos(b.buzz,t); const flash=Math.floor(t/200)%2; sprite(PHONE,x,y,{o:OUT,K:'#ef6a5f',S:flash?'#8fe3ff':'#f2ecdf'});
     if(flash){ G.fillStyle='#f2ecdf'; [[-2,1],[-2,4],[6,1],[6,4]].forEach(([a,c])=>G.fillRect(x+a,y+c,1,2)); } }
