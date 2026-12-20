@@ -1,4 +1,4 @@
-/* Canary Monitor 98: the window Barry opens. The words come from _data/canary.yml, through canary/data.json. BARRY_GUIDE.md explains how to change them.
+/* Canary Monitor 98: the window Barry opens. The words come from _data/canary.yml, through canary/data.json. The Barry guide, kept privately, explains how to change them.
      Canary.open(box, data, { state, onSimulate, onAcknowledge, onFile, onClose, onMinimise })
    It's a demonstration. It doesn't listen to anything, contact anything or keep anything: `state` is a plain object that the building owns and forgets when the page closes. */
 (function () {

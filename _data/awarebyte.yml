@@ -76,7 +76,7 @@ spots:
   behind-reception: { at: [1.45, 4.7], face: sw, to: [behind-counter] }
 
 # Objects an episode can change. In a scene: objects: { telephone: ringing }. In a step: { object: telephone, state: ringing }
-# The first state is the normal one, and every scene starts there. The full list is in AWAREBYTE_SCENE_GUIDE.md.
+# The first state is the normal one, and every scene starts there. The full list is in the scene guide, kept privately.
 # The drawings on the lab page never change. A state only exists while an episode is playing.
 #   art:     swap the object's drawing for this one
 #   add:     put an extra drawing on top: { art, at, up, depth }

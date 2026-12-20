@@ -10,6 +10,10 @@ Written by Jane, documenting the journey along the way.
 
 **This repo is public.** No IP addresses, serial numbers, credentials, locations or real people, in files, photos or commit messages. Real results only.
 
+## Copyright
+
+The MIT licence in `LICENSE` covers the parts that came from the Jekyll Now template, by Barry Clark. Everything else is all rights reserved unless a file says otherwise, including AwareByte, Doe Corp, the characters, the artwork and the articles. `COPYRIGHT.md` has the details, and credits for other people's work.
+
 # How to
 
 ## Publish a post
@@ -94,7 +98,7 @@ Doe Corp HQ on the lab page reads its rooms, people, equipment and map views fro
 - **Add a room:** copy an entry and give it an `area:` in free space, plus `floor:`, `walls:` and `furniture:`. It's added to the list and the inspector, and the map grows to fit.
 - **Add a building or a floor:** put its rooms on an empty plot. Each room away from the main site gets its own ground, so an upstairs is drawn beside the building, not on top of it.
 - **Add a person:** Doe Corp has six staff: Kay, Jane, Clive, Barbara, Alan and Viktor. For a visitor, copy an entry under `people:`, give them a route through the doorways, and add `scenes: [mfa-fatigue]` so they only appear while that scene plays.
-- **Add an everyday object:** `furniture:` takes `is: prop` with the name of a drawing. It has no label, because it isn't part of the lab. Under `equipment:`, `aside:` can be a list, and takes turns. See `AWAREBYTE_SCENE_GUIDE.md`.
+- **Add an everyday object:** `furniture:` takes `is: prop` with the name of a drawing. It has no label, because it isn't part of the lab. Under `equipment:`, `aside:` can be a list, and takes turns. The scene guide lists them.
 - **Add a view:** `shows: path` draws numbered steps between rooms, and `shows: rules` draws the firewall policy.
 - **If the firewall policy changes,** change `rules:` as well as the architecture page and EV-002.
 
@@ -104,10 +108,12 @@ The rendered look is in `doe-corp-hq/art/`, made by `~/janedoessecurity/doe-corp
 
 ## Make an AwareByte episode
 
+The guides and blank starters for AwareByte, Flack, AUTHur and Barry are in the private `awarebyte-studio` repo, in `~/janedoessecurity/awarebyte/`. Keep plans and unfinished scripts there.
+
 AwareByte is the animated series at `/awarebyte/`. Each episode is one file in `_awarebyte/`, and the player, summary, transcript and catalogue entry are all made from it. One episode, one lesson.
 
 1. **Start:** `python3 _tools/new-post.py awarebyte "My title"`. `_awarebyte/one-size-fits-all.md` is the worked example.
-2. **Write the scenes.** `AWAREBYTE_SCENE_GUIDE.md` lists every place, mark, object, state and pretend screen.
+2. **Write the scenes.** The scene guide lists every place, mark, object, state and pretend screen.
 3. **Write the question** under `decisions:`. One answer has `correct: true`, and every answer has `feedback:`. Add `then:` to show what would have happened.
 4. **Link research** under `behind:`, if there's any. Only link posts that support the lesson, and say what they didn't test. Doe Corp's incidents are fictional, so never present one as a result.
 5. **Link it to an attack**, if it goes with one: `attacks: [phishing]`, with the id from `_data/ward.yml`. The attack table and the patient's chart link to the episode once it's published. If the episode is about a neighbouring problem and not the same one, say so under `differs:`, and that line is shown beside the link.
@@ -125,15 +131,15 @@ The player adds no third-party code and uses no outside services. The AwareByte 
 
 ## Add to Flack
 
-Flack 98 is Doe Corp's messaging app, opened from the building on the lab page. Its conversations are in `_data/flack.yml`. To add one, copy a block from `_templates/flack.yml`.
+Flack 98 is Doe Corp's messaging app, opened from the building on the lab page. Its conversations are in `_data/flack.yml`. To add one, copy a block from the blank one kept with the guides.
 
-`FLACK_GUIDE.md` covers channels, reactions, notifications, security exercises, using it in an episode and showing a conversation in a post.
+The Flack guide covers channels, reactions, notifications, security exercises, using it in an episode and showing a conversation in a post.
 
 ## Change AUTHur
 
 AUTHur 98 is Doe Corp's identity program: accounts, sign-in methods and who can open what. The accounts are in `_data/authur.yml`, and all of them are made up.
 
-`AUTHUR_GUIDE.md` covers accounts, applications, groups, lab snapshots and using it in an episode. Never connect it to the real Keycloak.
+The AUTHur guide covers accounts, applications, groups, lab snapshots and using it in an episode. Never connect it to the real Keycloak.
 
 ## Update the staff files
 
@@ -246,7 +252,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | AwareByte episodes | `_awarebyte/` |
 | Flack conversations and statuses | `_data/flack.yml` |
 | AUTHur accounts, applications and groups | `_data/authur.yml` |
-| Barry the canary and Canary Monitor 98 | `_data/canary.yml`. When the real one is running, see `BARRY_GUIDE.md` |
+| Barry the canary and Canary Monitor 98 | `_data/canary.yml`. When the real one is running, see the Barry guide |
 | AwareByte wording, floor marks and object states | `_data/awarebyte.yml` |
 | Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml` |

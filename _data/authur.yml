@@ -1,4 +1,4 @@
-# AUTHur 98: Doe Corp's identity and access management. AUTHUR_GUIDE.md explains every setting.
+# AUTHur 98: Doe Corp's identity and access management. The AUTHur guide, kept privately, explains every setting.
 # This is a demonstration. Nobody here is real, and none of it is the lab's actual Keycloak setup, except `snapshots:` at the end.
 # Names, jobs, portraits, devices and group membership come from _data/staff.yml. What each group can use is here.
 # Never put a password, code, key, token, address or real account in this file.

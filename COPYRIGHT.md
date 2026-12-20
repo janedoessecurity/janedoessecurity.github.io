@@ -1,0 +1,41 @@
+# Copyright and licensing
+
+This site is built on an open-source template, and holds original work that isn't open source. This page says which is which.
+
+## What the MIT licence covers
+
+The licence in [`LICENSE`](LICENSE) came with [Jekyll Now](https://github.com/barryclark/jekyll-now), the template this site started from. It applies to the parts of this site that come from Jekyll Now, copyright © 2015 Barry Clark, and to any file that says it does.
+
+Those parts are mainly `_sass/_highlights.scss` and `_sass/_reset.scss`, with some lines in `_layouts/`, `style.scss` and a few other files.
+
+## What it doesn't cover
+
+Unless a file says otherwise, everything else is © 2025–2026 Jane Does Security. All rights reserved. That includes:
+
+- AwareByte: its episodes, scripts, name and wordmark
+- Doe Corp: the building, the story, and the characters Kay, Jane, Clive, Barbara, Alan, Viktor and Barry, with their portraits and artwork
+- Flack, AUTHur, Personnel Manager 98 and Canary Monitor 98
+- the articles, diagrams and photographs
+- the code written for this site, including the episode player and the building
+
+You're welcome to read it, link to it and quote short passages with credit. To use more than that, please ask: ping@janedoessecurity.com
+
+Being able to read something in this repository isn't permission to reuse it. This notice doesn't withdraw any permission already given, or limit anything the law or GitHub's terms allow.
+
+## Other people's work
+
+| What | Whose | Terms |
+|---|---|---|
+| Jekyll Now | © 2015 Barry Clark | MIT, in [`LICENSE`](LICENSE) |
+| CSS reset in `_sass/_reset.scss` | Eric Meyer | Public domain |
+| Inter. The AwareByte wordmark is drawn from it | © 2020 The Inter Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| JetBrains Mono | © 2020 The JetBrains Mono Project Authors | SIL Open Font License 1.1 |
+| Silkscreen | © 2001 The Silkscreen Project Authors | SIL Open Font License 1.1 |
+| Pixelify Sans | © 2021 The Pixelify Sans Project Authors | SIL Open Font License 1.1 |
+| gifenc, which makes the GIFs | © 2017 Matt DesLauriers | MIT |
+
+The fonts are loaded from Google Fonts, and gifenc from jsDelivr. No copies are kept here.
+
+Product names, logos, book covers and artwork that appear in articles and photographs belong to their owners. They're there to describe something, and don't mean anybody endorses this site.
+
+Doe Corp and everyone who works there is fictional.

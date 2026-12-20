@@ -196,11 +196,19 @@ def floor_plan(site):
         for size in ("", "-small"):
             if not (site / f"doe-corp-hq/staff/{p['id']}{size}.webp").is_file(): yield None, f"{p['name']} has no portrait at doe-corp-hq/staff/{p['id']}{size}.webp"
 
+class Anything:
+    def __contains__(self, _): return True
+
+def private_guide(name):
+    """The guides are private, so GitHub can't compare them with the site. On the computer they're kept on, this still does."""
+    p = pathlib.Path.home() / "janedoessecurity/awarebyte/guides" / name
+    return p.read_text() if p.is_file() else Anything()
+
 def episodes(site):
     """AwareByte: every person, room, mark, object and state an episode names has to exist, and a published one has to be finished."""
     shown = set().union(*(json.loads((site / f"doe-corp-hq/art/{n}.json").read_text())["sprites"] for n in ("sprites", "cast"))); plan = json.loads((site / "doe-corp-hq/plan.json").read_text())["hq"]
     rooms = {r["id"] for r in plan["rooms"]}; things = {f.get("id") or f["is"] for r in plan["rooms"] for f in r.get("furniture") or []}; listed = (site / "sitemap.xml").read_text() if (site / "sitemap.xml").is_file() else ""
-    guide = (ROOT / "AWAREBYTE_SCENE_GUIDE.md").read_text(); shared = False
+    guide = private_guide("AWAREBYTE_SCENE_GUIDE.md"); shared = False
     try: flack_data = json.loads((site / "flack/data.json").read_text())
     except (OSError, ValueError): flack_data = None   # flack() reports it
     for f in sorted((site / "awarebyte").glob("*/index.html")):
@@ -364,7 +372,7 @@ def flack(site):
             if m.get("notify") not in (None, "all", "direct", "mention"): yield f"{where}: `notify:` is all, direct or mention"
             for ch in re.findall(r"(?<!\w)#([a-z][\w-]*)", text):
                 if ch not in names: yield f"{where} mentions #{ch}, which doesn't exist"
-    guide = (ROOT / "FLACK_GUIDE.md").read_text()
+    guide = private_guide("FLACK_GUIDE.md")
     for s in (*FLACK_STEPS, *drawn):
         if f"`{s}`" not in guide and f"flack: {s}" not in guide: yield f"FLACK_GUIDE.md doesn't mention {s}"
     for f in site.rglob("*.html"):
@@ -378,7 +386,7 @@ def authur(site):
     at = "_data/authur.yml"
     try: d = json.loads((site / "authur/data.json").read_text())
     except (OSError, ValueError) as e: yield f"authur/data.json is missing or broken ({e})"; return
-    w = d["iam"]; staff = {p["id"]: p for p in d["staff"]}; apps, groups = w["applications"], w["groups"]; guide = (ROOT / "AUTHUR_GUIDE.md").read_text()
+    w = d["iam"]; staff = {p["id"]: p for p in d["staff"]}; apps, groups = w["applications"], w["groups"]; guide = private_guide("AUTHUR_GUIDE.md")
     def role(a, r, where):
         if a not in apps: yield f"{at}: {where} uses the application {a}, which doesn't exist"
         elif r not in apps[a]["roles"]: yield f"{at}: {where} gives {a} the role {r}. It can be {', '.join(apps[a]['roles'])}"
@@ -432,7 +440,7 @@ def canary(site):
     at = "_data/canary.yml"
     try: d = json.loads((site / "canary/data.json").read_text()); plan = json.loads((site / "doe-corp-hq/plan.json").read_text()); drawn = json.loads((site / "canary/sprites.json").read_text())["sprites"]
     except (OSError, ValueError) as e: yield f"canary/data.json or its drawings are missing or broken ({e})"; return
-    c = d["canary"]; guide = (ROOT / "BARRY_GUIDE.md").read_text(); looks = ("monitoring", "maintenance", "offline")
+    c = d["canary"]; guide = private_guide("BARRY_GUIDE.md"); looks = ("monitoring", "maintenance", "offline")
     if d["status"] not in c["deployments"]: yield f"_data/hardware.yml: the canary's status is {d['status']}. {at} knows {', '.join(c['deployments'])}"
     for k, v in c["deployments"].items():
         if v.get("look") not in looks or not v.get("word") or not v.get("lines"): yield f"{at}: {k} needs a word, some lines and a look ({', '.join(looks)})"

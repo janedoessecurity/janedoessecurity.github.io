@@ -1657,7 +1657,7 @@ const appsReady=()=>{
   const f=qs.get('flack'), a=qs.get('authur'); if(f) FLK.show(f==='1'?null:f); else if(a) AUT.show(staffOf(a)?a:null,staffOf(a)?null:a==='1'?null:a);
 };
 /* ================= BARRY'S WINDOW AND STAFF FILE =================
-   What opens when you click him. barry-art.js draws him, and BARRY_GUIDE.md in the blog explains the rest. build-embed.sh puts this inside the embed's part of explore.js, after the other programs. */
+   What opens when you click him. barry-art.js draws him, and the Barry guide explains the rest. build-embed.sh puts this inside the embed's part of explore.js, after the other programs. */
 /* the window. He has no button of his own along the top: you find him, or somebody's file mentions him */
 function barrySee(ui){   // come closer, with him in the part of the map the window leaves clear, and put the map back afterwards
   const o=barryCage(); if(!o) return; const k=density(), v=box1.getBoundingClientRect(), w=ui.el.getBoundingClientRect(), below=w.width>v.width*.8; if(!BARRY.home) BARRY.home={x:goal.x,y:goal.y,z:Z,follow};
@@ -2007,7 +2007,7 @@ const castSheet=qs.get('stage')==='1'?Promise.all([fetch('/doe-corp-hq/art/cast.
 castReady=()=>HIRES; Promise.all([fetch('/doe-corp-hq/art/sprites.json?v=2b7c303fae').then(r=>r.json()),sheetOf('sprites-half'),castSheet]).then(([d,sheet,cast])=>{ if(cast) for(const [n,q] of Object.entries(cast[0].sprites)) d.sprites[n]=[...q,cast[1]]; const go=()=>{ if(!HQ.rooms.length||exporting) return setTimeout(go,50); ART.k=d.k; ART.s=Object.assign(d.sprites,ART.more); ART.img=sheet; ART.q=.5; HIRES=qs.get('art')!=='0'; bArt.hidden=false; bArt.textContent=HIRES?'Original art':'New art'; dirty=true; }; go(); }).catch(e=>console.warn('No new art:',e));
 }
 /* ================= BARRY THE CANARY, CAN-01 =================
-   The cage on the wall in Security, the four ways Barry can be, and what opens when you click him. His words are in _data/canary.yml in the blog and BARRY_GUIDE.md explains the rest.
+   The cage on the wall in Security, the four ways Barry can be, and what opens when you click him. His words are in _data/canary.yml in the blog and the Barry guide explains the rest.
    Where he hangs is a line of furniture in _data/hq.yml ({ is: canary }), so he can be moved, or put in another room for a scene. An episode changes how he is by name, like any other object: { object: barry, state: alert }.
      monitoring   looks about, blinks, hops, preens. Green lamp
      alert        a flap, then very still. Red lamp, until somebody acknowledges it

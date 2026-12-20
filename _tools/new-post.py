@@ -5,7 +5,8 @@
 Types: see _data/types.yml. book-test is an experiment that starts from a book in the library. To publish, move it to _posts/ with the date in front of its name."""
 import datetime, pathlib, re, sys, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-kinds = sorted(p.stem for p in (ROOT / "_templates").glob("*.md"))
+STUDIO = pathlib.Path.home() / "janedoessecurity/awarebyte/templates"   # AwareByte's starter is private
+starters = {p.stem: p for where in (STUDIO, ROOT / "_templates") for p in where.glob("*.md")}; kinds = sorted(starters)
 if len(sys.argv) != 3 or sys.argv[1] not in kinds:
     sys.exit(f'Usage: python3 _tools/new-post.py TYPE "Title"\nTypes: {", ".join(kinds)}')
 kind, title = sys.argv[1], sys.argv[2].strip()
@@ -15,7 +16,7 @@ if not slug: sys.exit("That title has no letters or numbers to make an address f
 episode = kind == "awarebyte"; out = ROOT / ("_awarebyte" if episode else "_drafts") / f"{slug}.md"
 if not out.parent.is_dir(): sys.exit("There's no _drafts folder here. It's a link to the private blog-drafts repo")
 if out.exists(): sys.exit(f"{out.name} already exists, so nothing was changed")
-text = (ROOT / "_templates" / f"{kind}.md").read_text()
+text = starters[kind].read_text()
 text = text.replace("TITLE", title.replace("\\", "\\\\").replace('"', '\\"'), 1).replace("DATE", str(datetime.date.today()), 1).replace("SLUG", slug, 1)
 out.write_text(text)
 print(f"Started {out.parent.name}/{out.name}. Every TODO has to go before it can be published.")

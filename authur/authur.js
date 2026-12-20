@@ -1,7 +1,7 @@
 /* AUTHur 98, Doe Corp's identity and access management. One program, used in two places:
      Authur.open(box, data, {...})    the whole app, in a window over the Doe Corp building
      Authur.scene(box, data, {...})   what an AwareByte episode shows, one step at a time
-   The accounts come from _data/authur.yml and the people from _data/staff.yml, through authur/data.json. AUTHUR_GUIDE.md explains how to change them.
+   The accounts come from _data/authur.yml and the people from _data/staff.yml, through authur/data.json. The AUTHur guide, kept privately, explains how to change them.
    It's a demonstration. Nothing here talks to the lab, signs anybody in or can change an account. Who can use what is worked out from groups, never typed in. */
 (function () {
   'use strict';

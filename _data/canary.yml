@@ -1,4 +1,4 @@
-# Barry the Canary, CAN-01: the bird in Security, and the window he opens (Canary Monitor 98). BARRY_GUIDE.md explains all of this, including what to change when the real one is running.
+# Barry the Canary, CAN-01: the bird in Security, and the window he opens (Canary Monitor 98). The Barry guide, kept privately, explains all of this, including what to change when the real one is running.
 # How far the real device has got is kept in ONE place: `status:` on the `canary` item in _data/hardware.yml. The window, the cage, the lamp and the lab pages all follow it.
 # Everything under `events:` is made up. No real alerts, addresses or network details belong in this file: the repo is public.
 

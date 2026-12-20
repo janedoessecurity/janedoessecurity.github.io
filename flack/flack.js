@@ -2,7 +2,7 @@
      Flack.open(box, data, {...})    the whole app, in a window over the Doe Corp building
      Flack.scene(box, data, {...})   a conversation an AwareByte episode controls, one step at a time
      <div data-flack="kay-jane">     one conversation in a blog post (see _includes/flack/chat.html)
-   Every word comes from _data/flack.yml and the staff from _data/staff.yml, through flack/data.json. FLACK_GUIDE.md explains how to add to them.
+   Every word comes from _data/flack.yml and the staff from _data/staff.yml, through flack/data.json. The Flack guide, kept privately, explains how to add to them.
    It's read only and entirely made up. Nothing is sent anywhere, and links and files in messages are pictures of links and files. */
 (function () {
   'use strict';
