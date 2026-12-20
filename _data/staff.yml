@@ -25,7 +25,7 @@ people:
       - { name: Confidentiality of office gossip, value: 12, icon: file, tip: "Told in strict confidence. Several times." }
     quote: "I'm not being funny, but that's definitely not how Barbara writes."
     strengths: [Remembering people, Spotting odd behaviour, Social engineering detection, Putting people at ease]
-    quirks: [Owns four purple pens and can tell them apart, Asks hypothetical questions about things that have happened]
+    quirks: [Owns four purple pens and can tell them apart, Asks hypothetical questions about things that have happened, Currently investigating the disappearance of a garden ornament]
     security: "Understands the people. Signs visitors in, checks their story, and tells Jane when something feels wrong."
     belongings: [Purple telephone, Purple mug, Purple stationery, Visitor registration book, Small desk mirror, An unnecessarily extensive selection of pens]
     activities: [Answering the telephone, Reviewing the visitor register, Investigating a delivery, Making a cup of tea, Gathering unofficial intelligence, "Listening to something she probably shouldn't", Reorganising the purple stationery, Offering unsolicited security advice]
@@ -59,7 +59,7 @@ people:
       - { name: Meeting tolerance, value: 9, icon: leave, tip: "Could we put this in writing?" }
     quote: "Just because nothing alerted doesn't mean nothing happened."
     strengths: [Detection engineering, Identity and access, Investigation, Making it safe to own up]
-    quirks: [Assumes everybody finds logs this interesting, "Tries to fix it alone first, then asks Clive"]
+    quirks: [Assumes everybody finds logs this interesting, "Tries to fix it alone first, then asks Clive", Has very strong opinions about progressive overload]
     security: "Understands the threat. Watches the logs, investigates reports, and thanks people for making them."
     belongings: [Cybersecurity books, Labelled floppy disks, A miniature version of the physical homelab, Purple accessories, Retro computing equipment, Research notebooks]
     activities: [Investigating something interesting, Correlating security events, Reading an obscure security paper, Organising floppy disks, Reviewing authentication logs, Writing a technical article, Testing a security control, Enjoying a suspiciously meeting-free afternoon, Justifying another Raspberry Pi]
@@ -96,7 +96,7 @@ people:
       - { name: Tolerance for unticketed requests, value: 6, icon: stamp, tip: "Have you raised a ticket?" }
     quote: "I wouldn't unplug that if I were you."
     strengths: [Infrastructure troubleshooting, Incident containment, Business continuity, Knowing why it was done that way]
-    quirks: [Loves a properly completed support ticket, Distrusts anything that calls itself seamless]
+    quirks: [Loves a properly completed support ticket, Distrusts anything that calls itself seamless, Maintains a working computer older than several members of staff]
     security: "Understands the infrastructure. Disables accounts, contains incidents and keeps the backups working. Holds more access than he'd like."
     belongings: ["A box of cables labelled 'Might Need'", Old adapters, Printed technical manuals, A screwdriver, "An enormous keyring",  Spare computer components, An ancient but functioning keyboard]
     activities: [Investigating a noise, Reading a support ticket, Looking for an adapter, Checking the backup of the backup, Postponing a decommission, Labelling something, Looking for the original manual, Testing an obsolete peripheral, Explaining why something cannot be switched off]
@@ -130,7 +130,7 @@ people:
       - { name: Tolerance for missing receipts, value: 1, icon: briefcase, tip: "The one was a rounding error." }
     quote: "I appreciate that it's urgent. It still requires two approvals."
     strengths: [Fraud prevention, Verification, Record keeping, Saying no to senior people]
-    quirks: [Keeps the original, "Takes lunch until precisely 13:00"]
+    quirks: [Keeps the original, "Takes lunch until precisely 13:00", Unavailable on Thursday evenings]
     security: "Understands the process. Checks every change of bank details on a number she already has, however urgent it is."
     belongings: [Calculator, Labelled folders, Reading glasses, Date stamp, Immaculate filing trays, Printed financial procedures]
     activities: [Reconciling accounts, Reviewing an invoice, Requesting supporting documentation, Questioning an expense, Verifying payment instructions, Rejecting a purchase request, Investigating a discrepancy of three pence, Consulting the original procedure]
@@ -166,7 +166,7 @@ people:
       - { name: Meetings avoided, value: 2, icon: leave, tip: "Both were double-booked with other meetings." }
     quote: "Could we make that dashboard a little greener before Thursday?"
     strengths: [Commercial judgement, Negotiation, Board communication, Finding the money]
-    quirks: [Calls everybody the Dream Team, Suggests AI before hearing the problem]
+    quirks: [Calls everybody the Dream Team, Suggests AI before hearing the problem, Occasionally asks colleagues to pick a card]
     security: "Understands the business. Decides how much risk the business will accept, and pays for the controls. Asks what security costs, and is sometimes right to."
     belongings: [Oversized executive chair, Large computer monitor, Framed motivational poster, Expensive pen, Business strategy books, "A mug reading 'World's Best Boss'", A colourful productivity graph with unclear axes]
     activities: [Attending a meeting about meetings, Discovering another AI tool, Identifying efficiency savings, Reviewing headcount projections, Organising compulsory fun, Preparing a motivational speech, Asking AI how to increase productivity, Exploring synergies, Requesting administrator access, Scheduling an optional mandatory meeting, Calculating the return on investment of the kettle, Drafting an email to the dream team]
@@ -203,7 +203,7 @@ people:
       - { name: Enthusiasm for small talk, value: 4, icon: mug, tip: "Within normal operating parameters." }
     quote: "Technically, yes. Sensibly, no."
     strengths: [Software engineering, Troubleshooting, Automation and AI, Helping Jane with the hard ones]
-    quirks: [Says the funniest thing in the meeting without moving his face, "Underestimates how much still depends on Clive's old server"]
+    quirks: [Says the funniest thing in the meeting without moving his face, "Underestimates how much still depends on Clive's old server", Owns more paintbrushes than anyone would reasonably expect]
     security: "Understands the technology. Builds sign-in and checks into the software from the start, and helps Jane take incidents apart."
     belongings: [Mechanical keyboard, Multiple monitors, Black coffee, Development documentation, Handwritten architecture diagrams, Experimental AI tools]
     activities: [Reading the documentation, Questioning an architectural decision, Investigating something that works in production, Removing an unnecessary dependency, Reproducing an unreproducible issue, Automating something, Evaluating an AI model, Explaining the limitations of artificial intelligence to management, "Reviewing Clive's infrastructure diagram"]
@@ -246,6 +246,7 @@ support:
       Known weaknesses: Sudden movements
       Qualifications: None formally recognised
       Annual leave: Never requested
+      Interests: Birdwatching. Professionally and recreationally
       Understands: That someone has just connected to port 22
       Employee of the Month: Repeatedly. Clive has disputed the result
     account: "None. Barry doesn't sign in to anything. Things sign in to Barry, and then Jane has questions."
