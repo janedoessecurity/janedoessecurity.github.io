@@ -3,7 +3,7 @@
   takeaways: ["...", "..."]                                 -> Key takeaways
   references: [{ title: "...", url: "https://...", by: "NIST" }] -> References
   A typewritten verdict comes from _data/verdicts.yml, when a record names this post.
-  Evidence comes from _data/evidence.yml, when an item lists this post.
+  "Elsewhere at Doe Corp" is elsewhere.html: evidence, charts, hardware, books and episodes that name this post.
   Related posts are worked out from shared tags and ATT&CK codes, and lab posts favour each other. To choose them yourself: related: [/post-name/]
 {%- endcomment -%}
 {%- assign sheets = site.data.verdicts | where: "confirmed", true | where: "post", page.url -%}
@@ -16,20 +16,13 @@
   <ul>{% for t in page.takeaways %}<li>{{ t | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
 </section>
 {%- endif %}
-{%- assign files = "" | split: "" -%}
-{%- for e in site.data.evidence -%}{%- if e.approved -%}{%- for p in e.posts -%}{%- if p.url == page.url -%}{%- assign files = files | push: e -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
-{%- if files.size > 0 %}
-<section class="post-extra" aria-labelledby="evidence">
-  <h2 id="evidence">Evidence</h2>
-  <ul>{% for e in files %}<li><a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a> {% include label.html id=e.label %}</li>{% endfor %}</ul>
-</section>
-{%- endif %}
 {%- if page.references.size > 0 %}
 <section class="post-extra" aria-labelledby="references">
   <h2 id="references">References</h2>
   <ol>{% for r in page.references %}<li><a href="{{ r.url }}">{{ r.title }}</a>{% if r.by %}, {{ r.by }}{% endif %}</li>{% endfor %}</ol>
 </section>
 {%- endif %}
+{% include elsewhere.html post=page %}
 {%- assign picks = "" | split: "" -%}
 {%- if page.related -%}
   {%- for u in page.related -%}{%- assign hit = site.posts | where: "url", u | first -%}{%- if hit -%}{%- assign picks = picks | push: hit -%}{%- endif -%}{%- endfor -%}

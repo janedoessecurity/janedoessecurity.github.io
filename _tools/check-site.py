@@ -81,10 +81,21 @@ def source():
         if state not in ("treated", "diagnosed", "waiting"): yield f"_data/ward.yml: {name} has state {state}, which should be treated, diagnosed or waiting"
         elif state == "waiting" and re.search(r"(?m)^    (symptoms|diagnosis|effects|posts|lab):|outcome:", who): yield f"_data/ward.yml: {name} is waiting, so it can't have results yet"
         elif state != "waiting" and not re.search(r"(?m)^    posts:", who): yield f"_data/ward.yml: {name} is {state}, so it needs the post that shows it"
+    ills = set(re.findall(r"(?m)^  - id: (\S+)", (ROOT / "_data/ward.yml").read_text().split("\nailments:\n")[1]))
+    lab = (ROOT / "_data/lab.yml").read_text()   # the status list at the top of /lab/
+    for what, label in re.findall(r"(?m)^  - \{ what: ([\w-]+), label: ([\w-]+)", lab):
+        if label not in labels: yield f"_data/lab.yml: {what} has label {label}, which isn't in _data/labels.yml"
+    if len(re.findall(r"(?m)^  - \{ what:", lab)) != len(re.findall(r"(?m)^  - \{ what: [\w-]+, label: [\w-]+, detail: \S", lab)): yield "_data/lab.yml: every line needs what, label and detail, in that order"
+    for line in re.findall(r"(?m)^  - (.*)$", lab.split("\nlog:\n")[1].split("\nideas:")[0].split("\n#")[0]):
+        if not re.match(r"\{ date: \d{4}-\d\d-\d\d, what: \S", line): yield f"_data/lab.yml: each line under `log:` needs a date and then what, not: {line[:50]}"
+    for name in re.findall(r"(?m)^  (?:post:|-) (/[\w-]+/)$", (ROOT / "_data/home.yml").read_text()):
+        if not any(f"/{p.stem[11:]}/" == name for p in (ROOT / "_posts").glob("*.md")): yield f"_data/home.yml: there's no post at {name}"
+    for t in types:
+        if not (ROOT / f"_templates/{t}.md").is_file(): yield f"_data/types.yml: {t} has no starter in _templates/"
     beds = set(re.findall(r"(?m)^  - id: (\S+)", "  - id: " + "  - id: ".join(re.split(r"(?m)^  - id: ", patients)[1:])))
     for f in sorted((ROOT / "_awarebyte").glob("*.md")):   # the attacks an episode goes with
         for a in re.findall(r"[\w-]+", (re.search(r"(?m)^attacks:([^#\n]*)", f.read_text()) or [0, ""])[1]):
-            if a not in beds: yield f"_awarebyte/{f.name}: attack {a} isn't under `patients:` in _data/ward.yml"
+            if a not in beds | ills: yield f"_awarebyte/{f.name}: attack {a} isn't under `patients:` or `ailments:` in _data/ward.yml"
     yield from verdicts()
     for p in tracked():
         data = (ROOT / p).read_bytes()

@@ -26,6 +26,8 @@
   --w-link: #6427B3;      // links on paper
   --w-focus: #7536C4;     // keyboard focus on grey or paper
 
+  --lb-ink: var(--s-plan);   // the outlined "planned" label
+
   // What a status means, everywhere. All pass AA with white text
   --s-ok: #0E7A46;        // online, open, tested, worked
   --s-info: #5A25A0;      // fitted
@@ -33,6 +35,9 @@
   --s-warn: #8A5A00;      // design only, diagnosed
   --s-bad: #B3261E;       // failed, isolated
 }
+
+:root[data-theme="dark"] { --lb-ink: #AAB3C8; }
+.retro-win, .retro-well, .chart { --lb-ink: var(--s-plan); }   // always dark on grey and paper
 
 @mixin retro-raised { border: 2px solid; border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light); }
 @mixin retro-pressed { border: 2px solid; border-color: var(--w-dark) var(--w-light) var(--w-light) var(--w-dark); }
@@ -87,6 +92,17 @@
 }
 :root .retro-bar .retro-btn:focus-visible { outline-color: #fff; }
 
+// The main thing to press in a group
+:root .retro-btn-main {
+  padding: 9px 20px;
+  background: var(--w-brand);
+  color: #fff;
+  border-color: #B58BE8 #2E1057 #2E1057 #B58BE8;
+  font-size: 16px;
+
+  &:hover { background: var(--w-focus); color: #fff; }
+}
+
 :root .retro-tag {
   display: inline-block;
   padding: 0 8px;
@@ -98,4 +114,10 @@
   &.is-info { background: var(--s-info); }
   &.is-warn { background: var(--s-warn); }
   &.is-bad { background: var(--s-bad); }
+
+  // A mark for each status in _data/labels.yml, so it never depends on colour alone
+  @each $id, $mark in (operational: '\25CF', tested: '\2713', in-progress: '\25D0', designed: '\25B3', planned: '\25CB', simulated: '\25C7') {
+    &.lb-#{$id}::before { content: '#{$mark} '; content: '#{$mark} ' / ''; }
+  }
+  &.lb-planned { background: transparent; color: var(--lb-ink); box-shadow: inset 0 0 0 1px var(--lb-ink); }
 }

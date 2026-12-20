@@ -14,6 +14,7 @@ image: /images/og-SLUG.png
 image_alt: "TODO"
 phase: TODO Build, Attack, Detect or Defend
 attack: []                     # e.g. [T1110.003, M1032]
+environment: "TODO one line: what it ran on. Or delete this"
 stack: []                      # e.g. [Keycloak, Loki]
 result: "TODO one line: what it found. Real results only"
 takeaways:
@@ -24,31 +25,30 @@ references:
 
 TODO opening paragraph.
 
-## Objective
+## The question
 
-TODO What question is this answering?
+TODO What is this answering?
 
-## The setup
+## The environment
 
 TODO Which machines, accounts and settings, and what someone needs to repeat it.
 
-## What I did
+## What I tested
 
 TODO The steps, in order.
 
-## What happened
+## What I saw
 
 TODO Logs, screenshots and numbers. Say which parts are simulated.
 
-## How to spot it
+## What I changed
 
-TODO What a defender would see, and the rule that catches it.
-
-## How to stop it
-
-TODO The control, and the test that shows it works.
+TODO The rule or the control, and the test that shows it works.
 
 ## Limitations
 
 TODO What this does not prove, and what I would do differently.
 
+## What I learned
+
+TODO

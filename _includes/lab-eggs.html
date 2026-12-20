@@ -1,19 +1,8 @@
 <script>
-// /lab/ extras: status progress bar, "updated N days ago" with a stale warning,
+// /lab/ extras: "updated N days ago" with a stale warning,
 // firewall rule hover text, a console note, and the `nmap` easter egg.
 (function () {
   'use strict';
-
-  // ——— Progress bar from the status list: counts the "done" steps ———
-  var steps = document.querySelectorAll('.lab-status li');
-  var done = document.querySelectorAll('.lab-status .lab-state-done').length;
-  var prog = document.getElementById('labProgress');
-  if (prog && steps.length) {
-    var width = 10, filled = Math.round(done / steps.length * width);
-    prog.textContent = '[' + '█'.repeat(filled) + '░'.repeat(width - filled) + '] ' +
-      done + '/' + steps.length + ' done';
-    prog.hidden = false;
-  }
 
   // ——— "updated N days ago", flagged stale after 30 days ———
   var upd = document.getElementById('labUpdated');

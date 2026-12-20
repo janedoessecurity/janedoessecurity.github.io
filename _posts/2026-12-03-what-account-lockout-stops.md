@@ -8,6 +8,7 @@ label: tested
 phase: Defend
 result: "Lockout ended guessing after five tries but never fired on a spray; the cross-account rule caught it at four accounts."
 attack: [T1110.001, T1110.003, M1036, M1032]
+environment: "Keycloak on a single Raspberry Pi on my home network, before the lab had networks of its own"
 stack: [Raspberry Pi, Keycloak]
 description: "I turned on account lockout in the lab and watched it kill a password-guessing attack outright — then watched a spray walk straight past it. A short post on why lockout is necessary but not sufficient, and the trap it quietly sets for you."
 image: /images/og-what-account-lockout-stops.png

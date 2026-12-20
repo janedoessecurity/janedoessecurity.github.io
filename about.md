@@ -12,18 +12,30 @@ $ cat ~/focus.txt
 identity · detection · the human side of security
 ```
 
-I'm Jane, a security engineer. Everyone at Doe Corp is a Doe; I'm just the one doing the security. This blog is where I learn out loud: I build things, break them, work out how I'd have caught it, and then fix them, writing it all up as I go.
+I'm Jane, a security engineer. I'm most interested in identity, detection engineering and human risk: how people sign in, how you'd notice if it wasn't them, and how to build security that works with people rather than against them.
 
-## What I write about
+This blog is where I learn out loud. I build things, break them, work out how I'd have caught it, and then fix them, writing it all up as I go.
 
-- **The Doe Corp lab.** A small fictional company I'm building at home on a 10-inch rack, so I can attack it, detect the attack and then defend against it. The [lab page](/lab/) shows where it's up to.
-- **Identity.** Passwords, MFA, passkeys and sign-in logs. It's where a lot of real breaches start, and where I spend most of my time.
-- **The human side.** Phishing and social engineering, and security that works with people rather than against them.
-- **Keeping the fundamentals sharp.** Write-ups like my weekly [Advent of Cyber](/advent-of-cyber-2026-week-1/) posts, connecting each topic to real-world security.
+## Why there's a fictional company
+
+You can't attack a real company to see what happens. So I'm building one at home, on a 10-inch rack. [The lab](/lab/) gives me something to break into, logs to search and a reason to fix it afterwards.
+
+It's called Doe Corp. A list of servers is hard to care about, so it has an office, a receptionist and a managing director who would like an exception. Everyone who works there is a Doe. I'm just the one doing the security.
+
+## What's real
+
+Doe Corp and its employees are fictional. The home lab infrastructure, experiments and technical findings are real. Interactive demonstrations are labelled as simulations, and planned work is distinguished from completed testing. Nothing here is about a real employer or a real person.
+
+## What's here
+
+- **[The lab](/lab/).** The rack, the design, the experiments and the evidence behind them.
+- **[Posts](/posts/).** Experiments, research, opinions and learning notes, like my weekly [Advent of Cyber](/advent-of-cyber-2026-week-1/) write-ups.
+- **[AwareByte](/awarebyte/).** Short, animated security awareness for people who don't work in security. Each episode has one lesson, and nobody gets told off.
+- **[The library](/library/).** The security books on my shelf, and an idea from each one to test.
 
 ## How I write
 
-- Everything in the lab is fictional: Doe Corp, its staff and its systems. Nothing here is about a real employer or a real person.
+- If I say something was tested, I ran it, and I say what the test didn't prove.
 - Write-ups are aimed at defenders. I leave out anything that would only help an attacker, and I don't post challenge solutions or flags.
 - I check what I post, photos included, the same way I'd tell anyone else to.
 

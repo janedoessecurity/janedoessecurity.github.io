@@ -16,7 +16,7 @@ Everything the window shows is a demonstration. It never listens to a network, a
    | `offline` | Barry is asleep and his lamp is dark |
 
 2. **Link the write-up.** Once the post is published, set `article: /the-post-name/` in `_data/canary.yml`. A "How I built this" button appears in the window. The site check fails if the post doesn't exist.
-3. **Change the labels.** Three places say how real he is: `canary:` under `controls:` in `_data/staff.yml`, `barry` under `equipment:` in `_data/hq.yml`, and the status list in `lab.md`. Use `tested` only once you've set him off yourself and the alert arrived.
+3. **Change the labels.** Three places say how real he is: `canary:` under `controls:` in `_data/staff.yml`, `barry` under `equipment:` in `_data/hq.yml`, and the `canary` line in `_data/lab.yml`. Use `tested` only once you've set him off yourself and the alert arrived.
 4. **Check the facts.** `sensor:` in `_data/canary.yml` has the platform and software, and `honeypot:` says "I am building". The model is also in `_data/hardware.yml`, the diagram and the first build post.
 5. **Run the site checks.**
 

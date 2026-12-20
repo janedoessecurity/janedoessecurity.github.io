@@ -1,0 +1,26 @@
+{%- comment -%}
+  The lab's own menu, on /lab/ and every page that belongs to it. Say which tab is lit: {% raw %}{% include lab-nav.html at="evidence" %}{% endraw %}
+  On /lab/ the tab follows the section you're reading.
+{%- endcomment -%}
+{%- assign tabs = "overview:Overview,behind-the-pixels:The Rack,doe-corp-hq:Doe Corp HQ,architecture:Architecture,experiments:Experiments,evidence:Evidence,build-log:Build Log" | split: "," -%}
+<nav class="lab-nav{% if page.url == '/lab/' %} lab-nav-follow{% endif %}" id="lab-nav" aria-label="The lab">
+{%- for t in tabs %}{% assign b = t | split: ":" %}
+<a href="{{ '/lab/' | relative_url }}#{{ b[0] }}"{% if include.at == b[0] %} aria-current="true"{% endif %}>{{ b[1] }}</a>
+{%- endfor %}
+</nav>
+{%- if page.url == '/lab/' %}
+<script>
+// Light up the section being read
+document.addEventListener('DOMContentLoaded', function () {
+  var links = [].slice.call(document.querySelectorAll('#lab-nav a')), heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }), due = false;
+  function mark() {
+    due = false; var at = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < innerHeight * .35) at = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) at = links.length - 1;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { if (!due) { due = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+});
+</script>
+{%- endif %}

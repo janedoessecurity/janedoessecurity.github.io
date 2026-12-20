@@ -6,9 +6,10 @@
   attack: [T1621]    -> ATT&CK technique IDs, shown as badges. Mitigation IDs
                         (M1032) work too and link to the mitigation page.
   stack: [Keycloak]  -> tools and kit involved
-  label: tested      -> how real it is: tested, simulated, designed or planned
-                        (_data/labels.yml)
+  environment: "..." -> one line: what it ran on
+  label: tested      -> how real it is, from _data/labels.yml
   result: "..."      -> one line: what the post found or built
+  The evidence comes from _data/evidence.yml, when an item lists this post. Anything left out isn't shown.
 {%- endcomment -%}
 {%- assign p = include.post -%}
 {%- if p.case or p.phase or p.attack or p.stack or p.result or p.label -%}
@@ -41,8 +42,14 @@
   {%- if p.result %}
   <div class="case-row case-result"><dt>Result</dt><dd>{{ p.result }}</dd></div>
   {%- endif %}
+  {%- if p.environment %}
+  <div class="case-row"><dt>Ran on</dt><dd>{{ p.environment }}</dd></div>
+  {%- endif %}
   {%- if p.stack %}
   <div class="case-row"><dt>Stack</dt><dd>{{ p.stack | join: " · " }}</dd></div>
+  {%- endif %}
+  {%- capture cf_ev %}{% for e in site.data.evidence %}{% if e.approved %}{% for q in e.posts %}{% if q.url == p.url %}<a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}" title="{{ e.name }}">{{ e.ref }}</a> {% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture %}{% if cf_ev contains "<a" %}
+  <div class="case-row"><dt>Evidence</dt><dd>{{ cf_ev }}</dd></div>
   {%- endif %}
 </dl>
 </div>

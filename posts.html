@@ -33,6 +33,8 @@ description: "Every post on JaneDoesSecurity, searchable and filterable by tag."
     </div>
   </div>
 
+  <p class="archive-all"><a class="read-more" href="{{ '/tags/' | relative_url }}">Browse every tag &rarr;</a></p>
+
   <div class="archive-grid" id="archive-grid">
     {% for post in site.posts %}
     {% assign words = post.content | number_of_words %}
@@ -63,6 +65,8 @@ description: "Every post on JaneDoesSecurity, searchable and filterable by tag."
 
   <p class="archive-empty" id="archive-empty" hidden><span class="prompt-sign" aria-hidden="true">$</span> grep: no matches. <button type="button" class="archive-reset" id="archive-reset">clear search</button></p>
 </section>
+
+{% include volumes.html %}
 
 <script>
   // Search + tag filter, all in the browser

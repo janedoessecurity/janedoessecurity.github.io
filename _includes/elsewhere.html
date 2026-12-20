@@ -1,0 +1,22 @@
+{%- comment -%}
+  Elsewhere at Doe Corp: everything on the site that names this post. Nothing to write in the post itself:
+  evidence (_data/evidence.yml), patient charts (_data/ward.yml) and hardware (_data/hardware.yml) list it under their posts or links,
+  a book through its verdict (_data/verdicts.yml), and an AwareByte episode under `behind:`.
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- capture rows -%}
+{%- for e in site.data.evidence %}{% if e.approved %}{% for q in e.posts %}{% if q.url == p.url %}<li><b>Evidence</b> <span><a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a> {% include label.html id=e.label %}</span></li>{% endif %}{% endfor %}{% endif %}{% endfor -%}
+{%- for a in site.data.ward.patients %}{% for q in a.posts %}{% if q.url == p.url %}<li><b>Attack ward</b> <span><a href="{{ '/ward/' | relative_url }}#chart-{{ a.id }}">{{ a.name }}, the patient chart</a></span></li>{% endif %}{% endfor %}{% endfor -%}
+{%- capture kit %}{% for i in site.data.hardware.items %}{% if i.rack and i.at %}{% for l in i.links %}{% assign to = l.url | split: "#" | first %}{% if to == p.url %}{{ i.name }}~{% break %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture -%}
+{%- if kit != "" %}{% assign kit = kit | split: "~" %}<li><b>In the rack</b> <span><a href="{{ '/lab/' | relative_url }}#behind-the-pixels">{{ kit | join: ", " }}</a></span></li>{% endif -%}
+{%- if p.tags contains "doe-corp" %}<li><b>The design</b> <span><a href="{{ '/lab/architecture/' | relative_url }}">Networks, firewall policy and kit</a></span></li>{% endif -%}
+{%- for v in site.data.verdicts %}{% if v.confirmed and v.post == p.url %}{% assign bk = site.data.library | where: "id", v.book | first %}<li><b>The library</b> <span><a href="{{ '/library/' | relative_url }}#{{ v.book }}">{{ bk.title }}</a></span></li>{% endif %}{% endfor -%}
+{%- for e in site.awarebyte %}{% if e.status == "published" %}{% for l in e.behind.links %}{% if l.url == p.url %}<li><b>AwareByte</b> <span><a href="{{ e.url | relative_url }}">{{ e.title }}</a>{% if e.differs.posts %} <small>{{ e.differs.posts }}</small>{% endif %}</span></li>{% endif %}{% endfor %}{% endif %}{% endfor -%}
+{%- if p.tags contains "doe-corp" %}<li><b>The whole lab</b> <span><a href="{{ '/lab/' | relative_url }}">Where the build is up to, and every post in order</a></span></li>{% endif -%}
+{%- endcapture -%}
+{%- if rows contains "<li" %}
+<section class="post-extra elsewhere" aria-labelledby="elsewhere">
+  <h2 id="elsewhere">Elsewhere at Doe Corp</h2>
+  <ul>{{ rows }}</ul>
+</section>
+{%- endif %}

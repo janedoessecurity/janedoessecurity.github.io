@@ -1,6 +1,5 @@
 /* The Lab Defragmenter on /lab/ (_includes/defrag.html). The window itself comes from _sass/_retro.scss. */
-.defrag{margin:32px 0;font:14px/1.5 'JetBrains Mono',monospace}
-.defrag[hidden]{display:none}
+.defrag{margin:12px 0 32px;font:14px/1.5 'JetBrains Mono',monospace}
 .defrag *{box-sizing:border-box}
 .defrag-ctl{display:flex;gap:2px}
 .defrag-ctl i{width:20px;height:18px;background:var(--w-face);color:var(--w-ink);border:2px solid;border-color:var(--w-light) var(--w-dark) var(--w-dark) var(--w-light);font:700 11px/12px 'JetBrains Mono',monospace;text-align:center}

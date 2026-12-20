@@ -19,25 +19,29 @@ Written by Jane, documenting the journey along the way.
    | Type | For |
    |---|---|
    | `experiment` | something tested in the lab |
+   | `detection` | a detection rule: what it catches and what it misses |
    | `case-file` | one incident, from first symptom to fix |
    | `research` | AI security, threats, past incidents, how things work |
    | `human-risk` | social engineering, awareness, behaviour |
    | `build-journal` | the rack and its networks |
    | `book-test` | an experiment that starts from a book in the library |
+   | `learning` | notes on something you're studying |
+   | `opinion` | what you think, and why |
 
 2. Write it. The headings are suggestions, so delete any that don't fit. Fill in or delete every TODO.
 3. Make the link preview card: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase`. Copy it to `images/og-<slug>.png`.
 4. Move the post to `_posts/YYYY-MM-DD-name.md`, with the same date in `date:`. The name becomes its address, so don't change it later.
-5. If it's a lab post, take it off `planned:` at the top of `lab.md`. If it belongs on the homepage, add it to `selected:` in `_data/home.yml`.
+5. If it belongs on the homepage, add it to `selected:` in `_data/home.yml`. Keep that list to three.
 6. [Put it live](#put-it-live).
 
-The homepage, post list, tags, volumes, related posts, build log and terminal all update themselves.
+The homepage, post list, tags, volumes, related posts, build log and terminal all update themselves. A post labelled `tested` is added to the experiments on the lab page.
 
 ## Record a lab result
 
 1. In `_data/ward.yml`, find the attack and change `state:` from `waiting` to `diagnosed` (I can detect it) or `treated` (a defence stopped it).
 2. Add `symptoms`, `diagnosis`, `posts` and `lab` (the note in the lab table). Give each treatment under `rx` an `outcome` and a `note`.
-3. In `lab.md`, update the status list and the `updated:` date.
+3. In `_data/lab.yml`, update the status list and the `updated:` date.
+4. If something happened that has no post, such as a machine going online, add a line with its date under `log:` in the same file. It joins the build log.
 
 The attack ward, the attack table and the Lab Defragmenter all follow. A new attack is a new entry under `patients`, plus a small drawing under `PATIENT` in `ward.js`. Patients sit in the waiting room until they're tested, then move to their bed.
 
@@ -61,7 +65,7 @@ The rack and the stack table on the architecture page both come from `_data/hard
    - With no `at:`, it's listed as planned for the rack.
 3. Set `status:` to `online`, `fitted` or `planned`, and say more in `note:`.
 4. Add `phase`, `kit` and `job` if it belongs in the stack table.
-5. Update the status list in `lab.md` if that has changed too.
+5. Update the status list in `_data/lab.yml` if that has changed too.
 
 Also in that file:
 
@@ -106,7 +110,7 @@ AwareByte is the animated series at `/awarebyte/`. Each episode is one file in `
 2. **Write the scenes.** `AWAREBYTE_SCENE_GUIDE.md` lists every place, mark, object, state and pretend screen.
 3. **Write the question** under `decisions:`. One answer has `correct: true`, and every answer has `feedback:`. Add `then:` to show what would have happened.
 4. **Link research** under `behind:`, if there's any. Only link posts that support the lesson, and say what they didn't test. Doe Corp's incidents are fictional, so never present one as a result.
-5. **Link it to an attack**, if it goes with one: `attacks: [phishing]`, with the id from `_data/ward.yml`. The attack table on `/lab/` links to the episode once it's published.
+5. **Link it to an attack**, if it goes with one: `attacks: [phishing]`, with the id from `_data/ward.yml`. The attack table and the patient's chart link to the episode once it's published. If the episode is about a neighbouring problem and not the same one, say so under `differs:`, and that line is shown beside the link.
 6. **Watch it** at its own address. `/awarebyte/preview/` shows the front page with every draft on it. Try it on a phone, and with the pace set to "My own".
 7. **Run the site checks.** They name anything that doesn't exist, and work out the real length.
 8. **Publish:** check the advice and set `reviewed:` to today's date, then `status: published` and `sitemap: true`. To take it down, undo the last two.
@@ -178,10 +182,11 @@ Every post needs `title`, `date`, `description`, `tags`, `volume`, `image` and `
 |---|---|
 | `subtitle` | the hook, under the title and on the card |
 | `type` | the kind of article, beside the date (`_data/types.yml`) |
-| `label` | how real it is: `tested`, `simulated`, `designed` or `planned` (`_data/labels.yml`). A tested post needs a `result` |
+| `label` | how real it is: `operational`, `tested`, `in-progress`, `designed`, `planned` or `simulated` (`_data/labels.yml`). A tested post needs a `result` |
 | `phase` | `Build`, `Attack`, `Detect` or `Defend`. Lab posts need one |
 | `result` | one line saying what the post found. Lab posts should have one |
 | `attack` | ATT&CK codes, such as `[T1621, M1032]` |
+| `environment` | one line saying what it ran on |
 | `stack` | tools used, such as `[Keycloak, Loki]` |
 | `case` | `2` shows as DC-002 |
 | `summary` | a short introduction in larger text |
@@ -189,11 +194,20 @@ Every post needs `title`, `date`, `description`, `tags`, `volume`, `image` and `
 | `takeaways`, `references` | lists shown after the article |
 | `related` | `[/post-name/]` chooses the related posts by hand. Otherwise they come from shared tags and ATT&CK codes |
 | `series`, `series_part` | joins a series from `_data/series.yml` |
-| `pinned: true` | pins it on the homepage |
 | `toc: false` | hides the contents panel, which shows with three or more `##` headings |
 | `noindex: true`, `sitemap: false` | together, hide a page from search |
 
-The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a post when `_data/evidence.yml` lists it there.
+The tag `doe-corp` puts a post in the lab's build log. Leave out any setting that doesn't apply, and its row isn't shown.
+
+**Elsewhere at Doe Corp**, at the end of a post, fills itself in from whatever names that post. Say it once and the link works in both directions:
+
+| To link a post to | List the post in |
+|---|---|
+| evidence | `posts:` in `_data/evidence.yml` |
+| a patient chart | `posts:` in `_data/ward.yml` |
+| hardware | `links:` in `_data/hardware.yml` |
+| a book | `post:` in `_data/verdicts.yml` |
+| an AwareByte episode | `links:` under `behind:` in the episode |
 
 ## Formatting
 
@@ -215,8 +229,13 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 
 | Page or feature | Change it in |
 |---|---|
-| Homepage lab section and selected posts | `_data/home.yml` |
-| Lab status list and upcoming posts | `lab.md` |
+| Homepage words, lab section and selected posts | `_data/home.yml` |
+| Main menu | `_layouts/default.html`. Keep it to five places, and put new features inside one of them |
+| Lab menu | `_includes/lab-nav.html`. A Markdown page joins it with `parent: /lab/` and `lab_tab: architecture` |
+| Lab status list, and build log lines with no post | `_data/lab.yml` |
+| Experiments on the lab page | nothing: it lists every post labelled `tested` |
+| What the status labels mean | `_data/labels.yml` |
+| Buttons under the building | `_includes/hq-doors.html` |
 | Diagram, networks, firewall policy, decisions | `architecture.md` |
 | Rack and stack table | `_data/hardware.yml` |
 | Attack ward, attack table, outpatients | `_data/ward.yml` |
@@ -241,7 +260,7 @@ The tag `doe-corp` puts a post in the lab's build log. Evidence shows under a po
 
 - Site colours for light and dark live in `_sass/_variables.scss`. The parts for old-school windows live in `_sass/_retro.scss`, and look the same in both themes.
 - New window: `<div class="retro-win"><div class="retro-bar"><span>Title</span></div><div class="retro-well">…</div></div>`.
-- Buttons: `class="retro-btn"`, on a button or a link. Coloured tags: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
+- Buttons: `class="retro-btn"`, on a button or a link. Add `retro-btn-main` for the main one in a group. Coloured tags: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
 - A feature's own stylesheet only covers its layout and artwork. Use the names from `_sass/_retro.scss`, such as `var(--w-face)`, and not colour codes.
 - `rack.js`, `departments.js` and the pixel patients keep their own palettes, because those are drawings.
 - Try changes in light, dark, on a phone, with the keyboard and without JavaScript.

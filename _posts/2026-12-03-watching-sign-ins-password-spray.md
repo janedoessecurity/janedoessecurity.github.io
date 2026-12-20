@@ -8,6 +8,7 @@ label: tested
 phase: Detect
 result: "A per-account rule missed a spray across all six accounts; counting distinct accounts failing together caught it."
 attack: [T1110.003, T1110.001]
+environment: "Keycloak on a single Raspberry Pi on my home network, before the lab had networks of its own"
 stack: [Raspberry Pi, Keycloak]
 description: "While the networking kit is in transit, I put Keycloak on a single Raspberry Pi and built a screen that reacts to real sign-ins — then used it to show why catching a password spray needs a different rule from catching a brute-force."
 image: /images/og-watching-sign-ins-password-spray.png

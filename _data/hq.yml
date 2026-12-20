@@ -225,7 +225,7 @@ rooms:
     aside: "Quiet, most days. If a plumber's van turns up, nobody called one."
     kit: [kali]
     links:
-      - { title: "Attacks, tested and planned", url: /lab/#planned-attacks }
+      - { title: "Attacks I've tested", url: /lab/#planned-attacks }
       - { title: "Rules of engagement", url: /lab/#rules-of-engagement }
   - id: home
     name: My home

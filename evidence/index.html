@@ -3,11 +3,13 @@ layout: default
 title: Evidence Locker
 permalink: /evidence/
 wide: true
+parent: /lab/
 description: "Detection rules, sanitised logs and configuration from the Doe Corp lab, to read or download and test for yourself."
 ---
 {% assign items = site.data.evidence | where: "approved", true %}
 <link rel="stylesheet" href="{{ '/evidence/evidence.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <article class="page ev">
+  {% include lab-nav.html at="evidence" %}
   <header class="page-header">
     <h1>Evidence Locker</h1>
     <p class="page-lede">The files behind the write-ups: detection rules, sanitised logs and configuration from the lab. Read them here, or download them and check my working.</p>
@@ -37,6 +39,7 @@ description: "Detection rules, sanitised logs and configuration from the Doe Cor
       <div><dt>Handling</dt><dd>{{ i.handling }}</dd></div>
       {% if i.attack %}<div><dt>ATT&amp;CK</dt><dd>{% for t in i.attack %}{% include attack-badge.html id=t %} {% endfor %}</dd></div>{% endif %}
       <div><dt>Used in</dt><dd>{% for p in i.posts %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+      {% capture ev_pt %}{% for a in site.data.ward.patients %}{% if a.state != "waiting" and i.attack contains a.technique %}<a href="{{ '/ward/' | relative_url }}#chart-{{ a.id }}">{{ a.name }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if ev_pt contains "<a" %}<div><dt>Patients</dt><dd>{{ ev_pt }}</dd></div>{% endif %}
       <div><dt>SHA-256</dt><dd class="ev-hash">{{ i.sha256 }}</dd></div>
     </dl>
     <p class="ev-do"><a class="ev-btn retro-btn" href="{{ '/evidence/files/' | append: i.file | relative_url }}" download>Download</a> <span>{{ i.file }}</span></p>

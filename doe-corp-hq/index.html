@@ -168,7 +168,9 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
   .xinfo{display:block}.xblock{margin-top:12px}
   .xviews .eb,.xtools .eb,.embed .ebar .eb{height:40px;min-width:40px}
   .xviews .eb,.xtools .eb{padding:0 8px}
+  .xtools{left:8px;flex-wrap:wrap;justify-content:flex-end}
 }
+@media (max-width:400px){.xtools{letter-spacing:0}.xtools .eb{padding:0 6px;min-width:36px}.xtools .xfit,.xtools .xfull{margin-left:3px}}
 /* full screen on a phone held sideways: the inspector goes down the side */
 @media (max-height:520px) and (min-width:560px){
   .embed .stage{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 250px}

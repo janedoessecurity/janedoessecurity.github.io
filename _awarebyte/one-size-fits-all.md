@@ -4,7 +4,10 @@ status: published        # draft: only at its own address, marked as a preview. 
 sitemap: true
 number: 1
 topic: "Passwords"
-attacks: [password-spraying]   # links to this episode from the attack table on /lab/. Ids are in _data/ward.yml
+attacks: [password-spraying, password-reuse]   # links to this episode from the attack table and the attack ward. Ids are in _data/ward.yml
+differs:                 # said beside those links, when the episode is about a neighbouring problem and not the same one
+  password-spraying: "It's about reusing a password, which is a different problem."
+  posts: "It's about reusing a password, which this experiment didn't test."
 duration: 4              # minutes. The site check says if this is out
 description: "Kay's shopping account has been hacked. She isn't worried. It was a very good password."
 objective: "Understand why using one password for several accounts is risky, and what to do about it."
@@ -263,13 +266,15 @@ summary:
     - "If a work password may be exposed, tell Security promptly."
 
 behind:
-  intro: "Optional, and a bit more technical. The story above is made up. These two experiments are real, and they look at neighbouring problems."
+  intro: "Optional, and a bit more technical. The story above is made up. The two experiments below are real, and they look at neighbouring problems."
   terms:
     - { name: "Password reuse", about: "One password protects several accounts, so a leak in one place puts the others at risk. This is Kay's problem, and it's fixed by having different passwords." }
+    - { name: "Credential stuffing", about: "Somebody takes the email addresses and passwords leaked from one service and tries them on others. It only works because of password reuse." }
     - { name: "Password guessing", about: "Somebody tries many passwords against one account. Account lockout is built to stop this." }
     - { name: "Password spraying", about: "Somebody tries one or two likely passwords against many accounts, so no single account looks suspicious." }
   links:
     - { url: /watching-sign-ins-password-spray/, about: "How I learned to spot spraying on the lab's login page." }
     - { url: /what-account-lockout-stops/, about: "What lockout does against guessing, and why spraying gets past it." }
+    - { url: "/ward/#chart-password-reuse", title: "Chronic Password Reuse", about: "Kay's problem as a patient chart. The advice is real, but I haven't tested it in the lab." }
   note: "Neither experiment tested a leaked or reused password, so they aren't evidence for this episode. Doe Corp, its staff and Purple Parade are fictional."
 ---

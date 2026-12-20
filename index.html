@@ -1,10 +1,9 @@
 ---
 layout: default
 ---
-{% assign pinned_posts = site.posts | where: "pinned", true %}
-{% comment %} Posts already shown under "selected" aren't repeated {% endcomment %}
-{% assign latest_posts = "" | split: "" %}
-{% for p in site.posts %}{% unless p.pinned or site.data.home.selected contains p.url %}{% assign latest_posts = latest_posts | push: p %}{% endunless %}{% endfor %}
+{% assign home = site.data.home %}{% assign home_rack = site.data.hardware.racks | where: "id", home.lab.rack | first %}
+{% assign selected = "" | split: "" %}{% for u in home.selected %}{% assign p = site.posts | where: "url", u | first %}{% if p %}{% assign selected = selected | push: p %}{% endif %}{% endfor %}
+{% assign latest = "" | split: "" %}{% for p in site.posts %}{% unless home.selected contains p.url %}{% assign latest = latest | push: p %}{% endunless %}{% endfor %}
 
 <section class="intro" aria-labelledby="intro-title">
   <div class="intro-main">
@@ -14,31 +13,21 @@ layout: default
   {% if site.focus %}<p class="intro-focus"><span aria-hidden="true"># </span>{{ site.focus }}</p>{% endif %}
   <p class="intro-prompt intro-cmd" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ <span id="typed">{{ site.intro_command }}</span><span class="type-caret" id="typeCaret" hidden>&#9612;</span></p>
   <div class="intro-text">
-    <p>I&rsquo;m building and documenting a hands-on security lab centred on Doe Corp, a fictional company with its own infrastructure, identities and applications.</p>
-    <p>From building infrastructure and simulating attacks to analysing telemetry and hardening systems, the lab is a space for practical experimentation and continuous learning.</p>
-    <p>Visually, think The Sims meets Theme Hospital, but with a security department.</p>
-    <p class="intro-link"><a href="{{ '/lab/architecture/' | relative_url }}">Explore the lab architecture <span aria-hidden="true">&rarr;</span></a></p>
+    {% for p in home.intro %}<p>{{ p }}</p>
+    {% endfor %}<p class="intro-go"><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}">Explore the lab</a> <a class="retro-btn" href="{{ '/posts/' | relative_url }}">Read my work</a></p>
   </div>
   </div>
-  <div class="intro-aside">
   <figure class="intro-portrait">
     <img class="show-light" src="{{ '/images/avatar-light.svg' | relative_url }}" alt="Pixel-art picture of Jane next to her lab rack" width="280" height="280" />
     <img class="show-dark" src="{{ '/images/avatar.svg' | relative_url }}" alt="Pixel-art picture of Jane next to her lab rack" width="280" height="280" />
   </figure>
-  <a class="intro-hq" href="{{ '/lab/' | relative_url }}#doe-corp-hq">
-    <img src="{{ '/images/doe-corp-hq-thumb.png' | relative_url }}" alt="Doe Corp HQ: a cutaway of the fictional company&rsquo;s offices, server room and security room, with the street outside and my house behind a fence. Opens the interactive building on the lab page." width="280" height="160" />
-    <span class="intro-hq-cap"><span class="intro-hq-go">explore Doe Corp <span aria-hidden="true">&rarr;</span></span></span>
-  </a>
-  </div>
 </section>
 
-{% assign home = site.data.home %}
-{% assign home_rack = site.data.hardware.racks | where: "id", home.lab.rack | first %}
 <link rel="stylesheet" href="{{ '/rack.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <section class="home-section home-lab" aria-labelledby="home-lab-title">
   <h2 class="section-heading" id="home-lab-title"><span class="prompt-sign" aria-hidden="true">$</span> ./lab --tour</h2>
   <div class="retro-win">
-    <div class="retro-bar"><span>The lab behind Doe Corp</span></div>
+    <div class="retro-bar"><span>The physical lab behind Doe Corp</span></div>
     <div class="home-lab-body">
       <a class="home-lab-pics" href="{{ '/lab/' | relative_url }}#behind-the-pixels">
         <img src="{{ home_rack.photo.small | relative_url }}" width="640" height="968" alt="My real homelab rack, lit purple, with an orange robot sitting on top. Opens the rack inspector." />
@@ -52,71 +41,61 @@ layout: default
         <p>{{ home.lab.why }}</p>
         <h3>Security ideas it explores</h3>
         <ul>{% for i in home.lab.ideas %}<li>{{ i }}</li>{% endfor %}</ul>
-        <p class="home-lab-go"><a class="retro-btn" href="{{ '/lab/' | relative_url }}">Open the lab</a></p>
+        {% assign first = site.posts | where: "url", home.lab.post | first %}{% if first %}<h3>Start here</h3>
+        <p><a href="{{ first.url | relative_url }}">{{ first.title }}</a></p>
+        {% endif %}<p class="home-lab-go"><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}#behind-the-pixels">Inspect the rack</a></p>
       </div>
     </div>
   </div>
 </section>
 <script src="{{ '/rack.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
+<section class="home-section home-hq" aria-labelledby="home-hq-title">
+  <h2 class="section-heading" id="home-hq-title"><span class="prompt-sign" aria-hidden="true">$</span> ./lab/doe-corp-hq</h2>
+  <a class="home-hq-pic" href="{{ '/lab/' | relative_url }}#doe-corp-hq"><img src="{{ '/awarebyte/doe-corp.webp' | relative_url }}" alt="The Doe Corp office from above: reception, the server room, desks and the security team. Opens the building you can explore." width="1200" height="675" loading="lazy" /></a>
+  <div class="home-hq-text">
+    <h3>{{ home.hq.title }}</h3>
+    {% for p in home.hq.about %}<p>{{ p }}</p>
+    {% endfor %}<p><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}#doe-corp-hq">Look around the office</a></p>
+  </div>
+</section>
+
 <section class="home-section" aria-labelledby="selected">
   <h2 class="section-heading" id="selected"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --selected</h2>
   <div class="picks">
-    {% for url in home.selected %}{% assign post = site.posts | where: "url", url | first %}{% if post %}<a class="pick" href="{{ post.url | relative_url }}">
-      <span class="pick-phase">{{ post.phase }}</span>
+    {% for post in selected %}<a class="pick" href="{{ post.url | relative_url }}">
+      <span class="pick-phase">{{ post.phase }} {% include label.html id=post.label %}</span>
       <b>{{ post.title }}</b>
       <span>{{ post.result | default: post.subtitle }}</span>
     </a>
-    {% endif %}{% endfor %}
+    {% endfor %}
   </div>
 </section>
 
-{% include volumes-in-use.html %}
-{% if volumes_in_use.size > 0 %}
-<section class="home-section volumes" aria-labelledby="volumes-heading">
-  <h2 class="section-heading" id="volumes-heading"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/volumes</h2>
-  <div class="volume-grid">
-    {% for v in volumes_in_use %}
-    {% assign vposts = site.posts | where: "volume", v.num %}
-    <a class="volume-tile" href="{{ '/tags/' | relative_url }}#{{ v.tag }}">
-      {% include floppy.html size=44 %}
-      <span class="volume-text">
-        <span class="volume-num">VOL.{{ v.num }}</span>
-        <span class="volume-name">{{ v.name }}</span>
-        <span class="volume-sub">{{ v.sub }} · {{ vposts.size }} post{% if vposts.size != 1 %}s{% endif %}</span>
-      </span>
-    </a>
-    {% endfor %}
+{% assign ep = site.awarebyte | where: "status", "published" | sort: "number" | last %}{% if ep %}
+<section class="home-section" aria-labelledby="home-ab-title">
+  <h2 class="section-heading" id="home-ab-title"><span class="prompt-sign" aria-hidden="true">$</span> ./awarebyte --play</h2>
+  <div class="home-ab">
+    <img src="{{ ep.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" />
+    <div>
+      <p class="home-ab-mark">{% include awarebyte/wordmark.html id="home" %}<span>{{ site.data.awarebyte.tagline }}</span></p>
+      <h3>{{ ep.title }}</h3>
+      <p>{{ ep.description }}</p>
+      <p class="home-ab-go"><a class="home-ab-watch" href="{{ ep.url | relative_url }}" aria-label="Watch {{ ep.title | escape }}">Watch the episode</a> <span>{{ ep.topic }}, {{ ep.duration }} minutes</span></p>
+    </div>
   </div>
 </section>
 {% endif %}
-<div class="posts" id="posts">
-  {% if site.posts.size == 0 %}
-  <section class="home-section">
-    <h2 class="section-heading"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --recent</h2>
-    <p class="empty-state">Nothing here yet &mdash; check back soon.</p>
-  </section>
-  {% endif %}
 
-  {% if pinned_posts.size > 0 %}
-  <section class="home-section" aria-labelledby="start-here">
-    <h2 class="section-heading" id="start-here"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --pinned</h2>
-    {% for post in pinned_posts %}
-      {% include post-card.html post=post pinned=true %}
+<section class="home-section" aria-labelledby="latest" id="posts">
+  <h2 class="section-heading" id="latest"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --recent</h2>
+  {% if site.posts.size == 0 %}<p class="empty-state">Nothing here yet &mdash; check back soon.</p>{% endif %}
+  <ul class="post-list home-latest">
+    {% for post in latest limit: 4 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}{% if post.subtitle %} <span>{{ post.subtitle }}</span>{% endif %}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time></li>
     {% endfor %}
-  </section>
-  {% endif %}
-
-  {% if latest_posts.size > 0 %}
-  <section class="home-section" aria-labelledby="latest">
-    <h2 class="section-heading" id="latest"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --more</h2>
-    {% for post in latest_posts limit: 5 %}
-      {% include post-card.html post=post %}
-    {% endfor %}
-    <p class="posts-more"><a href="{{ '/posts/' | relative_url }}" class="read-more">Search all posts &rarr;</a></p>
-  </section>
-  {% endif %}
-</div>
+  </ul>
+  <p class="home-all"><a class="read-more" href="{{ '/posts/' | relative_url }}">See all {{ site.posts.size }} posts &rarr;</a></p>
+</section>
 
 <script>
   // Easter egg: try to sudo
@@ -133,61 +112,6 @@ layout: default
         line.classList.remove('is-sudo');
       }, 6000);
     });
-  })();
-
-  // Click a volume and its floppy goes into the drive before the page opens.
-  // Another click or key skips ahead, Escape ejects it, and reduced motion goes straight there.
-  (function () {
-    var grid = document.querySelector('.volume-grid'), drive = null, timers = [];
-    if (!grid || !grid.closest) return;
-    function eject() {
-      timers.forEach(clearTimeout);
-      timers = [];
-      document.removeEventListener('keydown', key, true);
-      if (drive) { drive.remove(); drive = null; }
-    }
-    function el(cls, text) {
-      var n = document.createElement('div');
-      n.className = cls;
-      if (text) n.textContent = text;
-      return n;
-    }
-    var go = function () {};
-    function key(e) {
-      if (/^(Shift|Control|Alt|Meta)$/.test(e.key)) return;
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.key === 'Escape') eject(); else if (!e.repeat) go();
-    }
-    grid.addEventListener('click', function (e) {
-      var tile = e.target.closest('.volume-tile');
-      if (!tile || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      e.preventDefault();
-      eject();
-      var num = tile.querySelector('.volume-num').textContent, name = tile.querySelector('.volume-name').textContent;
-      go = function () { timers.forEach(clearTimeout); window.location.href = tile.href; };
-      drive = el('drive');
-      drive.setAttribute('aria-hidden', 'true');
-      var box = el('drive-box'), front = el('drive-front'), bay = el('drive-bay'), disk = el('drive-disk');
-      var say = el('drive-say', 'insert ' + num);
-      front.appendChild(el('drive-light'));
-      front.appendChild(el('drive-slot'));
-      disk.appendChild(tile.querySelector('.floppy').cloneNode(true));
-      disk.appendChild(el('drive-label', num));
-      bay.appendChild(disk);
-      [front, bay, say].forEach(function (n) { box.appendChild(n); });
-      drive.appendChild(box);
-      drive.addEventListener('click', function () { go(); });
-      document.body.appendChild(drive);
-      document.addEventListener('keydown', key, true);
-      timers.push(setTimeout(function () {
-        drive.classList.add('is-reading');
-        say.textContent = 'reading ' + num + ' ' + name + '…';
-      }, 750));
-      timers.push(setTimeout(go, 1300));
-    });
-    window.addEventListener('pageshow', eject);   // coming back with the Back button
   })();
 
   // Type the command once per visit; the intro below reads as its output.

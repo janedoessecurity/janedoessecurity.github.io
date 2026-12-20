@@ -1,0 +1,10 @@
+{%- comment -%} Every post labelled tested, newest first, with the evidence and patient charts that name it. Nothing to add by hand. {%- endcomment -%}
+{%- assign ran = site.posts | where: "label", "tested" -%}
+<ul class="runs">
+{% for p in ran %}{% assign vol = site.data.volumes | where: "num", p.volume | first %}<li>
+<p class="runs-top">{% include label.html id="tested" %} <span>{{ vol.name | capitalize }}</span> <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d %b %Y" }}</time></p>
+<h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+<p>{{ p.result }}</p>
+<p class="runs-links">{% for t in p.attack %}{% include attack-badge.html id=t %} {% endfor %}{% for e in site.data.evidence %}{% if e.approved %}{% for q in e.posts %}{% if q.url == p.url %}<a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a> {% endif %}{% endfor %}{% endif %}{% endfor %}</p>
+</li>
+{% endfor %}</ul>

@@ -46,3 +46,5 @@
 @media(max-width:560px){.lib-card{padding:20px 18px}.lib-plant{display:none!important}.lib-scene{padding:20px 10px 28px}.lib-top{padding:0 6px;gap:16px}.lib-say{font-size:13px}.lib-row{height:318px;padding:0 4px}.lib-case{border-inline-width:8px}.lib-card dl{grid-template-columns:minmax(0,1fr)}.lib-card dd{border:0;padding-top:0}.lib-card dt{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){.lib-book{transition:none!important}}
 .lib-plain{margin:0;padding:24px 40px;color:#F4F0FA}
+.lib-steps{display:flex;flex-wrap:wrap;gap:4px 10px;margin:16px 0 0;padding:0;list-style:none;font:14px/1.6 'JetBrains Mono',monospace;color:var(--text-secondary)}
+.lib-steps li{margin:0}.lib-steps li+li::before{content:'→ ';color:var(--green)}

@@ -1,0 +1,6 @@
+{%- comment -%} The Evidence Locker's contents, short. {%- endcomment -%}
+{%- assign items = site.data.evidence | where: "approved", true -%}
+<ul class="post-list ev-short">
+{% for i in items %}<li><span class="case-id">{{ i.ref }}</span> <a href="{{ '/evidence/' | relative_url }}#{{ i.ref }}">{{ i.name }}</a> {% include label.html id=i.label %}</li>
+{% endfor %}</ul>
+<p><a class="retro-btn" href="{{ '/evidence/' | relative_url }}">Open the Evidence Locker</a></p>

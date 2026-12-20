@@ -1,4 +1,4 @@
-{%- comment -%} What the four labels mean. {%- endcomment -%}
+{%- comment -%} What the labels mean. {%- endcomment -%}
 <ul class="label-key" aria-label="What the labels mean">
 {% for l in site.data.labels %}{% assign l_id = l[0] %}<li>{% include label.html id=l_id %} {{ l[1].about }}</li>
 {% endfor %}</ul>

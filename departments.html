@@ -3,6 +3,7 @@ layout: default
 title: Security department
 permalink: /departments/
 wide: true
+parent: /lab/
 description: "A floor plan of Doe Corp's fictional security department. Each room is a security discipline, and opens when there's a real post or lab experiment to put in it."
 ---
 {% assign all_rooms = site.data.departments %}
@@ -10,9 +11,10 @@ description: "A floor plan of Doe Corp's fictional security department. Each roo
 {% for r in all_rooms %}{% if r.state != "planned" %}{% assign rooms = rooms | push: r %}{% if r.state != "building" %}{% assign working = working | plus: 1 %}{% endif %}{% endif %}{% endfor %}
 <link rel="stylesheet" href="{{ '/departments.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <article class="page depts">
+  {% include lab-nav.html at="doe-corp-hq" %}
   <header class="page-header">
     <h1>Security department</h1>
-    <p class="page-lede">Each room at Doe Corp is a different security discipline. A room opens when I have a real post or lab experiment to put in it, so far that's {{ working }} of {{ rooms.size }}. Pick a room.</p>
+    <p class="page-lede">Each room at Doe Corp is a different security discipline. Pick one of the {{ working }} open rooms to see the real posts and experiments behind it. The rest open when there's something to put in them. The office where everybody works is <a href="{{ '/lab/' | relative_url }}#doe-corp-hq">Doe Corp HQ</a>.</p>
   </header>
 
 <div class="dept-map retro-win" id="dept-map" hidden>
@@ -28,7 +30,7 @@ description: "A floor plan of Doe Corp's fictional security department. Each roo
 <script src="{{ '/departments.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <ol class="dept-list">
-{% for r in rooms %}<li class="dept is-{{ r.state }}" id="dept-{{ r.id }}" tabindex="-1">
+{% for r in rooms %}{% unless r.state == "building" %}<li class="dept is-{{ r.state }}" id="dept-{{ r.id }}" tabindex="-1">
   <div class="dept-top"><i aria-hidden="true">{{ forloop.index }}</i><h2>{{ r.name }}</h2></div>
   <b class="dept-state retro-tag">{% case r.state %}{% when "open" %}Open{% when "building" %}Under construction{% when "maintenance" %}Under maintenance{% else %}{{ r.state | capitalize }}{% endcase %}</b>
   <p class="dept-field">{{ r.field }}</p>
@@ -37,6 +39,15 @@ description: "A floor plan of Doe Corp's fictional security department. Each roo
   {% if r.state != "building" %}<ul>{% for l in r.links %}<li><a href="{{ l.url | relative_url }}">{{ l.title }}</a> <small>{{ l.kind }}</small></li>{% endfor %}</ul>
   {% else %}<p class="dept-opens"><b>Opens with:</b> {{ r.opens }}</p>{% endif %}
 </li>
-{% endfor %}</ol>
+{% endunless %}{% endfor %}{% for r in rooms %}{% if r.state == "building" %}<li class="dept is-{{ r.state }}" id="dept-{{ r.id }}" tabindex="-1">
+  <div class="dept-top"><i aria-hidden="true">{{ forloop.index }}</i><h2>{{ r.name }}</h2></div>
+  <b class="dept-state retro-tag">{% case r.state %}{% when "open" %}Open{% when "building" %}Under construction{% when "maintenance" %}Under maintenance{% else %}{{ r.state | capitalize }}{% endcase %}</b>
+  <p class="dept-field">{{ r.field }}</p>
+  <p>{{ r.about }}</p>
+  {% if r.note %}<p class="dept-why">{{ r.note }}</p>{% endif %}
+  {% if r.state != "building" %}<ul>{% for l in r.links %}<li><a href="{{ l.url | relative_url }}">{{ l.title }}</a> <small>{{ l.kind }}</small></li>{% endfor %}</ul>
+  {% else %}<p class="dept-opens"><b>Opens with:</b> {{ r.opens }}</p>{% endif %}
+</li>
+{% endif %}{% endfor %}</ol>
 <p class="dept-note">Doe Corp and its staff are fictional. The posts and lab results are real. See also <a href="{{ '/ward/' | relative_url }}">the attack ward</a> and <a href="{{ '/lab/' | relative_url }}">the lab</a>.</p>
 </article>

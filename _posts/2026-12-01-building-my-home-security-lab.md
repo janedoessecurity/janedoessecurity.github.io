@@ -5,7 +5,6 @@ subtitle: "I’m building a small company so that I can attack it."
 date: 2026-12-01
 type: build-journal
 label: designed
-pinned: true
 case: 1
 phase: Build
 result: "Five networks, a default-deny firewall policy and the kit, all chosen before anything was plugged in."

@@ -1,6 +1,10 @@
-# The four labels that say how real something is. Show one with:  {% include label.html id="tested" %}
-# Used by posts (`label:`), _data/evidence.yml (`label:`), the attack table and the attack ward.
-tested:    { name: Tested, tag: is-ok, about: "It ran in the lab, and the result is real." }
-simulated: { name: Simulated, tag: is-info, about: "Acted out or made up to show how something works. Not real data." }
-designed:  { name: Designed, tag: is-warn, about: "Worked out on paper, and not tested yet." }
-planned:   { name: Planned, tag: is-plan, about: "On the list, and not started." }
+# The labels that say how real something is. Show one with:  {% include label.html id="tested" %}
+# Used by posts (`label:`), the lab status list, _data/evidence.yml, the attack table, the attack ward and the building.
+# Each one has its own mark as well as a colour: see .lb- in _sass/_retro.scss
+# A demonstration can be simulated while the real device is still planned. Barry is both, so say both.
+operational: { name: Operational, tag: is-ok, about: "Running in the physical lab now." }
+tested:      { name: Tested, tag: is-ok, about: "It ran in the lab, and the result is real." }
+in-progress: { name: In progress, tag: is-info, about: "Being built at the moment." }
+designed:    { name: Designed, tag: is-warn, about: "Worked out on paper, and not tested yet." }
+planned:     { name: Planned, tag: is-plan, about: "On the list, and not started." }
+simulated:   { name: Simulated, tag: is-info, about: "Acted out or made up to show how something works. Not real data." }

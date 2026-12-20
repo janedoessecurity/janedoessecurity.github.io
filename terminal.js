@@ -276,7 +276,7 @@
         if (!rows.length) throw new Error('no status');
         [].forEach.call(rows, function (li) {
           var get = function (c) { var n = li.querySelector(c); return n ? n.textContent.trim() : ''; };
-          var state = pad(get('.lab-state'), 9);
+          var state = pad(get('.lab-state'), 13);
           print(pad(get('.lab-step'), 10), li.querySelector('.lab-state-done') ? ok(state) : state, dim(get('.lab-detail'))).classList.add('term-cols');
         });
         var upd = doc.getElementById('labUpdated');

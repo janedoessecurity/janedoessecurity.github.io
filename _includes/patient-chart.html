@@ -25,6 +25,8 @@
 {% endfor %}</ul></dd></div>
 {% if pt.effects %}<div><dt>Side effects</dt><dd>{{ pt.effects }}</dd></div>
 {% endif %}{% if pt.posts %}<div><dt>Case notes</dt><dd>{% for n in pt.posts %}<a href="{{ n.url | relative_url }}">{{ n.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}{% if pt.state != "waiting" %}{% capture pt_ev %}{% for e in site.data.evidence %}{% if e.approved and e.attack contains pt.technique %}<a href="{{ '/evidence/' | relative_url }}#{{ e.ref }}">{{ e.ref }}: {{ e.name }}</a><br>{% endif %}{% endfor %}{% endcapture %}{% if pt_ev contains "<a" %}<div><dt>Evidence</dt><dd>{{ pt_ev }}</dd></div>
+{% endif %}{% endif %}{% capture pt_ep %}{% include attack-episode.html id=pt.id %}{% endcapture %}{% if pt_ep contains "<a" %}<div><dt>On film</dt><dd>{{ pt_ep }}</dd></div>
 {% endif %}</dl>
 </div>
 </section>

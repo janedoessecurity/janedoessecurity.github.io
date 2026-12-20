@@ -1,2 +1,2 @@
 {%- comment -%} One honest label from _data/labels.yml. Usage: {% raw %}{% include label.html id="tested" %}{% endraw %} {%- endcomment -%}
-{%- assign lb = site.data.labels[include.id] -%}{%- if lb -%}<b class="retro-tag {{ lb.tag }}" title="{{ lb.about }}">{{ lb.name }}</b>{%- endif -%}
+{%- assign lb = site.data.labels[include.id] -%}{%- if lb -%}<b class="retro-tag {{ lb.tag }} lb-{{ include.id }}" title="{{ lb.about }}">{{ lb.name }}</b>{%- endif -%}

@@ -27,13 +27,12 @@
             <img class="show-dark" src="{{ '/images/favicon.svg' | relative_url }}" alt="" width="36" height="36" />
             <span class="site-name" aria-hidden="true">Jane<span class="site-name-does">Does</span>Security</span>
           </a>
+          {%- comment -%} Five places, in this order. A new feature belongs inside one of them, not in this menu. {%- endcomment %}
+          {%- assign here = page.url | split: "/" | slice: 1 | first -%}
+          {%- if page.layout == "post" or here == "tags" %}{% assign here = "posts" %}{% elsif page.parent == "/lab/" %}{% assign here = "lab" %}{% endif %}
           <nav class="site-nav" aria-label="Main">
-            <a href="{{ '/posts/' | relative_url }}"{% if page.url == "/posts/" %} aria-current="page"{% endif %}>posts</a>
-            <a href="{{ '/lab/' | relative_url }}"{% if page.url == "/lab/" %} aria-current="page"{% elsif page.parent == "/lab/" %} aria-current="true"{% endif %}>lab</a>
-            <a href="{{ '/awarebyte/' | relative_url }}"{% if page.url == "/awarebyte/" %} aria-current="page"{% elsif page.collection == "awarebyte" %} aria-current="true"{% endif %}>awarebyte</a>
-            <a href="{{ '/library/' | relative_url }}"{% if page.url == "/library/" %} aria-current="page"{% endif %}>library</a>
-            <a href="{{ '/tags/' | relative_url }}"{% if page.url == "/tags/" %} aria-current="page"{% endif %}>tags</a>
-            <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>about</a>
+            {% assign places = "lab,posts,awarebyte,library,about" | split: "," %}{% for n in places %}{% capture n_url %}/{{ n }}/{% endcapture %}<a href="{{ n_url | relative_url }}"{% if page.url == n_url %} aria-current="page"{% elsif here == n %} aria-current="true"{% endif %}>{{ n }}</a>
+            {% endfor %}
           </nav>
           <button type="button" class="term-open" id="term-open" aria-expanded="false" aria-label="Open the terminal" title="Terminal (press `)" hidden>&gt;_</button>
           <div class="theme-switch" id="theme-switch" role="group" aria-label="Colour theme" hidden>
@@ -75,17 +74,19 @@
             {% endif %}
             <nav class="footer-col" aria-label="Doe Corp">
               <p class="footer-col-head">Doe Corp</p>
-              <a href="{{ '/departments/' | relative_url }}">departments</a>
+              <a href="{{ '/lab/' | relative_url }}">the lab</a>
+              <a href="{{ '/lab/' | relative_url }}#doe-corp-hq">doe corp hq</a>
+              <a href="{{ '/lab/architecture/' | relative_url }}">architecture</a>
               <a href="{{ '/evidence/' | relative_url }}">evidence locker</a>
               <a href="{{ '/ward/' | relative_url }}">attack ward</a>
+              <a href="{{ '/departments/' | relative_url }}">security department</a>
             </nav>
             <nav class="footer-col" aria-label="Site">
               <p class="footer-col-head">Site</p>
               <a href="{{ '/posts/' | relative_url }}">posts</a>
-              <a href="{{ '/lab/' | relative_url }}">lab</a>
+              <a href="{{ '/tags/' | relative_url }}">tags</a>
               <a href="{{ '/awarebyte/' | relative_url }}">awarebyte</a>
               <a href="{{ '/library/' | relative_url }}">library</a>
-              <a href="{{ '/tags/' | relative_url }}">tags</a>
               <a href="{{ '/about/' | relative_url }}">about</a>
               <p class="footer-col-head footer-col-gap">Elsewhere</p>
               {% if site.footer-links.email %}<a href="mailto:{{ site.footer-links.email }}">email</a>{% endif %}

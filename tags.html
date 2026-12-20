@@ -5,6 +5,8 @@ permalink: /tags/
 lede: Every post, grouped by topic.
 ---
 
+<p><a href="{{ '/posts/' | relative_url }}">Search all the posts</a> instead.</p>
+
 {% assign sorted_tags = site.tags | sort %}
 {% for tag in sorted_tags %}
   <section class="tag-section" id="{{ tag[0] }}">

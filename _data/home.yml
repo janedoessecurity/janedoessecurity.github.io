@@ -1,11 +1,21 @@
 # The words and choices on the homepage.
-# lab: the big lab section. Keep `built` true to what's really running.
+# intro: the paragraphs under my name. HTML is fine
+# lab: the big lab section. `post` is the article that explains the whole project. Keep `built` true to what's really running.
 # selected: up to three posts under "selected research", in this order
+intro:
+  - "I&rsquo;m Jane. I&rsquo;m building a fictional company in my home lab so I can simulate attacks, investigate what happened and work out how to defend against them."
+  - "Welcome to Doe Corp. A perfectly ordinary company with a slightly above-average number of security incidents."
 lab:
   rack: main
+  post: /building-my-home-security-lab/
   built: "A real 10-inch rack with a UniFi gateway and switch, and a Raspberry Pi running Keycloak, the sign-in system for a fictional company called Doe Corp. The five separate networks come next."
   why: "So I can attack a company, spot the attack in its logs and then stop it, without putting a real one at risk."
   ideas: [Identity and access, Detection rules, Incident response, Network segmentation, Firewall policy]
+hq:
+  title: "Step inside Doe Corp"
+  about:
+    - "The lab, drawn as an office. Each room is a network and each wall is a firewall rule. Think The Sims meets Theme Hospital, but with a security department."
+    - "Meet the staff, read their messages and follow a sign-in through the logs. There&rsquo;s a canary in the security room."
 selected:
   - /watching-sign-ins-password-spray/
   - /what-account-lockout-stops/

@@ -1,0 +1,12 @@
+{%- comment -%} Where the lab has got to, from _data/lab.yml. The terminal's `status` command and the Lab Defragmenter read this list off the page. {%- endcomment -%}
+{%- assign lab = site.data.lab -%}
+<div class="lab-status">
+<p class="lab-status-cmd">doecorp status</p>
+<ul>
+{% for s in lab.status %}<li><span class="lab-step">{{ s.what }}</span><span class="lab-state {% case s.label %}{% when "operational", "tested" %}lab-state-done{% when "in-progress" %}lab-state-next{% else %}lab-state-planned{% endcase %}">{% include label.html id=s.label %}</span><span class="lab-detail">{{ s.detail }}</span></li>
+{% endfor %}</ul>
+<p class="lab-updated" id="labUpdated" data-updated="{{ lab.updated | date: '%Y-%m-%d' }}">last updated {{ lab.updated | date: "%d %b %Y" }}</p>
+</div>
+<details class="fold"><summary>What the labels mean</summary>
+{% include label-key.html %}
+</details>

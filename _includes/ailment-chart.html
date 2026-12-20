@@ -19,7 +19,8 @@
 <div><dt>Treatment</dt><dd><ul>
 {% for m in al.rx %}<li><a href="https://attack.mitre.org/mitigations/{{ m.id }}/">{{ m.id }}</a> {{ m.name }}<span>{{ m.note }}</span></li>
 {% endfor %}</ul></dd></div>
-<div><dt>Doctor's note</dt><dd><em>{{ al.aside }}</em></dd></div>
+{% capture al_ep %}{% include attack-episode.html id=al.id %}{% endcapture %}{% if al_ep contains '<a' %}<div><dt>On film</dt><dd>{{ al_ep }}</dd></div>
+{% endif %}<div><dt>Doctor's note</dt><dd><em>{{ al.aside }}</em></dd></div>
 </dl>
 </div>
 </section>

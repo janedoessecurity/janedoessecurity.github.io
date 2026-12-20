@@ -1,0 +1,2 @@
+{%- comment -%} Links to the published AwareByte episodes that list this attack or ailment under `attacks:`. An episode's `differs:` says when it's about a neighbouring problem. {%- endcomment -%}
+{%- for e in site.awarebyte %}{% if e.status == "published" and e.attacks contains include.id %}<span class="attack-episode"><a href="{{ e.url | relative_url }}">AwareByte: {{ e.title }}</a>{% if e.differs[include.id] %} <small>{{ e.differs[include.id] }}</small>{% endif %}</span>{% endif %}{% endfor -%}

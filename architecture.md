@@ -6,9 +6,10 @@ lede: "The engineering side of Doe Corp: how the networks are laid out, what can
 description: "The design of the Doe Corp security lab: five networks, a default-deny firewall policy, the hardware and software, and the decisions behind them."
 parent: /lab/
 toc: true
+lab_tab: architecture
 ---
 
-{% include label.html id="designed" %} This is how the finished lab will work, and it isn't all running yet. [Where it's at]({{ '/lab/' | relative_url }}#where-its-at) shows what's built so far.
+{% include label.html id="designed" %} This is how the finished lab will work, and it isn't all running yet. [The lab page]({{ '/lab/' | relative_url }}#where-its-at) shows what's built so far.
 
 ## Network topology
 

@@ -281,7 +281,7 @@ button.cursor {
   color: $text;
   line-height: 1;
 
-  @include mobile { font-size: 15px; letter-spacing: 0.5px; }
+  @include mobile { font-size: clamp(11px, 3.7vw, 15px); letter-spacing: 0; }
 }
 
 .site-nav {
@@ -312,18 +312,22 @@ button.cursor {
     }
   }
 
+  // Phones: one row under the name, evenly spread and big enough to tap
   @include mobile {
-    gap: 2px;
-    font-size: 13px;
-    a { padding: 4px 8px; }
-  }
-
-  // Six links have to fit a small phone
-  @media screen and (max-width: 430px) {
-    flex-wrap: wrap;
+    order: 3;
+    width: 100%;
     gap: 0;
-    a { padding: 4px 5px; }
+    justify-content: space-between;
+    font-size: 13px;
+    a { padding: 6px 5px; }
   }
+  @media screen and (max-width: 374px) { a::before { content: none; } }   // no room for ./ as well
+}
+@media screen and (max-width: 374px) {   // and the rest of the header, kept to two rows
+  .masthead { gap: 4px 6px; }
+  .masthead .site-name { font-size: 10px; }
+  .masthead .site-brand { gap: 5px; min-height: 28px; img { width: 22px; height: 22px; } }
+  .masthead .theme-switch button { width: 25px; }
 }
 
 // ————— Theme switch (light / dark / match device) —————
@@ -376,14 +380,9 @@ button.cursor {
 .masthead .site-nav { margin-left: auto; }
 
 @include mobile {
+  .masthead { gap: 4px 8px; padding: 8px 0 4px; }
   .masthead .site-nav { margin-left: 0; }
-  .theme-switch { margin-left: auto; }
-}
-
-// Six links take two rows on most phones. The theme switch sits in the space after the last one, so the header is no taller
-@media screen and (min-width: 345px) and (max-width: 430px) {
-  .masthead .site-nav { width: 100%; }
-  .masthead .theme-switch { position: relative; margin-top: -44px; }
+  .site-brand { gap: 8px; margin-right: auto; }
 }
 
 // ————— Homepage intro —————
@@ -406,64 +405,8 @@ button.cursor {
 .intro-main { min-width: 0; }
 
 // Pixel avatar, right of the intro (above it on small screens)
-// Right column: portrait, then a small still of Doe Corp HQ that opens the building on /lab/
-.intro-aside {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  margin-top: 30px;   // level with the name, not the middle of the column
-
-  // On tablets and phones: portrait stays on top, the building moves below the intro text
-  @include tablet { display: contents; }
-}
-
-.intro-hq {
-  display: block;
-  width: 100%;
-  max-width: 280px;
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    image-rendering: pixelated;
-    border: 2px solid var(--accent-underline);   // softer purple, same as the portrait
-    border-radius: 8px;
-  }
-
-  &:hover img,
-  &:focus-visible img { border-color: $accent; }
-
-  &:focus-visible { outline: 2px solid $accent; outline-offset: 4px; border-radius: 8px; }
-
-  @include tablet { order: 2; max-width: 100%; }
-}
-
-.intro-hq-cap {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 6px;
-  padding: 4px 6px;
-  font-family: $mono;
-  font-size: 12px;
-  line-height: 1.4;
-  color: $textMuted;
-  border-radius: 4px;
-}
-.intro-hq-go { color: $accent; font-weight: 600; }
-
-// Same inverted 'selected menu line' as the architecture link
-.intro-hq:hover .intro-hq-cap,
-.intro-hq:focus-visible .intro-hq-cap {
-  background: $accent;
-  color: $bg;
-
-  .intro-hq-go { color: $bg; }
-}
-
 .intro-portrait {
-  margin: 0;
+  margin: 30px 0 0;   // level with the name
   justify-self: center;
   width: 100%;
   max-width: 280px;
@@ -479,6 +422,7 @@ button.cursor {
 
   @include tablet {
     order: -1;
+    margin: 0;
     justify-self: start;
     max-width: 140px;
   }
@@ -546,41 +490,15 @@ button.cursor {
     @include mobile { font-size: 16px; }
   }
 
-  // The one call to action: a terminal-style link that inverts on hover,
-  // like a selected line in a 90s menu
-  p.intro-link {
-    margin: 22px 0 0;
-    font-family: $mono;
-    font-size: 15px;
-    line-height: 1;
-
-    a {
-      display: inline-block;
-      padding: 9px 12px;
-      margin-left: -12px;     // text lines up with the paragraphs above
-      font-weight: 600;
-      color: $accent;
-      border-radius: 4px;
-      transition: none;
-
-      &::before { content: '> '; color: $green; }
-
-      &:hover,
-      &:focus-visible {
-        background: $accent;
-        color: $bg;
-
-        &::before { color: $bg; }
-      }
-    }
-  }
+  .intro-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 }
+.intro-go .retro-btn { padding: 9px 20px; font-size: 16px; @include mobile { padding: 9px 11px; font-size: 15px; } }
 
 // ————— Homepage: the lab, and selected research —————
 
 .home-lab-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 14px;
   padding: 14px;
 
@@ -615,17 +533,57 @@ button.cursor {
   p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--w-ink); }
   ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
   li { margin: 0; padding: 1px 8px; background: var(--w-hover); color: var(--w-ink); font: 14px/1.6 $mono; }
+  p a:not(.retro-btn) { color: var(--w-link); text-decoration: underline; text-underline-offset: 3px; }
   .home-lab-go { margin-top: auto; padding-top: 20px; }
 }
-:root .home-lab-go .retro-btn {
-  padding: 9px 20px;
-  background: var(--w-brand);
-  color: #fff;
-  border-color: #B58BE8 #2E1057 #2E1057 #B58BE8;
-  font-size: 16px;
 
-  &:hover { background: var(--w-focus); color: #fff; }
+// Doe Corp HQ, and the AwareByte episode
+.home-hq {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0 32px;
+  align-items: center;
+
+  .section-heading { grid-column: 1 / -1; }
+  h3 { margin: 0 0 10px; font-size: 22px; }
+  p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: $textSecondary; }
+  @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); gap: 18px 0; }
 }
+.home-hq-pic {
+  img { display: block; width: 100%; height: auto; box-sizing: border-box; border: 2px solid var(--accent-underline); border-radius: 0; }
+  &:hover img { border-color: $accent; }
+  &:focus-visible { outline: 3px solid $accent; outline-offset: 3px; }
+}
+.home-ab {   // AwareByte's own colours, as in awarebyte.css
+  --ab-aware: #FAF8F2; --ab-byte: #C4A6FA;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 28px;
+  align-items: center;
+  padding: 24px;
+  background: #45217A;
+  color: #FAF8F2;
+
+  > img { display: block; width: 100%; height: auto; border-radius: 0; }
+  p { margin: 0; font-size: 16px; line-height: 1.6; color: #EAE2FA; }
+  h3 { margin: 14px 0 4px; font-size: 21px; color: #FAF8F2; }
+  .ab-mark { display: block; width: 150px; height: auto; overflow: visible; }
+  .ab-mark-a { fill: var(--ab-aware); }
+  .ab-mark-b { fill: var(--ab-byte); }
+  .home-ab-mark { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+  .home-ab-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
+  @media (max-width: 700px) { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; }
+}
+:root .home-ab-watch {
+  padding: 9px 18px;
+  background: #88C9B0;
+  color: #282333;
+  font-weight: 700;
+  &:hover { background: #FAF8F2; color: #282333; }
+  &:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+}
+.home-all { margin: 16px 0 0; }
+.home-latest { margin: 0; li span { display: block; margin-top: 2px; font-weight: 400; font-size: 15px; color: $textSecondary; } }
 
 .picks {
   display: grid;
@@ -652,7 +610,7 @@ button.cursor {
   &:hover, &:focus-visible { border-color: $accent; color: $textSecondary; b { color: $accent; } }
   &:focus-visible { outline: 2px solid $accent; outline-offset: 3px; }
 }
-.pick-phase { font: 600 13px/1.4 $mono; color: $green; }
+.pick-phase { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 600 13px/1.4 $mono; color: $green; }
 
 // ————— Section heading (pixel label with a rule) —————
 
@@ -689,59 +647,6 @@ button.cursor {
   padding: 24px 0;
 }
 
-// ————— Post cards (homepage) —————
-
-.posts {
-  padding-top: 0;
-}
-
-.post-card {
-  position: relative;
-  padding: 26px 28px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-
-  &:hover,
-  &:focus-within {
-    background: $surface;
-    border-color: $border;
-    box-shadow: var(--card-shadow);
-    transform: translateY(-2px);
-  }
-
-  h3 a:hover { color: $accent; }
-  &:hover h3 a { color: $accent; }
-
-  @include mobile { padding: 22px 18px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    &:hover, &:focus-within { transform: none; }
-  }
-}
-
-// Dashed line between posts; it disappears behind the hover box
-.post-card + .post-card { border-top: 1px dashed $border; border-radius: 0; }
-.post-card + .post-card:hover,
-.post-card + .post-card:focus-within { border-top-style: solid; border-radius: 6px; }
-
-.post-card-pinned {
-  background: $surface;
-  border-color: $borderMuted;
-  box-shadow: inset 3px 0 0 $accent, var(--card-shadow);
-}
-
-// Keep the purple stripe when the hover shadow kicks in
-.post-card-pinned:hover,
-.post-card-pinned:focus-within { box-shadow: inset 3px 0 0 $accent, var(--card-shadow); }
-
-.post-card-summary { max-width: 72ch; }
-
-.pin-badge {
-  color: $accent;
-}
-
-.post-card .post-meta,
 .post-header .post-meta {
   font-family: $mono;
   font-size: 13px;
@@ -775,38 +680,11 @@ a.case-id:hover { color: $green; }
 }
 
 .meta-series {
+  display: inline-block;
+  line-height: 24px;
   color: $green;
 
   &:hover { color: $accent; }
-}
-
-.post-card h3 {
-  font-size: 21px;
-  margin: 4px 0 12px;
-  letter-spacing: -0.3px;
-  line-height: 1.35;
-
-  a {
-    color: $text;
-    &:hover { color: $accent; }
-  }
-
-  @include mobile { font-size: 19px; }
-}
-
-.post-card-summary {
-  color: $textSecondary;
-  font-size: 15.5px;
-  line-height: 1.7;
-  margin: 0 0 20px;
-}
-
-.post-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 16px;
 }
 
 .read-more {
@@ -835,7 +713,8 @@ a.case-id:hover { color: $green; }
   color: $textSecondary;
   text-transform: lowercase;
   text-decoration: none;
-  line-height: 22px;
+  display: inline-block;
+  line-height: 24px;
   transition: color 0.15s ease;
 
   &::before {
@@ -845,15 +724,6 @@ a.case-id:hover { color: $green; }
   }
 
   &:hover { color: $accent; }
-}
-
-// ————— Homepage: link to the full archive —————
-
-.posts-more {
-  margin: 8px 0 0;
-  padding-left: 28px;
-
-  @include mobile { padding-left: 18px; }
 }
 
 /*****************/
@@ -887,7 +757,8 @@ a.case-id:hover { color: $green; }
   white-space: nowrap;
 }
 
-.archive-tools { margin-bottom: 36px; }
+.archive-tools { margin-bottom: 12px; }
+.archive-all { margin: 0 0 28px; }
 
 .archive-search {
   box-shadow: var(--card-shadow);
@@ -1129,7 +1000,8 @@ a.case-id:hover { color: $green; }
   font-size: 13px;
   color: $textMuted;
   display: inline-block;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
+  padding: 3px 0;
 
   &:hover { color: $accent; }
 }
@@ -1253,17 +1125,6 @@ a.attack-badge {
 // Mitigations (M-codes) get a dashed outline so they read as defences, not attacks
 a.attack-badge.attack-mitigation { border-style: dashed; background: transparent; }
 
-// ATT&CK IDs on post cards: up to three, then +N
-.card-attack {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  position: relative;
-  z-index: 1;
-  vertical-align: middle;
-}
-.card-attack-more { color: $textMuted; }
-
 // Attack -> Detect -> Defend section labels.
 // Put {: .phase-build}, {: .phase-attack}, {: .phase-detect} or {: .phase-defend} on the line after a heading.
 .entry {
@@ -1325,7 +1186,17 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 }
 
 // The episode that goes with an attack, under its name in the table on /lab/
-.attack-episode { display: block; margin-top: 2px; font-size: 0.9em; }
+.attack-episode { display: block; margin-top: 2px; font-size: 0.9em; small { display: block; font-size: 14px; color: $textMuted; } }
+
+// A table that becomes a list on a phone
+@include mobile {
+  .stack-table {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody, tr, td { display: block; }
+    tr { padding: 12px 0; border-bottom: 1px solid $borderMuted; }
+    td { padding: 2px 0; border: 0; font-size: 15px; }
+  }
+}
 
 // Doe Corp HQ embed, same breakout as the diagram. The page inside lays itself out to fit this height
 .doe-corp-hq {
@@ -1338,6 +1209,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 }
 .doe-corp-hq-wide {
   width: min(1100px, calc(100vw - 48px));
+  @include mobile { width: calc(100vw - 32px); }
   margin-left: 50% !important;
   transform: translateX(-50%);
   border: 1px solid $border;
@@ -1456,26 +1328,6 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
   .series-nav-pending { color: $textMuted; opacity: 0.6; }
 }
 
-// Doe Corp series note at the end of lab posts
-.series-note {
-  margin-top: 56px;
-  padding: 20px 24px;
-  border: 1px solid $borderMuted;
-  border-radius: 8px;
-  font-size: 15px;
-  color: $textSecondary;
-
-  p { margin: 0; line-height: 1.7; }
-
-  .series-label {
-    display: block;
-    font-family: $mono;
-    font-size: 13px;
-    color: $green;
-    margin-bottom: 6px;
-  }
-}
-
 // After an article: takeaways, evidence, references and related posts (_includes/article-end.html)
 .post-type { color: $green; font-weight: 600; }
 .post-summary { margin: 24px 0; font-size: 19px; line-height: 1.6; color: $textSecondary; p { margin: 0; } }
@@ -1487,6 +1339,12 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
   li { margin: 0 0 8px; line-height: 1.6; }
   li span { display: block; font-size: 16px; color: $textSecondary; }
   a { color: $accent; text-decoration: underline; text-decoration-color: var(--accent-underline); text-underline-offset: 3px; &:hover { color: $accentHover; } }
+}
+.elsewhere {
+  ul { padding: 0; list-style: none; border-top: 1px solid $borderMuted; }
+  li { display: grid; grid-template-columns: 14ch minmax(0, 1fr); gap: 4px 16px; align-items: baseline; margin: 0; padding: 8px 0; border-bottom: 1px solid $borderMuted; @include mobile { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  b { font: 600 14px/1.6 $mono; color: $green; }
+  small { display: block; font-size: 15px; }
 }
 .post-takeaways {
   padding: 20px 24px;
@@ -1538,10 +1396,72 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
 // ————— Lab page: status readout —————
 
-// Buttons to the rest of Doe Corp, at the top of the lab page
+// The lab's menu: a row of old tabs. On a wide screen it follows you down /lab/
+.lab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 32px;
+  padding: 4px;
+  background: var(--w-face);
+  border: 2px solid var(--w-ink);
+  box-shadow: inset 2px 2px var(--w-light), inset -2px -2px var(--w-shade);
+
+  a {
+    flex: 1 1 auto;
+    padding: 5px 12px;
+    color: var(--w-ink);
+    @include retro-raised;
+    font: 600 14px/1.5 $mono;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover { background: var(--w-hover); color: var(--w-ink); }
+    &[aria-current] { @include retro-pressed; background: var(--w-brand); color: #fff; }
+    &:focus-visible { outline: 3px solid var(--w-focus); outline-offset: 1px; }
+  }
+
+  + .page-header { padding-top: 32px; }
+  @include mobile { margin-top: 16px; a { padding: 6px 9px; font-size: 13px; } }
+  @media print { display: none; }
+}
+@media (min-width: 800px) and (min-height: 640px) {
+  .lab-nav-follow { position: sticky; top: 70px; z-index: 20; }
+  html:has(.lab-nav-follow) { scroll-padding-top: 136px; }
+}
+
+// Something folded away until it's wanted
+.fold {
+  margin: 16px 0;
+  > summary { width: fit-content; color: $accent; font: 600 14px/1.6 $mono; cursor: pointer; }
+  > summary:focus-visible { outline: 2px solid $accent; outline-offset: 3px; }
+}
+:root .fold-btn > summary { padding: 6px 14px; list-style: none; &::-webkit-details-marker { display: none; } }
+
+// Experiments that have been run, newest first
+.entry .runs {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+
+  li { margin: 0 0 14px; padding: 16px 20px; background: $surface; border: 1px solid $border; border-left: 3px solid $green; box-shadow: var(--card-shadow); }
+  h3 { margin: 6px 0 4px; font-size: 19px; }
+  p { margin: 0; font-size: 16px; line-height: 1.6; }
+  .runs-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font: 14px/1.5 $mono; color: $textMuted; }
+  .runs-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; font-size: 15px; }
+}
+.entry .ev-short li { justify-content: flex-start; a { flex: 1; } }
+
+// Build log: what happened between the posts is quieter than the posts
+.build-log {
+  .log-note span { flex: 1; min-width: 0; font-size: 16px; color: $textSecondary; }
+  @include mobile { .retro-tag { display: none; } }
+}
+
+// Buttons from one part of the lab page to another
 .lab-doors {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 12px;
   margin: 24px 0 32px;
 
@@ -1560,7 +1480,8 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
   }
   b { display: block; font-size: 15px; color: var(--w-brand); }
 
-  @media (max-width: 560px) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  &.lab-doors-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 560px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; a:last-child:nth-child(odd) { grid-column: 1 / -1; } a { padding: 9px 10px; font-size: 13px; } }
 }
 
 .lab-status {
@@ -1589,7 +1510,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   li {
     display: grid;
-    grid-template-columns: 9ch 10ch 1fr;
+    grid-template-columns: 9ch 16ch 1fr;
     gap: 12px;
     margin: 0;
     padding: 5px 0;
@@ -1603,20 +1524,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
     }
   }
 
-  // done = green, in progress = plain text, next = purple, planned = muted
   .lab-step { color: $text; }
-  .lab-state { color: $textMuted; }
-  .lab-state-done { color: $green; }
-  .lab-state-progress { color: $text; }
-  .lab-state-next { color: $accent; }
-  .lab-state-planned { color: $textMuted; }
-
-  .lab-progress {
-    margin: 14px 0 0;
-    font-size: 13px;
-    color: $green;
-    white-space: nowrap;
-  }
 
   .lab-updated {
     margin: 6px 0 0;
@@ -1626,25 +1534,6 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
     &.is-stale { color: $accent; }
   }
 
-  .lab-prompt {
-    margin: 10px 0 0;
-    color: $textMuted;
-
-    .prompt { color: $green; }
-  }
-}
-
-// Build log: planned posts, dimmed and not yet links
-.post-list li.post-planned {
-  color: $textMuted;
-
-  .planned-title { flex: 1; min-width: 0; }
-
-  .planned-state {
-    font-family: $mono;
-    font-size: 13px;
-    white-space: nowrap;
-  }
 }
 
 // Easter egg: type "nmap" on /lab/
@@ -2229,17 +2118,7 @@ footer.site-footer {
 .volume-sub { font-family: $sans; font-size: 14px; color: $textMuted; }
 .volume-hash { font-size: 12px; color: $textMuted; }
 
-// Inline label in post meta
-.volume-label {
-  font-family: $mono;
-  color: $accent;
-  position: relative;
-  z-index: 1;
-
-  &:hover { color: $accentHover; }
-}
-
-// Floppy drive: a clicked volume slides in, shutter first, before its page opens (index.html)
+// Floppy drive: a clicked volume slides in, shutter first, before its page opens (_includes/volumes.html)
 .drive {
   position: fixed;
   inset: 0;
@@ -2347,8 +2226,8 @@ footer.site-footer {
   body { font-size: 11pt; }
 
   .skip-link, .accent-bar, .wrapper-masthead, .wrapper-footer,
-  .post-back, .post-tags-footer, .series-note, .post-related, .doe-corp-hq,
-  .read-more, .cursor, .post-toc, .lab-scan, .lab-prompt, .term { display: none !important; }
+  .post-back, .post-tags-footer, .elsewhere, .post-related, .doe-corp-hq,
+  .read-more, .cursor, .post-toc, .lab-scan, .term { display: none !important; }
 
   .container { max-width: none; padding: 0; }
 
@@ -2516,13 +2395,6 @@ footer.site-footer {
   &[hidden] { display: none; }
   &:hover, &[aria-expanded="true"] { color: $green; }
   &:focus-visible { outline: 2px solid $green; outline-offset: 1px; }
-}
-
-@include mobile {
-  // up beside the site name, so the nav row stays as it was
-  .term-open { order: 1; margin-left: auto; }
-  .masthead .site-nav { order: 2; }
-  .theme-switch { order: 3; }
 }
 
 .term {

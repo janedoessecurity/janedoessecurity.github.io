@@ -3,7 +3,7 @@ layout: post
 title: "TITLE"
 subtitle: "TODO the hook, or delete this line"
 date: DATE
-type: experiment
+type: book-test
 label: TODO tested, simulated, designed or planned
 # updated: 2027-01-31          # only after a real change
 description: "TODO one or two full sentences, for cards and link previews"
@@ -14,6 +14,7 @@ image: /images/og-SLUG.png
 image_alt: "TODO"
 phase: TODO Build, Attack, Detect or Defend
 attack: []                     # e.g. [T1110.003, M1032]
+environment: "TODO one line: what it ran on. Or delete this"
 stack: []                      # e.g. [Keycloak, Loki]
 result: "TODO one line: what it found. Real results only"
 takeaways:

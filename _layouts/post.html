@@ -10,7 +10,7 @@ layout: default
 
 <article class="post">
   <header class="post-header">
-    <a href="{{ '/' | relative_url }}" class="post-back" aria-label="Back to all posts">cd ..</a>
+    <a href="{{ '/posts/' | relative_url }}" class="post-back" aria-label="Back to all posts">cd ..</a>
     <p class="post-cmd" aria-hidden="true"><span class="prompt-sign">$</span> cat ~/posts/{{ page.slug }}.md</p>
     {% if page.volume %}{% assign vol = site.data.volumes | where: "num", page.volume | first %}{% if vol %}
     <a class="volume-badge" href="{{ '/tags/' | relative_url }}#{{ vol.tag }}">
@@ -59,13 +59,6 @@ layout: default
   {% if page.dosimeter %}{% include dosimeter.html %}{% endif %}
 
   {% include article-end.html %}
-
-  {% if is_lab_post %}
-  <aside class="series-note" aria-label="About the Doe Corp lab">
-    <span class="series-label">Doe Corp lab</span>
-    <p>This post is part of the Doe Corp lab, an ongoing build. The <a href="{{ '/lab/' | relative_url }}">lab page</a> has where the build is up to and every post in order, and the <a href="{{ '/lab/architecture/' | relative_url }}">architecture page</a> has the design.</p>
-  </aside>
-  {% endif %}
 
   {% if page.tags.size > 0 %}
   <footer class="post-tags-footer">

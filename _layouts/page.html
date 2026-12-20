@@ -3,8 +3,8 @@ layout: default
 ---
 
 <article class="page">
+  {% if page.lab_tab %}{% include lab-nav.html at=page.lab_tab %}{% endif %}
   <header class="page-header">
-    {% if page.parent %}<a href="{{ page.parent | relative_url }}" class="post-back" aria-label="Back to the lab">cd ..</a>{% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.lede %}<p class="page-lede">{{ page.lede }}</p>{% endif %}
   </header>
