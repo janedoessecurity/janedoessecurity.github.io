@@ -13,7 +13,7 @@ Those parts are mainly `_sass/_highlights.scss` and `_sass/_reset.scss`, with so
 Unless a file says otherwise, everything else is © 2025–2026 Jane Does Security. All rights reserved. That includes:
 
 - AwareByte: its episodes, scripts, name and wordmark
-- Doe Corp: the building, the story, and the characters Kay, Jane, Clive, Barbara, Alan, Viktor and Barry, with their portraits and artwork
+- Doe Corp: the building, the story, and the characters Kay, Jane, Clive, Barbara, Alan, Viktor and Barry, with their portraits, expressions and artwork
 - Flack, AUTHur, Personnel Manager 98 and Canary Monitor 98
 - the articles, diagrams and photographs
 - the code written for this site, including the episode player and the building
@@ -32,6 +32,7 @@ Being able to read something in this repository isn't permission to reuse it. Th
 | JetBrains Mono | © 2020 The JetBrains Mono Project Authors | SIL Open Font License 1.1 |
 | Silkscreen | © 2001 The Silkscreen Project Authors | SIL Open Font License 1.1 |
 | Pixelify Sans | © 2021 The Pixelify Sans Project Authors | SIL Open Font License 1.1 |
+| The voices in AwareByte | Made with ElevenLabs from its library voices, from scripts written for the series. Nobody real is being imitated | Part of the episodes. Not offered for reuse on their own |
 | gifenc, which makes the GIFs | © 2017 Matt DesLauriers | MIT |
 
 The fonts are loaded from Google Fonts, and gifenc from jsDelivr. No copies are kept here.

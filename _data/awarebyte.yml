@@ -250,6 +250,10 @@ small:
     viktor-desk: { name: "Viktor's desk", at: [1.4, 1.6, 12] }
     janes-office: { name: "Jane's office", at: [7.3, 1.4, 12] }
     printer: { name: The printer, at: [0.8, 4.7, 12] }
+    reception: { name: Reception, at: [2.35, 5.3, 11] }
+    technical-desks: { name: "Viktor's and Clive's desks", at: [2.5, 1.3, 13] }
+    sofa: { name: The sofa, at: [6.2, 4.85, 11] }
+    it-shelf: { name: "Clive's shelf of laptops", at: [3.35, 0.35, 11] }
   spots:
     kay-desk: { at: [3.0, 4.8], sit: true }
     jane-desk: { at: [7.55, 0.9], sit: true }
@@ -257,9 +261,9 @@ small:
     clive-desk: { at: [3.3, 1.05], sit: true }
     barbara-desk: { at: [0.6, 3.41], sit: true }
     alan-desk: { at: [3.05, 3.51], sit: true }
-    beside-kay: { at: [3.85, 4.85], face: nw }        # standing at Kay's shoulder, where her screen can be seen
+    beside-kay: { at: [3.85, 4.85], face: sw }        # standing at Kay's shoulder, where her screen can be seen
     counter: { at: [3.05, 6.0], face: ne }            # across the desk from Kay: where visitors and parcels wait
-    behind-counter: { at: [2.3, 4.5], face: se }      # behind Kay, looking over
+    behind-counter: { at: [2.35, 4.4], face: se }      # behind Kay, looking over
     office-left: { at: [4.6, 4.3], face: sw }         # in the room, out of the way
     office-middle: { at: [4.5, 2.3], face: sw }
     alan-front: { at: [4.35, 3.4], face: nw }         # across Alan's desk
@@ -271,6 +275,12 @@ small:
     printer: { at: [1.15, 4.7], face: nw }
     printer-queue: { at: [1.15, 5.3], face: nw }
     door: { at: [1.9, 5.9], face: ne }
+    parcels: { at: [1.75, 4.95], face: sw }           # where parcels wait, at the end of Kay's desk. His face shows from here
+    it-shelf: { at: [4.15, 0.95], face: sw }          # beside Clive's shelf
+    whiteboard: { at: [4.5, 3.3], face: se }          # presenting, beside the board
+    whiteboard-2: { at: [5.2, 3.5], face: ne }
+    sofa-left: { at: [6.3, 4.65], sofa: sofa0 }       # the end with the dip
+    sofa-right: { at: [6.3, 5.2], sofa: sofa1 }
   # size: office (all of it), wide, medium, close, closer or object. The bible has the conventions
   cameras:
     office: { size: office }
@@ -280,15 +290,65 @@ small:
     viktor-desk: { room: viktor-desk, size: medium }
     janes-office: { room: janes-office, size: wide }
     printer: { room: printer, size: medium }
+    reception: { room: reception, size: medium }
+    technical-desks: { room: technical-desks, size: wide }
+    sofa: { room: sofa, size: medium }
+    it-shelf: { room: it-shelf, size: object }
   # the same names and states as the building's, where the small office has them
   objects:
     parcel:
-      name: Parcel on Kay's desk
+      name: Parcel in the collection box by Kay's desk
       states:
         collected: {}
-        awaiting-collection: { box: { at: [3.45, 5.2, 9.4] } }
+        awaiting-collection: { add: { art: parcel, at: [2.04, 5.25], up: 2.6, depth: 0.32 } }
     printer:
       name: "PRN-01, the shared printer"
       states:
         idle: {}
         fault: { light: { at: [0.62, 4.52, 11.5], colour: "rgba(255,176,64,.95)", flash: true } }
+    telephone:
+      name: The telephone on Kay's desk
+      states:
+        idle: {}
+        ringing: { phone: [3.45, 5.4, 12] }
+        answered: { swap: { phone-0: phone-1 } }
+    visitor-badges:
+      name: Visitor lanyards on the front of Kay's desk
+      states:
+        available: {}
+        issued: { swap: { so-lanyards-3: so-lanyards-2 } }
+    door-reader:
+      name: Badge reader at the entrance
+      states:
+        idle: {}
+        approved: { light: { at: [2.18, 6.44, 11], colour: "rgba(91,224,142,.95)" } }
+        denied: { light: { at: [2.18, 6.44, 11], colour: "rgba(255,90,72,.95)", flash: true } }
+    whiteboard:
+      name: The whiteboard on wheels
+      states:
+        blank: {}
+        meeting-notes: { swap: { so-board-0: so-board-1 } }
+        confidential: { swap: { so-board-0: so-board-2 } }
+    meeting-screen:
+      name: The small screen and webcam on the kitchen table
+      states:
+        "off": {}
+        presenting: { swap: { so-meet-0: so-meet-1 } }
+        video-call: { swap: { so-meet-0: so-meet-2 } }
+    guest-wifi:
+      name: The guest Wi-Fi card on the kitchen table
+      states:
+        normal: {}
+        sticker: { swap: { so-wifi-0: so-wifi-1 } }
+    it-shelf:
+      name: "Clive's shelf: laptops ready to issue, and laptops that have come back"
+      states:
+        normal: {}
+        laptop-issued: { swap: { so-itshelf-0: so-itshelf-1 } }
+        returns-waiting: { swap: { so-itshelf-0: so-itshelf-2 } }
+    noticeboard:
+      name: The noticeboard
+      states:
+        normal: {}
+        new-announcement: { add: { art: notice-0, at: [0.17, 5.45], up: 10, depth: 0.12 } }
+        temporary-poster: { add: { art: notice-1, at: [0.17, 5.45], up: 10, depth: 0.12 } }

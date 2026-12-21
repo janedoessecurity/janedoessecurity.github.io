@@ -257,14 +257,15 @@ def private_guide(name):
     p = pathlib.Path.home() / "janedoessecurity/awarebyte/guides" / name
     return p.read_text() if p.is_file() else Anything()
 
-SOUNDS = ("sting", "mail", "click", "key", "question", "mug", "printer", "step", "end")   # made by the small office's sound, in small.html
-LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "late", "evening", "winter", "november", "dawn")
+SOUNDS = ("sting", "mail", "click", "key", "question", "mug", "printer", "step", "end", "open", "close", "steps", "kettle")   # made by the small office's sound, in small.html
+LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "late", "evening", "winter", "november", "dawn", "incident")
+MOODS = {"neutral", "happy", "amused", "curious", "concerned", "sheepish", "surprised", "tired"}; OWN = {"jane": "keen", "alan": "pitch", "viktor": "deadpan", "clive": "sceptical", "barbara": "disapproving", "kay": "mischief"}   # the faces in awarebyte/faces/
 
 def episodes(site):
     """AwareByte: every person, room, mark, object and state an episode names has to exist, and a published one has to be finished."""
     shown = set().union(*(json.loads((site / f"doe-corp-hq/art/{n}.json").read_text())["sprites"] for n in ("sprites", "cast"))); plan = json.loads((site / "doe-corp-hq/plan.json").read_text())["hq"]
     rooms = {r["id"] for r in plan["rooms"]}; things = {f.get("id") or f["is"] for r in plan["rooms"] for f in r.get("furniture") or []}; listed = (site / "sitemap.xml").read_text() if (site / "sitemap.xml").is_file() else ""
-    guide = private_guide("AWAREBYTE_SCENE_GUIDE.md"); seen = set()
+    guide = private_guide("AWAREBYTE_SCENE_GUIDE.md"); seen = set(); office = set(json.loads((site / "doe-corp-hq/small/art/office.json").read_text())["sprites"])
     try: flack_data = json.loads((site / "flack/data.json").read_text())
     except (OSError, ValueError): flack_data = None   # flack() reports it
     for f in sorted((site / "awarebyte").glob("*/index.html")):
@@ -297,8 +298,8 @@ def episodes(site):
                 if not small and d["room"] not in rooms: yield f"_data/awarebyte.yml: {o} is in {d['room']}, which isn't a room"
                 for s, v in d["states"].items():
                     if f"`{s}`" not in guide or f"`{o}`" not in guide: yield f"AWAREBYTE_SCENE_GUIDE.md doesn't mention {o}: {s}"
-                    for art in (v.get("art"), v.get("screen"), (v.get("add") or {}).get("art")):
-                        if art and art not in shown: yield f"_data/awarebyte.yml: {o} ({s}) uses the drawing {art}, which hasn't been made"
+                    for art in [v.get("art"), v.get("screen"), (v.get("add") or {}).get("art"), *(v.get("swap") or {}), *(v.get("swap") or {}).values()]:
+                        if art and art not in (office if small else shown): yield f"_data/awarebyte.yml: {o} ({s}) uses the drawing {art}, which hasn't been made"
                     if not small and (v.get("art") or v.get("is")) and o not in things: yield f"_data/awarebyte.yml: {o} isn't furniture in _data/hq.yml, so its drawing can't be swapped"
         def named(who, where):
             if who not in people: yield f"{at}: {where} names {who}, who isn't in _data/staff.yml or `guests:`"
@@ -317,9 +318,15 @@ def episodes(site):
         def steps(lines, where, pos, deep=False):
             total = 0
             for n, l in enumerate(lines or [], 1):
-                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur") if k in l]
+                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur", "react", "hold_mug") if k in l]
                 if len(kinds) != 1: wrong.append(f"{at}: {w} should do one thing, and does {' and '.join(kinds) or 'nothing the player knows'}"); continue
                 k = kinds[0]
+                if l.get("mood") or k == "react":
+                    who, m = l.get("speaker") or l.get("react"), l.get("mood") or "neutral"
+                    if k == "react": wrong.extend(named(who, w))
+                    if small and m not in MOODS | {OWN.get(who)}: wrong.append(f"{at}: {w}: {who} has no mood called {m}. It can be {', '.join(sorted(MOODS))}" + (f" or {OWN[who]}" if who in OWN else ""))
+                    elif small and who in OWN and not (site / f"awarebyte/faces/{who}-{m}.webp").is_file(): wrong.append(f"{at}: {w}: there's no picture awarebyte/faces/{who}-{m}.webp")
+                if k == "hold_mug": wrong.extend(named(l["hold_mug"], w))
                 if k == "speaker":
                     wrong.extend(named(l["speaker"], w))
                     if not l.get("text"): wrong.append(f"{at}: {w} has nobody's words in it: add `text:`")

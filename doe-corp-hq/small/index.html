@@ -195,7 +195,7 @@ const solid=(n,x,y,d,w,h,up=0)=>{ BLOCKS.push([x,y,x+w,y+h]); const t=thing(n,x,
 const DESKS={};
 function desk(who,x,y,art,monitor,bits,turned){
   const w=turned?.66:1.21, h=turned?1.22:.66, b=[x,y,x+w,y+h]; BLOCKS.push(b); thing(art,x,y,.925,0,b).solid=1; thing(monitor,x,y,.93,0,b).mon=who; let mug=0;
-  for(const [n,dx,dy,d] of bits){ const t=thing(n,x+dx,y+dy,d,9.1,b); if(/mug|cup/.test(n)&&!mug++){ t.mug=who; t.where='desk'; } }
+  for(const [n,dx,dy,d,up=9.1] of bits){ const t=thing(n,x+dx,y+dy,d,up,b); if(/mug|cup/.test(n)&&!mug++){ t.mug=who; t.where='desk'; } }
   const seat=turned?[x-.25,y+.66]:[x+.55,y-.25]; DESKS[who]={seat,turned,screen:turned?[x+.34,y+.92]:[x+.3,y+.3],lamp:turned?[x+.3,y+.3]:[x+(who==='jane'?1.03:.65),y+.2],out:turned?[x-.3,y+1.5]:[x+1.5,y-.3]}; into.push({chair:who,n:turned?'so-chair':who==='clive'?'so-chair-clive':who==='jane'?'so-chair-jane':'chair',x:seat[0],y:seat[1],k:seat[0]+seat[1],up:0,box:[seat[0]-.2,seat[1]-.2,seat[0]+.2,seat[1]+.2]}); }
 // Elsa. Mostly asleep. Now and then she lifts her head to look at something, usually Barry
 const elsa=()=>{ if(still) return 'so-elsa-0'; const u=now%197; return u<6?'so-elsa-2':'so-elsa-'+((now/2.3|0)%2); };
@@ -204,16 +204,19 @@ const JANES=mine=>{ desk('jane',7,1.15,'so-desk-jane','so-screens-jane',[['so-ba
   thing('so-elsa-0',7.86,.16,.05,13.1,[7.7,.05,8.05,.28]).anim=elsa; thing('so-blanket',7.95,2.22,-2.9); solid('so-gymbag',8.5,1.36,.1,.16,.32); solid('so-coffee',8.48,2.2,.2,.42,.36);
   const b=[6.75,.2,7.2,.6]; thing('canary-cage',6.9,.38,.05,13,b); into.push({bird:true,n:'canary-bird-left',x:6.9,y:.38,k:7.34,up:13,box:b}); thing('canary-bars',6.9,.38,.07,13,b); };
 JANES(false);
-desk('viktor',.75,1.3,'so-desk-viktor','so-screens-viktor',[['desk-lamp',1.15,.1,.95],['own-mini',.6,.53,.97],['mug-viktor',.40,.50,.97],['mug-viktor',.33,.13,.94],['mug-viktor',.9,.5,.97]]);
+desk('viktor',.75,1.3,'so-desk-viktor','so-screens-viktor',[['desk-lamp',1.15,.1,.95],['own-mini',.30,.58,.97],['mug-viktor',.40,.50,.97],['mug-viktor',.36,.10,.94]]);
 desk('clive',2.75,1.3,'staff-desk-4','so-monitor-clive',[['desk-lamp',1.15,.1,.95],['mug-clive',.35,.42,.97]]);
 desk('barbara',.85,2.75,'so-desk-barbara','so-monitor-barbara',[['desk-lamp',.1,.12,.94],['cup-barbara',.42,.2,.96]],true);
-desk('alan',3.3,2.85,'so-desk-alan','so-monitor-alan',[['desk-lamp',.1,.12,.94],['boss-mug',.42,.2,.96]],true);
-desk('kay',2.45,5.05,'staff-desk-2','so-monitor-kay',[['phone-0',1.0,.35,.96],['desk-lamp',1.15,.1,.95],['mug-kay',.35,.42,.97]]);
-solid('server-rack-0',4.83,.25,.2,.8,.74); thing('radiator',.95,.18); solid('printer',.2,4.35,.5,.7,.63); thing('prn-tag',.2,4.35,.52,.01,[.2,4.35,.9,5]); thing('noticeboard',.17,5.45,.1,10); Object.assign(thing('boss-mug',.5,4.55,.53,17,[.2,4.35,.9,5]),{mug:'alan',where:'printer'});
+desk('alan',3.3,2.85,'so-desk-alan','so-monitor-alan',[['desk-lamp',.1,.12,.94],['boss-mug',.42,.2,.96],['mobile',.46,.62,.96,9.5]],true);
+desk('kay',2.45,5.05,'so-desk-kay','so-monitor-kay',[['phone-0',1.0,.35,.96],['desk-lamp',1.15,.1,.95],['mug-kay',.35,.42,.97],['so-lanyards-3',0,0,.955,0]]);
+solid('server-rack-0',4.83,.25,.2,.8,.74); thing('radiator',.95,.18); solid('printer',.2,4.35,.5,.7,.63); thing('prn-tag',.2,4.35,.52,.01,[.2,4.35,.9,5]); thing('noticeboard',.17,5.45,.1,10); /* the props that stay: December 2026, and the last of the furniture. Each belongs to somebody or is waiting for a story. The names an episode uses for them are under small: in the blog's _data/awarebyte.yml.
+   Clive's shelf of laptops. Barbara's cabinet, locked. Where parcels wait. The confidential waste. The whiteboard anybody can use. The badge reader and the Wi-Fi. The six of them, on the wall */
+solid('so-itshelf-0',2.72,.17,.2,1.26,.30); solid('so-cabinet',.2,3.80,.2,.30,.30); thing('so-clock',.35,3.98,.22,9.7,[.2,3.8,.5,4.1]); solid('so-parcels',2.04,5.24,.3,.34,.40); solid('shred-bin',.2,5.06,.3,.36,.32); BLOCKS.push([4.74,2.62,5.62,2.98]); thing('so-board-0',4.78,2.78,.4,0,[4.78,2.66,5.6,2.96]).solid=1; thing('so-ap',0,2.385,.05,31.6); thing('so-photo',0,5.52,.05,2.6); thing('so-reader',2.17,6.4,41,.4,[2.1,6.35,2.24,6.45]);
+Object.assign(thing('boss-mug',.5,4.55,.53,17,[.2,4.35,.9,5]),{mug:'alan',where:'printer'});
 solid('plant',4.45,.5,.1,.1,.1); BLOCKS.push([4.25,.3,4.7,.75]);
 thing('so-wall-side',0,0,5.5,0,[5.63,0,5.77,2.7]); thing('so-wall-front',0,0,9.15,0,[5.63,2.63,9,2.77]); thing('so-wall-low',0,0,40,0,[0,6.4,9,6.5]);
-BLOCKS.push([5.6,0,5.8,1.55],[5.6,2.45,5.8,2.8],[5.6,2.6,9,2.8],[5.83,2.8,8.35,3.35]); thing('counter',5.83,2.8,.9,0,[5.83,2.8,8.35,3.35]).solid=1; thing('radio',6,2.9,1,13.4,[5.83,2.8,8.35,3.35]); solid('fridge',8.43,2.8,1.1,.5,.6);
-solid('so-sofa',5.45,4.2,1.05,.6,1.5); thing('wiki-lamp',5.5,5.95,.2); BLOCKS.push([5.35,5.8,5.65,6.1]); solid('table',6.95,4.55,.75,.9,.9); thing('tin',7.45,5.05,.7,8,[6.95,4.55,7.85,5.45]); solid('wood-chair',8.1,4.85,.1,.35,.35); thing('so-blind',0,0,.02);
+BLOCKS.push([5.6,0,5.8,1.55],[5.6,2.45,5.8,2.8],[5.6,2.6,9,2.8],[5.83,2.8,8.35,3.35]); thing('so-counter',5.83,2.8,.9,0,[5.83,2.8,8.35,3.35]).solid=1; thing('radio',6,2.9,1,13.4,[5.83,2.8,8.35,3.35]); solid('fridge',8.43,2.8,1.1,.5,.6);
+solid('so-sofa',5.45,4.2,1.05,.6,1.5); thing('wiki-lamp',5.5,5.95,.2); BLOCKS.push([5.35,5.8,5.65,6.1]); solid('table',6.95,4.55,.75,.9,.9); { const on=[6.95,4.55,7.85,5.45]; thing('so-meet-0',7.17,4.86,.5,8,on); thing('so-wifi-0',7.58,4.80,.52,8,on); thing('tin',7.47,5.13,.7,8,on); } solid('wood-chair',8.1,4.85,.1,.35,.35); thing('so-blind',0,0,.02);
 // Jane's Office: the same furniture in the same places, then the things you'd only notice once you were inside
 into=JANE; { const n=BLOCKS.length; JANES(true); BLOCKS.length=n; }
 { const t=[5.85,.82,6.35,1.48], d=[7,1.15,8.21,1.81]; thing('jo-certs',0,0,5.8,0,[5.6,0,5.8,1.5]); thing('jo-disk',6.2,1.36,.35,9.5,t); thing('jo-notebook',7.62,1.5,.4,9.2,d); thing('jane-books',6.02,.26,.3,25.6,[5.84,.2,6.64,.65]); thing('jo-files',8.44,.88,.3,10.4,[8.4,.84,8.88,1.26]); }
@@ -222,14 +225,15 @@ into=JANE; { const n=BLOCKS.length; JANES(true); BLOCKS.length=n; }
 const recall=(k,d)=>{ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } }, keep=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
 const WARM='255,178,88', GREEN='70,214,140', COOL='77,140,242', VIOLET='138,77,255';
 const LOOKS={
-  evening:{name:'Rainy evening',sky:['#3c405e','#262640'],pane:['#7d88ac','#4b5680'],roof:['#39405f','#4d5679'],amb:'#8f8294',lamps:.5,halo:.30,floor:.66,hall:.34,rack:.40,win:.05,day:'120,140,200',crt:.20,brass:.42,wet:1,far:1,dark:1},
-  day:{name:'Rainy afternoon',sky:['#7d899c','#566271'],pane:['#b4bfcd','#8f9db0'],roof:['#6b7789','#8995a6'],amb:'#a3a6b6',lamps:.40,halo:.24,floor:.40,hall:.22,rack:.20,win:.44,day:'196,214,236',crt:.15,brass:.30,wet:1,far:.35},
-  bright:{name:'Brighter spell',sky:['#a9c0d4','#8aa2b8'],pane:['#d3e2ee','#b1c8dc'],roof:['#8793a3','#a3b0bf'],amb:'#c2bec4',lamps:.24,halo:.14,floor:.22,hall:.14,rack:.12,win:.42,day:'255,240,214',crt:.10,brass:.22,wet:0,far:0,sun:.95},
+  evening:{name:'Rainy evening',sky:['#3c405e','#262640'],pane:['#7d88ac','#4b5680'],roof:['#39405f','#4d5679'],amb:'#86899a',lamps:0.6,halo:0.33,floor:0.76,hall:.34,rack:.40,win:.05,day:'120,140,200',crt:0.3,brass:.42,wet:1,far:1,dark:1},
+  day:{name:'Rainy afternoon',sky:['#7d899c','#566271'],pane:['#b4bfcd','#8f9db0'],roof:['#6b7789','#8995a6'],amb:'#9a9fb2',lamps:0.5,halo:0.27,floor:0.52,hall:.22,rack:.20,win:0.48,day:'188,210,240',crt:0.22,brass:.30,wet:1,far:.35},
+  bright:{name:'Brighter spell',sky:['#a9c0d4','#8aa2b8'],pane:['#d3e2ee','#b1c8dc'],roof:['#8793a3','#a3b0bf'],amb:'#bdbac2',lamps:.24,halo:.14,floor:.22,hall:.14,rack:.12,win:.42,day:'255,240,214',crt:0.13,brass:.22,wet:0,far:0,sun:1},
   // these belong to ambient mode and AwareByte, so they aren't in the menu
-  morning:{own:1,name:'Rainy morning',sky:['#6f7d93','#4d586b'],pane:['#a9b6c9','#8291a8'],roof:['#5f6b7e','#7d8a9c'],amb:'#9c9fb2',lamps:.46,halo:.27,floor:.46,hall:.25,rack:.24,win:.36,day:'186,204,230',crt:.17,brass:.33,wet:1.2,far:.5},
-  november:{own:1,name:'November',sky:['#5f6b80','#3f4a5c'],pane:['#93a0b2','#6f7d92'],roof:['#545f72','#6d7a8d'],amb:'#8d8fa4',lamps:.48,halo:.28,floor:.56,hall:.30,rack:.26,win:.28,day:'176,196,224',crt:.18,brass:.36,wet:1.6,far:.7},
-  winter:{own:1,name:'Winter',sky:['#39415f','#232741'],pane:['#8b96b8','#525c84'],roof:['#4a5272','#7d88a8'],amb:'#8b8396',lamps:.54,halo:.33,floor:.74,hall:.38,rack:.36,win:.07,day:'150,170,226',crt:.20,brass:.46,wet:0,snow:1,far:1,dark:1},
+  morning:{own:1,name:'Rainy morning',sky:['#6f7d93','#4d586b'],pane:['#a9b6c9','#8291a8'],roof:['#5f6b7e','#7d8a9c'],amb:'#9095ac',lamps:0.58,halo:0.31,floor:0.6,hall:0.32,rack:.24,win:0.42,day:'176,200,236',crt:0.25,brass:.33,wet:1.2,far:.5},
+  november:{own:1,name:'November',sky:['#5f6b80','#3f4a5c'],pane:['#93a0b2','#6f7d92'],roof:['#545f72','#6d7a8d'],amb:'#8387a0',lamps:0.58,halo:.28,floor:0.66,hall:.30,rack:.26,win:.28,day:'176,196,224',crt:0.26,brass:.36,wet:1.6,far:.7},
+  winter:{own:1,name:'Winter',sky:['#39415f','#232741'],pane:['#8b96b8','#525c84'],roof:['#4a5272','#7d88a8'],amb:'#80809a',lamps:0.62,halo:.33,floor:0.8,hall:.38,rack:.36,win:.07,day:'150,170,226',crt:0.28,brass:.46,wet:0,snow:1,far:1,dark:1},
   dawn:{own:1,name:'Dawn',sky:['#8f8ba8','#c9a6a0'],pane:['#f0cdb8','#a7a3c4'],roof:['#5d5c78','#7b7893'],amb:'#908fa8',lamps:.44,halo:.28,floor:.46,hall:.26,rack:.28,win:.30,day:'255,206,186',crt:.17,brass:.34,wet:0,far:.5},
+  incident:{own:1,name:'After hours, something is wrong',sky:['#262a42','#15172a'],pane:['#5b6688','#343d60'],roof:['#2c3350','#3f4868'],amb:'#6d7088',lamps:.40,halo:.24,floor:.34,hall:.20,rack:.85,win:.05,day:'110,134,206',crt:.46,brass:.42,wet:1,far:.6,dark:1},
   golden:{own:1,name:'Golden',sky:['#e2b98c','#a88f9c'],pane:['#ffe2ac','#f2bd86'],roof:['#8d7474','#a98d86'],amb:'#b7a49e',lamps:.26,halo:.16,floor:.26,hall:.16,rack:.12,win:.44,day:'255,206,140',crt:.10,brass:.26,wet:0,far:.15,sun:1,beam:'255,176,88'}};
 let look='evening', sky=[qs.get('light'),recall('doe-office-light','')].find(n=>LOOKS[n]&&!LOOKS[n].own)||null, SHADE=null, GLOW=null, BACK=null, SUN=null;
 // most days are wet. About one in five cheers up
@@ -248,7 +252,8 @@ function soft(g,blur,paint){ const c=document.createElement('canvas'), [x,y,w,h]
 const screen=(g,f)=>{ g.save(); g.setTransform(1,0,0,1,0,0); f(g); g.restore(); };
 function pool(g,x,y,z,r,k,col,flat=.55){ const [X,Y]=P(x,y,z), R=r*16*1.7; g.save(); g.translate(X,Y); g.scale(1,flat); const a=g.createRadialGradient(0,0,0,0,0,R); for(let i=0;i<=10;i++){ const d=i/10*1.7; a.addColorStop(i/10,`rgba(${col},${i===10?0:k*Math.exp(-d*d*1.6)})`); } g.fillStyle=a; g.fillRect(-R,-R,2*R,2*R); g.restore(); }
 let FINE=null; const close=()=>FINE&&V===VIEWS.main&&S>K*1.15;
-function put(g,n,x,y,up=0){ let s=ART[n], i=IMG, k=K, f=q; if(close()&&FINE.art[n]){ s=FINE.art[n]; i=FINE.img; k=FINE.k; f=1; } if(!s) return; const [X,Y]=P(x,y,up); g.drawImage(i,s[0]*f,s[1]*f,s[2]*f,s[3]*f,X-s[4]/k,Y-s[5]/k,s[2]/k,s[3]/k); }
+let CAST=null;   // everybody standing up, drawn larger. Only an episode gets this close to them
+function put(g,n,x,y,up=0){ let s=ART[n], i=IMG, k=K, f=q; if(CAST&&CAST.art[n]&&(!s||S>K*1.15)){ s=CAST.art[n]; i=CAST.img; k=CAST.k; f=1; } else if(close()&&FINE.art[n]){ s=FINE.art[n]; i=FINE.img; k=FINE.k; f=1; } if(!s) return; const [X,Y]=P(x,y,up); g.drawImage(i,s[0]*f,s[1]*f,s[2]*f,s[3]*f,X-s[4]/k,Y-s[5]/k,s[2]/k,s[3]/k); }
 // the parts that don't move are drawn once for each size of window and kind of light
 const lamplight=()=>STAFF.map(p=>+lit(p.id)).join('')+look; let LAMPS='';
 // lamps go on when people come in and off when they leave, and the light outside changes with the hour
@@ -280,7 +285,8 @@ function prepare(){ SHARP=S; shelve(); LAMPS=lamplight();
   // the soft shadow everything makes where it meets the floor
   g.globalCompositeOperation='multiply'; g.save(); floorOnly(g); for(const [blur,a,o] of [[3.4,.40,.06],[1.2,.34,.01]]) soft(g,blur,m=>{ m.fillStyle=`rgba(44,34,66,${a})`; for(const t of V.things) if(t.solid){ const [x0,y0,x1,y1]=t.box; path(m,[P(x0-o,y0-o),P(x1+o,y0-o),P(x1+o,y1+o),P(x0-o,y1+o)]); m.fill(); } }); g.restore();
   inRoom(g);
-  [GLOW,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [w,d] of on){ const [x,y]=d.lamp, mine=w==='jane'; pool(g,x,y,14,.5,L.halo*(jane?.5:1)*(mine?.6:1),WARM,.8); if(mine) pool(g,x,y,13.4,.34,L.halo*.95,GREEN,.7); pool(g,...d.screen,14,.42,L.crt,w==='jane'?'196,178,255':w==='viktor'||w==='kay'?'120,235,200':'170,205,255',.9); }
+  [GLOW,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [w,d] of on){ const [x,y]=d.lamp, mine=w==='jane'; pool(g,x,y,14,.5,L.halo*(jane?.5:1)*(mine?.6:1),WARM,.8); if(mine) pool(g,x,y,13.4,.34,L.halo*.95,GREEN,.7); pool(g,...d.screen,14,.42,L.crt,w==='jane'?'196,178,255':w==='viktor'?'120,235,200':w==='clive'?'255,214,140':'176,206,255',.9); }
+  if(!jane) for(const u of [.45,1.3,2.15]) if(some) pool(g,5.83+u,3.32,11,.42,L.halo*.62,WARM,.8);   // the strip under the kitchen worktop
   if(!jane){ if(some) pool(g,5.5,5.95,27,.8,L.halo*1.15,WARM,.8); pool(g,5.2,.7,14,.8,L.rack*.3,COOL,.8); } else pool(g,5.82,1.11,30.5,.30,L.brass*.75,WARM,.8); pool(g,8.6,.6,16,.6,L.rack*.6,VIOLET,.9);
   // sunshine: the shape of each back window on the floor, and a faint shaft on the way down. It comes and goes with the cloud
   SUN=null; if(L.sun){ [SUN,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [a,c] of V.wins) if(a==='x'){ const at=(u,z)=>[u+.034*z,.12+.078*z]; g.save(); floorOnly(g); soft(g,1.7,m=>{ m.fillStyle=`rgba(${L.beam||'255,208,132'},${L.sun})`; for(const [u0,u1] of [[c-.8,c-.06],[c+.06,c+.8]]) for(const [z0,z1] of [[14,22],[23.6,27.4]]){ path(m,[at(u0,z0),at(u1,z0),at(u1,z1),at(u0,z1)].map(q=>P(...q))); m.fill(); } }); g.restore();
@@ -413,7 +419,10 @@ function step(p,dt){ if(p.aside===2){ if(now<p.until) return; p.aside=0; go(p,p.
     if(p.to==='away'&&p.y>6||!go(p,p.to,STAFF.filter(q=>q!==p&&(q.is==='walk'||q.is==='stand')&&apart(p,q)<1.6))){ if(p.stuck>1.6&&o.is==='walk'&&!o.aside&&!p.aside) aside(p,o); return; } }
   else if(!o) p.stuck=0;
   let left=dt*v; p.step+=dt*feet; while(left>0&&p.way.length){ const [x,y]=p.way[0], dx=x-p.x, dy=y-p.y, d=Math.hypot(dx,dy); if(d>.06) p.dir=DIRS[Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3)][2]; if(d<=left){ p.x=x; p.y=y; left-=d; p.way.shift(); } else { p.x+=dx/d*left; p.y+=dy/d*left; left=0; } } if(!p.way.length){ if(p.aside){ p.aside=2; p.until=now+1.8; } else arrive(p); } }
-function frameOf(p){ const t=now+p.beat*7, h=p.holds==='lent'?'tea':p.holds;
+// in an episode people act: a pose for the mood they're in, facing whoever is looking. What each mood looks like on each of them is in the visual character guide
+const ACT={happy:'happy',amused:'happy',curious:'curious',surprised:'curious',concerned:'concerned',sheepish:'concerned',keen:'own',pitch:'own',deadpan:'own',sceptical:'own',disapproving:'own',mischief:'own'};
+function acted(p){ if(!CAST||p.holds) return null; const m=ACT[p.mood]||'neutral', v=p.is==='stand'?(p.dir==='se'||p.dir==='sw'?p.dir:null):p.is==='desk'&&(p.listen||p.mood)?'sit':null, n=v&&`act-${p.id}-${m}-${v}`; return n&&CAST.art[n]?n:null; }
+function frameOf(p){ if(STAGE){ const a=acted(p); if(a) return a; } const t=now+p.beat*7, h=p.holds==='lent'?'tea':p.holds;
   if(p.is==='walk'){ const f=(p.step|0)%8; if(p.stuck||p.aside===2) return h?`so-${p.id}-${h}-${p.dir}`:`${p.id}-stand-${p.dir}`; return h?`so-${p.id}-${h}-${p.dir}-${f}`:`${p.id}-walk-${p.dir}-${f}`; } if(p.is==='stand') return h?`so-${p.id}-${h}-${p.dir}`:`${p.id}-stand-${p.dir}`;
   if(p.is==='sit'){ const u=t%11; return `so-${p.id}-sofa-${u>8.2&&u<9.9?3:u>4&&u<5.6?1:(u*10|0)%37===0?2:0}`; }
   if(!still&&now>p.stretch&&now<p.stretch+2.8) return `so-${p.id}-stretch`;
@@ -444,30 +453,36 @@ function barry(){ if(!STAFF.some(p=>lit(p.id))) return {n:'canary-bird-asleep',x
   return {n:'canary-bird-'+n,x:u<11?-.028:.028,up:hop!==undefined?Math.sin(hop*Math.PI)*.9:u>8.2&&u<8.5||u>22.6&&u<22.9?.25:0}; }
 
 /* ---- drawing ---- */
-const wide=(n,x,y)=>{ const s=ART[n]; if(!s) return [0,0]; const X=(x-y)*16-s[4]/K; return [X,X+s[2]/K]; };
+const SWAP={}, EXTRA=[];   // only AwareByte's stage changes these
+const wide=(n,x,y)=>{ let s=ART[n], k=K; if(!s&&CAST&&CAST.art[n]){ s=CAST.art[n]; k=CAST.k; } if(!s) return [0,0]; const X=(x-y)*16-s[4]/k; return [X,X+s[2]/k]; };
 function clock(g){ const h=hour(), o=P(.2,4.75,27); g.strokeStyle='#2b2340'; g.lineCap='round'; for(const [a,l,w] of [[h%12/12,.055,.6],[h%1,.088,.4]]){ const r=a*Math.PI*2; g.lineWidth=w; g.beginPath(); g.moveTo(...o); g.lineTo(...P(.2,4.75-Math.sin(r)*l,27+Math.cos(r)*l*19.6)); g.stroke(); } }
 // one string along the back wall. Clive put it up, so it's level
 function fairyLights(g){ const cols=['255,206,120','255,140,120','150,220,170','170,170,255'], runs=V===VIEWS.jane?[[6.75,7.7],[7.7,8.65]]:[[.5,1.55],[1.55,2.6],[2.6,3.9],[3.9,5.0],[6.75,7.7],[7.7,8.65]]; let n=0;
   for(const [a,b] of runs){ const at=u=>P(a+(b-a)*u,.19,31.4-4*u*(1-u)*1.5); g.strokeStyle='rgba(40,52,48,.8)'; g.lineWidth=.22; g.beginPath(); for(let i=0;i<=10;i++) g[i?'lineTo':'moveTo'](...at(i/10)); g.stroke();
     for(let i=0;i<6;i++,n++){ const [x,y]=at((i+.5)/6), k=still?.8:.66+.34*Math.sin(now*.7+n*2.1), c=cols[n%4], f=g.createRadialGradient(x,y+.4,0,x,y+.4,2.6); f.addColorStop(0,`rgba(${c},${.55*k})`); f.addColorStop(1,`rgba(${c},0)`); g.fillStyle=f; g.fillRect(x-2.6,y-2.2,5.2,5.2); g.fillStyle=`rgba(${c},${.55+.45*k})`; g.beginPath(); g.arc(x,y+.4,.42,0,7); g.fill(); } } }
+// lights on the rack, tea that hasn't gone cold, and the digital clock on Barbara's cabinet. Hers is right
+function alive(g){ const h=hour(), t=String(h|0).padStart(2,'0')+':'+String(h%1*60|0).padStart(2,'0'), [x,y]=P(.262,4.04,11.15); g.save(); g.transform(1,.5,0,1,x,y); g.fillStyle='#ff9d4a'; g.font='700 1.15px "Courier New",monospace'; g.textBaseline='top'; g.textAlign='left'; g.fillText(t,.12,.02,2.9); g.restore();
+  if(V===VIEWS.main) for(let i=0;i<7;i++){ const on=still||Math.sin(now*(1.1+i*.37)+i*2.3)>-.35, [X,Y]=P(4.93+(i%2)*.10,1.0,7+i*2.9); g.fillStyle=on?i===4?'#ffc46a':'#6df0a8':'rgba(20,40,40,.6)'; g.fillRect(X-.22,Y-.22,.44,.44); }
+  if(!still) for(const p of STAFF) if(warm(p)){ const m=V.things.find(t=>t.mug===p.id&&t.where==='desk'); if(m) for(let i=0;i<3;i++){ const u=(now*.22+i/3)%1, [X,Y]=P(m.x,m.y,m.up+2.2+u*5.5); g.fillStyle=`rgba(255,255,255,${.17*Math.sin(u*Math.PI)})`; g.beginPath(); g.arc(X+Math.sin(u*4+i*2)*.6,Y,.35+u*.8,0,7); g.fill(); } } }
+const warm=p=>here(p)&&(MUG[p.id]||'desk')==='desk'&&((now+p.beat*60)/150|0)%3===0;
 function steam(g){ const k=STAFF.find(p=>p.where==='kettle'); if(!k||still) return; for(let i=0;i<4;i++){ const u=(now*.35+i/4)%1, [x,y]=P(7.25,3.02,19+u*9); g.fillStyle=`rgba(255,255,255,${.20*Math.sin(u*Math.PI)})`; g.beginPath(); g.arc(x+Math.sin(u*5+i)*1.1,y,.7+u*1.5,0,7); g.fill(); } }
 // somebody who isn't drawn at the larger size yet, like a visitor, comes from the ordinary sheet
 function guest(g,n,x,y,up=0){ if(ART[n]||V===VIEWS.main) return put(g,n,x,y,up); const a=ART,i=IMG,k=K,f=q; [ART,IMG,K,q]=[SHEETS.office.art,SHEETS.office.img,6,SHEETS.office.q]; put(g,n,x,y,up); [ART,IMG,K,q]=[a,i,k,f]; }
 function draw(){
   G.setTransform(S,0,0,S,OX,OY); G.imageSmoothingQuality='high'; weather(now*1000); lighthouse(G); G.drawImage(BACK,...bounds()); if(V===VIEWS.main) clock(G); if(MOOD()?.festive) fairyLights(G); if(TOUR.on) tourFloor(G);
-  const inside=V===VIEWS.jane, L=LOOKS[look], list=V.things.filter(t=>t.n!=='so-rug'&&(!t.festive||MOOD()?.festive)&&!(t.chair&&person(t.chair).is==='desk')&&!(t.mug&&(MUG[t.mug]||'desk')!==t.where)), folk=STAFF.filter(p=>here(p)&&(!inside||(p.x>5.75&&p.y<2.65))).map(p=>({p,n:frameOf(p),x:p.x,y:p.y})).concat(DOG.is==='gone'||inside&&!(DOG.x>5.75&&DOG.y<2.65)?[]:[{p:DOG,n:dogFrame(),x:DOG.x,y:DOG.y}]).sort((a,b)=>a.x+a.y-b.x-b.y), slot=new Map();
+  const inside=V===VIEWS.jane, L=LOOKS[look], list=(EXTRA.length?V.things.concat(EXTRA).sort((a,b)=>a.k-b.k):V.things).filter(t=>t.n!=='so-rug'&&(!t.festive||MOOD()?.festive)&&!(t.chair&&person(t.chair).is==='desk')&&!(t.mug&&(MUG[t.mug]||'desk')!==t.where)), folk=STAFF.filter(p=>here(p)&&(!inside||(p.x>5.75&&p.y<2.65))).map(p=>({p,n:frameOf(p),x:p.x,y:p.y})).concat(DOG.is==='gone'||inside&&!(DOG.x>5.75&&DOG.y<2.65)?[]:[{p:DOG,n:dogFrame(),x:DOG.x,y:DOG.y}]).sort((a,b)=>a.x+a.y-b.x-b.y), slot=new Map();
   for(const f of folk){ const [l,r]=wide(f.n,f.x,f.y); let i=list.findIndex(t=>{ if(f.p.is==='sit'&&t.n==='so-sofa') return false; if(f.p.is==='desk'&&t.chair) return false; const [a,b]=wide(t.n,t.x,t.y); return a<r&&b>l&&(f.x<=t.box[0]+.02||f.y<=t.box[1]+.02)&&!(f.x>t.box[2]||f.y>t.box[3]); }); if(i<0) i=list.length-1; if(!slot.has(i)) slot.set(i,[]); slot.get(i).push(f); f.box=[l,r]; }
-  list.forEach((t,i)=>{ for(const f of slot.get(i)||[]){ const [X,Y]=P(f.x,f.y); G.globalAlpha=Math.max(0,Math.min(1,(6.9-f.y)/.5)); if(f.p.is!=='desk'&&f.p.is!=='sit'){ const nap=f.p.is==='nap'; G.fillStyle='rgba(42,22,74,.30)'; G.beginPath(); G.ellipse(X+.6,Y+(nap?.5:0),nap?5.2:4.2,nap?2.7:2.1,0,0,7); G.fill(); } guest(G,f.n,f.x,f.y); G.globalAlpha=1; }
-    if(t.chair) put(G,t.n+'~',t.x,t.y); if(t.bird){ const b=barry(); guest(G,b.n,t.x+b.x,t.y-b.x,t.up+b.up); } else guest(G,inside&&DRAWER.at&&t.n==='so-locker'?'jo-drawer-'+DRAWER.at:t.anim?t.anim():t.mon?DARK(t):t.festive?'rk-tree-'+(still?0:(now/2.4|0)%2):t.n,t.x,t.y,t.up); if(t.n==='counter') steam(G); else if(BOOKS&&t.n==='jo-bookcase') G.drawImage(BOOKS,...bounds()); });
-  G.save(); G.globalCompositeOperation='multiply'; G.drawImage(SHADE,...bounds()); G.globalCompositeOperation='screen'; G.drawImage(GLOW,...bounds()); if(SUN){ G.globalAlpha=1-.6*cloud(); G.drawImage(SUN,...bounds()); G.globalAlpha=1; } G.restore();
-  if(!L.dark) screen(G,g=>{ g.fillStyle=`rgba(44,54,82,${.13*cloud()})`; g.fillRect(0,0,cv.width,cv.height); }); if(TOUR.on) tourOver(G); else if(SAYING){ const f=folk.find(f=>f.p.id===SAYING.id); if(f) bubble(G,SAYING.text,P(f.x,f.y,f.p.is==='desk'||f.p.is==='sit'?23:27)); }
+  list.forEach((t,i)=>{ for(const f of slot.get(i)||[]){ const [X,Y]=P(f.x,f.y); G.globalAlpha=Math.max(0,Math.min(1,(6.9-f.y)/.5)); if(f.p.is!=='desk'&&f.p.is!=='sit'){ const nap=f.p.is==='nap'; G.fillStyle='rgba(42,22,74,.30)'; G.beginPath(); G.ellipse(X+.6,Y+(nap?.5:0),nap?5.2:4.2,nap?2.7:2.1,0,0,7); G.fill(); } guest(G,f.n,f.x,f.y,STAGE&&!still&&!STG.paused&&SAYING&&SAYING.id===f.p.id?Math.max(0,Math.sin(now*8))*.22:0); G.globalAlpha=1; }
+    if(t.chair) put(G,t.n+'~',t.x,t.y); if(t.bird){ const b=barry(); guest(G,b.n,t.x+b.x,t.y-b.x,t.up+b.up); } else guest(G,inside&&DRAWER.at&&t.n==='so-locker'?'jo-drawer-'+DRAWER.at:t.anim?t.anim():t.mon?DARK(t):t.festive?'rk-tree-'+(still?0:(now/2.4|0)%2):SWAP[t.n]||t.n,t.x,t.y,t.up); if(t.n==='so-counter') steam(G); else if(BOOKS&&t.n==='jo-bookcase') G.drawImage(BOOKS,...bounds()); });
+  alive(G); G.save(); G.globalCompositeOperation='multiply'; G.drawImage(SHADE,...bounds()); G.globalCompositeOperation='screen'; G.drawImage(GLOW,...bounds()); if(SUN){ G.globalAlpha=1-.6*cloud(); G.drawImage(SUN,...bounds()); G.globalAlpha=1; } G.restore();
+  if(!L.dark) screen(G,g=>{ g.fillStyle=`rgba(44,54,82,${.13*cloud()})`; g.fillRect(0,0,cv.width,cv.height); }); if(TOUR.on) tourOver(G); else if(SAYING){ const f=folk.find(f=>f.p.id===SAYING.id); if(f) bubble(G,SAYING.text,P(f.x,f.y,(f.p.is==='desk'||f.p.is==='sit'?23:27)+(STAGE?1:0)),STAGE?.85:1); }
   if(picked&&folk.some(f=>f.p.id===picked)){ const p=person(picked), f=folk.find(f=>f.p===p), [X,Y]=P(p.x,p.y,21); G.fillStyle='#ffd98a'; path(G,[[X-1.8,Y-2.6],[X+1.8,Y-2.6],[X,Y]]); G.fill(); } }
 /* Most of the office stays where it is from one moment to the next, so an ordinary frame only redraws what can have moved: people, the dog, Barry, the windows, the lights and the rain.
    Anything bigger, like somebody picking up a mug or a lamp going on, draws all of it. So does every third second, to catch what's slow, like cloud */
 let ROOM='', allAt=-9, WERE=[]; const stir=()=>{ const L=LOOKS[look], out=[], t=now*1000, far=S/CAM.z, add=(x,y,w,h)=>out.push([x*S+OX,y*S+OY,w*S,h*S]), jane=V===VIEWS.jane;
   for(const p of STAFF) if(here(p)&&(!jane||p.x>5.6&&p.y<2.9)){ const [X,Y]=P(p.x,p.y); add(X-13,Y-36,26,42); } if(DOG.is!=='gone'){ const [X,Y]=P(DOG.x,DOG.y); add(X-13,Y-16,26,22); } { const [X,Y]=P(6.9,.38,13); add(X-8,Y-18,16,22); } { const [X,Y]=P(7.86,.16,13); add(X-11,Y-13,22,17); } { const [X,Y]=P(7.2,1.45,13.5); add(X-16,Y-20,32,32); }
   for(const [a,c] of V.wins){ const p=[onWall(a,c-1.05,35),onWall(a,c+1.05,35),onWall(a,c-1.05,11),onWall(a,c+1.05,11)], x=Math.min(...p.map(q=>q[0])), y=Math.min(...p.map(q=>q[1])); add(x,y,Math.max(...p.map(q=>q[0]))-x,Math.max(...p.map(q=>q[1]))-y); }
-  if(STAFF.some(p=>p.where==='kettle')){ const [X,Y]=P(7.25,3.02,19); add(X-5,Y-14,10,18); } if(!jane){ const [X,Y]=P(0,2.45,24); add(X-8,Y-9,16,18); } if(MOOD()?.festive){ const [X,Y]=P(.5,.52); add(X-16,Y-52,32,58); for(const [a,u] of [['x',3.2],['x',5],['x',7.7]]){ const [x,y]=onWall(a,u,29); add(x-26,y-19,52,38); } }
+  if(STAFF.some(p=>p.where==='kettle')){ const [X,Y]=P(7.25,3.02,19); add(X-5,Y-14,10,18); } if(!jane){ const [r,o]=P(4.93,1.0,28); add(r-3,o-3,8,26); } for(const p of STAFF) if(warm(p)){ const m=V.things.find(t=>t.mug===p.id&&t.where==='desk'); if(m){ const [X,Y]=P(m.x,m.y,m.up); add(X-3,Y-10,6,12); } } if(!jane){ const [X,Y]=P(0,2.45,24); add(X-8,Y-9,16,18); } if(MOOD()?.festive){ const [X,Y]=P(.5,.52); add(X-16,Y-52,32,58); for(const [a,u] of [['x',3.2],['x',5],['x',7.7]]){ const [x,y]=onWall(a,u,29); add(x-26,y-19,52,38); } }
   if(L.wet) for(const d of DROPS){ const [x,y]=drip(d,t,L), l=d.l*far*.22; out.push([x-l*.2-2,y-2,l*.2+4,l+4]); } if(L.snow) for(const d of DROPS){ const [x,y]=flake(d,t), k=d.l*far*.026+2; out.push([x-k,y-k,2*k,2*k]); } return out; };
 function paint(){ const state=STAFF.map(p=>p.is+p.where+p.holds+(MUG[p.id]||'')).join()+LAMPS+DOG.is+V.name+S+OX+OY, slow=LOOKS[look].sun?1:3, all=state!==ROOM||STAGE||TOUR.on||SAYING||SPOKE||picked||GOAL||now-allAt>slow, at=stir(); SPOKE=SAYING; if(all){ ROOM=state; allAt=now; WERE=at; return draw(); }
   G.save(); G.setTransform(1,0,0,1,0,0); G.beginPath(); for(const [x,y,w,h] of WERE.concat(at)){ const a=Math.floor(x), b=Math.floor(y); G.rect(a,b,Math.ceil(x+w)-a,Math.ceil(y+h)-b); } G.clip(); draw(); G.restore(); WERE=at; }
@@ -477,7 +492,7 @@ let SPOKE=null, picked=null, last=0, SHARP=0, SEEN=true; if('IntersectionObserve
 /* how long the browser took over the last frame. A slow computer gets fewer of them, and some time to do something else */
 let DREW=0, LAG=16;
 function tick(t){ if(DREW){ LAG+=(Math.min(300,t-DREW)-LAG)*.3; DREW=0; } if(AMB.on) setTimeout(()=>requestAnimationFrame(tick),still?1000:STAFF.some(p=>p.is==='walk')||DOG.is==='walk'?105:180); else requestAnimationFrame(tick); if(!ART||document.hidden||!SEEN) return; if(TOUR.on) tourTick(t); if(still||moving||GLIDE||t-last<Math.max(80,Math.min(250,LAG*2))) return; const gap=t-last, dt=STG.paused?0:Math.min(.35,gap/1000); last=t; now+=dt; if(gap>60000&&!TOUR.on&&!STAGE) settle(); if(AMB.on&&AMB.set.h&&hour()>=AMB.set.h[1]) return again(); live(dt); relight(); paint(); if(!AMB.on) DREW=t; }
-const CAM={z:1,px:0,py:0}, HIGH=()=>innerHeight-(STAGE||typeof OS==='undefined'?0:OS.height()), baseOf=view=>{ const w=innerWidth, h=HIGH(), [,,W,H]=view.frame; return Math.max(Math.min(w/W,h/H),Math.min(h*.6/H,w*1.9/W)); }, ZOOM=()=>V===VIEWS.jane?2:3, WIDEST=()=>Math.min(1,Math.min(innerWidth/V.frame[2],HIGH()/V.frame[3])/baseOf(V));
+const CAM={z:1,px:0,py:0}, HIGH=()=>innerHeight-(STAGE||typeof OS==='undefined'?0:OS.height()), baseOf=view=>{ const w=innerWidth, h=HIGH(), [,,W,H]=view.frame; return Math.max(Math.min(w/W,h/H),Math.min(h*.6/H,w*1.9/W)); }, ZOOM=()=>STAGE?6:V===VIEWS.jane?2:3, WIDEST=()=>Math.min(1,Math.min(innerWidth/V.frame[2],HIGH()/V.frame[3])/baseOf(V));
 // never so far that the office leaves the screen
 const held=(view,c)=>{ const s=baseOf(view)*c.z, x=Math.max(0,(view.frame[2]*s-innerWidth)/2), y=Math.max(0,(view.frame[3]*s-HIGH())/2); return {z:c.z,px:Math.max(-x,Math.min(x,c.px)),py:Math.max(-y,Math.min(y,c.py))}; };
 function frame(view){ const d=DPR(), w=innerWidth, h=HIGH(), [cx,cy,W,H]=view.frame;
@@ -496,8 +511,8 @@ let GLIDE=null;
 function glide(){ const to=frame(V), from={S,OX,OY}; GLIDE=null; if(still){ fit(); return; } const t0=performance.now(), me=GLIDE={}; const step=()=>{ if(GLIDE!==me) return; const u=Math.min(1,(performance.now()-t0)/900), e=u*u*(3-2*u), z=from.S*Math.pow(to.S/from.S,e), k=Math.abs(to.S-from.S)<.01?e:(z-from.S)/(to.S-from.S), w=k*to.S/z, mid=(f,n,o)=>(n/2-f[o])/f.S;
     const X=mid(from,cv.width,'OX')+(mid(to,cv.width,'OX')-mid(from,cv.width,'OX'))*w, Y=mid(from,cv.height,'OY')+(mid(to,cv.height,'OY')-mid(from,cv.height,'OY'))*w; S=z; OX=cv.width/2-X*z; OY=cv.height/2-Y*z; if(u<1){ draw(); requestAnimationFrame(step); } else { GLIDE=null; ({S,OX,OY}=to); if(Math.abs(SHARP/S-1)>.08) prepare(); draw(); } }; requestAnimationFrame(step); }
 const SHEETS={};
-async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=d6a06af328`;
-  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=d6a06af328`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
+async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=8a7bcb421e`;
+  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=8a7bcb421e`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
 async function ready(view){ const o=await sheet('office',frame(VIEWS.main).S<=3.4), s=view===VIEWS.jane?await sheet('close'):o; return s; }
 const wear=(view,s)=>{ V=view; ART=s.art; IMG=s.img; K=s.k; q=s.q; };
 // from one view to the other: both share the same floor plan, so the camera moves in and the closer drawing fades up in exactly the same place
@@ -532,7 +547,7 @@ $('prev').onclick=()=>tourStep(-1); $('next').onclick=()=>tourStep(1); $('end').
 function tourFloor(g){ if(!TOUR_STOPS[TOUR.i].zones) return; for(const [,c,pts] of ZONES){ path(g,pts.map(p=>P(...p))); g.fillStyle=`rgba(${c},.42)`; g.fill(); g.strokeStyle=`rgba(${c},.95)`; g.lineWidth=.7; g.stroke(); } }
 // words stay the same size on the screen however close the camera is
 const type=(g,px)=>{ const d=DPR(); g.font=`${px*d/S}px "Trebuchet MS",Verdana,sans-serif`; return d/S; };
-function bubble(g,t,[x,y]){ g.save(); g.textBaseline='middle'; g.textAlign='center'; const u=type(g,14), w=g.measureText(t).width+20*u, X=Math.max((10*SCALE()-OX)/S+w/2,Math.min((cv.width-10*SCALE()-OX)/S-w/2,x)), tail=Math.max(X-w/2+8*u,Math.min(X+w/2-8*u,x)); path(g,[[X-w/2,y-34*u],[X+w/2,y-34*u],[X+w/2,y-7*u],[tail+6*u,y-7*u],[tail,y],[tail-6*u,y-7*u],[X-w/2,y-7*u]]); g.fillStyle='#fffaf0'; g.fill(); g.strokeStyle='#2b2340'; g.lineWidth=1.5*u; g.stroke(); g.fillStyle='#241b35'; g.fillText(t,X,y-20*u); g.restore(); }
+function bubble(g,t,[x,y],k=1){ g.save(); g.textBaseline='middle'; g.textAlign='center'; const u=type(g,14*k)*k, w=g.measureText(t).width+20*u, X=Math.max((10*SCALE()-OX)/S+w/2,Math.min((cv.width-10*SCALE()-OX)/S-w/2,x)), tail=Math.max(X-w/2+8*u,Math.min(X+w/2-8*u,x)); path(g,[[X-w/2,y-34*u],[X+w/2,y-34*u],[X+w/2,y-7*u],[tail+6*u,y-7*u],[tail,y],[tail-6*u,y-7*u],[X-w/2,y-7*u]]); g.fillStyle='#fffaf0'; g.fill(); g.strokeStyle='#2b2340'; g.lineWidth=1.5*u; g.stroke(); g.fillStyle='#241b35'; g.fillText(t,X,y-20*u); g.restore(); }
 function tourOver(g){ const s=TOUR_STOPS[TOUR.i], clk=still?.5:now; g.save(); g.textBaseline='middle'; g.textAlign='center';
   if(s.zones) for(const [n,c,,at] of ZONES){ const u=type(g,14), [X,Y]=P(...at), w=g.measureText(n).width+14*u, [x,y]=[Math.max((6*SCALE()-OX)/S+w/2+u*2,Math.min((cv.width-6*SCALE()-OX)/S-w/2-u*2,X)),Y]; g.fillStyle=`rgb(${c})`; g.fillRect(x-w/2-u*2,y-13*u,w+u*4,26*u); g.fillStyle='#1d1730'; g.fillRect(x-w/2,y-11*u,w,22*u); g.fillStyle='#fff'; g.fillText(n,x,y+u); }
   for(const [a,b,c,stop] of s.flows||[]){ const A=P(...spotOf(a)), B=P(...spotOf(b)), lift=10+Math.hypot(B[0]-A[0],B[1]-A[1])*.12, pt=u=>[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u-Math.sin(u*Math.PI)*lift], end=stop||1;
@@ -592,6 +607,10 @@ let wasFull=false; document.addEventListener('fullscreenchange',()=>{ if(wasFull
    Off until somebody asks for it, every time, and the keys only go when somebody is really typing ---- */
 const SOUND={level:0,ctx:null,rain:true};
 function hear(level){ SOUND.level=level; if(!level) return hush(); if(!SOUND.ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C){ SOUND.level=0; return; } SOUND.ctx=new C(); SOUND.room=soundscape(SOUND.ctx); } clearTimeout(SOUND.off); SOUND.ctx.resume(); const g=SOUND.room.out.gain, t=SOUND.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime([0,.45,1][level],t,.8); clearInterval(SOUND.beat); SOUND.beat=setInterval(SOUND.room.beat,250); }
+/* recorded sounds, for AwareByte only: one file, made in advance, with a list of where each sound is in it. If it doesn't load, everything below still makes its own */
+const REC={path:null,at:null,buf:null,wait:Promise.resolve()};
+function record(path){ if(!path||REC.path===path) return REC.wait; REC.path=path; const O=window.OfflineAudioContext||window.webkitOfflineAudioContext, get=(n,f)=>fetch(path+n).then(r=>r.ok?r[f]():Promise.reject(r.status));
+  return REC.wait=Promise.all([get('.json','json'),get('.mp3','arrayBuffer')]).then(([j,raw])=>new Promise((ok,no)=>{ const p=new O(2,1,44100).decodeAudioData(raw,ok,no); if(p&&p.catch) p.catch(no); }).then(b=>{ REC.at=j.sounds; REC.buf=b; })).catch(e=>console.warn('No recorded sounds:',e)); }
 function hush(){ SOUND.level=0; if(!SOUND.ctx) return; clearInterval(SOUND.beat); SOUND.room.out.gain.setTargetAtTime(0,SOUND.ctx.currentTime,.3); clearTimeout(SOUND.off); SOUND.off=setTimeout(()=>SOUND.ctx.suspend(),1800); }
 function soundscape(x){
   const out=x.createGain(), soft=x.createDynamicsCompressor(); out.gain.value=0; out.connect(soft); soft.connect(x.destination);
@@ -603,13 +622,20 @@ function soundscape(x){
   const tap=(f,q,v,len,when=0,pan=0)=>{ const t=x.currentTime+when, s=x.createBufferSource(), l=x.createBiquadFilter(), g=x.createGain(), w=x.createStereoPanner?.(); s.buffer=A; l.type='bandpass'; l.frequency.value=f; l.Q.value=q; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.002); g.gain.exponentialRampToValueAtTime(.0001,t+len); s.connect(l); l.connect(g); if(w){ w.pan.value=pan; g.connect(w); w.connect(out); } else g.connect(out); s.start(t,Math.random()*9,len+.03); };
   const chirp=()=>{ const n=2+(Math.random()*3|0); for(let i=0;i<n;i++){ const t=x.currentTime+i*rnd(.13,.19), o=x.createOscillator(), g=x.createGain(), f=rnd(3100,3900); o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*rnd(1.12,1.3),t+.05); o.frequency.exponentialRampToValueAtTime(f*.94,t+.10); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.010,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.11); o.connect(g); g.connect(out); o.start(t); o.stop(t+.13); } };
   let gust=0, nextGust=0, nextBird=x.currentTime+rnd(25,70), hot=0;
-  const beat=()=>{ const L=LOOKS[look], t=x.currentTime, wet=SOUND.rain?L.wet||0:0, jane=V===VIEWS.jane; if(t>nextGust){ gust=Math.random(); nextGust=t+rnd(5,16); }
+  const beat=()=>{ if(REST()){ for(const l of [far,near,wind,hum,boil]) to(l.g,0,.4); return scene(); } const L=LOOKS[look], t=x.currentTime, wet=SOUND.rain?L.wet||0:0, jane=V===VIEWS.jane; if(t>nextGust){ gust=Math.random(); nextGust=t+rnd(5,16); }
     to(far.g,wet*(.30+.16*gust),3); to(near.g,wet*(.040+.045*gust),2.5); to(far.f,700+500*gust,4); to(wind.g,L.snow?.10+.22*gust:wet?.03+.06*gust:.02,3); to(wind.f,190+190*gust,4); to(hum.g,jane?.16:.22,2);
     // a drop on the glass, now and then
     if(wet&&Math.random()<.5*wet) tap(rnd(900,2600),rnd(4,11),rnd(.02,.09),rnd(.02,.05),rnd(0,.25),rnd(-.8,.8));
     const k=STAFF.find(p=>p.where==='kettle'); hot=k&&!document.hidden?Math.min(1,hot+.035):Math.max(0,hot-.12); to(boil.g,hot*.085*(jane?.4:1),.5); to(boil.f,420+hot*520,.6);
     if(!document.hidden&&!still) for(const p of STAFF) if(p.is==='desk'&&here(p)&&/-type-[0-3]$/.test(frameOf(p))&&(!jane||p.id==='jane')&&Math.random()<.62) tap(p.id==='jane'?rnd(1500,2100):rnd(2300,3300),2.2,rnd(.015,.045)*(jane?1.5:1),.028,rnd(0,.22),(p.x-p.y)/9);
     if(t>nextBird){ nextBird=t+rnd(50,190); if(STAFF.some(p=>lit(p.id))&&!document.hidden) chirp(); } };
+  // the recorded ones: beds that go round, turned up and down with the scene, and sounds that play once
+  const beds={}, once=new Set(), dB=v=>Math.pow(10,v/20), REST=()=>REC.buf&&STAGE;
+  const play=(n,o={})=>{ const r=REC.buf&&REC.at[n]; if(!r) return null; const s=x.createBufferSource(), g=x.createGain(), w=x.createStereoPanner?.(); s.buffer=REC.buf; g.gain.value=r.loop?0:dB(r.gain); s.connect(g); if(w&&o.pan){ w.pan.value=o.pan; g.connect(w); w.connect(soft); } else g.connect(soft);
+    if(r.loop){ s.loop=true; s.loopStart=r.from; s.loopEnd=r.to; s.start(0,r.from+Math.random()*(r.to-r.from)); } else { s.start(0,r.from,r.to-r.from); const me={s,g,n}; once.add(me); s.onended=()=>once.delete(me); } return g.gain; };
+  const bed=(n,k,t=1.2)=>{ if(!beds[n]){ if(!k) return; beds[n]=play(n); } if(beds[n]) to(beds[n],k*dB(REC.at[n].gain),t); };
+  const quiet=()=>{ for(const o of once){ const t=x.currentTime, long=/open|close/.test(o.n)?1.1:.15; o.g.gain.setTargetAtTime(0,t,long/3); try{ o.s.stop(t+long*1.6); }catch(e){} } };
+  let kettleOn=false; const scene=()=>{ const duck=SAYING?.6:1, typing=STAFF.filter(p=>p.is==='desk'&&here(p)&&!p.listen&&/-type-[0-3]$/.test(frameOf(p))).length; bed('office',duck); bed('fans',duck*.8); bed('keys',Math.min(1,typing*.4)*duck,.5); if(SOUND.rain&&REC.at.rain) bed('rain',duck*(LOOKS[look].wet||0)); const k=STAFF.some(p=>p.where==='kettle'); if(k&&!kettleOn) play('kettle',{pan:.3}); kettleOn=k; };
   const drawer=open=>{ tap(420,.8,.10,.22,0,.4); tap(1500,2,.025,.16,.03,.4); tap(open?260:190,1.2,open?.10:.16,.09,.20,.4); };   // a steel runner, then a soft stop
   // AwareByte's sounds, made here like the rest: a note is a sine and a soft triangle, so nothing borrows anybody's chime
   const fx=x.createGain(); fx.gain.value=.9; fx.connect(soft);
@@ -626,8 +652,8 @@ function soundscape(x){
     printer(){ for(let i=0;i<9;i++) hit(rnd(500,900),2.5,.05,.09,i*.11); hit(160,1.2,.16,.2,1.05); },   // it tries, and gives up
     step(){ hit(rnd(240,320),1.4,.08,.07); },
     end(){ note(783.99,0,.3,.06); note(1046.5,.18,.7,.065); } };
-  const cue=n=>{ if(CUES[n]) CUES[n](); };
-  beat(); return {out,beat,drawer,cue}; }
+  const LIKE={open:'sting',close:'end',steps:'step'}, cue=n=>{ if(play(n)) return; const m=CUES[n]?n:LIKE[n]; if(m) CUES[m](); };
+  beat(); return {out,beat,drawer,cue,quiet}; }
 const spot=e=>{ const d=cv.width/innerWidth; return [(e.clientX*d-OX)/S,(e.clientY*d-OY)/S]; };
 const at=e=>{ const [x,y]=spot(e); let best=null, bd=1e9; const jane=V===VIEWS.jane; if(DOG.is!=='gone'&&(!jane||DOG.x>5.75&&DOG.y<2.65)){ const [X,Y]=P(DOG.x,DOG.y,3), v=Math.hypot((x-X)/6,(y-Y)/5); if(v<1){ bd=v; best={thing:THEDOG,tip:THEDOG.name}; } }
   for(const p of STAFF){ if(!here(p)||jane&&!(p.x>5.75&&p.y<2.65)) continue; const [X,Y]=P(p.x,p.y,10), v=Math.hypot((x-X)/6,(y-Y)/11); if(v<1&&v<bd){ bd=v; best={who:p.id,tip:FILES[p.id]?.name}; } }
@@ -657,9 +683,9 @@ into=OFFICE; thing('rk-tree-0',.50,.52,.1).festive=1; OFFICE.sort((a,b)=>a.k-b.k
 if(STAGE){
   document.body.classList.add('staged'); cv.tabIndex=-1; cv.setAttribute('aria-hidden','true'); DAY.part='work'; DAY.from=now; settle();
   // the episode's names for the light. rain is the series' usual: a wet weekday morning
-  const LIGHTS={rain:'morning',morning:'morning',day:'morning',afternoon:'day',sunny:'bright',bright:'bright',golden:'golden',late:'evening',evening:'evening',winter:'winter',november:'november',dawn:'dawn'};
+  const LIGHTS={rain:'morning',morning:'morning',day:'morning',afternoon:'day',sunny:'bright',bright:'bright',golden:'golden',late:'evening',evening:'evening',incident:'incident',winter:'winter',november:'november',dawn:'dawn'};
   // how close, against the whole office: the series' framing conventions, in the bible
-  const SIZE={building:1,office:1,wide:1.3,medium:1.5,two:1.5,close:1.8,closer:2.0,object:2.1};
+  const SIZE={building:1,office:1,wide:1.55,medium:2.1,two:2.3,close:2.8,closer:3.4,object:2.6};
   let shot=null, talker=null, anim=0; const props=new Map();
   const redraw=()=>{ if(ART&&!moving){ ROOM=''; draw(); } };
   const castOf=()=>STAFF.filter(p=>p.act&&here(p));
@@ -672,28 +698,33 @@ if(STAGE){
   function attend(){ const sp=talker&&person(talker);
     for(const p of STAFF){ const near=sp&&here(sp)&&p!==sp&&apart(p,sp)<2.6;
       if(p.is==='desk') p.listen=sp&&(p===sp||near)?(p===sp?1:(now+p.beat)%9<1.2?2:1):0;
-      else if(p.is==='stand'&&near&&!p.fixed){ const dx=sp.x-p.x, dy=sp.y-p.y; p.dir=DIRS[Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3)][2]; } } }
+      else if(p.is==='stand'&&near&&!p.fixed){ const dx=sp.x-p.x, dy=sp.y-p.y; p.dir=dx-dy>0?'se':'sw'; } } }   // turned towards them, and never with their back to the camera
   /* the camera. A shot is who or what to look at, and how close. It glides, slowly, unless it's a cut */
   function aim(s){ let pts=(s.on||[]).map(id=>person(id)).filter(p=>p&&here(p)).map(p=>[p.x,p.y,p.is==='desk'||p.is==='sit'?14:19]); if(!pts.length&&s.at) pts=[[s.at[0],s.at[1],s.at[2]??12]]; return pts.map(q=>P(...q)); }
   function glideTo(c,jump){ const g=held(V,{...c,z:Math.max(WIDEST(),Math.min(ZOOM(),c.z))}); cancelAnimationFrame(anim); GOAL=null;
     if(jump||still||STG.paused){ setCam(g); redraw(); clearTimeout(camAt); camAt=setTimeout(sharpen,120); return; }
     const a={...CAM}, t0=performance.now(), T=(shot&&shot.ms)||1300, step=t=>{ const u=Math.min(1,(t-t0)/T), e=u*u*(3-2*u), z=a.z*Math.pow(g.z/a.z,e), k=Math.abs(g.z-a.z)<1e-4?e:(z-a.z)/(g.z-a.z); setCam({z,px:a.px+(g.px-a.px)*k,py:a.py+(g.py-a.py)*k}); redraw(); if(u<1) anim=requestAnimationFrame(step); else { anim=0; sharpen(); } }; anim=requestAnimationFrame(step); }
-  function frameShot(jump){ if(!shot||!ART) return; const Q=aim(shot), w=innerWidth, h=HIGH(); let z=typeof shot.z==='number'?shot.z:SIZE[shot.size]??1.3; if(w<640&&z>1.05) z*=1.5;   // on a phone the whole office is small, so every shot comes closer
+  function frameShot(jump){ if(!shot||!ART) return; const Q=aim(shot), w=innerWidth, h=HIGH(); let z=typeof shot.z==='number'?shot.z:SIZE[shot.size]??1.3; if(w<640&&z>1.05) z*=1.35;   // on a phone the whole office is small, so every shot comes closer
     if(!Q.length||z<=1) return glideTo({z:Math.max(1,z),px:0,py:0},jump);
     const X=Q.reduce((a,q)=>a+q[0],0)/Q.length, Y=Q.reduce((a,q)=>a+q[1],0)/Q.length, xs=Q.map(q=>q[0]), ys=Q.map(q=>q[1]);
     // everybody in the shot stays in it, with room round them, on a phone as well as a wide screen
-    const roomX=Math.max(...xs)-Math.min(...xs)+44, roomY=Math.max(...ys)-Math.min(...ys)+58, b=baseOf(V); z=Math.max(1,Math.min(z,w*(shot.beside?.46:.88)/(roomX*b),h*.84/(roomY*b)));
+    const roomX=Math.max(...xs)-Math.min(...xs)+(z>2.2?27:40), roomY=Math.max(...ys)-Math.min(...ys)+(z>3?25:z>2.2?31:z>1.8?40:52), b=baseOf(V); z=Math.max(1,Math.min(z,w*(shot.beside?.46:.88)/(roomX*b),h*.84/(roomY*b)));
     const s=b*z, [cx,cy]=V.frame; glideTo({z,px:(cx-X)*s-(shot.beside?w*.2:0),py:(cy-Y)*s+h*.04},jump); }
   // props an episode adds: drawn in place, after the room and before the light, so they belong to it
-  const plain=draw; draw=function(){ plain(); if(!props.size) return; G.save(); G.setTransform(S,0,0,S,OX,OY);
-    for(const st of props.values()){ if(st.box){ const [x,y,z=9.2]=st.box.at, c=st.box.colour||'#b98a57', [X,Y]=P(x,y,z), u=st.box.size||3.4, hgt=u*.9;
+  /* the finish, for episodes only: the light gathers where the people are, the corners fall away, and the whole picture leans warm or cool with the weather. Two soft washes and nothing that moves */
+  let wash=null; const finish=()=>{ const w=cv.width, h=cv.height, L=LOOKS[look], key=w+'|'+h+'|'+look; if(!wash||wash.key!==key){ const r=Math.hypot(w,h)/2, v=G.createRadialGradient(w/2,h*.47,r*.42,w/2,h*.47,r*1.04); v.addColorStop(0,'rgba(24,18,44,0)'); v.addColorStop(.6,'rgba(24,18,44,.10)'); v.addColorStop(1,`rgba(20,15,40,${L.dark?.50:.40})`);
+      const t=G.createLinearGradient(0,0,w*.7,h); t.addColorStop(0,L.sun?'rgba(255,214,150,.17)':'rgba(255,206,150,.12)'); t.addColorStop(.55,'rgba(255,190,150,.03)'); t.addColorStop(1,'rgba(92,108,190,.13)'); wash={key,v,t}; }
+    screen(G,g=>{ g.globalCompositeOperation='soft-light'; g.fillStyle=wash.t; g.fillRect(0,0,w,h); g.globalCompositeOperation='source-over'; g.fillStyle=wash.v; g.fillRect(0,0,w,h); }); };
+  const plain=draw; draw=function(){ plain(); finish(); if(!props.size) return; G.save(); G.setTransform(S,0,0,S,OX,OY);
+    for(const st of props.values()){ if(st.phone){ const [x,y,z]=st.phone, [X,Y]=P(x,y,z); G.strokeStyle='rgba(255,244,214,.9)'; G.lineWidth=.34; for(const k of [2.2,3.4]) for(const a of [-1,1]){ if(!still&&!STG.paused&&Math.floor(now*3)%3===0) continue; G.beginPath(); G.arc(X,Y,k,a<0?Math.PI*.8:-Math.PI*.2,a<0?Math.PI*1.2:Math.PI*.2); G.stroke(); } }
+      if(st.box){ const [x,y,z=9.2]=st.box.at, c=st.box.colour||'#b98a57', [X,Y]=P(x,y,z), u=st.box.size||3.4, hgt=u*.9;
         const face=(pts,col)=>{ path(G,pts); G.fillStyle=col; G.fill(); }; face([[X,Y-hgt],[X+u,Y+u/2-hgt],[X+u,Y+u/2],[X,Y+u]],c); face([[X,Y-hgt],[X-u,Y+u/2-hgt],[X-u,Y+u/2],[X,Y+u]],'#8f6438'); face([[X,Y-hgt-u],[X+u,Y-hgt-u/2],[X,Y-hgt],[X-u,Y-hgt-u/2]],'#d9ab74'); G.fillStyle='rgba(255,246,226,.85)'; G.fillRect(X+u*.25,Y-hgt*.55,u*.5,u*.32); }
       if(st.light){ const [x,y,z]=st.light.at, on=!st.light.flash||still||STG.paused||Math.floor(now*2.2)%2===0; if(on){ const [X,Y]=P(x,y,z), r=G.createRadialGradient(X,Y,0,X,Y,3.2); r.addColorStop(0,st.light.colour); r.addColorStop(1,'rgba(0,0,0,0)'); G.fillStyle=r; G.fillRect(X-3.2,Y-3.2,6.4,6.4); G.fillStyle='#fff6e0'; G.fillRect(X-.45,Y-.45,.9,.9); } } }
     G.restore(); };
   STG.cut=()=>{};
-  window.DoeStage={ set:'small', ready:new Promise(done=>{ const go=()=>ART&&!moving?done():setTimeout(go,60); go(); }),
+  window.DoeStage={ set:'small', ready:new Promise(done=>{ const go=()=>ART&&!moving?done():setTimeout(go,60); go(); }).then(()=>Promise.all([sheet('cast').then(c=>{ CAST=c; }),sheet('sharp').then(f=>{ asked=true; FINE=f; })]).catch(()=>{}).then(()=>{ prepare(); redraw(); })),   // the larger drawings first, so nothing sharpens in the middle of a scene
     /** everybody back at their own desk, no props, nobody talking */
-    reset(){ props.clear(); talker=null; SAYING=null; for(const p of STAFF){ p.holds=null; idle(p); p.act=true; p.fixed=false; p.listen=0; p.end=null; } settleDog(); redraw(); },
+    reset(){ if(SOUND.room) SOUND.room.quiet(); props.clear(); EXTRA.length=0; for(const n in SWAP) delete SWAP[n]; talker=null; SAYING=null; for(const p of STAFF){ p.holds=null; p.mood=null; idle(p); p.act=true; p.fixed=false; p.listen=0; p.end=null; } settleDog(); redraw(); },
     has:id=>!!person(id), rooms:()=>[], free:(x,y)=>!!free[Math.floor(y/C)*NX+Math.floor(x/C)],
     where:id=>{ const p=person(id); return p?[p.x,p.y]:null; },
     place(id,s){ const p=person(id); if(p){ p.fixed=false; put1(p,s); attend(); redraw(); } },
@@ -705,15 +736,21 @@ if(STAGE){
       way.push(end.at); p.way=way; p.is='walk'; p.where=null; p.end={...end,leave:o.leave}; p.step=p.step||0; let L=0, a=[p.x,p.y]; for(const q of way){ L+=Math.hypot(q[0]-a[0],q[1]-a[1]); a=q; } return L/PACE[p.id][0]*1000; },
     settle(){ for(const p of STAFF) if(p.end){ const e=p.end; p.end=null; STG.put(p,e); } attend(); redraw(); },
     face(id,f){ const p=person(id); if(p&&f){ p.dir=f; p.fixed=true; redraw(); } },
+    /** something in their hands: tea, or nothing. They keep it until they sit down at a desk */
+    hold(id,h){ const p=person(id); if(p){ p.holds=h||null; MUG[id]=h?'hand':'desk'; redraw(); } },
     speaker(id){ talker=id&&person(id)?id:null; SAYING=talker&&!STG.paused?{id:talker,text:'• • •',until:1e12}:null; attend(); redraw(); },
+    /** how somebody feels, until they next say something. It shows in how they stand or sit */
+    mood(id,m){ const p=person(id); if(p){ p.mood=m&&m!=='neutral'?m:null; redraw(); } },
     /** { on: [ids], at: [x, y, z], size: office | wide | medium | close | closer | object, z, beside, ms } */
     look(s,jump){ shot=s; frameShot(jump); },
-    object(id,st){ props.delete(id); if(st&&Object.keys(st).length) props.set(id,st); redraw(); },
+    object(id,st){ const was=props.get(id); if(was){ for(const n in was.swap||{}) delete SWAP[n]; if(was.extra) EXTRA.splice(EXTRA.indexOf(was.extra),1); } props.delete(id); if(st&&Object.keys(st).length){ const now_={...st}; props.set(id,now_); Object.assign(SWAP,st.swap||{}); if(st.add){ const [x,y]=st.add.at; now_.extra={n:st.add.art,x,y,k:x+y+(st.add.depth??.1),up:st.add.up||0,box:st.add.box||[x,y,x+.3,y+.3]}; EXTRA.push(now_.extra); } } redraw(); },
+    /** the recorded sounds have arrived, or aren't going to */
+    loaded:()=>REC.wait,
     effects(){}, picture:()=>cv.toDataURL('image/png'),
     light(m){ sky=LIGHTS[m]||'morning'; relight(); redraw(); },
     pause(v){ STG.paused=!!v; if(v&&anim){ cancelAnimationFrame(anim); anim=0; frameShot(true); } if(SAYING&&v) SAYING=null; else if(!v&&talker) SAYING={id:talker,text:'• • •',until:1e12}; if(SOUND.ctx){ if(v) SOUND.ctx.suspend(); else if(SOUND.level) SOUND.ctx.resume(); } redraw(); },
     /** 0 is off, 1 the office's own quiet sound. Off unless the viewer asks, and it stops whenever the episode does */
-    sound(level,o){ if(o&&'rain' in o) SOUND.rain=!!o.rain; if(level) hear(1); else hush(); return SOUND.level; },
+    sound(level,o){ if(o&&'rain' in o) SOUND.rain=!!o.rain; if(o&&o.pack) record(o.pack); if(level) hear(1); else hush(); return SOUND.level; },
     cue(n){ if(SOUND.level&&SOUND.room&&!STG.paused) SOUND.room.cue(n); } };
   addEventListener('resize',()=>setTimeout(()=>frameShot(true),160));
 }

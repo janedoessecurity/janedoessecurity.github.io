@@ -17,7 +17,7 @@
       {% if now %}<a class="ab-watch" href="{{ now.url | relative_url }}"><span class="ab-tri" aria-hidden="true"></span>Watch Episode</a>{% endif %}
     </div>
     {% if now %}<a class="ab-tv" href="{{ now.url | relative_url }}" aria-label="Watch {{ now.title | escape }}"><span class="ab-tv-glass"><img src="{{ now.image | relative_url }}" alt="{{ now.image_alt | escape }}" width="1200" height="675" /></span><span class="ab-tv-low"><i></i><span>{{ now.title }}</span><span aria-hidden="true">|||||</span></span></a>
-    {% else %}<div class="ab-tv"><span class="ab-tv-glass"><img src="{{ '/awarebyte/doe-corp.webp' | relative_url }}" alt="The Doe Corp office from above: reception, the server room, desks and the security team" width="1200" height="675" /></span><span class="ab-tv-low"><i></i><span>Doe Corp HQ</span><span aria-hidden="true">|||||</span></span></div>{% endif %}
+    {% else %}<div class="ab-tv"><span class="ab-tv-glass"><img src="{{ '/awarebyte/doe-corp.webp' | relative_url }}" alt="The Doe Corp office from above on a wet morning, with everybody at work and the lamps on" width="1200" height="675" /></span><span class="ab-tv-low"><i></i><span>Doe Corp HQ</span><span aria-hidden="true">|||||</span></span></div>{% endif %}
   </header>
 
   {% if now %}<section class="ab-sec">
