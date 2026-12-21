@@ -670,7 +670,7 @@ function soundscape(x){
     printer(){ for(let i=0;i<9;i++) hit(rnd(500,900),2.5,.05,.09,i*.11); hit(160,1.2,.16,.2,1.05); },   // it tries, and gives up
     step(){ hit(rnd(240,320),1.4,.08,.07); },
     end(){ note(783.99,0,.3,.06); note(1046.5,.18,.7,.065); } };
-  const LIKE={open:'sting',close:'end',steps:'step'}, cue=n=>{ if(play(n)) return; const m=CUES[n]?n:LIKE[n]; if(m) CUES[m](); };
+  const LIKE={open:'sting',close:'end',steps:'step',printing:'printer',jam:'printer'}, cue=n=>{ if(n==='jam') quiet(); if(play(n)) return; const m=CUES[n]?n:LIKE[n]; if(m) CUES[m](); };
   beat(); return {out,beat,drawer,cue,quiet}; }
 const spot=e=>{ const d=cv.width/innerWidth; return [(e.clientX*d-OX)/S,(e.clientY*d-OY)/S]; };
 const at=e=>{ const [x,y]=spot(e); let best=null, bd=1e9; const jane=V===VIEWS.jane; if(jane&&DOG.is!=='gone'){ const [X,Y]=P(DOG.x,DOG.y,3), v=Math.hypot((x-X)/6,(y-Y)/5); if(v<1){ bd=v; best={thing:THEDOG,tip:THEDOG.name}; } }

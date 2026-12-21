@@ -98,8 +98,8 @@
   var speed = function () { return PACES[pace][1] || 1; };
   // how long something stays up. The site check works out an episode's length with the same sums
   var FLACK, AUTHUR;   // set up below, and only if the episode uses it
-  var GAP = 180;   // the breath between two people talking, in milliseconds. A recorded line lasts exactly as long as the recording, and anything longer is a `hold:` or a `pause:` somebody chose
-  function lasts(l) { return l.authur ? (l.text ? 900 + l.text.length * 60 : 0) * speed() + (l.hold || 0) : l.flack ? (l.flack === 'typing' ? l.for || 1800 : l.text ? 900 + l.text.length * 60 : l.flack === 'join' || l.flack === 'report' ? 2600 : 0) * speed() + (l.hold || 0) : l.speaker || l.action ? (900 + String(l.text || l.action).length * 60 + (l.hold || 0)) * speed() : l.caption ? 2600 * speed() : l.pause || 0; }
+  var GAP = 110;   // the breath between two people talking, in milliseconds. `ms:` is when the talking stops, so the quiet end of a recording doesn't hold anybody up. Anything longer is a `hold:` or a `pause:` somebody chose
+  function lasts(l) { return l.authur ? (l.text ? 900 + l.text.length * 60 : 0) * speed() + (l.hold || 0) : l.flack ? (l.flack === 'typing' ? l.for || 1800 : l.text ? 900 + l.text.length * 60 : l.flack === 'join' || l.flack === 'report' ? 2600 : 0) * speed() + (l.hold || 0) : l.speaker || l.action ? (900 + String(l.text || l.action).length * 60 + (l.hold || 0)) * speed() : l.caption ? (2600 + Math.max(0, l.caption.length - 40) * 45) * speed() : l.pause || 0; }
 
   /* ---------------- the player itself ---------------- */
   var screen = document.getElementById('ab-screen'), poster = screen.querySelector('.ab-poster'), stageBox = el('div', 'ab-stage'), over = el('div', 'ab-over'), near = window.AwareShots && EP.set === 'small' ? AwareShots({ base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); } }) : null, flackBox = el('div', 'ab-flack'), authurBox = el('div', 'ab-flack'), cardBox = el('div', 'ab-card'), where = el('p', 'ab-where');
@@ -110,15 +110,16 @@
   var bNext = btn('retro-btn ab-next', 'Next', 'Next line', function () { step(1); }); talk.append(face, said, bNext);
   FLACK = window.Flack ? Flack.scene(flackBox, JSON.parse(document.getElementById('ab-flack').textContent), { guests: EP.guests, chats: EP.chats }) : null; AUTHUR = window.Authur ? Authur.scene(authurBox, JSON.parse(document.getElementById('ab-authur').textContent), { accounts: EP.accounts }) : null;
   var bSkip = btn('retro-btn ab-skip', 'Skip intro', 'Skip the opening credits', function () { seek(TITLE + 1, playing); root.focus({ preventScroll: true }); }); bSkip.hidden = true;
-  cardBox.hidden = where.hidden = ask.hidden = true; screen.append(stageBox, near ? near.box : '', flackBox, authurBox, over, where, cardBox, bSkip);
+  var bLoud = btn('retro-btn ab-loud', 'Tap for sound', '', function () { unlock(); silent(false); if (stage && stage.sound) stage.sound(heard && playing ? 1 : 0); var l = steps[at].line; if (l && l.audio && playing && !asked && !track) seek(at, true); root.focus({ preventScroll: true }); }); bLoud.hidden = true;
+  cardBox.hidden = where.hidden = ask.hidden = true; screen.append(stageBox, near ? near.box : '', flackBox, authurBox, over, where, cardBox, bSkip, bLoud);
   var bPlay = btn('retro-btn ab-play', 'Play', '', function () { toggle(); }), bBack = btn('retro-btn ab-icon', pixels(ICONS.back, ''), 'Previous scene', function () { hop(-1); }), bOn = btn('retro-btn ab-icon', pixels(ICONS.on, ''), 'Next scene', function () { hop(1); }),
     bAgain = btn('retro-btn ab-icon', pixels(ICONS.again, ''), 'Start again', function () { seek(0, true); }), bPace = btn('retro-btn ab-pace', '', '', function () { pace = (pace + 1) % PACES.length; try { localStorage.setItem('awarebyte-pace', PACES[pace][0]); } catch (e) {} sync(); told.textContent = 'Reading speed: ' + PACES[pace][0]; }),
     bFull = btn('retro-btn ab-full', 'Full screen', '', full),
-    bSound = btn('retro-btn ab-sound', '', '', function () { heard = !heard; try { localStorage.setItem('awarebyte-sound', heard ? 'on' : 'off'); } catch (e) {} if (!heard) hush(); if (stage && stage.sound) stage.sound(heard && playing ? 1 : 0); if (heard && stage && stage.cue) stage.cue('click'); sync(); told.textContent = heard ? 'Sound on' : 'Sound off'; });
+    bSound = btn('retro-btn ab-sound', '', '', function () { heard = !heard; try { localStorage.setItem('awarebyte-sound', heard ? 'on' : 'off'); } catch (e) {} if (heard) unlock(); else { hush(); silent(false); } if (stage && stage.sound) stage.sound(heard && playing ? 1 : 0); if (heard && stage && stage.cue) stage.cue('click'); sync(); told.textContent = heard ? 'Sound on' : 'Sound off'; });
   var bar = el('ol', 'ab-bar'), segs = EP.scenes.map(function (s, i) { var b = btn('ab-seg', el('i'), 'Scene ' + (i + 1) + ': ' + s.name, function () { seek(starts[i], playing || !began); }); bar.append(el('li', '', b)); return b; });
   bar.setAttribute('aria-label', 'Scenes'); ctrl.append(el('div', 'ab-btns', [bPlay, bBack, bOn, bAgain]), bar, el('div', 'ab-btns', EP.set === 'small' ? [bSound, bPace, bFull] : [bPace, bFull]));
   root.append(talk, ask, ctrl, told); root.classList.add('is-ready'); summary.hidden = true; talk.hidden = true;
-  var start = el('button', 'ab-start', [el('span', 'ab-tri'), 'Watch the episode']); start.type = 'button'; start.addEventListener('click', function () { play(); }); screen.append(start);
+  var start = el('button', 'ab-start', [el('span', 'ab-tri'), 'Watch the episode']); start.type = 'button'; start.addEventListener('click', function () { if (heard) unlock(); play(); }); screen.append(start);
 
   function load() {
     if (loading) return loading; faces();
@@ -153,8 +154,8 @@
   // everybody has the same eight moods and one of their own. If a picture is missing, the one from their staff file will do
   function portrait(who, mood) { return EP.set === 'small' ? BASE + 'awarebyte/faces/' + who + '-' + (mood || 'neutral') + '.webp?' + VER : BASE + 'doe-corp-hq/staff/' + who + '-small.webp'; }
   face.addEventListener('error', function () { var m = /faces\/(\w+)-/.exec(face.src); if (m) face.src = BASE + 'doe-corp-hq/staff/' + m[1] + '-small.webp'; });
-  // a close shot: `cut: jane` or `cut: [jane, kay]`, left to right. The next camera step, prop or scene goes back to the office. Faces follow the moods in the script
-  function cut(who, room) { if (near) near.show(who ? list(who).map(function (id) { return { id: id, mood: mood[id] }; }) : null, steps[at] && steps[at].n !== undefined ? EP.scenes[steps[at].n].light || EP.light : EP.light); }
+  // a close shot: `cut: jane` or `cut: [jane, kay]`, left to right. `over: kay` sees them over Kay's shoulder, and `frame: near` leans right in. The next camera step, prop or scene goes back to the office. Faces follow the moods in the script
+  function cut(who, how) { if (near) near.show(who ? list(who).map(function (id) { return { id: id, mood: mood[id] }; }) : null, steps[at] && steps[at].n !== undefined ? EP.scenes[steps[at].n].light || EP.light : EP.light, how); }
   function feel(id, m) { mood[id] = m || 'neutral'; if (stage.mood) stage.mood(id, m); if (near) near.mood(id, mood[id]); }
   function say(l) {
     var who = l && l.speaker; if (near) near.talks(null); stage.speaker(who && stage.has(who) ? who : null);
@@ -174,8 +175,8 @@
     if (l.hold_mug) { if (stage.hold) stage.hold(l.hold_mug, l.empty ? null : 'tea'); return 0; }
     if (l.react) { feel(l.react, l.mood); return 0; }   // somebody says nothing, and you can tell
     if (now && l.speaker) feel(l.speaker, l.mood);
-    if (l.cut) { cut(l.cut === 'none' ? null : l.cut); return 0; }
-    if (l.speaker || l.action) { if (!now) { say(l); fire('line', { line: l }); speak(l); } return now ? 0 : (l.audio && l.ms && heard ? Math.max(l.ms + GAP, 700) + (l.hold || 0) + (speed() > 1 ? 500 : 0) : lasts(l)); }
+    if (l.cut) { cut(l.cut === 'none' ? null : l.cut, l); return 0; }
+    if (l.speaker || l.action) { if (!now) { say(l); fire('line', { line: l }); speak(l); } return now || l.wait === false ? 0 : (l.audio && l.ms && heard ? Math.max(l.ms + GAP, 700) + (l.hold || 0) + (speed() > 1 ? 500 : 0) : lasts(l)); }
     if (l.caption) { if (!now) { say(null); where.textContent = l.caption; where.hidden = false; told.textContent = l.caption; if (l.wait === false) capt = lasts(l); else tail = function () { where.hidden = true; }; } return now || l.wait === false ? 0 : lasts(l); }   // wait: false lets the scene start underneath it
     if (l.flack) return flack(l, now);
     if (l.authur) { AUTHUR.act(l); camera(null, now); if (now) return 0; if (l.text) { stage.speaker(null); say(null); text.textContent = l.text; } else if (l.alt) told.textContent = l.alt; return lasts(l); }   // somebody's account in AUTHur
@@ -200,12 +201,19 @@
   }
   var voice = null;   // the line being spoken aloud, if any. It stops whenever the episode does
   function hush() { if (voice) { voice.pause(); voice = null; } }
-  var late = 0;
-  function speak(l) { hush(); late = 0; if (!l.audio || !heard || !playing) { if (near && playing) near.talks(l.speaker); return; } voice = ready[l.audio] || new Audio(BASE + String(l.audio).replace(/^\//, '')); delete ready[l.audio]; start1(voice); if (near) near.talks(l.speaker, voice); soon(); }
+  var late = 0, until = 0;
+  function talking() { return voice && !voice.paused && !voice.ended && voice.currentTime * 1000 < until; }   // still in the middle of their words
+  function speak(l) { hush(); late = 0; until = l.ms || 0; if (!l.audio || !heard || !playing) { if (near && playing) near.talks(l.speaker); return; } voice = fetched(l.audio); delete ready[l.audio]; start1(voice); if (near) near.talks(l.speaker, voice); soon(); }
   // the next two recordings are fetched while this one plays, so nobody is late with their line
-  var ready = {}; function soon() { var n = 0; for (var i = at + 1; i < steps.length && n < 2; i++) { var a = steps[i].line && steps[i].line.audio; if (!a) continue; n++; if (!ready[a]) { ready[a] = new Audio(BASE + String(a).replace(/^\//, '')); ready[a].preload = 'auto'; } } }
+  var ready = {}; function soon() { var n = 0; for (var i = at + 1; i < steps.length && n < 2; i++) { var a = steps[i].line && steps[i].line.audio; if (!a) continue; n++; if (!ready[a]) ready[a] = fetched(a); } }
+  // Some browsers, phones above all, only let a page make a sound if it starts while somebody is pressing something, and they decide it for each player separately. So there are only four, they all start (silently) when Watch is pressed, and then they take turns
+  var HUSHED = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==', pool = [], blocked = false;
+  function unlock() { while (pool.length < 4) { var n = new Audio(); n.preload = 'auto'; pool.push(n); } ready = {}; pool.forEach(function (a) { if (a.dataset.ok || a === voice) return; a.src = HUSHED; var p = a.play(); if (p) p.then(function () { a.dataset.ok = 1; }, function () {}); }); }
+  function fetched(u) { if (ready[u]) return ready[u]; if (!pool.length) unlock(); var busy = Object.keys(ready).map(function (k) { return ready[k]; }), a = pool.find(function (x) { return x !== voice && busy.indexOf(x) < 0; }); if (!a) { var k = Object.keys(ready)[0]; a = ready[k]; delete ready[k]; } a.src = BASE + String(u).replace(/^\//, ''); a.load(); return a; }
   // play() also fails when a line is skipped before it starts. Only forget the recording if it's still the one being spoken
-  function start1(a) { a.play().catch(function (e) { if (voice === a && e.name !== 'AbortError') voice = null; }); }
+  function start1(a) { a.play().then(function () { silent(false); }, function (e) { if (voice !== a || e.name === 'AbortError') return; voice = null; if (e.name === 'NotAllowedError') silent(true); }); }
+  // the browser said no. Say so, and let one press put it right
+  function silent(v) { if (v === blocked) return; blocked = v; bLoud.hidden = !v; if (v) told.textContent = 'Your browser is holding the sound back. Press Tap for sound to hear it.'; }
   function cue(n) { if (n) setTimeout(function () { if (stage && stage.cue && playing && heard) stage.cue(n); }, 60); }   // after the step has started playing, so a sound never comes from a paused episode
   function mark() { var m = document.querySelector('.ab-home .ab-mark').cloneNode(true), id = 'ab-card-scan'; m.querySelector('mask').id = id; m.querySelector('.ab-mark-b').setAttribute('mask', 'url(#' + id + ')'); return m; }
   function card(kind) {
@@ -223,7 +231,7 @@
     else if (s.type === 'title') { setScene(EP.scenes[0]); stage.look({ size: 'building' }, true); card('title'); left = 3200; }
     else if (s.type === 'credits') { say(null); cut(null); showProp(null); if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); card('credits'); left = EP.set === 'small' ? CLOSING : 4200; if (EP.set === 'small') stage.look({ size: 'office', ms: 3000 }); cue(EP.set === 'small' ? 'close' : 'end'); fire('credits'); }
     else { card(null); if (s.type === 'scene') { dip(); setScene(s.scene); left = EP.set === 'small' ? 450 : 250; fire('scene', { scene: s.scene.id }); } else if (s.line.decision) { left = Infinity; question(s.line.decision); } else left = act(s.line, EP.scenes[s.n].room); }
-    waiting = !PACES[pace][1] && s.type === 'line' && (s.line.speaker || s.line.action || s.line.caption || ((s.line.flack || s.line.authur) && s.line.text)); sync();
+    waiting = !PACES[pace][1] && s.type === 'line' && (s.line.speaker || (s.line.action && s.line.wait !== false) || s.line.caption || ((s.line.flack || s.line.authur) && s.line.text)); sync();
   }
   function rebuild(i) {   // put the scene back exactly as it is when step i begins
     var n = steps[i].n; if (n === undefined) return; setScene(EP.scenes[n]); for (var j = starts[n] + 1; j < i; j++) act(steps[j].line, EP.scenes[n].room, true); stage.settle(); camera(null, true);
@@ -279,7 +287,8 @@
     var me = ++clock; last = performance.now(); requestAnimationFrame(function tick(now) {
       if (!playing || me !== clock) return; var dt = Math.min(TITLES && steps[at].type === 'title' ? 60000 : 1000, now - last);   // the story keeps up with the voices, and the credits with their music, even on a slow computer
       last = now; if (capt > 0 && (capt -= dt) <= 0) where.hidden = true;   // a new run stops an old clock, so there's only ever one
-      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0 && voice && !voice.paused && !voice.ended && late < 900) { late += dt; left = 1; } if (left <= 0) tick0();   // nobody is cut off, if their recording started late
+      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0 && talking() && late < 3000) { late += dt; left = 1; } if (left <= 0) { var spare = Math.min(250, -left); tick0(); if (left !== Infinity && !waiting && !done) left -= spare; }   // a slow computer's long frames don't add up to a slower episode
+          // nobody is cut off, if their recording started late
         else if (TITLES && steps[at].type === 'title') TITLES.at(TITLES.length - left); }
       paint(); requestAnimationFrame(tick);
     });

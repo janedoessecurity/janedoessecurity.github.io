@@ -222,8 +222,19 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 .abs.is-rain .abs-back,.abs.is-morning .abs-back{filter:saturate(.85) brightness(.92)}.abs.is-golden .abs-back,.abs.is-afternoon .abs-back{filter:sepia(.22) brightness(1.08)}.abs.is-winter .abs-back,.abs.is-late .abs-back,.abs.is-evening .abs-back,.abs.is-incident .abs-back{filter:brightness(.62) hue-rotate(-14deg)}
 .abs-who{position:absolute;height:102cqh;aspect-ratio:418/360;bottom:-13cqh;transform:translateX(-50%);transition:filter .3s}.abs.is-two .is-left{left:27%}.abs.is-two .is-right{left:70%}.abs.is-one .abs-who{left:48%;height:114cqh;bottom:-15cqh}
 .abs-who.is-listening{filter:brightness(.9)}
-.abs-face{position:absolute;inset:0}.abs-face.is-new{animation:abs-in .18s ease-out}.abs-face>img:first-child{width:100%;height:100%;display:block}.abs-bit{position:absolute;height:auto;visibility:hidden}
+.abs-face{position:absolute;inset:0}.abs-who .abs-face.is-new>img:first-child{animation:abs-in .18s ease-out}.abs-face>img:first-child{width:100%;height:100%;display:block}.abs-bit{position:absolute;height:auto;visibility:hidden}
 .abs.is-on .abs-who{animation:abs-near 9s ease-out both}.abs.is-paused *{animation-play-state:paused}
 @keyframes abs-in{from{opacity:0}}@keyframes abs-near{from{scale:1}to{scale:1.035}}
 @container (max-aspect-ratio:13/10){.abs-who{height:72cqw;bottom:-7cqw}.abs.is-two .is-left{left:25%}.abs.is-two .is-right{left:74%}.abs.is-one .abs-who{height:100cqw;bottom:-13cqw;left:48%}}
 @media (prefers-reduced-motion:reduce){.abs-face.is-new,.abs.is-on .abs-who{animation:none}}
+/* over somebody's shoulder: dark, large and out of focus, so the eye goes past them */
+.abs-near{position:absolute;z-index:2;height:150cqh;aspect-ratio:418/360;bottom:-62cqh;left:9%;transform:translateX(-50%);filter:brightness(.42) saturate(.8) blur(.9cqh)}.abs-near.is-right{left:91%}.abs-near img{width:100%;height:100%;display:block}.abs-near.is-flipped img{transform:scaleX(-1)}
+.abs.is-one.is-over .abs-who{left:62%}.abs.is-one.is-over .abs-who:has(~.abs-near.is-right){left:38%}
+.abs.is-one.is-near .abs-who{height:146cqh;bottom:-34cqh}
+/* how they hold themselves. The lively two shift about while they talk. The other four hardly move */
+.abs-face{transform-origin:50% 90%}.abs-who:not(.is-listening) .abs-face{animation:abs-sway var(--sway,6s) ease-in-out infinite alternate}.abs-who.is-kay{--sway:1.9s;--lean:1.1deg}.abs-who.is-alan{--sway:1.6s;--lean:1.2deg}.abs-who.is-jane{--sway:5s;--lean:.35deg}.abs-who.is-viktor{--sway:7s;--lean:.2deg}.abs-who.is-barbara{--sway:6s;--lean:.3deg}.abs-who.is-clive{--sway:5.5s;--lean:.5deg}
+@keyframes abs-sway{from{rotate:calc(var(--lean,.3deg)*-.5)}to{rotate:calc(var(--lean,.3deg)*.5)}}
+.ab-loud{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;min-height:48px;padding:8px 22px;font:700 17px/1.2 'Inter',sans-serif}
+@container (max-aspect-ratio:13/10){.abs-near{height:104cqw;bottom:-34cqw;left:4%}.abs-near.is-right{left:96%}.abs.is-one.is-near .abs-who{height:124cqw;bottom:-26cqw}}
+@media (prefers-reduced-motion:reduce){.abs-who:not(.is-listening) .abs-face{animation:none}}
+@media (max-width:620px){.ab-card.is-credits{gap:9px;padding:10px 12px}.ab-card.is-credits .ab-mark{display:none}.ab-card.is-credits .ab-card-s{font-size:12.5px;line-height:1.3}.ab-card.is-credits .ab-roll{line-height:1.25}}
