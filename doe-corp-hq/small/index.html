@@ -687,7 +687,7 @@ if(STAGE){
   // how close, against the whole office: the series' framing conventions, in the bible
   const SIZE={building:1,office:1,wide:1.55,medium:2.1,two:2.3,close:2.8,closer:3.4,object:2.6};
   let shot=null, talker=null, anim=0; const props=new Map();
-  const redraw=()=>{ if(ART&&!moving){ ROOM=''; draw(); } };
+  let gathering=false; const redraw=()=>{ if(ART&&!moving&&!gathering){ ROOM=''; draw(); } };
   const castOf=()=>STAFF.filter(p=>p.act&&here(p));
   const put1=(p,s)=>{ p.act=true; p.way=[]; p.end=null; p.aside=0; p.stuck=0; p.holds=s.holds||null; p.to=null; const seat=DESKS[p.id].seat;
     if(s.sit&&Math.hypot(s.at[0]-seat[0],s.at[1]-seat[1])<.35){ p.is='desk'; [p.x,p.y]=seat; p.where=null; }
@@ -725,6 +725,8 @@ if(STAGE){
   window.DoeStage={ set:'small', ready:new Promise(done=>{ const go=()=>ART&&!moving?done():setTimeout(go,60); go(); }).then(()=>Promise.all([sheet('cast').then(c=>{ CAST=c; }),sheet('sharp').then(f=>{ asked=true; FINE=f; })]).catch(()=>{}).then(()=>{ prepare(); redraw(); })),   // the larger drawings first, so nothing sharpens in the middle of a scene
     /** everybody back at their own desk, no props, nobody talking */
     reset(){ if(SOUND.room) SOUND.room.quiet(); props.clear(); EXTRA.length=0; for(const n in SWAP) delete SWAP[n]; talker=null; SAYING=null; for(const p of STAFF){ p.holds=null; p.mood=null; idle(p); p.act=true; p.fixed=false; p.listen=0; p.end=null; } settleDog(); redraw(); },
+    /** several changes, and one drawing at the end */
+    together(f){ gathering=true; try{ f(); } finally { gathering=false; redraw(); } },
     has:id=>!!person(id), rooms:()=>[], free:(x,y)=>!!free[Math.floor(y/C)*NX+Math.floor(x/C)],
     where:id=>{ const p=person(id); return p?[p.x,p.y]:null; },
     place(id,s){ const p=person(id); if(p){ p.fixed=false; put1(p,s); attend(); redraw(); } },

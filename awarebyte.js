@@ -78,11 +78,12 @@
   steps.push({ type: 'credits' });
   var CLOSING = 9000;   // the series' closing, in milliseconds. The theme is cut to fit it
   // the opening credits, if this set has them. The office behind them is real: these are the places we see it from
-  var TITLES = window.AwareTitles && EP.titles ? AwareTitles(EP.titles, EP, { base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); }, mark: mark, stage: function (c, what) {
-    if (!c) { setScene(EP.scenes[0]); stage.look({ size: 'office', z: 1.16, at: OPEN, ms: 5000 }); return; }
-    var p = EP.spots[c.at].at, by = root.clientWidth > 620 ? 0.8 : 0.35, look = { size: 'close', z: 3.05, at: [p[0] - by, p[1] + by, 11] };   // a little to one side, so the name has somewhere to go
-     if (what === 'move') { look.z = 3.3; look.ms = 1500; if (!(calm && calm.matches)) stage.look(look); return; }
-    setScene(EP.scenes[0]); Object.keys(EP.people).forEach(function (id) { if (id !== c.id) stage.place(id, marked(id + '-desk')); }); stage.place(c.id, marked(c.at)); if (stage.mood) stage.mood(c.id, c.mood); for (var k in c.object || {}) thing(k, c.object[k]); stage.look(look, true);
+  var TITLES = window.AwareTitles && EP.titles ? AwareTitles(EP.titles, EP, { base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); }, mark: mark, push: function (z) { stageBox.style.transform = z > 1 ? 'scale(' + z.toFixed(4) + ')' : ''; }, stage: function (c, was) {   // set up once while a portrait covers it, and never moved: the slow push in is done to the finished picture, which any phone can manage
+    var set = function () {
+    if (!c) { setScene(EP.scenes[0]); stage.look({ size: 'office', z: 1.16, at: OPEN }, true); return; }
+    if (was) { stage.place(was.id, marked(was.id + '-desk')); for (var o in was.object || {}) thing(o, Object.keys(EP.objects[o].states)[0]); } else Object.keys(EP.people).forEach(function (id) { if (id !== c.id) stage.place(id, marked(id + '-desk')); });
+    var p = EP.spots[c.at].at, by = root.clientWidth > 620 ? 0.8 : 0.35; stage.place(c.id, marked(c.at)); if (stage.mood) stage.mood(c.id, c.mood); for (var k in c.object || {}) thing(k, c.object[k]); stage.look({ size: 'close', z: 3.05, at: [p[0] - by, p[1] + by, 11] }, true);
+    }; if (stage.together) stage.together(set); else set();
   } }) : null;
   var titled = null, heard = false, OPEN = [4.3, 3.2, 10]; try { heard = localStorage.getItem('awarebyte-sound') !== 'off'; } catch (e) {}   // on, unless the viewer turned it off. It still only starts when they press Watch
   var PACES = [['Normal', 1], ['Relaxed', 1.5], ['Brisk', 0.75], ['My own', 0]], pace = 0;
@@ -261,7 +262,7 @@
     if (voice) { if (!v) voice.pause(); else if (voice.paused && !voice.ended && heard) start1(voice); }   // a line stopped halfway carries on from there
     if (stage) { stage.pause(!v); if (stage.sound) stage.sound(heard && v ? 1 : 0); } if (v === playing) return sync(); playing = v; sync(); if (!v) return;
     var me = ++clock; last = performance.now(); requestAnimationFrame(function tick(now) {
-      if (!playing || me !== clock) return; var dt = Math.min(TITLES && steps[at].type === 'title' ? 1500 : 200, now - last);   // the credits keep up with their music, even on a slow computer
+      if (!playing || me !== clock) return; var dt = Math.min(TITLES && steps[at].type === 'title' ? 60000 : 200, now - last);   // the credits keep up with their music, even on a slow computer
       last = now;   // a new run stops an old clock, so there's only ever one
       if (left !== Infinity && !waiting) { left -= dt; if (left <= 0) tick0(); else if (TITLES && steps[at].type === 'title') TITLES.at(TITLES.length - left); }
       paint(); requestAnimationFrame(tick);
