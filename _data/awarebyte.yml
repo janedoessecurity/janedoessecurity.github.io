@@ -256,6 +256,8 @@ small:
       - { id: viktor, at: viktor-desk, mood: deadpan, colour: "#2F6A62", faces: [neutral, deadpan] }
       - { id: jane, at: security-door, mood: amused, colour: "#5B3F9A", turn: true, faces: [neutral, amused], lead: "and" }
     last: [kay, viktor, jane, alan, barbara, clive]
+    # and the seventh: two beats, taken from the shot of everybody, so the opening stays 20 seconds. Deadpan, never explained
+    also: { name: "The Printer", role: "Temporarily Operational", look: [0.62, 4.52], clear: [clive], object: { printer: fault } }
   # The recurring places. camera: { room: kay-desk } or a scene's room: looks here. What each is for is in the private series bible
   locations:
     kay-desk: { name: "Kay's desk", at: [3.1, 5.1, 12] }

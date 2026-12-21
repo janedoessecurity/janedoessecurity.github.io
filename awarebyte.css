@@ -201,7 +201,7 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 .abt-set .is-turned{--f:-1}
 .abt-set img{position:absolute;will-change:transform;right:-4cqw;bottom:-1cqh;height:104cqh;width:auto;max-width:none;transform-origin:50% 45%;transform:scale(calc(var(--z,1)*var(--f,1)),var(--z,1))}
 .abt-who{position:absolute;left:6cqw;bottom:11cqh;text-align:left;line-height:.95}.is-opening .abt-who b{display:block;color:inherit;font-weight:400;font-size:min(21cqh,11.5cqw)}
-.abt-who span{display:block;font-size:max(6cqh,15px);line-height:1.25}.abt-role{margin-top:1.6cqh}
+.abt-who span{display:block;font-size:max(6cqh,15px);line-height:1.25}.abt-role{margin-top:1.6cqh}.abt-also .abt-role{font-style:italic}
 .abt-end{--c:#5A2E8C;background:radial-gradient(circle at 50% 40%,rgba(255,214,150,.6),transparent 62%),repeating-conic-gradient(from 3.5deg at 50% 112%,rgba(255,240,210,.10) 0 7deg,transparent 7deg 14deg),var(--c)}
 .abt-all{position:absolute;inset:0;transform-origin:50% 60%;will-change:transform;transform:scale(var(--z,1))}
 .abt-all img{--h:min(54cqh,31cqw);position:absolute;width:auto;max-width:none;height:var(--h);bottom:15cqh;left:var(--x);z-index:1;transform:translateX(-50%)}

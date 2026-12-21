@@ -56,7 +56,7 @@ places:
   - { id: yubikey, name: "The YubiKey", say: "A real one. For identity research: passkeys and phishing-resistant MFA. Nothing published on it yet." }
   - { id: flipper, name: "The Flipper Zero", say: "Also real. For hardware and physical security research, once there's something worth writing up." }
   - { id: espresso, name: "The espresso machine", say: "System status: Operational. Last maintenance: Overdue. Business criticality: High." }
-  - { id: elsa, name: "Elsa", say: "Tabby. The one endpoint security problem I've decided to live with." }
+  - { id: elsa, name: "Elsa", say: "Also not my password." }
   - { id: gymbag, name: "The gym bag", say: "Physical security. Strength training in progress." }
 
 # A:\ on the original disk: the history of the project, opened from the disk on Jane's desk.

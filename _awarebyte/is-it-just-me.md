@@ -144,7 +144,7 @@ scenes:
     camera: { size: medium, of: [kay, jane, barbara, clive] }
     dialogue:
       - { caption: "Twenty minutes later.", wait: false }
-      - { speaker: jane, text: "I've checked the log. Every try failed. Nobody got in.", mood: happy, audio: /awarebyte/voices/is-it-just-me/36-jane.mp3, ms: 3700 }
+      - { speaker: jane, text: "I've been through the sign-in logs. I can't find one that worked.", mood: happy, audio: /awarebyte/voices/is-it-just-me/63-jane.mp3, ms: 3510 }
       - { speaker: kay, text: "And if one of us had an easy password?", mood: curious, audio: /awarebyte/voices/is-it-just-me/37-kay.mp3, ms: 2260 }
       - { cut: jane }
       - { speaker: jane, text: "One would've been enough. That's why there's a second lock.", mood: concerned, audio: /awarebyte/voices/is-it-just-me/38-jane.mp3, ms: 3200 }
@@ -210,7 +210,7 @@ decisions:
         then:
           - { speaker: barbara, text: "There. Nothing happened.", audio: /awarebyte/voices/is-it-just-me/58-barbara.mp3, ms: 1900 }
           - { speaker: kay, text: "That's what Viktor said.", mood: concerned, audio: /awarebyte/voices/is-it-just-me/59-kay.mp3, ms: 1140 }
-      - text: "Tell Security, even though nobody got in."
+      - text: "Tell Security, even though it failed."
         correct: true
         feedback: "Yes. One wrong password might be nothing. Security can check whether it's happening to other people too, and whether any of the tries worked. She doesn't have to be sure."
       - text: "Change her password, and get on with the morning."
@@ -237,6 +237,7 @@ behind:
     - { name: "Account lockout", about: "Too many wrong passwords and the account stops answering. It counts each account by itself, so one try on each never sets it off." }
     - { name: "Counting across accounts", about: "Jane's new alert. It asks how many different accounts are failing close together, and not how often one account has failed." }
     - { name: "Service accounts", about: "Accounts that belong to a thing, like a printer that emails its scans. They're easily forgotten, so give them long, unique passwords and only the access they need." }
+    - { name: "No evidence of", about: "Jane says she can't find a sign-in that worked, not that nobody got in. A log only shows what it was set up to record, so an honest answer says what was checked." }
   links:
     - { url: /watching-sign-ins-password-spray/, about: "My first alert missed a spray across six accounts. This is how I changed what it counts." }
     - { url: /what-account-lockout-stops/, about: "The same spray with lockout switched on. No account locked, and the new alert went off at the fourth." }

@@ -42,7 +42,7 @@ scenes:
       - { react: barbara, mood: disapproving }
       - { cut: barbara, frame: near }
       - pause: 1100
-      - { speaker: barbara, text: "I beg your pardon?", mood: disapproving, audio: /awarebyte/voices/three-strikes/05-barbara.mp3, ms: 1710, perform: "[icily polite] I beg your pardon?" }
+      - { speaker: barbara, text: "I beg your pardon?", mood: disapproving, audio: /awarebyte/voices/three-strikes/05-barbara.mp3, ms: 1730, perform: "[icily polite] I beg your pardon?" }
 
   - id: that-step
     name: "That step"
@@ -59,7 +59,7 @@ scenes:
       - { cut: viktor }
       - { speaker: viktor, text: "That is not a feature.", mood: deadpan, audio: /awarebyte/voices/three-strikes/10-viktor.mp3, ms: 1850 }
       - { cut: barbara }
-      - { speaker: barbara, text: "I prepare the payments, Alan. You release them.", audio: /awarebyte/voices/three-strikes/11-barbara.mp3, ms: 3110 }
+      - { speaker: barbara, text: "I prepare the payments, Alan. You release them.", audio: /awarebyte/voices/three-strikes/11-barbara.mp3, ms: 3120 }
       - { cut: alan }
       - { speaker: alan, text: "So we'd save a step.", mood: happy, audio: /awarebyte/voices/three-strikes/12-alan.mp3, ms: 1460 }
       - { cut: barbara, over: alan }
@@ -108,7 +108,7 @@ scenes:
       - { caption: "Ten minutes later.", wait: false }
       - { speaker: barbara, text: "It's locked again.", mood: disapproving, audio: /awarebyte/voices/three-strikes/26-barbara.mp3, ms: 1430 }
       - { cut: viktor }
-      - { speaker: viktor, text: "Somebody's trying her old password. Every two minutes.", mood: deadpan, audio: /awarebyte/voices/three-strikes/27-viktor.mp3, ms: 4480 }
+      - { speaker: viktor, text: "Something keeps failing to sign in as her. Every two minutes.", mood: deadpan, audio: /awarebyte/voices/three-strikes/58-viktor.mp3, ms: 4180 }
       - { cut: jane }
       - { speaker: jane, text: "About every two minutes?", mood: curious, audio: /awarebyte/voices/three-strikes/28-jane.mp3, ms: 1740 }
       - { cut: viktor }
@@ -118,7 +118,7 @@ scenes:
       - { speaker: barbara, text: "I am.", audio: /awarebyte/voices/three-strikes/31-barbara.mp3, ms: 660 }
       - { react: jane, mood: amused }
       - pause: 600
-      - { speaker: jane, text: "It's not a person. It's a machine. When did you change your password?", mood: keen, audio: /awarebyte/voices/three-strikes/32-jane.mp3, ms: 4280 }
+      - { speaker: jane, text: "So it might be a machine. When did you change your password?", mood: keen, audio: /awarebyte/voices/three-strikes/59-jane.mp3, ms: 3820 }
       - { speaker: barbara, text: "This morning.", audio: /awarebyte/voices/three-strikes/33-barbara.mp3, ms: 700 }
       - { cut: viktor }
       - { speaker: viktor, text: "It's coming from the old server.", mood: deadpan, audio: /awarebyte/voices/three-strikes/34-viktor.mp3, ms: 1900 }
@@ -136,7 +136,13 @@ scenes:
     camera: { size: medium, of: [barbara, clive, jane] }
     dialogue:
       - { react: clive, mood: sceptical }
-      - { speaker: clive, text: "It prints a report. Every Friday. It signs in as Barbara to do it.", mood: sceptical, audio: /awarebyte/voices/three-strikes/37-clive.mp3, ms: 5160 }
+      - { caption: "Clive goes through the old server.", wait: false }
+      - { speaker: clive, text: "Found it. There's a job on here that signs in as Barbara.", mood: sceptical, audio: /awarebyte/voices/three-strikes/60-clive.mp3, ms: 4050 }
+      - { cut: jane }
+      - { speaker: jane, text: "With her old password?", mood: curious, audio: /awarebyte/voices/three-strikes/61-jane.mp3, ms: 1300 }
+      - { react: clive, mood: tired }
+      - { cut: clive }
+      - { speaker: clive, text: "It's got it saved. It prints a report, every Friday.", mood: tired, audio: /awarebyte/voices/three-strikes/62-clive.mp3, ms: 3800 }
       - { cut: barbara }
       - { speaker: barbara, text: "So that's where they come from.", audio: /awarebyte/voices/three-strikes/38-barbara.mp3, ms: 2100 }
       - { cut: [clive, barbara] }
@@ -149,7 +155,13 @@ scenes:
       - pause: 500
       - { react: clive, mood: happy }
       - { cut: [clive, barbara] }
-      - { speaker: clive, text: "I've switched it off. Try now.", mood: happy, audio: /awarebyte/voices/three-strikes/42-clive.mp3, ms: 2360 }
+      - { speaker: clive, text: "I've switched it off.", mood: happy, audio: /awarebyte/voices/three-strikes/64-clive.mp3, ms: 1240 }
+      - { cut: viktor }
+      - pause: 500
+      - { speaker: viktor, text: "Two minutes. No failures.", mood: deadpan, audio: /awarebyte/voices/three-strikes/63-viktor.mp3, ms: 2310 }
+      - { react: clive, mood: happy }
+      - { cut: [clive, barbara] }
+      - { speaker: clive, text: "Try now.", mood: happy, audio: /awarebyte/voices/three-strikes/65-clive.mp3, ms: 840 }
       - pause: 700
       - { speaker: barbara, text: "I'm in.", audio: /awarebyte/voices/three-strikes/43-barbara.mp3, ms: 560 }
 
@@ -211,7 +223,7 @@ decisions:
           - { speaker: kay, text: "It's twenty-five past three.", mood: concerned, audio: /awarebyte/voices/three-strikes/57-kay.mp3, ms: 1830 }
 
 summary:
-  happened: "Barbara was locked out of her account on payday. An old server was still trying the password she'd just changed."
+  happened: "Barbara was locked out of her account on payday. The team traced the failures to an old server, and found a scheduled job on it that still had her old password saved."
   matters: "A locked account can be a forgotten device, somebody guessing, or somebody locking you out on purpose. You can't tell which from the message on the screen."
   do:
     - "If you're locked out and it wasn't you, tell IT or Security."
@@ -226,6 +238,7 @@ behind:
     - { name: "The catch", about: "Anybody who knows your username can lock you out by getting your password wrong on purpose. Many systems slow the guesses down or unlock by themselves after a while, for that reason." }
     - { name: "Separation of duties", about: "One person prepares a payment and another releases it. A borrowed login quietly turns two people into one." }
     - { name: "Forgotten credentials", about: "Old jobs and devices keep trying a password after it has changed. A scheduled job should have an account of its own, with only the access it needs, and never a person's." }
+    - { name: "What the log can't say", about: "A sign-in log shows which account failed, when, and usually where from. It shouldn't show the password that was tried. Regular timing suggests a program, but doesn't prove it, and attackers use programs too. Finding the job, switching it off and seeing the failures stop is what settled it." }
   links:
     - { url: /what-account-lockout-stops/, about: "I set the lab to lock an account after five wrong passwords, then tried it. After the fifth, even the right password was refused." }
     - { url: /watching-sign-ins-password-spray/, about: "The attack that lockout doesn't stop." }

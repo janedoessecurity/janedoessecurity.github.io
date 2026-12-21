@@ -88,6 +88,7 @@
   var TITLES = window.AwareTitles && EP.titles ? AwareTitles(EP.titles, EP, { base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); }, mark: mark, push: function (z) { stageBox.style.transform = z > 1 ? 'scale(' + z.toFixed(4) + ')' : ''; }, stage: function (c, was) {   // set up once while a portrait covers it, and never moved: the slow push in is done to the finished picture, which any phone can manage
     var set = function () {
     if (!c) { setScene(EP.scenes[steps[TITLE + 1].n]); stage.look({ size: 'office', z: 1.16, at: OPEN }, true); return; }
+    if (c.look) { if (was) stage.place(was.id, marked(was.id + '-desk')); (c.clear || []).forEach(function (id) { stage.place(id, marked(id + '-desk')); }); for (var j in c.object || {}) thing(j, c.object[j]); var b2 = root.clientWidth > 620 ? 0.8 : 0.35; stage.look({ size: 'close', z: 3.05, at: [c.look[0] - b2, c.look[1] + b2, 11] }, true); return; }   // not a person: the printer, framed like everybody else
     if (was) { stage.place(was.id, marked(was.id + '-desk')); for (var o in was.object || {}) thing(o, Object.keys(EP.objects[o].states)[0]); } else Object.keys(EP.people).forEach(function (id) { if (id !== c.id) stage.place(id, marked(id + '-desk')); });
     var p = EP.spots[c.at].at, by = root.clientWidth > 620 ? 0.8 : 0.35; stage.place(c.id, marked(c.at)); if (stage.mood) stage.mood(c.id, c.mood); for (var k in c.object || {}) thing(k, c.object[k]); stage.look({ size: 'close', z: 3.05, at: [p[0] - by, p[1] + by, 11] }, true);
     }; if (stage.together) stage.together(set); else set();
@@ -217,9 +218,9 @@
   }
   var voice = null;   // the line being spoken aloud, if any. It stops whenever the episode does
   function hush() { if (voice) { voice.pause(); voice = null; } }
-  var late = 0, until = 0;
+  var late = 0, idle = 0, until = 0;
   function talking() { return voice && !voice.paused && !voice.ended && voice.currentTime * 1000 < until; }   // still in the middle of their words
-  function speak(l) { hush(); late = 0; until = l.ms || 0; if (!l.audio || !heard || !playing) { if (near && playing) near.talks(l.speaker); return; } voice = fetched(l.audio); delete ready[l.audio]; start1(voice); if (near) near.talks(l.speaker, voice); soon(); }
+  function speak(l) { hush(); late = 0; idle = 0; until = l.ms || 0; if (!l.audio || !heard || !playing) { if (near && playing) near.talks(l.speaker); return; } voice = fetched(l.audio); delete ready[l.audio]; start1(voice); if (near) near.talks(l.speaker, voice); soon(); }
   // the next two recordings are fetched while this one plays, so nobody is late with their line
   var ready = {}; function soon() { var n = 0; for (var i = at + 1; i < steps.length && n < 2; i++) { var a = steps[i].line && steps[i].line.audio; if (!a) continue; n++; if (!ready[a]) ready[a] = fetched(a); } }
   // Some browsers, phones above all, only let a page make a sound if it starts while somebody is pressing something, and they decide it for each player separately. So there are only four, they all start (silently) when Watch is pressed, and then they take turns
@@ -303,8 +304,8 @@
     var me = ++clock; last = performance.now(); requestAnimationFrame(function tick(now) {
       if (!playing || me !== clock) return; var dt = Math.min(TITLES && steps[at].type === 'title' ? 60000 : 1000, now - last);   // the story keeps up with the voices, and the credits with their music, even on a slow computer
       last = now; if (capt > 0 && (capt -= dt) <= 0) where.hidden = true;   // a new run stops an old clock, so there's only ever one
-      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0 && talking() && late < 3000) { late += dt; left = 1; } if (left <= 0) { var spare = Math.min(250, -left); tick0(); if (left !== Infinity && !waiting && !done) left -= spare; }   // a slow computer's long frames don't add up to a slower episode
-          // nobody is cut off, if their recording started late
+      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0 && talking()) { if (!voice.currentTime ? idle < 8000 : late < 3000) { if (voice.currentTime) late += dt; else idle += dt; left = 1; } } if (left <= 0) { var spare = Math.min(250, -left); tick0(); if (left !== Infinity && !waiting && !done) left -= spare; }   // a slow computer's long frames don't add up to a slower episode
+          // nobody is cut off, if their recording started late: up to 3 s for a slow speaker, and, separately, up to 8 for a busy phone to start the recording at all
         else if (TITLES && steps[at].type === 'title') TITLES.at(TITLES.length - left); }
       paint(); requestAnimationFrame(tick);
     });
