@@ -104,9 +104,9 @@
   /* ---------------- the player itself ---------------- */
   var screen = document.getElementById('ab-screen'), poster = screen.querySelector('.ab-poster'), stageBox = el('div', 'ab-stage'), over = el('div', 'ab-over'), near = window.AwareShots && EP.set === 'small' ? AwareShots({ base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); } }) : null, flackBox = el('div', 'ab-flack'), authurBox = el('div', 'ab-flack'), cardBox = el('div', 'ab-card'), where = el('p', 'ab-where');
   var talk = el('div', 'ab-talk retro-well'), face = el('img', 'ab-face'), said = el('div', 'ab-said'), nameEl = el('b', 'ab-name'), text = el('p', 'ab-text'), ask = el('div', 'ab-ask retro-well'), ctrl = el('div', 'ab-ctrl'), told = el('p', 'sr-only');
-  var summary = document.getElementById('summary'), sumHome = summary.querySelector('.ab-sum'), frame, stage = null, loading = null;
+  var summary = document.getElementById('summary'), sumHome = summary.querySelector('.ab-sum'), frame, stage = null, loading = null, closeups = null;
   var capt = 0, at = 0, playing = false, left = 0, tail = null, track = null, spot = {}, mood = {}, done = false, began = false, waiting = null, last = 0, shot = null, prop = null, asked = null;
-  face.alt = ''; face.width = 90; face.height = 106; said.append(nameEl, text); text.setAttribute('aria-live', 'polite'); told.setAttribute('role', 'status');
+  face.alt = ''; face.decoding = 'sync'; face.width = 90; face.height = 106; said.append(nameEl, text); text.setAttribute('aria-live', 'polite'); told.setAttribute('role', 'status');
   var bNext = btn('retro-btn ab-next', 'Next', 'Next line', function () { step(1); }); talk.append(face, said, bNext);
   FLACK = window.Flack ? Flack.scene(flackBox, JSON.parse(document.getElementById('ab-flack').textContent), { guests: EP.guests, chats: EP.chats }) : null; AUTHUR = window.Authur ? Authur.scene(authurBox, JSON.parse(document.getElementById('ab-authur').textContent), { accounts: EP.accounts }) : null;
   var bSkip = btn('retro-btn ab-skip', 'Skip intro', 'Skip the opening credits', function () { seek(TITLE + 1, playing); root.focus({ preventScroll: true }); }); bSkip.hidden = true;
@@ -126,12 +126,22 @@
     frame = el('iframe'); frame.src = BASE + (EP.set === 'small' ? 'doe-corp-hq/small/?stage=1&' : 'doe-corp-hq/?embed=1&autoplay=0&stage=1&') + VER; frame.allow = 'autoplay'; frame.title = 'Animated picture of the Doe Corp office'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); stageBox.append(frame);
     loading = new Promise(function (ok, no) {
       var late = setTimeout(function () { no(Error('slow')); }, 25000);
-      (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; if (stage.sound) { stage.sound(0, { rain: !!EP.rain_sound, pack: EP.audio && EP.audio.pack ? BASE + String(EP.audio.pack).replace(/^\//, '') : null }); } if (stage.loaded) return Promise.race([Promise.all([stage.loaded(), titled]), new Promise(function (go) { setTimeout(go, 4000); })]).then(function () { ok(w); }); ok(w); }); })();
+      (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; if (stage.sound) { stage.sound(0, { rain: !!EP.rain_sound, pack: EP.audio && EP.audio.pack ? BASE + String(EP.audio.pack).replace(/^\//, '') : null }); } if (stage.loaded) return Promise.race([Promise.all([stage.loaded(), titled, closeups].concat(Object.keys(got).map(arrived))), new Promise(function (go) { setTimeout(go, 4000); })]).then(function () { ok(w); }); ok(w); }); })();
     });
     return loading;
   }
   // fetch the faces this episode needs, so nobody's expression arrives after their line
-  function faces() { if (EP.set !== 'small') return; if (TITLES) titled = TITLES.load(); if (near) near.load(EP); var seen = {}; steps.forEach(function (s) { var l = s.line; if (l && l.speaker && EP.people[l.speaker]) seen[portrait(l.speaker, l.mood)] = 1; }); Object.keys(seen).forEach(function (u) { new Image().src = u; }); }
+  function faces() { if (EP.set !== 'small') return; if (TITLES) titled = TITLES.load(); if (near) closeups = near.load(EP); var seen = {}; list(EP.cast).forEach(function (id) { if (EP.people[id]) seen[portrait(id)] = 1; }); steps.forEach(function (s) { var l = s.line; if (l && l.speaker && EP.people[l.speaker]) seen[portrait(l.speaker, l.mood)] = 1; }); Object.keys(seen).forEach(picture); }
+  // They're kept, so the browser can't throw them away before they're wanted
+  var got = {}; function picture(u) { if (!got[u]) { got[u] = new Image(); got[u].src = u; } return got[u]; }
+  function here(u) { return got[u] && got[u].complete && got[u].naturalWidth > 0; }
+  function arrived(u) { var i = picture(u); return new Promise(function (ok) { if (i.complete) return ok(); i.addEventListener('load', ok); i.addEventListener('error', ok); }); }
+  // The small picture is always of whoever is speaking. If the right expression is late, another one of theirs stands in for it, and if there's nothing of theirs yet it waits, empty. It never leaves the last speaker's face up
+  var wanted = ''; function portray(who, u) {
+    wanted = u; face.hidden = false; var mine = new RegExp('/' + who + '-'), put = function (v) { if (face.src !== v) face.src = v; face.style.visibility = ''; }; picture(u); if (here(u)) return put(u);
+    var other = Object.keys(got).find(function (k) { return mine.test(k) && here(k); }); if (other) put(other); else if (!mine.test(face.src)) face.style.visibility = 'hidden';
+    arrived(u).then(function () { if (wanted === u) put(u); });
+  }
   function fire(name, detail) { root.dispatchEvent(new CustomEvent('awarebyte:' + name, { bubbles: true, detail: detail || {} })); }
 
   /* ---------------- finding the way between marks on the floor ---------------- */
@@ -151,6 +161,12 @@
   // a long email on a small phone shrinks a little rather than losing its last line
   function fit() { var p = over.firstChild; if (!p) return; p.style.zoom = 1; var room = over.clientHeight - 16, k = room / p.offsetHeight; if (k < 1 && room > 60) p.style.zoom = Math.max(0.6, k); }
   if (window.ResizeObserver) new ResizeObserver(fit).observe(over);
+  // the words get as much room as the longest line needs, from the start, so the page underneath never moves while somebody's talking
+  var wide = 0; function roomy(again) {
+    if (talk.hidden || !talk.clientWidth || (!again && wide === talk.clientWidth)) return; wide = talk.clientWidth; talk.style.minHeight = ''; var t = talk.cloneNode(true), p = t.querySelector('.ab-text'), n = t.querySelector('.ab-name'), tall = 0; t.setAttribute('aria-hidden', 'true'); t.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + talk.offsetWidth + 'px'; t.querySelector('.ab-face').hidden = false; p.removeAttribute('aria-live'); root.append(t);
+    var all = steps.map(function (s) { return s.line; }); Object.keys(EP.decisions || {}).forEach(function (k) { EP.decisions[k].answers.forEach(function (a) { all = all.concat(a.then || []); }); }); all.forEach(function (l) { if (!l || !(l.text || l.action)) return; n.textContent = l.speaker ? person(l.speaker).name : ''; p.textContent = l.text || l.action; tall = Math.max(tall, t.offsetHeight); }); t.remove(); talk.style.minHeight = tall + 'px'; root.style.setProperty('--ab-words', tall + 'px');
+  }
+  if (window.ResizeObserver) new ResizeObserver(function () { roomy(); }).observe(talk); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { roomy(true); });
   // everybody has the same eight moods and one of their own. If a picture is missing, the one from their staff file will do
   function portrait(who, mood) { return EP.set === 'small' ? BASE + 'awarebyte/faces/' + who + '-' + (mood || 'neutral') + '.webp?' + VER : BASE + 'doe-corp-hq/staff/' + who + '-small.webp'; }
   face.addEventListener('error', function () { var m = /faces\/(\w+)-/.exec(face.src); if (m) face.src = BASE + 'doe-corp-hq/staff/' + m[1] + '-small.webp'; });
@@ -160,7 +176,7 @@
   function say(l) {
     var who = l && l.speaker; if (near) near.talks(null); stage.speaker(who && stage.has(who) ? who : null);
     talk.classList.toggle('is-quiet', !who); nameEl.textContent = who ? person(who).name : ''; text.textContent = !l ? '' : who ? l.text : l.action || '';
-    if (who) feel(who, l.mood); if (who && EP.people[who]) { var u = portrait(who, l.mood); if (face.src !== u) face.src = u; face.hidden = false; } else face.hidden = true;
+    if (who) feel(who, l.mood); if (who && EP.people[who]) portray(who, portrait(who, l.mood)); else { wanted = ''; face.hidden = true; }
   }
   function setScene(s) {
     stage.reset(); spot = {}; mood = {}; if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); showProp(null); say(null); cut(null); where.hidden = true; capt = 0;
@@ -195,7 +211,7 @@
   // a step in Flack. The words appear in the window and below the picture too, where they're big enough to read on a phone
   function flack(l, now) {
     var was = FLACK.isOpen(); FLACK.act(l); if (was !== FLACK.isOpen()) camera(null, now); if (now) return 0; stage.speaker(null); if (!l.text && l.flack !== 'typing' && l.flack !== 'join' && l.flack !== 'report') return lasts(l);
-    say(null); if (FLACK.heard(l) || l.flack === 'reply') { talk.classList.remove('is-quiet'); nameEl.textContent = FLACK.name(l.from) + ', on Flack'; text.textContent = l.text; if (EP.people[l.from]) { face.src = BASE + 'doe-corp-hq/staff/' + l.from + '-small.webp'; face.hidden = false; } fire('line', { line: l }); }
+    say(null); if (FLACK.heard(l) || l.flack === 'reply') { talk.classList.remove('is-quiet'); nameEl.textContent = FLACK.name(l.from) + ', on Flack'; text.textContent = l.text; if (EP.people[l.from]) portray(l.from, BASE + 'doe-corp-hq/staff/' + l.from + '-small.webp'); fire('line', { line: l }); }
     else text.textContent = l.flack === 'typing' ? FLACK.name(l.from) + ' is typing...' : l.flack === 'join' ? FLACK.name(l.from) + ' has joined the conversation.' : l.text || 'This conversation has been reported to Security.';
     return lasts(l);
   }
