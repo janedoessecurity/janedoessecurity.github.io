@@ -163,6 +163,12 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 .ab-fake { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 0 !important; }
 .ab-fake span { padding: 4px 11px; border: 1px solid #7945d6; border-radius: 3px; background: #eae2fa; color: #45217a; font-weight: 600; font-size: 14px; }
 .ab-mail-in.is-warning .ab-notice-h { color: #a8261c; }
+.ab-queue { padding: 6px 10px; color: #241b35; }
+.ab-queue p { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; margin: 0; padding: 7px 4px; border-bottom: 1px solid #d9cdee; font-size: 15px; line-height: 1.35; }
+.ab-queue p:last-child { border: 0; }
+.ab-queue .is-marked { background: #fff3c4; }
+.ab-q-from { grid-column: 1 / -1; font-size: 13px; color: #5b4a78; }
+.ab-q-state { font-size: 13px; color: #45217a; white-space: nowrap; align-self: center; }
 /* Flack, when an episode uses it. flack/flack.css draws the window */
 .ab-flack{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:2.5% 3.5%;pointer-events:none}.ab-flack>.fl-toast{position:absolute;right:3.5%;bottom:6%}
 @media (max-width:640px){.ab-flack{padding:6px}.ab-flack .fl-scene .fl-bar{min-height:24px;font-size:11px}.ab-flack .fl-scene .fl-head{padding:3px 10px}.ab-flack .fl-scene .fl-body{padding:4px 8px 8px;font-size:14px}}

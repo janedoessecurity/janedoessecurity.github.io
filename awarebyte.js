@@ -60,6 +60,11 @@
       var w = el('div', 'retro-win ab-mail'), body = el('div', 'retro-well ab-mail-in' + (s.tone ? ' is-' + s.tone : '')); if (s.heading) body.append(el('p', 'ab-notice-h', s.heading)); list(s.body).forEach(function (p) { body.append(el('p', '', p)); });
       list(s.rows).forEach(function (r) { body.append(el('p', 'ab-mail-h', [el('b', '', r[0] + ': '), r[1]])); }); if (s.buttons) body.append(fake(s.buttons)); w.append(el('div', 'retro-bar', el('span', '', s.title || 'Notice')), body); return w;
     },
+    // Clive's IT support queue. Up to five tickets, and the one the story is about can be marked
+    queue: function (s) {
+      var t = el('div', 'retro-well ab-queue', list(s.tickets).slice(0, 5).map(function (k) { return el('p', k.mark ? 'is-marked' : '', [el('span', 'ab-q-from', k.from), el('b', '', k.about), el('span', 'ab-q-state', k.state || 'New')]); }));
+      return el('div', 'retro-win ab-mail', [el('div', 'retro-bar', el('span', '', s.title || 'IT Support: Clive')), t]);
+    },
     picture: function (s) { var i = el('img', 'ab-pic'); i.src = s.src; i.alt = ''; return i; },
     keys: function (s) {
       var row = el('div', 'ab-doors'); row.style.setProperty('--n', s.doors.length);
@@ -133,7 +138,7 @@
       (links[k] || []).forEach(function (o) { var p = EP.spots[k].at, q = EP.spots[o].at, d = far[k] + Math.hypot(p[0] - q[0], p[1] - q[1]); if (far[o] === undefined || d < far[o]) { far[o] = d; from[o] = k; open.push(o); } }); }
     var out = []; for (var n = from[b]; n && n !== a; n = from[n]) out.unshift(EP.spots[n].at); return out;
   }
-  function marked(name, l) { var s = EP.spots[name]; return { at: s.at, sit: s.sit, sofa: s.sofa, face: (l && l.face) || s.face }; }
+  function marked(name, l) { var s = EP.spots[name]; return { at: s.at, sit: s.sit, sofa: s.sofa, inside: s.inside, face: (l && l.face) || s.face }; }
 
   /* ---------------- doing one step ---------------- */
   function camera(s, jump) { shot = s || shot; if (!stage || !shot) return; var c = {}; for (var k in shot) c[k] = shot[k]; if ((prop || (FLACK && FLACK.isOpen()) || (AUTHUR && AUTHUR.isOpen())) && root.clientWidth > 620) c.beside = true; stage.look(c, jump); }

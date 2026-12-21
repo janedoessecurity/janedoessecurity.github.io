@@ -254,7 +254,7 @@ small:
       - { id: clive, at: printer, mood: sceptical, colour: "#5F6B2C", faces: [tired, sceptical], object: { printer: fault } }
       - { id: barbara, at: barbara-desk, mood: disapproving, colour: "#8E2F45", faces: [neutral, disapproving] }
       - { id: viktor, at: viktor-desk, mood: deadpan, colour: "#2F6A62", faces: [neutral, deadpan] }
-      - { id: jane, at: jane-desk, mood: amused, colour: "#5B3F9A", faces: [neutral, amused], lead: "and" }
+      - { id: jane, at: security-door, mood: amused, colour: "#5B3F9A", faces: [neutral, amused], lead: "and" }
     last: [kay, viktor, jane, alan, barbara, clive]
   # The recurring places. camera: { room: kay-desk } or a scene's room: looks here. What each is for is in the private series bible
   locations:
@@ -262,7 +262,8 @@ small:
     kitchenette: { name: The kitchenette, at: [7.4, 3.9, 12] }
     alan-desk: { name: "Alan's desk", at: [3.6, 3.4, 12] }
     viktor-desk: { name: "Viktor's desk", at: [1.4, 1.6, 12] }
-    janes-office: { name: "Jane's office", at: [7.3, 1.4, 12] }
+    security-door: { name: The Security door, at: [6.2, 0.5, 13] }  # Jane works behind it. Nobody ever sees in, and Jane's Office itself is never filmed
+    spare-desk: { name: The spare desk, at: [7.3, 1.4, 12] }
     printer: { name: The printer, at: [0.8, 4.7, 12] }
     reception: { name: Reception, at: [2.35, 5.3, 11] }
     technical-desks: { name: "Viktor's and Clive's desks", at: [2.5, 1.3, 13] }
@@ -270,7 +271,7 @@ small:
     it-shelf: { name: "Clive's shelf of laptops", at: [3.35, 0.35, 11] }
   spots:
     kay-desk: { at: [3.0, 4.8], sit: true }
-    jane-desk: { at: [7.55, 0.9], sit: true }
+    spare-desk: { at: [7.55, 0.9], sit: true }        # Jane's sprites only, for now
     viktor-desk: { at: [1.3, 1.05], sit: true }
     clive-desk: { at: [3.3, 1.05], sit: true }
     barbara-desk: { at: [0.6, 3.41], sit: true }
@@ -282,7 +283,10 @@ small:
     office-middle: { at: [4.5, 2.3], face: sw }
     alan-front: { at: [4.35, 3.4], face: nw }         # across Alan's desk
     viktor-front: { at: [1.5, 2.2], face: ne }        # across Viktor's desk
-    jane-visitor: { at: [7.6, 2.1], face: ne }        # in Jane's doorway, across her desk
+    security: { at: [6.2, 0.8], inside: true }        # behind the closed door: off screen. Walk to it to go in, and from it to come out
+    security-door: { at: [6.25, 0.95], face: sw }     # just outside, facing the office
+    security-knock: { at: [6.2, 0.95], face: ne }     # about to knock
+    spare-front: { at: [7.6, 2.1], face: ne }         # across the spare desk
     kettle: { at: [7.3, 3.55], face: ne }
     kettle-side: { at: [7.9, 3.75], face: nw }        # two can talk by the kettle
     fridge: { at: [8.65, 3.65], face: ne }
@@ -302,7 +306,7 @@ small:
     kitchenette: { room: kitchenette, size: wide }
     alan-desk: { room: alan-desk, size: medium }
     viktor-desk: { room: viktor-desk, size: medium }
-    janes-office: { room: janes-office, size: wide }
+    security-door: { room: security-door, size: medium }
     printer: { room: printer, size: medium }
     reception: { room: reception, size: medium }
     technical-desks: { room: technical-desks, size: wide }
@@ -344,13 +348,13 @@ small:
         meeting-notes: { swap: { so-board-0: so-board-1 } }
         confidential: { swap: { so-board-0: so-board-2 } }
     meeting-screen:
-      name: The small screen and webcam on the kitchen table
+      name: The small screen and webcam on the breakfast bar
       states:
         "off": {}
         presenting: { swap: { so-meet-0: so-meet-1 } }
         video-call: { swap: { so-meet-0: so-meet-2 } }
     guest-wifi:
-      name: The guest Wi-Fi card on the kitchen table
+      name: The guest Wi-Fi card on the breakfast bar
       states:
         normal: {}
         sticker: { swap: { so-wifi-0: so-wifi-1 } }

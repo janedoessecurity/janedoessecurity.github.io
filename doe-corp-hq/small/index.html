@@ -196,14 +196,22 @@ const DESKS={};
 function desk(who,x,y,art,monitor,bits,turned){
   const w=turned?.66:1.21, h=turned?1.22:.66, b=[x,y,x+w,y+h]; BLOCKS.push(b); thing(art,x,y,.925,0,b).solid=1; thing(monitor,x,y,.93,0,b).mon=who; let mug=0;
   for(const [n,dx,dy,d,up=9.1] of bits){ const t=thing(n,x+dx,y+dy,d,up,b); if(/mug|cup/.test(n)&&!mug++){ t.mug=who; t.where='desk'; } }
-  const seat=turned?[x-.25,y+.66]:[x+.55,y-.25]; DESKS[who]={seat,turned,screen:turned?[x+.34,y+.92]:[x+.3,y+.3],lamp:turned?[x+.3,y+.3]:[x+(who==='jane'?1.03:.65),y+.2],out:turned?[x-.3,y+1.5]:[x+1.5,y-.3]}; into.push({chair:who,n:turned?'so-chair':who==='clive'?'so-chair-clive':who==='jane'?'so-chair-jane':'chair',x:seat[0],y:seat[1],k:seat[0]+seat[1],up:0,box:[seat[0]-.2,seat[1]-.2,seat[0]+.2,seat[1]+.2]}); }
+  const seat=turned?[x-.25,y+.66]:[x+.55,y-.25]; DESKS[who]={seat,turned,screen:turned?[x+.34,y+.92]:[x+.3,y+.3],lamp:turned?[x+.3,y+.3]:[x+(who==='jane'&&!STAGE?1.03:.65),y+.2],out:turned?[x-.3,y+1.5]:[x+1.5,y-.3]}; into.push({chair:who,n:turned?'so-chair':who==='clive'?'so-chair-clive':who==='jane'&&!STAGE?'so-chair-jane':'chair',x:seat[0],y:seat[1],k:seat[0]+seat[1],up:0,box:[seat[0]-.2,seat[1]-.2,seat[0]+.2,seat[1]+.2]}); }
 // Elsa. Mostly asleep. Now and then she lifts her head to look at something, usually Barry
 const elsa=()=>{ if(still) return 'so-elsa-0'; const u=now%197; return u<6?'so-elsa-2':'so-elsa-'+((now/2.3|0)%2); };
+/* AwareByte is never filmed in Jane's own room. Her room is about the person behind the site, and the programme is about the office. So the set has no such room: there's a closed door in the back wall
+   that says SECURITY, and Jane works behind it. She comes out, she goes in, people knock, and nobody ever sees inside. Bowie and Elsa live in Jane's Office and nowhere else. The rule is in the series bible.
+   The desk in the open is a spare one, for whoever needs it */
+const DOORSTEP=[6.2,.8], WITHIN=[6.2,.12]; let ajar=0, swung=0;
+function doorNow(){ const via=STAFF.some(p=>p.via&&p.is==='walk'&&p.y<1.15&&Math.abs(p.x-6.2)<.4), dt=Math.min(.2,Math.max(0,now-swung)); swung=now; ajar=Math.max(0,Math.min(1,ajar+(via?1:-1)*dt*3.4)); const k=ajar<.2?0:ajar<.75?1:2; this.box=k?[6.5,.2,6.6,.93]:[5.82,0,6.62,.23]; return 'so-door-'+k; }
+const OPEN=()=>{ desk('jane',7,1.15,'staff-desk-0','so-screens-jane',[['desk-lamp',1.15,.1,.95]]); solid('radiator',7.42,.18,.1,1.05,.14); solid('plant',8.62,.5,.1,.1,.1); BLOCKS.push([8.42,.3,8.85,.75]);
+  thing('so-door-frame',6.56,0,.05,0,[5.75,0,6.65,.2]); thing('so-door-0',6.56,0,.45,0,[5.82,0,6.62,.23]).anim=doorNow;
+  const b=[6.75,.2,7.2,.6]; thing('canary-cage',6.9,.38,.05,13,b); into.push({bird:true,n:'canary-bird-left',x:6.9,y:.38,k:7.34,up:13,box:b}); thing('canary-bars',6.9,.38,.07,13,b); };
 const JANES=mine=>{ desk('jane',7,1.15,'so-desk-jane','so-screens-jane',[['so-bankers',1.03,.2,.95],['so-mug-jane',.47,.52,.97]]); thing('so-rug',7.55,2.22,-3); solid(mine?'jo-bookcase':'so-bookcase',5.84,.2,.2,.8,.45); solid(mine?'so-lab-rack':'so-plain-rack',8.36,.22,.2,.56,.44); solid('so-locker',8.4,.84,.2,.48,.42); solid('so-low-table',5.85,.82,.3,.5,.66); if(mine) thing('so-typewriter',5.87,.86,.5,9.5,[5.85,.82,6.35,1.48]); else thing('jane-books',5.92,.98,.5,9.5,[5.85,.82,6.35,1.48]);   // her own things stay in her own room
   // Elsa on the sill, Bowie's blanket, the gym bag, and coffee, a sensible distance from anything electrical
-  thing('so-elsa-0',7.86,.16,.05,13.1,[7.7,.05,8.05,.28]).anim=elsa; thing('so-blanket',7.95,2.22,-2.9); solid('so-gymbag',8.5,1.36,.1,.16,.32); solid('so-coffee',8.48,2.2,.2,.42,.36);
+  if(mine){ thing('so-elsa-0',7.86,.16,.05,13.1,[7.7,.05,8.05,.28]).anim=elsa; thing('so-blanket',7.95,2.22,-2.9); } solid('so-gymbag',8.5,1.36,.1,.16,.32); solid('so-coffee',8.48,2.2,.2,.42,.36);
   const b=[6.75,.2,7.2,.6]; thing('canary-cage',6.9,.38,.05,13,b); into.push({bird:true,n:'canary-bird-left',x:6.9,y:.38,k:7.34,up:13,box:b}); thing('canary-bars',6.9,.38,.07,13,b); };
-JANES(false);
+STAGE?OPEN():JANES(false);
 desk('viktor',.75,1.3,'so-desk-viktor','so-screens-viktor',[['desk-lamp',1.15,.1,.95],['own-mini',.30,.58,.97],['mug-viktor',.40,.50,.97],['mug-viktor',.36,.10,.94]]);
 desk('clive',2.75,1.3,'staff-desk-4','so-monitor-clive',[['desk-lamp',1.15,.1,.95],['mug-clive',.35,.42,.97]]);
 desk('barbara',.85,2.75,'so-desk-barbara','so-monitor-barbara',[['desk-lamp',.1,.12,.94],['cup-barbara',.42,.2,.96]],true);
@@ -214,11 +222,11 @@ solid('server-rack-0',4.83,.25,.2,.8,.74); thing('radiator',.95,.18); solid('pri
 solid('so-itshelf-0',2.72,.17,.2,1.26,.30); solid('so-cabinet',.2,3.80,.2,.30,.30); thing('so-clock',.35,3.98,.22,9.7,[.2,3.8,.5,4.1]); solid('so-parcels',2.04,5.24,.3,.34,.40); solid('shred-bin',.2,5.06,.3,.36,.32); BLOCKS.push([4.74,2.62,5.62,2.98]); thing('so-board-0',4.78,2.78,.4,0,[4.78,2.66,5.6,2.96]).solid=1; thing('so-ap',0,2.385,.05,31.6); thing('so-photo',0,5.52,.05,2.6); thing('so-reader',2.17,6.4,41,.4,[2.1,6.35,2.24,6.45]);
 Object.assign(thing('boss-mug',.5,4.55,.53,17,[.2,4.35,.9,5]),{mug:'alan',where:'printer'});
 solid('plant',4.45,.5,.1,.1,.1); BLOCKS.push([4.25,.3,4.7,.75]);
-thing('so-wall-side',0,0,5.5,0,[5.63,0,5.77,2.7]); thing('so-wall-front',0,0,9.15,0,[5.63,2.63,9,2.77]); thing('so-wall-low',0,0,40,0,[0,6.4,9,6.5]);
-BLOCKS.push([5.6,0,5.8,1.55],[5.6,2.45,5.8,2.8],[5.6,2.6,9,2.8],[5.83,2.8,8.35,3.35]); thing('so-counter',5.83,2.8,.9,0,[5.83,2.8,8.35,3.35]).solid=1; thing('radio',6,2.9,1,13.4,[5.83,2.8,8.35,3.35]); solid('fridge',8.43,2.8,1.1,.5,.6);
-solid('so-sofa',5.45,4.2,1.05,.6,1.5); thing('wiki-lamp',5.5,5.95,.2); BLOCKS.push([5.35,5.8,5.65,6.1]); solid('table',6.95,4.55,.75,.9,.9); { const on=[6.95,4.55,7.85,5.45]; thing('so-meet-0',7.17,4.86,.5,8,on); thing('so-wifi-0',7.58,4.80,.52,8,on); thing('tin',7.47,5.13,.7,8,on); } solid('wood-chair',8.1,4.85,.1,.35,.35); thing('so-blind',0,0,.02);
+if(!STAGE) thing('so-wall-side',0,0,5.5,0,[5.63,0,5.77,2.7]); thing('so-wall-front',0,0,9.15,0,[5.63,2.63,9,2.77]); thing('so-wall-low',0,0,40,0,[0,6.4,9,6.5]);
+if(!STAGE) BLOCKS.push([5.6,0,5.8,1.55],[5.6,2.45,5.8,2.8]); BLOCKS.push([5.6,2.6,9,2.8],[5.83,2.8,8.35,3.35]); thing('so-counter',5.83,2.8,.9,0,[5.83,2.8,8.35,3.35]).solid=1; thing('radio',6,2.9,1,13.4,[5.83,2.8,8.35,3.35]); solid('so-fridge',8.43,2.8,1.1,.5,.6);
+solid('so-sofa',5.45,4.2,1.05,.6,1.5); thing('wiki-lamp',5.5,5.95,.2); BLOCKS.push([5.35,5.8,5.65,6.1]); solid('so-breakfast-bar',6.8,4.72,.95,1.38,.47); { const on=[6.8,4.72,8.18,5.19]; thing('so-meet-0',7.22,4.97,.5,12.6,on); thing('so-wifi-0',7.98,4.95,.52,12.6,on); thing('tin',7.62,5.0,.51,12.6,on); } for(const x of [7.05,7.52,8.02]) thing('so-stool',x,x>8?5.50:5.42,.12,0,[x-.15,5.27,x+.15,5.62]).solid=1; BLOCKS.push([6.88,5.2,8.2,5.66]); thing('so-blind',0,0,.02);
 // Jane's Office: the same furniture in the same places, then the things you'd only notice once you were inside
-into=JANE; { const n=BLOCKS.length; JANES(true); BLOCKS.length=n; }
+into=JANE; if(!STAGE){ const n=BLOCKS.length; JANES(true); BLOCKS.length=n; }
 { const t=[5.85,.82,6.35,1.48], d=[7,1.15,8.21,1.81]; thing('jo-certs',0,0,5.8,0,[5.6,0,5.8,1.5]); thing('jo-disk',6.2,1.36,.35,9.5,t); thing('jo-notebook',7.62,1.5,.4,9.2,d); thing('jane-books',6.02,.26,.3,25.6,[5.84,.2,6.64,.65]); thing('jo-files',8.44,.88,.3,10.4,[8.4,.84,8.88,1.26]); }
 
 /* ---- weather and light ---- */
@@ -241,7 +249,7 @@ const outside=h=>AMB.on&&AMB.set.look?AMB.set.look:sky||(h<8||h>=16?'evening':Ma
 // cloud going over: 0 is a break in it, 1 is the thickest
 const cloud=()=>still?.5:.5+.3*Math.sin(now/41)+.2*Math.sin(now/17+1.3);
 const VIEWS={
-  main:{name:'Doe Corp',things:OFFICE,shell:'so-shell',low:'so-wall-low',frame:[21,45,256,168],wins:[['y',1.35],['y',3.4],['x',1.55],['x',3.9],['x',7.7]],floor:[[0,0],[FW,FD]]},
+  main:{name:'Doe Corp',things:OFFICE,shell:STAGE?'so-shell-open':'so-shell',low:'so-wall-low',frame:[21,45,256,168],wins:[['y',1.35],['y',3.4],['x',1.55],['x',3.9],['x',7.7]],floor:[[0,0],[FW,FD]]},
   jane:{name:"Jane's Office",things:JANE,shell:'jo-shell',low:null,frame:[94,51,112,94],wins:[['x',7.7]],floor:[[5.64,0],[FW,2.7]]}};
 const onWall=(a,u,z)=>a==='y'?P(0,u,z):P(u,0,z);
 const path=(g,pts)=>{ g.beginPath(); pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p)); g.closePath(); };
@@ -279,15 +287,16 @@ function prepare(){ SHARP=S; shelve(); LAMPS=lamplight();
   [SHADE,g]=buffer(); screen(g,g=>{ g.fillStyle=jane&&!L.dark?(L.sun?'#c6c2c4':'#b3b0b5'):L.amb; g.fillRect(0,0,g.canvas.width,g.canvas.height); }); g.globalCompositeOperation='lighter';
   // daylight comes from the windows, and falls away into the room
   for(const [a,c] of V.wins){ const k=L.win*(a==='y'&&c===3.4?.6:1)*(jane?.8:1); for(const [out,z,r,m] of [[.15,18,.95,.42],[.95,0,1.45,.85],[2.1,0,2.2,.42]]) a==='y'?pool(g,out,c,z,r,k*m,L.day,.62):pool(g,c,out,z,r,k*m,L.day,.62); }
-  const some=STAFF.some(p=>lit(p.id)), on=Object.entries(DESKS).filter(([w])=>lit(w)&&(!jane||w==='jane')); for(const [w,d] of on){ const [x,y]=d.lamp, mine=w==='jane'; pool(g,x,y+.1,6,mine?1.35:1.55,L.lamps*(jane?.8:1),WARM); if(mine) pool(g,x,y-.05,9,.6,L.lamps*.5,WARM,.5); }
-  if(jane){ if(on.length) pool(g,8.0,1.2,9,1.5,L.lamps*.45,WARM); } else { if(some){ pool(g,5.8,5.8,14,2.3,L.floor,WARM); pool(g,7.3,3.9,8,2,L.hall,WARM); } pool(g,5.2,.9,14,1.2,L.rack,COOL); } pool(g,8.6,.75,12,.9,L.rack*1.1,VIOLET);
+  const some=STAFF.some(p=>lit(p.id)), on=Object.entries(DESKS).filter(([w])=>lit(w)&&(!jane||w==='jane')); for(const [w,d] of on){ const [x,y]=d.lamp, mine=w==='jane'&&!STAGE; pool(g,x,y+.1,6,mine?1.35:1.55,L.lamps*(jane?.8:1),WARM); if(mine) pool(g,x,y-.05,9,.6,L.lamps*.5,WARM,.5); }
+  if(jane){ if(on.length) pool(g,8.0,1.2,9,1.5,L.lamps*.45,WARM); } else { if(some){ pool(g,5.8,5.8,14,2.3,L.floor,WARM); pool(g,7.3,3.9,8,2,L.hall,WARM); for(const i of [0,1,2]) pool(g,7.03+i*.46,4.95,12.6,.62,L.lamps*.75,WARM,.7); pool(g,7.5,5.2,0,1.5,L.floor*.6,WARM); } pool(g,5.2,.9,14,1.2,L.rack,COOL); } if(!STAGE) pool(g,8.6,.75,12,.9,L.rack*1.1,VIOLET);
   if(jane){ pool(g,5.78,1.11,26.5,.55,L.brass*1.5,WARM,1.05); pool(g,5.78,1.11,21,.8,L.brass*.6,WARM,1.1); }
   // the soft shadow everything makes where it meets the floor
   g.globalCompositeOperation='multiply'; g.save(); floorOnly(g); for(const [blur,a,o] of [[3.4,.40,.06],[1.2,.34,.01]]) soft(g,blur,m=>{ m.fillStyle=`rgba(44,34,66,${a})`; for(const t of V.things) if(t.solid){ const [x0,y0,x1,y1]=t.box; path(m,[P(x0-o,y0-o),P(x1+o,y0-o),P(x1+o,y1+o),P(x0-o,y1+o)]); m.fill(); } }); g.restore();
   inRoom(g);
-  [GLOW,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [w,d] of on){ const [x,y]=d.lamp, mine=w==='jane'; pool(g,x,y,14,.5,L.halo*(jane?.5:1)*(mine?.6:1),WARM,.8); if(mine) pool(g,x,y,13.4,.34,L.halo*.95,GREEN,.7); pool(g,...d.screen,14,.42,L.crt,w==='jane'?'196,178,255':w==='viktor'?'120,235,200':w==='clive'?'255,214,140':'176,206,255',.9); }
+  [GLOW,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [w,d] of on){ const [x,y]=d.lamp, mine=w==='jane'&&!STAGE; pool(g,x,y,14,.5,L.halo*(jane?.5:1)*(mine?.6:1),WARM,.8); if(mine) pool(g,x,y,13.4,.34,L.halo*.95,GREEN,.7); pool(g,...d.screen,14,.42,L.crt,w==='jane'?'196,178,255':w==='viktor'?'120,235,200':w==='clive'?'255,214,140':'176,206,255',.9); }
   if(!jane) for(const u of [.45,1.3,2.15]) if(some) pool(g,5.83+u,3.32,11,.42,L.halo*.62,WARM,.8);   // the strip under the kitchen worktop
-  if(!jane){ if(some) pool(g,5.5,5.95,27,.8,L.halo*1.15,WARM,.8); pool(g,5.2,.7,14,.8,L.rack*.3,COOL,.8); } else pool(g,5.82,1.11,30.5,.30,L.brass*.75,WARM,.8); pool(g,8.6,.6,16,.6,L.rack*.6,VIOLET,.9);
+  if(!jane&&some) for(const i of [0,1,2]) pool(g,7.03+i*.46,4.95,19.2,.5,L.halo*.95,WARM,.8);   // the three lamps over the breakfast bar
+  if(!jane){ if(some) pool(g,5.5,5.95,27,.8,L.halo*1.15,WARM,.8); pool(g,5.2,.7,14,.8,L.rack*.3,COOL,.8); } else pool(g,5.82,1.11,30.5,.30,L.brass*.75,WARM,.8); if(!STAGE) pool(g,8.6,.6,16,.6,L.rack*.6,VIOLET,.9);
   // sunshine: the shape of each back window on the floor, and a faint shaft on the way down. It comes and goes with the cloud
   SUN=null; if(L.sun){ [SUN,g]=buffer(); g.globalCompositeOperation='lighter'; for(const [a,c] of V.wins) if(a==='x'){ const at=(u,z)=>[u+.034*z,.12+.078*z]; g.save(); floorOnly(g); soft(g,1.7,m=>{ m.fillStyle=`rgba(${L.beam||'255,208,132'},${L.sun})`; for(const [u0,u1] of [[c-.8,c-.06],[c+.06,c+.8]]) for(const [z0,z1] of [[14,22],[23.6,27.4]]){ path(m,[at(u0,z0),at(u1,z0),at(u1,z1),at(u0,z1)].map(q=>P(...q))); m.fill(); } }); g.restore();
       const [x0,y0]=P(c,.1,21), [x1,y1]=P(...at(c,21)), f=g.createLinearGradient(x0,y0,x1,y1); f.addColorStop(0,`rgba(255,232,186,${L.sun*.30})`); f.addColorStop(1,'rgba(255,232,186,0)'); g.fillStyle=f; path(g,[P(c-.8,.1,27.4),P(c+.8,.1,27.4),P(...at(c+.8,27.4)),P(...at(c+.8,14)),P(...at(c-.8,14)),P(c-.8,.1,14)]); g.fill(); } inRoom(g); }
@@ -430,16 +439,16 @@ function frameOf(p){ if(STAGE){ const a=acted(p); if(a) return a; } const t=now+
   if(p.listen){ const v=t%4.7; return `${DESKS[p.id].turned||p.id==='clive'||p.id==='jane'?'so-':''}${p.id}-type-${v<.16?5:p.listen===2?6:4}`; }
   const u=t%p.reads, f=u<6?(t*5|0)%4:u<8.4?0:u<8.55?5:u<10.6?4:u<14&&p.id!=='clive'?6:u<14.2?5:0; return `${DESKS[p.id].turned||p.id==='clive'||p.id==='jane'?'so-':''}${p.id}-type-${f}`; }
 // Jane's screen: monitoring most of the time, engineering now and then. When she's away it locks, and after hours it's off
-const DARK=t=>t.mon==='jane'&&ART?.['so-saver-jane-0']?(lit('jane')?((now/300|0)%3===2?'so-screens-jane-1':t.n):onShift(person('jane'))?'so-saver-jane-'+(still?0:(now/3|0)%2):'so-dark-jane'):lit(t.mon)?t.n:t.n.startsWith('so-')?'so-dark-'+t.mon:'rk-monitor-off';
+const DARK=t=>STAGE&&t.mon==='jane'?(person('jane').is==='desk'?t.n:'so-dark-jane'):t.mon==='jane'&&ART?.['so-saver-jane-0']?(lit('jane')?((now/300|0)%3===2?'so-screens-jane-1':t.n):onShift(person('jane'))?'so-saver-jane-'+(still?0:(now/3|0)%2):'so-dark-jane'):lit(t.mon)?t.n:t.n.startsWith('so-')?'so-dark-'+t.mon:'rk-monitor-off';
 /* ---- the office dog. Comes in with Jane and goes home with Jane. Mostly asleep somewhere warm ---- */
-const NAPS=[{at:[7.95,2.22],side:'b',w:5},{at:[6.93,.62],side:'a',w:3},{at:[6.75,2.2],side:'b',w:3},{at:[2.4,.62],side:'b',w:2}];
+const NAPS=[{at:[7.95,2.22],side:'b',w:5},{at:[6.93,.62],side:'a',w:3},{at:[6.75,2.2],side:'b',w:3}]; // all of them in Jane's room. He doesn't come out of it, and he's only drawn when you're in there
 const DOG={id:'dog',is:'nap',x:7.95,y:2.22,spot:NAPS[0],side:'b',dir:'sw',way:[],step:0,until:0,t:0,then:null,stuck:0};
-const jane=()=>person('jane'), settleDog=()=>{ const n=NAPS[DOG.spot?NAPS.indexOf(DOG.spot):0]||NAPS[0]; Object.assign(DOG,{leaving:false,stuck:0,is:here(jane())?'nap':'gone',spot:n,side:n.side,x:n.at[0],y:n.at[1],t:now,until:now+rnd(60,160),way:[]}); };
+const jane=()=>person('jane'), settleDog=()=>{ const n=NAPS[DOG.spot?NAPS.indexOf(DOG.spot):0]||NAPS[0]; Object.assign(DOG,{leaving:false,stuck:0,is:!STAGE&&here(jane())?'nap':'gone',spot:n,side:n.side,x:n.at[0],y:n.at[1],t:now,until:now+rnd(60,160),way:[]}); };
 function trot(to,then){ const way=route([DOG.x,DOG.y],to,'jane'); if(!way) return false; DOG.way=[...way,to]; DOG.is='walk'; DOG.then=then; DOG.spot=null; return true; }
 const lieDown=n=>()=>{ Object.assign(DOG,{is:'nap',spot:n,side:n.side,t:now,until:now+rnd(90,260)}); }, bed=()=>{ const ok=NAPS.filter(n=>n!==DOG.last&&!STAFF.some(p=>here(p)&&p.is!=='desk'&&Math.hypot(p.x-n.at[0],p.y-n.at[1])<.6)), bag=ok.flatMap(n=>Array(n.w).fill(n)), n=pick(bag.length?bag:[NAPS[0]]); DOG.last=n; return n; };
 const toBed=()=>{ const n=bed(); if(!trot(n.at,lieDown(n))) lieDown(n)(); }, stand=(s,then)=>{ DOG.is='stand'; DOG.until=now+s; DOG.then=then; };
-function dogLives(dt){ const j=jane(); if(DOG.is==='gone'){ if(here(j)&&j.y<5.6&&j.is==='walk'||j.is==='desk'&&here(j)){ [DOG.x,DOG.y]=[1.7,6.95]; trot([1.7,6.1],toBed); DOG.way=[[1.7,6.1]]; } return; }
-  if(!DOG.leaving&&(j.is==='walk'&&j.to==='away'||j.is==='gone')){ DOG.leaving=true; trot([1.5,6.1],()=>{ DOG.is='gone'; DOG.leaving=false; }); DOG.way.push([1.5,6.95]); return; }
+function dogLives(dt){ if(STAGE) return; const j=jane(); if(DOG.is==='gone'){ if(here(j)&&(j.is==='desk'||j.x>5.8&&j.y<2.6)){ [DOG.x,DOG.y]=[5.95,2]; DOG.is='stand'; toBed(); } return; }
+  if(!DOG.leaving&&(j.is==='walk'&&j.to==='away'||j.is==='gone')){ DOG.leaving=true; const off=()=>{ DOG.is='gone'; DOG.leaving=false; }; if(!trot([5.95,2],off)) off(); return; }
   if(DOG.is==='walk'){ const d0=DIRS.find(d=>d[2]===DOG.dir), o=STAFF.find(p=>here(p)&&(p.is==='walk'||p.is==='stand')&&apart(p,DOG)<.5&&(p.x-DOG.x)*d0[0]+(p.y-DOG.y)*d0[1]>.1); if(o&&DOG.stuck<2.5){ DOG.stuck+=dt; return; } if(!o) DOG.stuck=0; let left=dt*.95; DOG.step+=dt*9; while(left>0&&DOG.way.length){ const [x,y]=DOG.way[0], dx=x-DOG.x, dy=y-DOG.y, d=Math.hypot(dx,dy); if(d>.06) DOG.dir=DIRS[Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3)][2]; if(d<=left){ DOG.x=x; DOG.y=y; left-=d; DOG.way.shift(); } else { DOG.x+=dx/d*left; DOG.y+=dy/d*left; left=0; } } if(!DOG.way.length) DOG.then(); return; }
   if(DOG.is==='stand'||DOG.is==='bow'){ if(now>DOG.until) DOG.then(); return; }
   // asleep. Sometimes Jane getting up is worth following, as far as the door. Otherwise it's a stretch, and somewhere else to lie
@@ -470,9 +479,9 @@ function steam(g){ const k=STAFF.find(p=>p.where==='kettle'); if(!k||still) retu
 function guest(g,n,x,y,up=0){ if(ART[n]||V===VIEWS.main) return put(g,n,x,y,up); const a=ART,i=IMG,k=K,f=q; [ART,IMG,K,q]=[SHEETS.office.art,SHEETS.office.img,6,SHEETS.office.q]; put(g,n,x,y,up); [ART,IMG,K,q]=[a,i,k,f]; }
 function draw(){
   G.setTransform(S,0,0,S,OX,OY); G.imageSmoothingQuality='high'; weather(now*1000); lighthouse(G); G.drawImage(BACK,...bounds()); if(V===VIEWS.main) clock(G); if(MOOD()?.festive) fairyLights(G); if(TOUR.on) tourFloor(G);
-  const inside=V===VIEWS.jane, L=LOOKS[look], list=(EXTRA.length?V.things.concat(EXTRA).sort((a,b)=>a.k-b.k):V.things).filter(t=>t.n!=='so-rug'&&(!t.festive||MOOD()?.festive)&&!(t.chair&&person(t.chair).is==='desk')&&!(t.mug&&(MUG[t.mug]||'desk')!==t.where)), folk=STAFF.filter(p=>here(p)&&(!inside||(p.x>5.75&&p.y<2.65))).map(p=>({p,n:frameOf(p),x:p.x,y:p.y})).concat(DOG.is==='gone'||inside&&!(DOG.x>5.75&&DOG.y<2.65)?[]:[{p:DOG,n:dogFrame(),x:DOG.x,y:DOG.y}]).sort((a,b)=>a.x+a.y-b.x-b.y), slot=new Map();
+  const inside=V===VIEWS.jane, L=LOOKS[look], list=(EXTRA.length?V.things.concat(EXTRA).sort((a,b)=>a.k-b.k):V.things).filter(t=>t.n!=='so-rug'&&(!t.festive||MOOD()?.festive)&&!(t.chair&&person(t.chair).is==='desk')&&!(t.mug&&(MUG[t.mug]||'desk')!==t.where)), folk=STAFF.filter(p=>here(p)&&(!inside||(p.x>5.75&&p.y<2.65))).map(p=>({p,n:frameOf(p),x:p.x,y:p.y})).concat(DOG.is==='gone'||!inside||!(DOG.x>5.75&&DOG.y<2.65)?[]:[{p:DOG,n:dogFrame(),x:DOG.x,y:DOG.y}]).sort((a,b)=>a.x+a.y-b.x-b.y), slot=new Map();
   for(const f of folk){ const [l,r]=wide(f.n,f.x,f.y); let i=list.findIndex(t=>{ if(f.p.is==='sit'&&t.n==='so-sofa') return false; if(f.p.is==='desk'&&t.chair) return false; const [a,b]=wide(t.n,t.x,t.y); return a<r&&b>l&&(f.x<=t.box[0]+.02||f.y<=t.box[1]+.02)&&!(f.x>t.box[2]||f.y>t.box[3]); }); if(i<0) i=list.length-1; if(!slot.has(i)) slot.set(i,[]); slot.get(i).push(f); f.box=[l,r]; }
-  list.forEach((t,i)=>{ for(const f of slot.get(i)||[]){ const [X,Y]=P(f.x,f.y); G.globalAlpha=Math.max(0,Math.min(1,(6.9-f.y)/.5)); if(f.p.is!=='desk'&&f.p.is!=='sit'){ const nap=f.p.is==='nap'; G.fillStyle='rgba(42,22,74,.30)'; G.beginPath(); G.ellipse(X+.6,Y+(nap?.5:0),nap?5.2:4.2,nap?2.7:2.1,0,0,7); G.fill(); } guest(G,f.n,f.x,f.y,STAGE&&!still&&!STG.paused&&SAYING&&SAYING.id===f.p.id?Math.max(0,Math.sin(now*8))*.22:0); G.globalAlpha=1; }
+  list.forEach((t,i)=>{ for(const f of slot.get(i)||[]){ const [X,Y]=P(f.x,f.y); G.globalAlpha=Math.max(0,Math.min(1,(6.9-f.y)/.5,f.p.via?(f.y-.14)/.22:1)); if(f.p.is!=='desk'&&f.p.is!=='sit'){ const nap=f.p.is==='nap'; G.fillStyle='rgba(42,22,74,.30)'; G.beginPath(); G.ellipse(X+.6,Y+(nap?.5:0),nap?5.2:4.2,nap?2.7:2.1,0,0,7); G.fill(); } guest(G,f.n,f.x,f.y,STAGE&&!still&&!STG.paused&&SAYING&&SAYING.id===f.p.id?Math.max(0,Math.sin(now*8))*.22:0); G.globalAlpha=1; }
     if(t.chair) put(G,t.n+'~',t.x,t.y); if(t.bird){ const b=barry(); guest(G,b.n,t.x+b.x,t.y-b.x,t.up+b.up); } else guest(G,inside&&DRAWER.at&&t.n==='so-locker'?'jo-drawer-'+DRAWER.at:t.anim?t.anim():t.mon?DARK(t):t.festive?'rk-tree-'+(still?0:(now/2.4|0)%2):SWAP[t.n]||t.n,t.x,t.y,t.up); if(t.n==='so-counter') steam(G); else if(BOOKS&&t.n==='jo-bookcase') G.drawImage(BOOKS,...bounds()); });
   alive(G); G.save(); G.globalCompositeOperation='multiply'; G.drawImage(SHADE,...bounds()); G.globalCompositeOperation='screen'; G.drawImage(GLOW,...bounds()); if(SUN){ G.globalAlpha=1-.6*cloud(); G.drawImage(SUN,...bounds()); G.globalAlpha=1; } G.restore();
   if(!L.dark) screen(G,g=>{ g.fillStyle=`rgba(44,54,82,${.13*cloud()})`; g.fillRect(0,0,cv.width,cv.height); }); if(TOUR.on) tourOver(G); else if(SAYING){ const f=folk.find(f=>f.p.id===SAYING.id); if(f) bubble(G,SAYING.text,P(f.x,f.y,(f.p.is==='desk'||f.p.is==='sit'?23:27)+(STAGE?1:0)),STAGE?.85:1); }
@@ -511,8 +520,8 @@ let GLIDE=null;
 function glide(){ const to=frame(V), from={S,OX,OY}; GLIDE=null; if(still){ fit(); return; } const t0=performance.now(), me=GLIDE={}; const step=()=>{ if(GLIDE!==me) return; const u=Math.min(1,(performance.now()-t0)/900), e=u*u*(3-2*u), z=from.S*Math.pow(to.S/from.S,e), k=Math.abs(to.S-from.S)<.01?e:(z-from.S)/(to.S-from.S), w=k*to.S/z, mid=(f,n,o)=>(n/2-f[o])/f.S;
     const X=mid(from,cv.width,'OX')+(mid(to,cv.width,'OX')-mid(from,cv.width,'OX'))*w, Y=mid(from,cv.height,'OY')+(mid(to,cv.height,'OY')-mid(from,cv.height,'OY'))*w; S=z; OX=cv.width/2-X*z; OY=cv.height/2-Y*z; if(u<1){ draw(); requestAnimationFrame(step); } else { GLIDE=null; ({S,OX,OY}=to); if(Math.abs(SHARP/S-1)>.08) prepare(); draw(); } }; requestAnimationFrame(step); }
 const SHEETS={};
-async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=8a7bcb421e`;
-  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=8a7bcb421e`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
+async function sheet(name,half){ const had=SHEETS[name]; if(had&&(had.q===1||half)) return had; const i=new Image(); i.src=`art/${name}${half?'-half':''}.webp?v=413639550f`;
+  const [d]=await Promise.all([had||fetch(`art/${name}.json?v=413639550f`).then(r=>{ if(!r.ok) throw r.status; return r.json(); }),i.decode()]); return SHEETS[name]={art:d.art||d.sprites,k:d.k,img:i,q:half?.5:1}; }
 async function ready(view){ const o=await sheet('office',frame(VIEWS.main).S<=3.4), s=view===VIEWS.jane?await sheet('close'):o; return s; }
 const wear=(view,s)=>{ V=view; ART=s.art; IMG=s.img; K=s.k; q=s.q; };
 // from one view to the other: both share the same floor plan, so the camera moves in and the closer drawing fades up in exactly the same place
@@ -655,7 +664,7 @@ function soundscape(x){
   const LIKE={open:'sting',close:'end',steps:'step'}, cue=n=>{ if(play(n)) return; const m=CUES[n]?n:LIKE[n]; if(m) CUES[m](); };
   beat(); return {out,beat,drawer,cue,quiet}; }
 const spot=e=>{ const d=cv.width/innerWidth; return [(e.clientX*d-OX)/S,(e.clientY*d-OY)/S]; };
-const at=e=>{ const [x,y]=spot(e); let best=null, bd=1e9; const jane=V===VIEWS.jane; if(DOG.is!=='gone'&&(!jane||DOG.x>5.75&&DOG.y<2.65)){ const [X,Y]=P(DOG.x,DOG.y,3), v=Math.hypot((x-X)/6,(y-Y)/5); if(v<1){ bd=v; best={thing:THEDOG,tip:THEDOG.name}; } }
+const at=e=>{ const [x,y]=spot(e); let best=null, bd=1e9; const jane=V===VIEWS.jane; if(jane&&DOG.is!=='gone'){ const [X,Y]=P(DOG.x,DOG.y,3), v=Math.hypot((x-X)/6,(y-Y)/5); if(v<1){ bd=v; best={thing:THEDOG,tip:THEDOG.name}; } }
   for(const p of STAFF){ if(!here(p)||jane&&!(p.x>5.75&&p.y<2.65)) continue; const [X,Y]=P(p.x,p.y,10), v=Math.hypot((x-X)/6,(y-Y)/11); if(v<1&&v<bd){ bd=v; best={who:p.id,tip:FILES[p.id]?.name}; } }
   if(jane) for(const o of PLACED()){ const [X,Y]=P(...o.at), v=Math.hypot((x-X)/o.r[0],(y-Y)/o.r[1]); if(v<1&&v<bd){ bd=v; best={thing:o,tip:o.name}; } }
   else if(!best){ const u=(y/8+x/16)/2, w=(y/8-x/16)/2; const inRoom=u>5.7&&u<9&&w>0&&w<2.7, onBack=x>P(5.7,0)[0]&&x<P(9,0)[0]&&y<(x/2)&&y>x/2-36; if(inRoom||onBack) best={door:true,tip:"Visit Jane's Office"}; }
@@ -681,7 +690,7 @@ into=OFFICE; thing('rk-tree-0',.50,.52,.1).festive=1; OFFICE.sort((a,b)=>a.k-b.k
    the player on the page around it (awarebyte.js in the blog) says who stands where, who walks, where the camera looks, which light it is and which sound plays.
    The calls are the same as the big building's stage, so one player drives either. Nothing here talks to the lab, and nothing it shows is live */
 if(STAGE){
-  document.body.classList.add('staged'); cv.tabIndex=-1; cv.setAttribute('aria-hidden','true'); DAY.part='work'; DAY.from=now; settle();
+  document.body.classList.add('staged'); cv.tabIndex=-1; cv.setAttribute('aria-hidden','true'); DAY.part='work'; DAY.from=now; settle(); { const j=person('jane'); j.act=true; j.is='gone'; j.inside=true; }
   // the episode's names for the light. rain is the series' usual: a wet weekday morning
   const LIGHTS={rain:'morning',morning:'morning',day:'morning',afternoon:'day',sunny:'bright',bright:'bright',golden:'golden',late:'evening',evening:'evening',incident:'incident',winter:'winter',november:'november',dawn:'dawn'};
   // how close, against the whole office: the series' framing conventions, in the bible
@@ -689,11 +698,11 @@ if(STAGE){
   let shot=null, talker=null, anim=0; const props=new Map();
   let gathering=false; const redraw=()=>{ if(ART&&!moving&&!gathering){ ROOM=''; draw(); } };
   const castOf=()=>STAFF.filter(p=>p.act&&here(p));
-  const put1=(p,s)=>{ p.act=true; p.way=[]; p.end=null; p.aside=0; p.stuck=0; p.holds=s.holds||null; p.to=null; const seat=DESKS[p.id].seat;
+  const put1=(p,s)=>{ p.via=false; p.inside=!!s.inside; if(p.inside){ p.act=true; p.is='gone'; p.way=[]; p.end=null; return; } p.act=true; p.way=[]; p.end=null; p.aside=0; p.stuck=0; p.holds=s.holds||null; p.to=null; const seat=DESKS[p.id].seat;
     if(s.sit&&Math.hypot(s.at[0]-seat[0],s.at[1]-seat[1])<.35){ p.is='desk'; [p.x,p.y]=seat; p.where=null; }
     else if(s.sofa&&PLACES[s.sofa]){ p.is='sit'; p.where=s.sofa; [p.x,p.y]=PLACES[s.sofa].sit; }
     else { p.is='stand'; [p.x,p.y]=s.at; p.where=null; p.until=1e9; if(s.face) p.dir=s.face; } };
-  STG.put=(p,e)=>{ if(e.leave){ p.is='gone'; return; } put1(p,e); };
+  STG.put=(p,e)=>{ if(e.leave&&!e.inside){ p.is='gone'; return; } put1(p,e); };
   // everybody near whoever is talking looks at them, unless the script has turned them on purpose. Somebody at a desk stops typing
   function attend(){ const sp=talker&&person(talker);
     for(const p of STAFF){ const near=sp&&here(sp)&&p!==sp&&apart(p,sp)<2.6;
@@ -724,7 +733,7 @@ if(STAGE){
   STG.cut=()=>{};
   window.DoeStage={ set:'small', ready:new Promise(done=>{ const go=()=>ART&&!moving?done():setTimeout(go,60); go(); }).then(()=>Promise.all([sheet('cast').then(c=>{ CAST=c; }),sheet('sharp').then(f=>{ asked=true; FINE=f; })]).catch(()=>{}).then(()=>{ prepare(); redraw(); })),   // the larger drawings first, so nothing sharpens in the middle of a scene
     /** everybody back at their own desk, no props, nobody talking */
-    reset(){ if(SOUND.room) SOUND.room.quiet(); props.clear(); EXTRA.length=0; for(const n in SWAP) delete SWAP[n]; talker=null; SAYING=null; for(const p of STAFF){ p.holds=null; p.mood=null; idle(p); p.act=true; p.fixed=false; p.listen=0; p.end=null; } settleDog(); redraw(); },
+    reset(){ if(SOUND.room) SOUND.room.quiet(); props.clear(); EXTRA.length=0; for(const n in SWAP) delete SWAP[n]; talker=null; SAYING=null; for(const p of STAFF){ p.holds=null; p.mood=null; idle(p); p.act=true; p.fixed=false; p.listen=0; p.end=null; p.via=false; } put1(person('jane'),{inside:true}); settleDog(); redraw(); },
     /** several changes, and one drawing at the end */
     together(f){ gathering=true; try{ f(); } finally { gathering=false; redraw(); } },
     has:id=>!!person(id), rooms:()=>[], free:(x,y)=>!!free[Math.floor(y/C)*NX+Math.floor(x/C)],
@@ -734,8 +743,8 @@ if(STAGE){
     /** walks there by the office's own route, round the furniture. pts from the player are ignored. Returns how long it takes, in milliseconds */
     walk(id,pts,end,o={}){ const p=person(id); if(!p) return 0; p.act=true; p.fixed=false; p.listen=0; const from=p.is==='desk'?DESKS[p.id].seat:p.is==='sit'?PLACES[p.where].at:[p.x,p.y];
       if(still||o.now){ put1(p,end); if(o.leave) p.is='gone'; redraw(); return 0; }
-      if(!here(p)){ [p.x,p.y]=[1.7,6.6]; } else [p.x,p.y]=from; const way=route([p.x,p.y],end.at,p.id); if(!way){ put1(p,end); redraw(); return 0; }
-      way.push(end.at); p.way=way; p.is='walk'; p.where=null; p.end={...end,leave:o.leave}; p.step=p.step||0; let L=0, a=[p.x,p.y]; for(const q of way){ L+=Math.hypot(q[0]-a[0],q[1]-a[1]); a=q; } return L/PACE[p.id][0]*1000; },
+      const out=p.inside&&!here(p); p.inside=false; if(!here(p)) [p.x,p.y]=out?WITHIN:[1.7,6.6]; else [p.x,p.y]=from; const way=route(out?DOORSTEP:[p.x,p.y],end.inside?DOORSTEP:end.at,p.id); p.via=out||!!end.inside; if(!way){ put1(p,end); redraw(); return 0; }
+      if(out) way.unshift(DOORSTEP); way.push(...(end.inside?[DOORSTEP,WITHIN]:[end.at])); p.way=way; p.is='walk'; p.where=null; p.end={...end,leave:o.leave}; p.step=p.step||0; let L=0, a=[p.x,p.y]; for(const q of way){ L+=Math.hypot(q[0]-a[0],q[1]-a[1]); a=q; } return L/PACE[p.id][0]*1000; },
     settle(){ for(const p of STAFF) if(p.end){ const e=p.end; p.end=null; STG.put(p,e); } attend(); redraw(); },
     face(id,f){ const p=person(id); if(p&&f){ p.dir=f; p.fixed=true; redraw(); } },
     /** something in their hands: tea, or nothing. They keep it until they sit down at a desk */
