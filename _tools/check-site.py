@@ -258,8 +258,8 @@ def private_guide(name):
     return p.read_text() if p.is_file() else Anything()
 
 SOUNDS = ("sting", "mail", "click", "key", "question", "mug", "printer", "step", "end", "open", "close", "steps", "kettle")   # made by the small office's sound, in small.html
-LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "late", "evening", "winter", "november", "dawn", "incident")
-MOODS = {"neutral", "happy", "amused", "curious", "concerned", "sheepish", "surprised", "tired"}; OWN = {"jane": "keen", "alan": "pitch", "viktor": "deadpan", "clive": "sceptical", "barbara": "disapproving", "kay": "mischief"}   # the faces in awarebyte/faces/
+LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "autumn", "spring", "late", "evening", "winter", "november", "dawn", "incident")
+MOODS = {"neutral", "happy", "amused", "curious", "concerned", "sheepish", "surprised", "tired", "confused", "frustrated", "disbelief", "focused", "disappointed", "relieved", "fond"}; OWN = {"jane": "keen", "alan": "pitch", "viktor": "deadpan", "clive": "sceptical", "barbara": "disapproving", "kay": "mischief"}   # the faces in awarebyte/faces/
 
 def episodes(site):
     """AwareByte: every person, room, mark, object and state an episode names has to exist, and a published one has to be finished."""
@@ -318,7 +318,7 @@ def episodes(site):
         def steps(lines, where, pos, deep=False):
             total = 0
             for n, l in enumerate(lines or [], 1):
-                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur", "react", "hold_mug") if k in l]
+                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur", "react", "hold_mug", "cut") if k in l]
                 if len(kinds) != 1: wrong.append(f"{at}: {w} should do one thing, and does {' and '.join(kinds) or 'nothing the player knows'}"); continue
                 k = kinds[0]
                 if l.get("mood") or k == "react":
@@ -330,8 +330,14 @@ def episodes(site):
                 if k == "speaker":
                     wrong.extend(named(l["speaker"], w))
                     if not l.get("text"): wrong.append(f"{at}: {w} has nobody's words in it: add `text:`")
-                if k in ("speaker", "action"): total += 900 + len(l.get("text") or l.get("action") or "") * 60 + (l.get("hold") or 0)
-                if k == "caption": total += 2600
+                m2 = pos.setdefault("moods", {}); shot2 = pos.setdefault("shot", [])
+                if k in ("speaker", "react"): m2[l[k]] = l.get("mood") or "neutral"
+                if k == "camera" or (k == "show" and l["show"] != "none"): shot2[:] = []
+                if k == "cut": shot2[:] = [] if l["cut"] == "none" else [l["cut"]] if isinstance(l["cut"], str) else l["cut"]; [wrong.extend(named(x, w)) for x in shot2]
+                if k in ("cut", "speaker", "react"): wrong.extend(f"{at}: {w}: {x} is in a close shot looking {m2.get(x, 'neutral')}, and there's no awarebyte/shots/{x}-{m2.get(x, 'neutral')}.webp" for x in shot2 if not (site / f"awarebyte/shots/{x}-{m2.get(x, 'neutral')}.webp").is_file())
+                if k == "speaker" and l.get("ms"): total += l["ms"] + 180 + (l.get("hold") or 0)
+                elif k in ("speaker", "action"): total += 900 + len(l.get("text") or l.get("action") or "") * 60 + (l.get("hold") or 0)
+                if k == "caption" and l.get("wait") is not False: total += 2600
                 if k == "pause": total += l["pause"]
                 if k == "sound" and l["sound"] not in SOUNDS: wrong.append(f"{at}: {w}: there's no sound called {l['sound']}. There's {', '.join(SOUNDS)}")
                 if k == "camera": wrong.extend(shot(l["camera"] if isinstance(l["camera"], dict) else l, w))
@@ -370,7 +376,7 @@ def episodes(site):
                     used.append(l["decision"]); total += 15000
                     if deep or l["decision"] not in (ep["decisions"] or {}): wrong.append(f"{at}: {w} asks {l['decision']}, which isn't under `decisions:`")
             return total
-        wrong, used, length, ids = [], [], 10000 if small else 7400, []   # the opening and the ending
+        wrong, used, length, ids = [], [], 29000 if small else 7400, []   # the opening and the ending
         for p in ep["cast"] or []: wrong.extend(named(p, "`cast:`"))
         for s in ep["scenes"] or []:
             w = f"scene {s.get('id')}"; ids.append(s.get("id")); pos = {p: f"{p}-desk" for p in ep["people"]}

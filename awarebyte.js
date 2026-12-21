@@ -78,14 +78,16 @@
   };
 
   /* ---------------- the episode as one list of steps ---------------- */
-  var steps = [{ type: 'title' }], starts = [];
-  EP.scenes.forEach(function (s, i) { starts.push(steps.length); steps.push({ type: 'scene', scene: s, n: i }); s.dialogue.forEach(function (d) { steps.push({ type: 'line', line: d, n: i }); }); });
+  // a first scene marked `cold: true` plays before the credits
+  var steps = EP.scenes[0].cold ? [] : [{ type: 'title' }], starts = [];
+  EP.scenes.forEach(function (s, i) { if (i === 1 && EP.scenes[0].cold) steps.push({ type: 'title' }); starts.push(steps.length); steps.push({ type: 'scene', scene: s, n: i }); s.dialogue.forEach(function (d) { steps.push({ type: 'line', line: d, n: i }); }); });
   steps.push({ type: 'credits' });
+  var TITLE = steps.findIndex(function (s) { return s.type === 'title'; }), CREDITS = steps.length - 1;
   var CLOSING = 9000;   // the series' closing, in milliseconds. The theme is cut to fit it
   // the opening credits, if this set has them. The office behind them is real: these are the places we see it from
   var TITLES = window.AwareTitles && EP.titles ? AwareTitles(EP.titles, EP, { base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); }, mark: mark, push: function (z) { stageBox.style.transform = z > 1 ? 'scale(' + z.toFixed(4) + ')' : ''; }, stage: function (c, was) {   // set up once while a portrait covers it, and never moved: the slow push in is done to the finished picture, which any phone can manage
     var set = function () {
-    if (!c) { setScene(EP.scenes[0]); stage.look({ size: 'office', z: 1.16, at: OPEN }, true); return; }
+    if (!c) { setScene(EP.scenes[steps[TITLE + 1].n]); stage.look({ size: 'office', z: 1.16, at: OPEN }, true); return; }
     if (was) { stage.place(was.id, marked(was.id + '-desk')); for (var o in was.object || {}) thing(o, Object.keys(EP.objects[o].states)[0]); } else Object.keys(EP.people).forEach(function (id) { if (id !== c.id) stage.place(id, marked(id + '-desk')); });
     var p = EP.spots[c.at].at, by = root.clientWidth > 620 ? 0.8 : 0.35; stage.place(c.id, marked(c.at)); if (stage.mood) stage.mood(c.id, c.mood); for (var k in c.object || {}) thing(k, c.object[k]); stage.look({ size: 'close', z: 3.05, at: [p[0] - by, p[1] + by, 11] }, true);
     }; if (stage.together) stage.together(set); else set();
@@ -96,18 +98,19 @@
   var speed = function () { return PACES[pace][1] || 1; };
   // how long something stays up. The site check works out an episode's length with the same sums
   var FLACK, AUTHUR;   // set up below, and only if the episode uses it
+  var GAP = 180;   // the breath between two people talking, in milliseconds. A recorded line lasts exactly as long as the recording, and anything longer is a `hold:` or a `pause:` somebody chose
   function lasts(l) { return l.authur ? (l.text ? 900 + l.text.length * 60 : 0) * speed() + (l.hold || 0) : l.flack ? (l.flack === 'typing' ? l.for || 1800 : l.text ? 900 + l.text.length * 60 : l.flack === 'join' || l.flack === 'report' ? 2600 : 0) * speed() + (l.hold || 0) : l.speaker || l.action ? (900 + String(l.text || l.action).length * 60 + (l.hold || 0)) * speed() : l.caption ? 2600 * speed() : l.pause || 0; }
 
   /* ---------------- the player itself ---------------- */
-  var screen = document.getElementById('ab-screen'), poster = screen.querySelector('.ab-poster'), stageBox = el('div', 'ab-stage'), over = el('div', 'ab-over'), flackBox = el('div', 'ab-flack'), authurBox = el('div', 'ab-flack'), cardBox = el('div', 'ab-card'), where = el('p', 'ab-where');
+  var screen = document.getElementById('ab-screen'), poster = screen.querySelector('.ab-poster'), stageBox = el('div', 'ab-stage'), over = el('div', 'ab-over'), near = window.AwareShots && EP.set === 'small' ? AwareShots({ base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); } }) : null, flackBox = el('div', 'ab-flack'), authurBox = el('div', 'ab-flack'), cardBox = el('div', 'ab-card'), where = el('p', 'ab-where');
   var talk = el('div', 'ab-talk retro-well'), face = el('img', 'ab-face'), said = el('div', 'ab-said'), nameEl = el('b', 'ab-name'), text = el('p', 'ab-text'), ask = el('div', 'ab-ask retro-well'), ctrl = el('div', 'ab-ctrl'), told = el('p', 'sr-only');
   var summary = document.getElementById('summary'), sumHome = summary.querySelector('.ab-sum'), frame, stage = null, loading = null;
-  var at = 0, playing = false, left = 0, tail = null, track = null, spot = {}, done = false, began = false, waiting = null, last = 0, shot = null, prop = null, asked = null;
+  var capt = 0, at = 0, playing = false, left = 0, tail = null, track = null, spot = {}, mood = {}, done = false, began = false, waiting = null, last = 0, shot = null, prop = null, asked = null;
   face.alt = ''; face.width = 90; face.height = 106; said.append(nameEl, text); text.setAttribute('aria-live', 'polite'); told.setAttribute('role', 'status');
   var bNext = btn('retro-btn ab-next', 'Next', 'Next line', function () { step(1); }); talk.append(face, said, bNext);
   FLACK = window.Flack ? Flack.scene(flackBox, JSON.parse(document.getElementById('ab-flack').textContent), { guests: EP.guests, chats: EP.chats }) : null; AUTHUR = window.Authur ? Authur.scene(authurBox, JSON.parse(document.getElementById('ab-authur').textContent), { accounts: EP.accounts }) : null;
-  var bSkip = btn('retro-btn ab-skip', 'Skip intro', 'Skip the opening credits', function () { seek(starts[0], playing); root.focus({ preventScroll: true }); }); bSkip.hidden = true;
-  cardBox.hidden = where.hidden = ask.hidden = true; screen.append(stageBox, flackBox, authurBox, over, where, cardBox, bSkip);
+  var bSkip = btn('retro-btn ab-skip', 'Skip intro', 'Skip the opening credits', function () { seek(TITLE + 1, playing); root.focus({ preventScroll: true }); }); bSkip.hidden = true;
+  cardBox.hidden = where.hidden = ask.hidden = true; screen.append(stageBox, near ? near.box : '', flackBox, authurBox, over, where, cardBox, bSkip);
   var bPlay = btn('retro-btn ab-play', 'Play', '', function () { toggle(); }), bBack = btn('retro-btn ab-icon', pixels(ICONS.back, ''), 'Previous scene', function () { hop(-1); }), bOn = btn('retro-btn ab-icon', pixels(ICONS.on, ''), 'Next scene', function () { hop(1); }),
     bAgain = btn('retro-btn ab-icon', pixels(ICONS.again, ''), 'Start again', function () { seek(0, true); }), bPace = btn('retro-btn ab-pace', '', '', function () { pace = (pace + 1) % PACES.length; try { localStorage.setItem('awarebyte-pace', PACES[pace][0]); } catch (e) {} sync(); told.textContent = 'Reading speed: ' + PACES[pace][0]; }),
     bFull = btn('retro-btn ab-full', 'Full screen', '', full),
@@ -127,7 +130,7 @@
     return loading;
   }
   // fetch the faces this episode needs, so nobody's expression arrives after their line
-  function faces() { if (EP.set !== 'small') return; if (TITLES) titled = TITLES.load(); var seen = {}; steps.forEach(function (s) { var l = s.line; if (l && l.speaker && EP.people[l.speaker]) seen[portrait(l.speaker, l.mood)] = 1; }); Object.keys(seen).forEach(function (u) { new Image().src = u; }); }
+  function faces() { if (EP.set !== 'small') return; if (TITLES) titled = TITLES.load(); if (near) near.load(EP); var seen = {}; steps.forEach(function (s) { var l = s.line; if (l && l.speaker && EP.people[l.speaker]) seen[portrait(l.speaker, l.mood)] = 1; }); Object.keys(seen).forEach(function (u) { new Image().src = u; }); }
   function fire(name, detail) { root.dispatchEvent(new CustomEvent('awarebyte:' + name, { bubbles: true, detail: detail || {} })); }
 
   /* ---------------- finding the way between marks on the floor ---------------- */
@@ -150,13 +153,16 @@
   // everybody has the same eight moods and one of their own. If a picture is missing, the one from their staff file will do
   function portrait(who, mood) { return EP.set === 'small' ? BASE + 'awarebyte/faces/' + who + '-' + (mood || 'neutral') + '.webp?' + VER : BASE + 'doe-corp-hq/staff/' + who + '-small.webp'; }
   face.addEventListener('error', function () { var m = /faces\/(\w+)-/.exec(face.src); if (m) face.src = BASE + 'doe-corp-hq/staff/' + m[1] + '-small.webp'; });
+  // a close shot: `cut: jane` or `cut: [jane, kay]`, left to right. The next camera step, prop or scene goes back to the office. Faces follow the moods in the script
+  function cut(who, room) { if (near) near.show(who ? list(who).map(function (id) { return { id: id, mood: mood[id] }; }) : null, steps[at] && steps[at].n !== undefined ? EP.scenes[steps[at].n].light || EP.light : EP.light); }
+  function feel(id, m) { mood[id] = m || 'neutral'; if (stage.mood) stage.mood(id, m); if (near) near.mood(id, mood[id]); }
   function say(l) {
-    var who = l && l.speaker; stage.speaker(who && stage.has(who) ? who : null);
+    var who = l && l.speaker; if (near) near.talks(null); stage.speaker(who && stage.has(who) ? who : null);
     talk.classList.toggle('is-quiet', !who); nameEl.textContent = who ? person(who).name : ''; text.textContent = !l ? '' : who ? l.text : l.action || '';
-    if (who && stage.mood) stage.mood(who, l.mood); if (who && EP.people[who]) { var u = portrait(who, l.mood); if (face.src !== u) face.src = u; face.hidden = false; } else face.hidden = true;
+    if (who) feel(who, l.mood); if (who && EP.people[who]) { var u = portrait(who, l.mood); if (face.src !== u) face.src = u; face.hidden = false; } else face.hidden = true;
   }
   function setScene(s) {
-    stage.reset(); spot = {}; if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); showProp(null); say(null); where.hidden = true;
+    stage.reset(); spot = {}; mood = {}; if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); showProp(null); say(null); cut(null); where.hidden = true; capt = 0;
     Object.keys(EP.people).forEach(function (id) { spot[id] = id + '-desk'; });
     Object.keys(s.cast || {}).forEach(function (id) { var m = s.cast[id]; if (m === 'away') stage.hide(id); else { stage.place(id, marked(m)); spot[id] = m; } });
     Object.keys(EP.objects).forEach(function (id) { thing(id, (s.objects || {})[id] || Object.keys(EP.objects[id].states)[0]); });
@@ -166,16 +172,17 @@
   // does it, and says how long to stay. `now` skips to the end of anything that takes time, for jumping about
   function act(l, room, now) {
     if (l.hold_mug) { if (stage.hold) stage.hold(l.hold_mug, l.empty ? null : 'tea'); return 0; }
-    if (l.react) { if (stage.mood) stage.mood(l.react, l.mood); return 0; }   // somebody says nothing, and you can tell
-    if (now && l.speaker && stage.mood) stage.mood(l.speaker, l.mood);
-    if (l.speaker || l.action) { if (!now) { say(l); fire('line', { line: l }); speak(l); } return now ? 0 : (l.audio && l.ms && heard ? Math.max(l.ms + 350, 900) * speed() : lasts(l)); }
-    if (l.caption) { if (!now) { say(null); where.textContent = l.caption; where.hidden = false; tail = function () { where.hidden = true; }; told.textContent = l.caption; } return now ? 0 : lasts(l); }
+    if (l.react) { feel(l.react, l.mood); return 0; }   // somebody says nothing, and you can tell
+    if (now && l.speaker) feel(l.speaker, l.mood);
+    if (l.cut) { cut(l.cut === 'none' ? null : l.cut); return 0; }
+    if (l.speaker || l.action) { if (!now) { say(l); fire('line', { line: l }); speak(l); } return now ? 0 : (l.audio && l.ms && heard ? Math.max(l.ms + GAP, 700) + (l.hold || 0) + (speed() > 1 ? 500 : 0) : lasts(l)); }
+    if (l.caption) { if (!now) { say(null); where.textContent = l.caption; where.hidden = false; told.textContent = l.caption; if (l.wait === false) capt = lasts(l); else tail = function () { where.hidden = true; }; } return now || l.wait === false ? 0 : lasts(l); }   // wait: false lets the scene start underneath it
     if (l.flack) return flack(l, now);
     if (l.authur) { AUTHUR.act(l); camera(null, now); if (now) return 0; if (l.text) { stage.speaker(null); say(null); text.textContent = l.text; } else if (l.alt) told.textContent = l.alt; return lasts(l); }   // somebody's account in AUTHur
     if (l.sound) { if (!now) cue(l.sound); return 0; }
     if (l.pause) { if (!now) { stage.speaker(null); } return now ? 0 : l.pause; }
-    if (l.camera) { camera(shotOf(l.camera, l, room), now); return 0; }
-    if (l.show) { if (!now && (!prop || prop.show !== l.show)) cue(l.show === 'email' ? 'mail' : l.show === 'keys' ? 'key' : l.show === 'phone' ? 'click' : ''); showProp(l); camera(null, now); return 0; }
+    if (l.camera) { cut(null); camera(shotOf(l.camera, l, room), now); return 0; }
+    if (l.show) { if (l.show !== 'none') cut(null); if (!now && (!prop || prop.show !== l.show)) cue(l.show === 'email' ? 'mail' : l.show === 'keys' ? 'key' : l.show === 'phone' ? 'click' : ''); showProp(l); camera(null, now); return 0; }
     if (l.turn) { stage.face(l.turn, l.face); return 0; }
     if (l.effects) { stage.effects(l.effects); return 0; }
     if (l.object) { thing(l.object, l.state); return 0; }
@@ -193,7 +200,10 @@
   }
   var voice = null;   // the line being spoken aloud, if any. It stops whenever the episode does
   function hush() { if (voice) { voice.pause(); voice = null; } }
-  function speak(l) { hush(); if (!l.audio || !heard || !playing) return; voice = new Audio(BASE + String(l.audio).replace(/^\//, '')); start1(voice); }
+  var late = 0;
+  function speak(l) { hush(); late = 0; if (!l.audio || !heard || !playing) { if (near && playing) near.talks(l.speaker); return; } voice = ready[l.audio] || new Audio(BASE + String(l.audio).replace(/^\//, '')); delete ready[l.audio]; start1(voice); if (near) near.talks(l.speaker, voice); soon(); }
+  // the next two recordings are fetched while this one plays, so nobody is late with their line
+  var ready = {}; function soon() { var n = 0; for (var i = at + 1; i < steps.length && n < 2; i++) { var a = steps[i].line && steps[i].line.audio; if (!a) continue; n++; if (!ready[a]) { ready[a] = new Audio(BASE + String(a).replace(/^\//, '')); ready[a].preload = 'auto'; } } }
   // play() also fails when a line is skipped before it starts. Only forget the recording if it's still the one being spoken
   function start1(a) { a.play().catch(function (e) { if (voice === a && e.name !== 'AbortError') voice = null; }); }
   function cue(n) { if (n) setTimeout(function () { if (stage && stage.cue && playing && heard) stage.cue(n); }, 60); }   // after the step has started playing, so a sound never comes from a paused episode
@@ -209,9 +219,9 @@
   }
   function enter(i) {   // start step i, with everything before it already in place
     at = i; tail = null; var s = steps[i]; root.dataset.step = s.type;
-    if (s.type === 'title' && TITLES) { left = TITLES.length; stage.look({ size: 'office' }, true); card('opening'); cue('open'); }
+    if (s.type === 'title' && TITLES) { cut(null); where.hidden = true; capt = 0; say(null); showProp(null); left = TITLES.length; stage.look({ size: 'office' }, true); card('opening'); cue('open'); }
     else if (s.type === 'title') { setScene(EP.scenes[0]); stage.look({ size: 'building' }, true); card('title'); left = 3200; }
-    else if (s.type === 'credits') { say(null); showProp(null); if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); card('credits'); left = EP.set === 'small' ? CLOSING : 4200; if (EP.set === 'small') stage.look({ size: 'office', ms: 3000 }); cue(EP.set === 'small' ? 'close' : 'end'); fire('credits'); }
+    else if (s.type === 'credits') { say(null); cut(null); showProp(null); if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); card('credits'); left = EP.set === 'small' ? CLOSING : 4200; if (EP.set === 'small') stage.look({ size: 'office', ms: 3000 }); cue(EP.set === 'small' ? 'close' : 'end'); fire('credits'); }
     else { card(null); if (s.type === 'scene') { dip(); setScene(s.scene); left = EP.set === 'small' ? 450 : 250; fire('scene', { scene: s.scene.id }); } else if (s.line.decision) { left = Infinity; question(s.line.decision); } else left = act(s.line, EP.scenes[s.n].room); }
     waiting = !PACES[pace][1] && s.type === 'line' && (s.line.speaker || s.line.action || s.line.caption || ((s.line.flack || s.line.authur) && s.line.text)); sync();
   }
@@ -233,7 +243,7 @@
   }
   function advance() { if (at >= steps.length - 1) return ended(true); enter(at + 1); if (left === 0 && !waiting) tick0(); }
   function tick0() { var guard = 0; while (left <= 0 && !waiting && !done && !asked && guard++ < 50) { finishStep(); if (track) branch(); else { if (at >= steps.length - 1) { ended(true); return; } enter(at + 1); } } }
-  function hop(d) { var n = steps[at].n; if (n === undefined) n = at === 0 ? -1 : EP.scenes.length; if (d < 0 && at - starts[n] > 4) d = 0; var t = n + d; if (done && d < 0) t = EP.scenes.length - 1; if (t >= EP.scenes.length) seek(steps.length - 1); else seek(t < 0 ? 0 : starts[t]); }
+  function hop(d) { var n = steps[at].n; if (at === TITLE) { if (d > 0) return seek(TITLE + 1); n = TITLE ? 1 : -1; } else if (n === undefined) n = EP.scenes.length; if (d < 0 && at - starts[n] > 4) d = 0; var t = n + d; if (done && d < 0) t = EP.scenes.length - 1; if (t >= EP.scenes.length) seek(steps.length - 1); else seek(t < 0 ? 0 : starts[t]); }
 
   /* ---------------- the question ---------------- */
   function question(id) {
@@ -265,11 +275,12 @@
   var clock = 0;
   function run(v) {
     if (voice) { if (!v) voice.pause(); else if (voice.paused && !voice.ended && heard) start1(voice); }   // a line stopped halfway carries on from there
-    if (stage) { stage.pause(!v); if (stage.sound) stage.sound(heard && v ? 1 : 0); } if (v === playing) return sync(); playing = v; sync(); if (!v) return;
+    if (near) near.pause(!v); if (stage) { stage.pause(!v); if (stage.sound) stage.sound(heard && v ? 1 : 0); } if (v === playing) return sync(); playing = v; sync(); if (!v) return;
     var me = ++clock; last = performance.now(); requestAnimationFrame(function tick(now) {
-      if (!playing || me !== clock) return; var dt = Math.min(TITLES && steps[at].type === 'title' ? 60000 : 200, now - last);   // the credits keep up with their music, even on a slow computer
-      last = now;   // a new run stops an old clock, so there's only ever one
-      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0) tick0(); else if (TITLES && steps[at].type === 'title') TITLES.at(TITLES.length - left); }
+      if (!playing || me !== clock) return; var dt = Math.min(TITLES && steps[at].type === 'title' ? 60000 : 1000, now - last);   // the story keeps up with the voices, and the credits with their music, even on a slow computer
+      last = now; if (capt > 0 && (capt -= dt) <= 0) where.hidden = true;   // a new run stops an old clock, so there's only ever one
+      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0 && voice && !voice.paused && !voice.ended && late < 900) { late += dt; left = 1; } if (left <= 0) tick0();   // nobody is cut off, if their recording started late
+        else if (TITLES && steps[at].type === 'title') TITLES.at(TITLES.length - left); }
       paint(); requestAnimationFrame(tick);
     });
   }
@@ -281,7 +292,7 @@
   }
   function ended(v) {
     if (v === done) return; done = v; root.classList.toggle('is-done', v);
-    if (v) { hush(); run(false); say(null); card(null); asked = null; ask.hidden = talk.hidden = true; screen.before(sumHome); told.textContent = 'The end. Here is the summary.'; fire('end'); var h = sumHome.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); var r = root.getBoundingClientRect(); if (r.top < 0) root.scrollIntoView({ block: 'start' }); }
+    if (v) { hush(); run(false); say(null); cut(null); card(null); asked = null; ask.hidden = talk.hidden = true; screen.before(sumHome); told.textContent = 'The end. Here is the summary.'; fire('end'); var h = sumHome.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); var r = root.getBoundingClientRect(); if (r.top < 0) root.scrollIntoView({ block: 'start' }); }
     else summary.append(sumHome);
     sync();
   }
@@ -291,7 +302,7 @@
   }
   function fill() { root.classList.toggle('is-full'); document.documentElement.classList.toggle('ab-held', root.classList.contains('is-full')); sync(); }   // phones that can't give a page the whole screen
   function paint() {
-    var n = steps[at].n, i = n === undefined ? (at ? EP.scenes.length : -1) : n; segs.forEach(function (b, k) { var f = k < i || done ? 1 : k > i ? 0 : (at - starts[k] + 0.5) / ((starts[k + 1] || steps.length - 1) - starts[k]); b.firstChild.style.width = f * 100 + '%'; if (k === i && !done) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var n = steps[at].n, i = n === undefined ? (at === TITLE ? (TITLE ? 0 : -1) : EP.scenes.length) : n; segs.forEach(function (b, k) { var f = k < i || done ? 1 : k > i ? 0 : (at - starts[k] + 0.5) / ((starts[k + 1] || steps.length - 1) - starts[k]); b.firstChild.style.width = f * 100 + '%'; if (k === i && !done) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
   function sync() {
     bPlay.textContent = done ? 'Replay' : playing ? 'Pause' : 'Play'; bPace.textContent = 'Pace: ' + PACES[pace][0]; bPace.setAttribute('aria-label', 'Reading speed: ' + PACES[pace][0] + '. Press to change');

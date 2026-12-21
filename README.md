@@ -145,7 +145,9 @@ Episodes are set in the small office (`set: small`), on the light they choose (`
 
 A draft isn't listed on the site and asks search engines to stay away, but it isn't secret: once it's pushed, anyone can open its address or read the file in this repo.
 
-**The opening credits** are the same for every episode in the small office, and nothing needs doing to get them. They're `titles:` in `_data/awarebyte.yml`, `awarebyte-titles.js` and the close-ups in `awarebyte/titles/`, cut to the beat of the theme.
+**The opening credits** are the same for every episode in the small office, and nothing needs doing to get them. They're `titles:` in `_data/awarebyte.yml`, `awarebyte-titles.js` and the close-ups in `awarebyte/shots/`, cut to the beat of the theme. A first scene marked `cold: true` plays before them.
+
+**Close shots** are a step: `cut: [jane, kay]`, or `cut: jane`. `awarebyte-shots.js` shows them, from the same pictures. The next `camera:` goes back to the office.
 
 The catalogue picture is 1200 x 675. `node --experimental-websocket thumbnail.mjs` in `~/janedoessecurity/awarebyte/` photographs a scene. The comment at the top shows how.
 

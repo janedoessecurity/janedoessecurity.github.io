@@ -245,16 +245,16 @@ small:
   # the recorded theme and office sounds: one mixed file and a list of where each sound is. Made in the private studio, never while somebody watches
   audio: { pack: /awarebyte/audio/series }
   # The opening credits, for every episode set here. awarebyte-titles.js plays them, to the beat of the theme.
-  # cast: in order. at and mood: how we find them in the office. faces: the two close-ups in awarebyte/titles/. lead: a word before the name
+  # cast: in order. at and mood: how we find them in the office. faces: the two close-ups in awarebyte/shots/. turn: mirrored, so they look towards their name. lead: a word before the name
   # last: the six together, from left to right. Every second one stands behind
   titles:
     cast:
       - { id: kay, at: kay-desk, mood: happy, colour: "#8A3FB0", faces: [amused, happy] }
-      - { id: alan, at: whiteboard, mood: pitch, colour: "#24548F", faces: [neutral, pitch] }
-      - { id: clive, at: printer, mood: sceptical, colour: "#5F6B2C", faces: [tired, sceptical], object: { printer: fault } }
+      - { id: alan, at: whiteboard, mood: pitch, colour: "#24548F", turn: true, faces: [neutral, pitch] }
+      - { id: clive, at: printer, mood: sceptical, colour: "#5F6B2C", turn: true, faces: [tired, sceptical], object: { printer: fault } }
       - { id: barbara, at: barbara-desk, mood: disapproving, colour: "#8E2F45", faces: [neutral, disapproving] }
       - { id: viktor, at: viktor-desk, mood: deadpan, colour: "#2F6A62", faces: [neutral, deadpan] }
-      - { id: jane, at: security-door, mood: amused, colour: "#5B3F9A", faces: [neutral, amused], lead: "and" }
+      - { id: jane, at: security-door, mood: amused, colour: "#5B3F9A", turn: true, faces: [neutral, amused], lead: "and" }
     last: [kay, viktor, jane, alan, barbara, clive]
   # The recurring places. camera: { room: kay-desk } or a scene's room: looks here. What each is for is in the private series bible
   locations:
@@ -358,6 +358,13 @@ small:
       states:
         normal: {}
         sticker: { swap: { so-wifi-0: so-wifi-1 } }
+    side-table:
+      name: The old wooden table beside the sofa, where people leave things
+      states:
+        clear: {}
+        phone: { add: { art: mobile, at: [5.70, 6.05], up: 7.5, depth: 0.5 } }
+        usb-stick: { add: { art: usb, at: [5.70, 6.05], up: 7.5, depth: 0.5 } }
+        tea: { add: { art: mug-kay, at: [5.80, 5.93], up: 7.6, depth: 0.5 } }
     it-shelf:
       name: "Clive's shelf: laptops ready to issue, and laptops that have come back"
       states:
