@@ -244,6 +244,18 @@ objects:
 small:
   # the recorded theme and office sounds: one mixed file and a list of where each sound is. Made in the private studio, never while somebody watches
   audio: { pack: /awarebyte/audio/series }
+  # The opening credits, for every episode set here. awarebyte-titles.js plays them, to the beat of the theme.
+  # cast: in order. at and mood: how we find them in the office. faces: the two close-ups in awarebyte/titles/. lead: a word before the name
+  # last: the six together, from left to right. Every second one stands behind
+  titles:
+    cast:
+      - { id: kay, at: kay-desk, mood: happy, colour: "#8A3FB0", faces: [amused, happy] }
+      - { id: alan, at: whiteboard, mood: pitch, colour: "#24548F", faces: [neutral, pitch] }
+      - { id: clive, at: printer, mood: sceptical, colour: "#5F6B2C", faces: [tired, sceptical], object: { printer: fault } }
+      - { id: barbara, at: barbara-desk, mood: disapproving, colour: "#8E2F45", faces: [neutral, disapproving] }
+      - { id: viktor, at: viktor-desk, mood: deadpan, colour: "#2F6A62", faces: [neutral, deadpan] }
+      - { id: jane, at: jane-desk, mood: amused, colour: "#5B3F9A", faces: [neutral, amused], lead: "and" }
+    last: [kay, viktor, jane, alan, barbara, clive]
   # The recurring places. camera: { room: kay-desk } or a scene's room: looks here. What each is for is in the private series bible
   locations:
     kay-desk: { name: "Kay's desk", at: [3.1, 5.1, 12] }

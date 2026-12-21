@@ -145,6 +145,8 @@ Episodes are set in the small office (`set: small`), on the light they choose (`
 
 A draft isn't listed on the site and asks search engines to stay away, but it isn't secret: once it's pushed, anyone can open its address or read the file in this repo.
 
+**The opening credits** are the same for every episode in the small office, and nothing needs doing to get them. They're `titles:` in `_data/awarebyte.yml`, `awarebyte-titles.js` and the close-ups in `awarebyte/titles/`, cut to the beat of the theme.
+
 The catalogue picture is 1200 x 675. `node --experimental-websocket thumbnail.mjs` in `~/janedoessecurity/awarebyte/` photographs a scene. The comment at the top shows how.
 
 Nothing in an episode touches the lab. It plays in its own copy of the building, and the lab page never loads the episode code.

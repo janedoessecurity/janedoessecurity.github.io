@@ -76,8 +76,15 @@
   var steps = [{ type: 'title' }], starts = [];
   EP.scenes.forEach(function (s, i) { starts.push(steps.length); steps.push({ type: 'scene', scene: s, n: i }); s.dialogue.forEach(function (d) { steps.push({ type: 'line', line: d, n: i }); }); });
   steps.push({ type: 'credits' });
-  var OPENING = 6600, CLOSING = 7000;   // the series' opening and closing, in milliseconds. The theme is cut to fit them
-  var heard = false, OPEN = [4.3, 3.2, 10]; try { heard = localStorage.getItem('awarebyte-sound') !== 'off'; } catch (e) {}   // on, unless the viewer turned it off. It still only starts when they press Watch
+  var CLOSING = 9000;   // the series' closing, in milliseconds. The theme is cut to fit it
+  // the opening credits, if this set has them. The office behind them is real: these are the places we see it from
+  var TITLES = window.AwareTitles && EP.titles ? AwareTitles(EP.titles, EP, { base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); }, mark: mark, stage: function (c, what) {
+    if (!c) { setScene(EP.scenes[0]); stage.look({ size: 'office', z: 1.16, at: OPEN, ms: 5000 }); return; }
+    var p = EP.spots[c.at].at, by = root.clientWidth > 620 ? 0.8 : 0.35, look = { size: 'close', z: 3.05, at: [p[0] - by, p[1] + by, 11] };   // a little to one side, so the name has somewhere to go
+     if (what === 'move') { look.z = 3.3; look.ms = 1500; if (!(calm && calm.matches)) stage.look(look); return; }
+    setScene(EP.scenes[0]); Object.keys(EP.people).forEach(function (id) { if (id !== c.id) stage.place(id, marked(id + '-desk')); }); stage.place(c.id, marked(c.at)); if (stage.mood) stage.mood(c.id, c.mood); for (var k in c.object || {}) thing(k, c.object[k]); stage.look(look, true);
+  } }) : null;
+  var titled = null, heard = false, OPEN = [4.3, 3.2, 10]; try { heard = localStorage.getItem('awarebyte-sound') !== 'off'; } catch (e) {}   // on, unless the viewer turned it off. It still only starts when they press Watch
   var PACES = [['Normal', 1], ['Relaxed', 1.5], ['Brisk', 0.75], ['My own', 0]], pace = 0;
   try { pace = Math.max(0, PACES.findIndex(function (p) { return p[0] === localStorage.getItem('awarebyte-pace'); })); } catch (e) {}
   var speed = function () { return PACES[pace][1] || 1; };
@@ -93,7 +100,8 @@
   face.alt = ''; face.width = 90; face.height = 106; said.append(nameEl, text); text.setAttribute('aria-live', 'polite'); told.setAttribute('role', 'status');
   var bNext = btn('retro-btn ab-next', 'Next', 'Next line', function () { step(1); }); talk.append(face, said, bNext);
   FLACK = window.Flack ? Flack.scene(flackBox, JSON.parse(document.getElementById('ab-flack').textContent), { guests: EP.guests, chats: EP.chats }) : null; AUTHUR = window.Authur ? Authur.scene(authurBox, JSON.parse(document.getElementById('ab-authur').textContent), { accounts: EP.accounts }) : null;
-  cardBox.hidden = where.hidden = ask.hidden = true; screen.append(stageBox, flackBox, authurBox, over, where, cardBox);
+  var bSkip = btn('retro-btn ab-skip', 'Skip intro', 'Skip the opening credits', function () { seek(starts[0], playing); root.focus({ preventScroll: true }); }); bSkip.hidden = true;
+  cardBox.hidden = where.hidden = ask.hidden = true; screen.append(stageBox, flackBox, authurBox, over, where, cardBox, bSkip);
   var bPlay = btn('retro-btn ab-play', 'Play', '', function () { toggle(); }), bBack = btn('retro-btn ab-icon', pixels(ICONS.back, ''), 'Previous scene', function () { hop(-1); }), bOn = btn('retro-btn ab-icon', pixels(ICONS.on, ''), 'Next scene', function () { hop(1); }),
     bAgain = btn('retro-btn ab-icon', pixels(ICONS.again, ''), 'Start again', function () { seek(0, true); }), bPace = btn('retro-btn ab-pace', '', '', function () { pace = (pace + 1) % PACES.length; try { localStorage.setItem('awarebyte-pace', PACES[pace][0]); } catch (e) {} sync(); told.textContent = 'Reading speed: ' + PACES[pace][0]; }),
     bFull = btn('retro-btn ab-full', 'Full screen', '', full),
@@ -108,12 +116,12 @@
     frame = el('iframe'); frame.src = BASE + (EP.set === 'small' ? 'doe-corp-hq/small/?stage=1&' : 'doe-corp-hq/?embed=1&autoplay=0&stage=1&') + VER; frame.allow = 'autoplay'; frame.title = 'Animated picture of the Doe Corp office'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); stageBox.append(frame);
     loading = new Promise(function (ok, no) {
       var late = setTimeout(function () { no(Error('slow')); }, 25000);
-      (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; if (stage.sound) { stage.sound(0, { rain: !!EP.rain_sound, pack: EP.audio && EP.audio.pack ? BASE + String(EP.audio.pack).replace(/^\//, '') : null }); } if (stage.loaded) return Promise.race([stage.loaded(), new Promise(function (go) { setTimeout(go, 4000); })]).then(function () { ok(w); }); ok(w); }); })();
+      (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; if (stage.sound) { stage.sound(0, { rain: !!EP.rain_sound, pack: EP.audio && EP.audio.pack ? BASE + String(EP.audio.pack).replace(/^\//, '') : null }); } if (stage.loaded) return Promise.race([Promise.all([stage.loaded(), titled]), new Promise(function (go) { setTimeout(go, 4000); })]).then(function () { ok(w); }); ok(w); }); })();
     });
     return loading;
   }
   // fetch the faces this episode needs, so nobody's expression arrives after their line
-  function faces() { if (EP.set !== 'small') return; var seen = {}; steps.forEach(function (s) { var l = s.line; if (l && l.speaker && EP.people[l.speaker]) seen[portrait(l.speaker, l.mood)] = 1; }); Object.keys(seen).forEach(function (u) { new Image().src = u; }); }
+  function faces() { if (EP.set !== 'small') return; if (TITLES) titled = TITLES.load(); var seen = {}; steps.forEach(function (s) { var l = s.line; if (l && l.speaker && EP.people[l.speaker]) seen[portrait(l.speaker, l.mood)] = 1; }); Object.keys(seen).forEach(function (u) { new Image().src = u; }); }
   function fire(name, detail) { root.dispatchEvent(new CustomEvent('awarebyte:' + name, { bubbles: true, detail: detail || {} })); }
 
   /* ---------------- finding the way between marks on the floor ---------------- */
@@ -183,16 +191,20 @@
   // play() also fails when a line is skipped before it starts. Only forget the recording if it's still the one being spoken
   function start1(a) { a.play().catch(function (e) { if (voice === a && e.name !== 'AbortError') voice = null; }); }
   function cue(n) { if (n) setTimeout(function () { if (stage && stage.cue && playing && heard) stage.cue(n); }, 60); }   // after the step has started playing, so a sound never comes from a paused episode
+  function mark() { var m = document.querySelector('.ab-home .ab-mark').cloneNode(true), id = 'ab-card-scan'; m.querySelector('mask').id = id; m.querySelector('.ab-mark-b').setAttribute('mask', 'url(#' + id + ')'); return m; }
   function card(kind) {
+    if (TITLES) TITLES.clear(); bSkip.hidden = kind !== 'opening';
     cardBox.textContent = ''; cardBox.hidden = !kind; cardBox.className = 'ab-card' + (kind ? ' is-' + kind : ''); if (!kind) return;
-    var m = document.querySelector('.ab-home .ab-mark').cloneNode(true), id = 'ab-card-scan'; m.querySelector('mask').id = id; m.querySelector('.ab-mark-b').setAttribute('mask', 'url(#' + id + ')'); cardBox.append(m);
+    if (kind === 'opening') { TITLES.build(cardBox); TITLES.at(0); told.textContent = TITLES.said; return; }
+    cardBox.append(mark());
     if (kind === 'title') cardBox.append(el('p', 'ab-card-t', EP.title));
     else if (EP.set === 'small') { var ul0 = el('ul', 'ab-roll'); list(EP.cast).forEach(function (c) { var p = person(c); ul0.append(el('li', '', [el('span', '', p.role), el('b', '', p.name)])); }); cardBox.append(el('p', 'ab-card-r', [el('span', '', 'Remember'), EP.remember]), ul0, el('p', 'ab-card-s', 'Doe Corp and everyone in it is fictional. Created by Jane Does Security.')); }
     else { var ul = el('ul', 'ab-roll'); list(EP.cast).forEach(function (c) { var p = person(c); ul.append(el('li', '', [el('span', '', p.role), el('b', '', p.name)])); }); cardBox.append(ul, el('p', 'ab-card-s', 'Doe Corp and everyone in it is fictional. Created by Jane Does Security.')); }
   }
   function enter(i) {   // start step i, with everything before it already in place
     at = i; tail = null; var s = steps[i]; root.dataset.step = s.type;
-    if (s.type === 'title') { setScene(EP.scenes[0]); stage.look({ size: 'building' }, true); card('title'); left = 3200; if (EP.set === 'small') { left = OPENING; cardBox.classList.add('is-late'); stage.look({ size: 'office', z: 1.16, at: OPEN, ms: OPENING - 200 }); cue('open'); } }   // the office first, getting on with its morning. The name of the series comes up over it
+    if (s.type === 'title' && TITLES) { left = TITLES.length; stage.look({ size: 'office' }, true); card('opening'); cue('open'); }
+    else if (s.type === 'title') { setScene(EP.scenes[0]); stage.look({ size: 'building' }, true); card('title'); left = 3200; }
     else if (s.type === 'credits') { say(null); showProp(null); if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); card('credits'); left = EP.set === 'small' ? CLOSING : 4200; if (EP.set === 'small') stage.look({ size: 'office', ms: 3000 }); cue(EP.set === 'small' ? 'close' : 'end'); fire('credits'); }
     else { card(null); if (s.type === 'scene') { dip(); setScene(s.scene); left = EP.set === 'small' ? 450 : 250; fire('scene', { scene: s.scene.id }); } else if (s.line.decision) { left = Infinity; question(s.line.decision); } else left = act(s.line, EP.scenes[s.n].room); }
     waiting = !PACES[pace][1] && s.type === 'line' && (s.line.speaker || s.line.action || s.line.caption || ((s.line.flack || s.line.authur) && s.line.text)); sync();
@@ -249,8 +261,9 @@
     if (voice) { if (!v) voice.pause(); else if (voice.paused && !voice.ended && heard) start1(voice); }   // a line stopped halfway carries on from there
     if (stage) { stage.pause(!v); if (stage.sound) stage.sound(heard && v ? 1 : 0); } if (v === playing) return sync(); playing = v; sync(); if (!v) return;
     var me = ++clock; last = performance.now(); requestAnimationFrame(function tick(now) {
-      if (!playing || me !== clock) return; var dt = Math.min(200, now - last); last = now;   // a new run stops an old clock, so there's only ever one
-      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0) tick0(); }
+      if (!playing || me !== clock) return; var dt = Math.min(TITLES && steps[at].type === 'title' ? 1500 : 200, now - last);   // the credits keep up with their music, even on a slow computer
+      last = now;   // a new run stops an old clock, so there's only ever one
+      if (left !== Infinity && !waiting) { left -= dt; if (left <= 0) tick0(); else if (TITLES && steps[at].type === 'title') TITLES.at(TITLES.length - left); }
       paint(); requestAnimationFrame(tick);
     });
   }
@@ -290,5 +303,5 @@
     else if (e.key === 'f') full(); else if (e.key === 'Escape' && root.classList.contains('is-full')) fill(); else if (/^[a-f]$/.test(e.key) && asked && !ask.hidden) { var b = ask.querySelectorAll('.ab-answer')['abcdef'.indexOf(e.key)]; if (!b) return; b.click(); } else return;
     e.preventDefault();
   });
-  sync(); window.AwareByte = { seek: seek, steps: steps, load: load, state: function () { return { at: at, playing: playing, done: done, asked: asked && asked.id, left: left, waiting: !!waiting, stage: !!stage }; } };
+  sync(); window.AwareByte = { seek: seek, credits: function (ms) { if (TITLES && steps[at].type === 'title') { left = TITLES.length - ms; TITLES.at(ms); } }, steps: steps, load: load, state: function () { return { at: at, playing: playing, done: done, asked: asked && asked.id, left: left, waiting: !!waiting, stage: !!stage }; } };
 })();

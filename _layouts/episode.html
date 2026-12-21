@@ -35,7 +35,7 @@ layout: default
 "spots": {{ ab_set.spots | jsonify }},
 "cameras": {{ ab_set.cameras | jsonify }},
 "objects": {{ ab_set.objects | jsonify }},
-"rain_sound": {{ page.rain_sound | jsonify }}, "audio": {{ ab_set.audio | jsonify }},
+"rain_sound": {{ page.rain_sound | jsonify }}, "audio": {{ ab_set.audio | jsonify }}, "titles": {{ ab_set.titles | jsonify }},
 "people": { {% for p in site.data.staff.people %}{{ p.id | jsonify }}: { "name": {{ p.name | split: " " | first | jsonify }}, "role": {{ p.role | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %} }
 }</script>
 {%- assign ep_steps = page.scenes | jsonify | append: page.decisions -%}{%- if ep_steps contains 'flack' %}
@@ -46,4 +46,6 @@ layout: default
 <link rel="stylesheet" href="{{ '/authur/authur.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <script type="application/json" id="ab-authur">{% include authur/data.html %}</script>
 <script src="{{ '/authur/authur.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+{%- if page.set == 'small' %}
+<script src="{{ '/awarebyte-titles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 <script src="{{ '/awarebyte.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

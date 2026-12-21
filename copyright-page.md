@@ -36,6 +36,7 @@ The source is public on GitHub, but being able to read it isn't permission to re
 | CSS reset | Eric Meyer | Public domain |
 | Inter. The AwareByte wordmark is drawn from it | © 2020 The Inter Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | JetBrains Mono | © 2020 The JetBrains Mono Project Authors | SIL Open Font License 1.1 |
+| Caprasimo, in the opening credits of AwareByte | © 2023 The Caprasimo Project Authors | SIL Open Font License 1.1 |
 | Silkscreen | © 2001 The Silkscreen Project Authors | SIL Open Font License 1.1 |
 | Pixelify Sans | © 2021 The Pixelify Sans Project Authors | SIL Open Font License 1.1 |
 | The voices in AwareByte | Made with ElevenLabs from its library voices, from scripts written for the series. Nobody real is being imitated | Part of the episodes. Not offered for reuse on their own |
