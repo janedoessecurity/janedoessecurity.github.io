@@ -283,7 +283,7 @@ small:
     office-middle: { at: [4.5, 2.3], face: sw }
     alan-front: { at: [4.35, 3.4], face: nw }         # across Alan's desk
     viktor-front: { at: [1.5, 2.2], face: ne }        # across Viktor's desk
-    security: { at: [6.2, 0.8], inside: true }        # behind the closed door: off screen. Walk to it to go in, and from it to come out
+    jane-desk: { at: [6.2, 0.8], inside: true }       # her own desk, where she is unless a scene says otherwise. Behind the closed door: off screen. Walk to it to go in, and from it to come out
     security-door: { at: [6.25, 0.95], face: sw }     # just outside, facing the office
     security-knock: { at: [6.2, 0.95], face: ne }     # about to knock
     spare-front: { at: [7.6, 2.1], face: ne }         # across the spare desk
