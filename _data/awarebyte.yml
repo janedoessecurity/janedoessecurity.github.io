@@ -242,6 +242,8 @@ objects:
 # The small office: AwareByte's usual set, at /doe-corp-hq/small/. An episode with `set: small` uses everything below instead of the building's spots, cameras and objects.
 # Same grid as the small office: x runs down to the right, y down to the left, in floor tiles. People find their own way round the furniture, so a spot needs no `to:`.
 small:
+  # the recorded theme and office sounds: one mixed file and a list of where each sound is. Made in the private studio, never while somebody watches
+  audio: { pack: /awarebyte/audio/series }
   # The recurring places. camera: { room: kay-desk } or a scene's room: looks here. What each is for is in the private series bible
   locations:
     kay-desk: { name: "Kay's desk", at: [3.1, 5.1, 12] }

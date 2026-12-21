@@ -39,6 +39,7 @@ The source is public on GitHub, but being able to read it isn't permission to re
 | Silkscreen | © 2001 The Silkscreen Project Authors | SIL Open Font License 1.1 |
 | Pixelify Sans | © 2021 The Pixelify Sans Project Authors | SIL Open Font License 1.1 |
 | The voices in AwareByte | Made with ElevenLabs from its library voices, from scripts written for the series. Nobody real is being imitated | Part of the episodes. Not offered for reuse on their own |
+| The music and office sounds in AwareByte | Made with ElevenLabs from descriptions written for the series | Part of the episodes. Not a sound library, and not offered for reuse on their own |
 | gifenc, which makes the GIFs | © 2017 Matt DesLauriers | MIT |
 
 The parts that came from Jekyll Now are still MIT licensed, and you can use those under its terms.

@@ -31,11 +31,11 @@ scenes:
       - pause: 1500                                      # rain, and a printer that isn't printing
       - camera: wide
       - pause: 900
-      - { speaker: jane, text: "Try printing a badge now.", audio: /awarebyte/voices/one-size-fits-all/01-jane.mp3, ms: 1620 }
+      - { speaker: jane, text: "Try printing a badge now.", audio: /awarebyte/voices/one-size-fits-all/01-jane.mp3, ms: 1959 }
       - sound: printer
       - pause: 900
-      - { speaker: kay, text: "It says there's a paper jam.", mood: curious, audio: /awarebyte/voices/one-size-fits-all/02-kay.mp3, ms: 1489 }
-      - { speaker: jane, text: "There isn't any paper in it.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/03-jane.mp3, ms: 1567 }
+      - { speaker: kay, text: "It says there's a paper jam.", mood: curious, audio: /awarebyte/voices/one-size-fits-all/02-kay.mp3, ms: 1802 }
+      - { speaker: jane, text: "There isn't any paper in it.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/03-jane.mp3, ms: 1802 }
       - { speaker: kay, text: "I think that's what it's upset about.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/04-kay.mp3, ms: 1907 }
       - { camera: medium, of: [kay, jane] }
       - show: email
@@ -46,14 +46,14 @@ scenes:
           - "Somebody outside our company has seen some of our customers' email addresses and passwords. Yours may be among them."
           - "Please visit our website the way you normally would, and change your password."
       - pause: 3200
-      - { speaker: kay, text: "Ooh. Apparently my online shopping account's been hacked.", mood: surprised, audio: /awarebyte/voices/one-size-fits-all/05-kay.mp3, ms: 3109 }
-      - { speaker: jane, text: "Which shop?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/06-jane.mp3, ms: 967 }
-      - { speaker: kay, text: "Purple Parade. They only sell things that are purple.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/07-kay.mp3, ms: 2873 }
+      - { speaker: kay, text: "Ooh. Apparently my online shopping account's been hacked.", mood: surprised, audio: /awarebyte/voices/one-size-fits-all/05-kay.mp3, ms: 3683 }
+      - { speaker: jane, text: "Which shop?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/06-jane.mp3, ms: 914 }
+      - { speaker: kay, text: "Purple Parade. They only sell things that are purple.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/07-kay.mp3, ms: 3396 }
       - pause: 900
-      - { speaker: jane, text: "That does narrow it down.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/08-jane.mp3, ms: 1437 }
+      - { speaker: jane, text: "That does narrow it down.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/08-jane.mp3, ms: 1646 }
       - show: none
       - { camera: close, of: [kay, jane] }
-      - { speaker: kay, text: "I'm not worried. What are they going to do, order me a lamp?", mood: amused, audio: /awarebyte/voices/one-size-fits-all/09-kay.mp3, ms: 3004 }
+      - { speaker: kay, text: "I'm not worried. What are they going to do, order me a lamp?", mood: amused, audio: /awarebyte/voices/one-size-fits-all/09-kay.mp3, ms: 3318 }
 
   - id: a-very-good-password
     name: "A very good password"
@@ -64,31 +64,31 @@ scenes:
     dialogue:
       - { camera: close, of: [kay, jane], ms: 2400 }
       - { move: viktor, to: parcels, wait: false }
-      - { speaker: jane, text: "Have you used that password anywhere else?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/10-jane.mp3, ms: 2116 }
-      - { speaker: kay, text: "It's a very good password.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/11-kay.mp3, ms: 1567 }
-      - { speaker: jane, text: "That wasn't quite the question.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/12-jane.mp3, ms: 1933 }
-      - { speaker: kay, text: "Well, it took me ages to come up with it.", mood: sheepish, audio: /awarebyte/voices/one-size-fits-all/13-kay.mp3, ms: 2168 }
+      - { speaker: jane, text: "Have you used that password anywhere else?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/10-jane.mp3, ms: 2586 }
+      - { speaker: kay, text: "It's a very good password.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/11-kay.mp3, ms: 1959 }
+      - { speaker: jane, text: "That wasn't quite the question.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/12-jane.mp3, ms: 2194 }
+      - { speaker: kay, text: "Well, it took me ages to come up with it.", mood: sheepish, audio: /awarebyte/voices/one-size-fits-all/13-kay.mp3, ms: 2508 }
       - pause: 1400
-      - { speaker: jane, text: "How many places?", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/14-jane.mp3, ms: 1332 }
-      - { speaker: kay, text: "Would you like them alphabetically?", mood: mischief, audio: /awarebyte/voices/one-size-fits-all/15-kay.mp3, ms: 1672 }
+      - { speaker: jane, text: "How many places?", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/14-jane.mp3, ms: 1411 }
+      - { speaker: kay, text: "Would you like them alphabetically?", mood: mischief, audio: /awarebyte/voices/one-size-fits-all/15-kay.mp3, ms: 1802 }
       - { react: jane, mood: concerned }
       - { camera: closer, of: jane }
       - pause: 1600
       - { camera: medium, of: [kay, jane, viktor] }
       - { turn: viktor, face: se }
       - pause: 900
-      - { speaker: viktor, text: "That's quite an extensive deployment strategy.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/16-viktor.mp3, ms: 3370 }
-      - { speaker: kay, text: "Thank you, Viktor.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/17-kay.mp3, ms: 1019 }
-      - { speaker: viktor, text: "I only came for my parcel.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/18-viktor.mp3, ms: 1855 }
+      - { speaker: viktor, text: "That's quite an extensive deployment strategy.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/16-viktor.mp3, ms: 3004 }
+      - { speaker: kay, text: "Thank you, Viktor.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/17-kay.mp3, ms: 1149 }
+      - { speaker: viktor, text: "I only came for my parcel.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/18-viktor.mp3, ms: 1881 }
       - { turn: viktor, face: sw }
       - { camera: close, of: [kay, jane] }
-      - { speaker: kay, text: "So there's the bank. My email. The garden centre. The other garden centre...", mood: curious, audio: /awarebyte/voices/one-size-fits-all/19-kay.mp3, ms: 4441 }
-      - { speaker: jane, text: "What's at the end of the list, Kay?", audio: /awarebyte/voices/one-size-fits-all/20-jane.mp3, ms: 1933 }
+      - { speaker: kay, text: "So there's the bank. My email. The garden centre. The other garden centre...", mood: curious, audio: /awarebyte/voices/one-size-fits-all/19-kay.mp3, ms: 6034 }
+      - { speaker: jane, text: "What's at the end of the list, Kay?", audio: /awarebyte/voices/one-size-fits-all/20-jane.mp3, ms: 1959 }
       - pause: 1300
-      - { speaker: kay, text: "Work.", mood: sheepish, audio: /awarebyte/voices/one-size-fits-all/21-kay.mp3, ms: 549 }
+      - { speaker: kay, text: "Work.", mood: sheepish, audio: /awarebyte/voices/one-size-fits-all/21-kay.mp3, ms: 758 }
       - pause: 700
       - { camera: closer, of: kay }
-      - { speaker: kay, text: "It's under W.", mood: sheepish, audio: /awarebyte/voices/one-size-fits-all/22-kay.mp3, ms: 1097 }
+      - { speaker: kay, text: "It's under W.", mood: sheepish, audio: /awarebyte/voices/one-size-fits-all/22-kay.mp3, ms: 1228 }
 
   - id: one-key
     name: "One key"
@@ -97,13 +97,13 @@ scenes:
     objects: { parcel: awaiting-collection }
     camera: { size: medium, of: [kay, jane, viktor] }
     dialogue:
-      - { speaker: jane, text: "Say you had one key, and it opened your house.", mood: keen, audio: /awarebyte/voices/one-size-fits-all/23-jane.mp3, ms: 2508 }
+      - { speaker: jane, text: "Say you had one key, and it opened your house.", mood: keen, audio: /awarebyte/voices/one-size-fits-all/23-jane.mp3, ms: 3161 }
       - show: keys
         alt: "A purple key, and one front door it opens."
         doors:
           - { name: Home, icon: house, key: 1 }
-      - { speaker: kay, text: "I do have one of those.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/24-kay.mp3, ms: 1384 }
-      - { speaker: jane, text: "And your car. And this office. And every other door you use.", audio: /awarebyte/voices/one-size-fits-all/25-jane.mp3, ms: 3840 }
+      - { speaker: kay, text: "I do have one of those.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/24-kay.mp3, ms: 1646 }
+      - { speaker: jane, text: "And your car. And this office. And every other door you use.", audio: /awarebyte/voices/one-size-fits-all/25-jane.mp3, ms: 4206 }
       - show: keys
         alt: "The same purple key now fits four doors: home, the car, the office and the bank."
         doors:
@@ -111,8 +111,8 @@ scenes:
           - { name: Car, icon: car, key: 1 }
           - { name: Office, icon: office, key: 1 }
           - { name: Bank, icon: bank, key: 1 }
-      - { speaker: kay, text: "That would be so convenient.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/26-kay.mp3, ms: 1489 }
-      - { speaker: jane, text: "Now somebody copies it. At the garden centre.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/27-jane.mp3, ms: 2743 }
+      - { speaker: kay, text: "That would be so convenient.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/26-kay.mp3, ms: 2038 }
+      - { speaker: jane, text: "Now somebody copies it. At the garden centre.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/27-jane.mp3, ms: 3161 }
       - show: keys
         alt: "Somebody has a copy of the key. All four doors are standing open."
         copied: true
@@ -122,14 +122,14 @@ scenes:
           - { name: Office, icon: office, key: 1, open: true }
           - { name: Bank, icon: bank, key: 1, open: true }
       - pause: 2200
-      - { speaker: kay, text: "Oh.", mood: surprised, audio: /awarebyte/voices/one-size-fits-all/28-kay.mp3, ms: 496 }
-      - { speaker: jane, text: "It's still a very good key.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/29-jane.mp3, ms: 1567 }
-      - { speaker: kay, text: "It's just a very good key for everyone.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/30-kay.mp3, ms: 2116 }
-      - { speaker: jane, text: "When a password gets out, people try it in other places. Email. Banks. Work.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/31-jane.mp3, ms: 5198 }
+      - { speaker: kay, text: "Oh.", mood: surprised, audio: /awarebyte/voices/one-size-fits-all/28-kay.mp3, ms: 836 }
+      - { speaker: jane, text: "It's still a very good key.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/29-jane.mp3, ms: 1881 }
+      - { speaker: kay, text: "It's just a very good key for everyone.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/30-kay.mp3, ms: 2351 }
+      - { speaker: jane, text: "When a password gets out, people try it in other places. Email. Banks. Work.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/31-jane.mp3, ms: 6348 }
       - show: none
-      - { speaker: kay, text: "So they wouldn't be ordering me a lamp.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/32-kay.mp3, ms: 1907 }
+      - { speaker: kay, text: "So they wouldn't be ordering me a lamp.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/32-kay.mp3, ms: 2038 }
       - { turn: viktor, face: se }
-      - { speaker: viktor, text: "Not straight away.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/33-viktor.mp3, ms: 1515 }
+      - { speaker: viktor, text: "Not straight away.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/33-viktor.mp3, ms: 1306 }
 
   - id: consistency
     name: "Consistency"
@@ -141,29 +141,29 @@ scenes:
       - { move: alan, to: behind-counter }
       - { turn: viktor, face: sw }
       - { camera: medium, of: [kay, jane, viktor, alan] }
-      - { speaker: alan, text: "Morning, dream team. What are we solving?", mood: pitch, audio: /awarebyte/voices/one-size-fits-all/34-alan.mp3, ms: 2116 }
-      - { speaker: kay, text: "I've got the same password for everything.", mood: sheepish, audio: /awarebyte/voices/one-size-fits-all/35-kay.mp3, ms: 2168 }
-      - { speaker: alan, text: "I thought we were encouraging people to be more consistent?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/36-alan.mp3, ms: 2769 }
-      - { speaker: jane, text: "With some things, Alan.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/37-jane.mp3, ms: 1384 }
-      - { speaker: alan, text: "Couldn't we get AI to remember them all?", mood: pitch, audio: /awarebyte/voices/one-size-fits-all/38-alan.mp3, ms: 2090 }
-      - { speaker: viktor, text: "You want a password manager. We already have one.", audio: /awarebyte/voices/one-size-fits-all/39-viktor.mp3, ms: 3239 }
-      - { speaker: alan, text: "Does it have AI?", mood: happy, audio: /awarebyte/voices/one-size-fits-all/40-alan.mp3, ms: 1202 }
+      - { speaker: alan, text: "Morning, dream team. What are we solving?", mood: pitch, audio: /awarebyte/voices/one-size-fits-all/34-alan.mp3, ms: 2769 }
+      - { speaker: kay, text: "I've got the same password for everything.", mood: sheepish, audio: /awarebyte/voices/one-size-fits-all/35-kay.mp3, ms: 2769 }
+      - { speaker: alan, text: "I thought we were encouraging people to be more consistent?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/36-alan.mp3, ms: 3082 }
+      - { speaker: jane, text: "With some things, Alan.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/37-jane.mp3, ms: 1959 }
+      - { speaker: alan, text: "Couldn't we get AI to remember them all?", mood: pitch, audio: /awarebyte/voices/one-size-fits-all/38-alan.mp3, ms: 2273 }
+      - { speaker: viktor, text: "You want a password manager. We already have one.", audio: /awarebyte/voices/one-size-fits-all/39-viktor.mp3, ms: 3082 }
+      - { speaker: alan, text: "Does it have AI?", mood: happy, audio: /awarebyte/voices/one-size-fits-all/40-alan.mp3, ms: 1306 }
       - { react: viktor, mood: deadpan }
       - { camera: closer, of: viktor }
       - pause: 1500
-      - { speaker: viktor, text: "It has passwords.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/41-viktor.mp3, ms: 1489 }
+      - { speaker: viktor, text: "It has passwords.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/41-viktor.mp3, ms: 1567 }
       - pause: 1000
-      - { speaker: alan, text: "Well, mine's completely different from Kay's.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/42-alan.mp3, ms: 2090 }
-      - { speaker: jane, text: "Your what is?", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/43-jane.mp3, ms: 1280 }
-      - { speaker: alan, text: "My password.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/44-alan.mp3, ms: 1071 }
+      - { speaker: alan, text: "Well, mine's completely different from Kay's.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/42-alan.mp3, ms: 2691 }
+      - { speaker: jane, text: "Your what is?", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/43-jane.mp3, ms: 1228 }
+      - { speaker: alan, text: "My password.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/44-alan.mp3, ms: 1123 }
       - pause: 700
-      - { speaker: alan, text: "The one I use for everything.", audio: /awarebyte/voices/one-size-fits-all/45-alan.mp3, ms: 1437 }
+      - { speaker: alan, text: "The one I use for everything.", audio: /awarebyte/voices/one-size-fits-all/45-alan.mp3, ms: 1515 }
       - { react: viktor, mood: deadpan }
       - { react: jane, mood: tired }
       - { turn: viktor, face: se }
       - pause: 2000
       - { camera: close, of: [kay, jane] }
-      - { speaker: kay, text: "Alphabetically, Alan?", mood: mischief, audio: /awarebyte/voices/one-size-fits-all/46-kay.mp3, ms: 1437 }
+      - { speaker: kay, text: "Alphabetically, Alan?", mood: mischief, audio: /awarebyte/voices/one-size-fits-all/46-kay.mp3, ms: 1646 }
 
   - id: what-kay-does-next
     name: "What should Kay do?"
@@ -172,7 +172,7 @@ scenes:
     objects: { parcel: awaiting-collection }
     camera: { size: close, of: [kay, jane] }
     dialogue:
-      - { speaker: kay, text: "Right. What do I do first?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/47-kay.mp3, ms: 1698 }
+      - { speaker: kay, text: "Right. What do I do first?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/47-kay.mp3, ms: 2194 }
       - decision: next-step
 
   - id: properly
@@ -182,23 +182,23 @@ scenes:
     objects: { parcel: awaiting-collection }
     camera: { size: close, of: [kay, jane] }
     dialogue:
-      - { speaker: kay, text: "Jane, I'd like to report something to Security.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/48-kay.mp3, ms: 2586 }
-      - { speaker: jane, text: "I'm sitting next to you.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/49-jane.mp3, ms: 1489 }
-      - { speaker: kay, text: "I'd like to do it properly.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/50-kay.mp3, ms: 1515 }
+      - { speaker: kay, text: "Jane, I'd like to report something to Security.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/48-kay.mp3, ms: 3004 }
+      - { speaker: jane, text: "I'm sitting next to you.", mood: amused, audio: /awarebyte/voices/one-size-fits-all/49-jane.mp3, ms: 1567 }
+      - { speaker: kay, text: "I'd like to do it properly.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/50-kay.mp3, ms: 1646 }
       - pause: 900
-      - { speaker: jane, text: "Security. How can I help?", audio: /awarebyte/voices/one-size-fits-all/51-jane.mp3, ms: 1672 }
-      - { speaker: kay, text: "My work password might have got out. I'd used it for shopping as well.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/52-kay.mp3, ms: 3109 }
-      - { speaker: jane, text: "Thank you for telling us. We'll change that one first, and I'll check your account.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/53-jane.mp3, ms: 4180 }
+      - { speaker: jane, text: "Security. How can I help?", audio: /awarebyte/voices/one-size-fits-all/51-jane.mp3, ms: 2038 }
+      - { speaker: kay, text: "My work password might have got out. I'd used it for shopping as well.", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/52-kay.mp3, ms: 4441 }
+      - { speaker: jane, text: "Thank you for telling us. We'll change that one first, and I'll check your account.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/53-jane.mp3, ms: 4284 }
       - { camera: closer, of: [kay, jane], ms: 2200 }
       - pause: 700
-      - { speaker: kay, text: "Am I in trouble?", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/54-kay.mp3, ms: 1019 }
+      - { speaker: kay, text: "Am I in trouble?", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/54-kay.mp3, ms: 1306 }
       - pause: 900
-      - { speaker: jane, text: "No. You told me straight away. That's the bit that really helps.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/55-jane.mp3, ms: 3579 }
+      - { speaker: jane, text: "No. You told me straight away. That's the bit that really helps.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/55-jane.mp3, ms: 4127 }
       - pause: 1600
       - { camera: medium, of: [kay, jane, viktor, alan] }
-      - { speaker: viktor, text: "I'll show Alan the password manager.", audio: /awarebyte/voices/one-size-fits-all/56-viktor.mp3, ms: 2769 }
-      - { speaker: alan, text: "And then it goes faster?", mood: happy, audio: /awarebyte/voices/one-size-fits-all/57-alan.mp3, ms: 1384 }
-      - { speaker: viktor, text: "Then it goes quiet.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/58-viktor.mp3, ms: 1515 }
+      - { speaker: viktor, text: "I'll show Alan the password manager.", audio: /awarebyte/voices/one-size-fits-all/56-viktor.mp3, ms: 2351 }
+      - { speaker: alan, text: "And then it goes faster?", mood: happy, audio: /awarebyte/voices/one-size-fits-all/57-alan.mp3, ms: 1724 }
+      - { speaker: viktor, text: "Then it goes quiet.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/58-viktor.mp3, ms: 1881 }
       - { object: parcel, state: collected }
       - { move: viktor, to: office-left, wait: false }
       - { camera: wide, room: kay-desk, ms: 2200 }
@@ -247,22 +247,22 @@ scenes:
           - { name: Email, icon: email, key: 2 }
           - { name: Bank, icon: bank, key: 3 }
           - { name: Shop, icon: shop, key: 4 }
-      - { speaker: kay, text: "And if one of them gets out now?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/59-kay.mp3, ms: 1672 }
-      - { speaker: jane, text: "Then it opens one door. And you change one lock.", mood: keen, audio: /awarebyte/voices/one-size-fits-all/60-jane.mp3, ms: 3004 }
-      - { speaker: kay, text: "What about the code it sends to my phone?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/61-kay.mp3, ms: 2090 }
+      - { speaker: kay, text: "And if one of them gets out now?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/59-kay.mp3, ms: 2038 }
+      - { speaker: jane, text: "Then it opens one door. And you change one lock.", mood: keen, audio: /awarebyte/voices/one-size-fits-all/60-jane.mp3, ms: 3474 }
+      - { speaker: kay, text: "What about the code it sends to my phone?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/61-kay.mp3, ms: 2351 }
       - show: phone
         alt: "Kay's phone. Purple Parade has sent a sign-in code, and says never to share it."
         app: "Purple Parade"
         title: "Your sign-in code"
         body: ["482 107", "Never share this code with anyone, including us."]
-      - { speaker: jane, text: "Turn that on wherever they offer it. It's a second lock.", mood: keen, audio: /awarebyte/voices/one-size-fits-all/62-jane.mp3, ms: 3109 }
+      - { speaker: jane, text: "Turn that on wherever they offer it. It's a second lock.", mood: keen, audio: /awarebyte/voices/one-size-fits-all/62-jane.mp3, ms: 3553 }
       - show: none
       - { move: barbara, to: behind-counter }
-      - { speaker: barbara, text: "I did mine in January. There's a spreadsheet.", audio: /awarebyte/voices/one-size-fits-all/63-barbara.mp3, ms: 2403 }
+      - { speaker: barbara, text: "I did mine in January. There's a spreadsheet.", audio: /awarebyte/voices/one-size-fits-all/63-barbara.mp3, ms: 3082 }
       - pause: 1100
       - { react: barbara, mood: disapproving }
-      - { speaker: jane, text: "Of the passwords?", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/64-jane.mp3, ms: 1332 }
-      - { speaker: barbara, text: "Of the accounts, Jane. I work in finance.", mood: disapproving, audio: /awarebyte/voices/one-size-fits-all/65-barbara.mp3, ms: 2273 }
+      - { speaker: jane, text: "Of the passwords?", mood: concerned, audio: /awarebyte/voices/one-size-fits-all/64-jane.mp3, ms: 1306 }
+      - { speaker: barbara, text: "Of the accounts, Jane. I work in finance.", mood: disapproving, audio: /awarebyte/voices/one-size-fits-all/65-barbara.mp3, ms: 3553 }
 
   - id: good-news
     name: "Good news"
@@ -276,12 +276,12 @@ scenes:
       - sound: printer
       - pause: 1200
       - { camera: close, of: [kay, jane] }
-      - { speaker: kay, text: "Good news. I've got a different password for everything.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/66-kay.mp3, ms: 2743 }
-      - { speaker: jane, text: "Excellent.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/67-jane.mp3, ms: 967 }
-      - { speaker: kay, text: "And I've started using a password manager.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/68-kay.mp3, ms: 2116 }
+      - { speaker: kay, text: "Good news. I've got a different password for everything.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/66-kay.mp3, ms: 3709 }
+      - { speaker: jane, text: "Excellent.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/67-jane.mp3, ms: 1071 }
+      - { speaker: kay, text: "And I've started using a password manager.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/68-kay.mp3, ms: 2691 }
       - { react: jane, mood: happy }
       - { action: "Jane smiles.", by: jane }
-      - { speaker: kay, text: "Do you want to know what I've called it?", mood: mischief, audio: /awarebyte/voices/one-size-fits-all/69-kay.mp3, ms: 1750 }
+      - { speaker: kay, text: "Do you want to know what I've called it?", mood: mischief, audio: /awarebyte/voices/one-size-fits-all/69-kay.mp3, ms: 1724 }
       - { react: jane, mood: tired }
       - { camera: closer, of: jane }
       - pause: 2000
@@ -310,18 +310,18 @@ decisions:
               - { name: Work, icon: office, key: 1, open: true }
               - { name: Email, icon: email, key: 1, open: true }
               - { name: Bank, icon: bank, key: 1, open: true }
-          - { speaker: kay, text: "There. New password for the shop.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/70-kay.mp3, ms: 1985 }
-          - { speaker: jane, text: "And all the other doors?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/71-jane.mp3, ms: 1332 }
+          - { speaker: kay, text: "There. New password for the shop.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/70-kay.mp3, ms: 2429 }
+          - { speaker: jane, text: "And all the other doors?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/71-jane.mp3, ms: 1567 }
       - text: "Give every account its own new password, starting with work, and tell Security."
         correct: true
         feedback: "Yes. With a different password for each account, one leak stays one leak. Telling Security early means they can protect her work account straight away."
       - text: "Keep the password, because it's a strong one, and add this year to the end of it."
         feedback: "It feels like a new password, but a year on the end is one of the first things people try. And it would still be one password for everything."
         then:
-          - { speaker: kay, text: "I've put the year on the end.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/72-kay.mp3, ms: 1489 }
-          - { speaker: viktor, text: "Everybody puts the year on the end.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/73-viktor.mp3, ms: 2220 }
+          - { speaker: kay, text: "I've put the year on the end.", mood: happy, audio: /awarebyte/voices/one-size-fits-all/72-kay.mp3, ms: 1802 }
+          - { speaker: viktor, text: "Everybody puts the year on the end.", mood: deadpan, audio: /awarebyte/voices/one-size-fits-all/73-viktor.mp3, ms: 2273 }
           - pause: 800
-          - { speaker: kay, text: "At the beginning?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/74-kay.mp3, ms: 1019 }
+          - { speaker: kay, text: "At the beginning?", mood: curious, audio: /awarebyte/voices/one-size-fits-all/74-kay.mp3, ms: 993 }
 
 summary:
   happened: "Kay discovered that a password she had reused across several services may have been exposed."
