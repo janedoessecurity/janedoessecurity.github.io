@@ -35,7 +35,7 @@ layout: default
 "spots": {{ ab_set.spots | jsonify }},
 "cameras": {{ ab_set.cameras | jsonify }},
 "objects": {{ ab_set.objects | jsonify }},
-"rain_sound": {{ page.rain_sound | jsonify }}, "audio": {{ ab_set.audio | jsonify }}, "titles": {{ ab_set.titles | jsonify }},
+"rain_sound": {{ page.rain_sound | jsonify }}, "audio": {% if page.audio_pack %}{"pack": {{ page.audio_pack | jsonify }}}{% else %}{{ ab_set.audio | jsonify }}{% endif %}, "titles": {{ ab_set.titles | jsonify }},
 "people": { {% for p in site.data.staff.people %}{{ p.id | jsonify }}: { "name": {{ p.name | split: " " | first | jsonify }}, "role": {{ p.role | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %} }
 }</script>
 {%- assign ep_steps = page.scenes | jsonify | append: page.decisions -%}{%- if ep_steps contains 'flack' %}

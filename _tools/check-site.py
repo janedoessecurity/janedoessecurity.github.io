@@ -258,7 +258,7 @@ def private_guide(name):
     return p.read_text() if p.is_file() else Anything()
 
 SOUNDS = ("sting", "mail", "click", "key", "question", "mug", "printer", "step", "end", "open", "close", "steps", "kettle", "printing", "jam")   # made by the small office's sound, in small.html
-LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "autumn", "spring", "late", "evening", "winter", "november", "dawn", "incident")
+LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "autumn", "spring", "late", "evening", "winter", "christmas", "christmas-dark", "november", "dawn", "incident")
 MOODS = {"neutral", "happy", "amused", "curious", "concerned", "sheepish", "surprised", "tired", "confused", "frustrated", "disbelief", "focused", "disappointed", "relieved", "fond"}; OWN = {"jane": "keen", "alan": "pitch", "viktor": "deadpan", "clive": "sceptical", "barbara": "disapproving", "kay": "mischief"}   # the faces in awarebyte/faces/
 
 def episodes(site):
