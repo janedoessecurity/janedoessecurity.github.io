@@ -18,6 +18,12 @@ Unless a file says otherwise, everything else is © 2025–2026 Jane Does Securi
 - the articles, diagrams and photographs
 - the code written for this site, including the episode player and the building
 
+## The posters
+
+The posters on Doe Corp's noticeboard, the files in `awarebyte/posters/`, can be used free of charge inside any workplace: printed, put on a wall, or shared with staff. Please keep them as they are, apart from filling in the "Report it to" line, and don't sell them. They're still © Jane Does Security, and this covers the posters only, not the characters or artwork on their own.
+
+## Everything else
+
 You're welcome to read it, link to it and quote short passages with credit. To use more than that, please ask: ping@janedoessecurity.com
 
 Being able to read something in this repository isn't permission to reuse it. This notice doesn't withdraw any permission already given, or limit anything the law or GitHub's terms allow.

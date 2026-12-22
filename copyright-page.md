@@ -21,9 +21,13 @@ Unless it says otherwise, everything here is © 2025–2026 Jane Does Security, 
 
 The source is public on GitHub, but being able to read it isn't permission to reuse it.
 
+## The posters are free to use at work
+
+The [posters on Doe Corp's noticeboard]({{ '/lab/' | relative_url }}#doe-corp-hq) can be used free of charge inside any workplace: printed, put on a wall, or shared with staff. Please keep them as they are, apart from filling in the "Report it to" line, and don't sell them. They're still © Jane Does Security, and this covers the posters only, not the characters or artwork on their own.
+
 ## What I'd like you to ask about
 
-- Using the characters, artwork or episodes anywhere else, including in training at work
+- Using the characters, artwork or episodes anywhere else, including in training at work (apart from the posters)
 - Republishing or translating an article
 - Reusing the code
 - Anything commercial
