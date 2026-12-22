@@ -431,8 +431,8 @@ button.cursor {
     .ip-led { width: .46%; background: #14121C; animation: ip-led 7s linear infinite; }
     .ip-led:nth-of-type(1) { left: 65.68%; top: 79.77%; height: 0.23%; animation-duration: 7s; animation-delay: 0s; }
     .ip-led:nth-of-type(2) { left: 75.45%; top: 83.64%; height: 0.45%; animation-duration: 11s; animation-delay: -4s; }
-    .ip-led:nth-of-type(3) { left: 86.14%; top: 58.64%; height: 0.23%; animation-duration: 5s; animation-delay: -2s; }
-    .ip-led:nth-of-type(4) { left: 86.36%; top: 58.64%; height: 0.23%; animation-duration: 8.5s; animation-delay: -6s; }
+    .ip-led:nth-of-type(3) { left: 69.32%; top: 57.50%; height: 0.23%; animation-duration: 5s; animation-delay: -2s; }
+    .ip-led:nth-of-type(4) { left: 86.14%; top: 58.64%; height: 0.23%; animation-duration: 8.5s; animation-delay: -6s; }
   }
 
   @include tablet {
