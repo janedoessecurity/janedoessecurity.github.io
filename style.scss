@@ -778,7 +778,7 @@ a.case-id:hover { color: $green; }
   white-space: nowrap;
 }
 
-.archive-tools { margin-bottom: 12px; }
+.archive-tools { margin-bottom: 28px; }
 .archive-all { margin: 0 0 28px; }
 .archive-more .archive-all { margin: 10px 0 0 10px; }
 
@@ -1743,7 +1743,7 @@ table.fw-matrix {
   }
 
   .fw-corner {
-    font-size: 11px;
+    font-size: 12px;
     color: $textMuted;
     white-space: nowrap;
   }
@@ -1753,7 +1753,7 @@ table.fw-matrix {
     background: $greenSubtle;
     font-weight: 500;
 
-    small { color: $textSecondary; font-weight: 400; font-size: 11px; }
+    small { color: $textSecondary; font-weight: 400; font-size: 12px; }
   }
 
   .fw-deny { color: $textMuted; opacity: 0.7; }
@@ -2001,7 +2001,7 @@ table {
 
   th {
     font-family: $mono;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.8px;
@@ -2035,7 +2035,7 @@ table {
 
 // Text on the plum: soft white, with a lilac for headings. Both pass AA on it, in both themes
 footer.site-footer {
-  padding: 40px 0 20px;
+  padding: 56px 0 24px;
   font-family: $mono;
   font-size: 14px;
   color: #DCD3E9;
@@ -2061,12 +2061,13 @@ footer.site-footer {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: 4px;
   line-height: 24px;
 
   a { @include mobile { padding: 4px 0; } }
 }
 .footer-signoff .floppy { margin-bottom: 12px; }
+:root[data-theme="dark"] .footer-signoff .floppy-body { fill: #6A3DB0; }   // ink would vanish into the dark plum
 
 .footer-col-head {
   margin: 0 0 6px;
@@ -2082,6 +2083,7 @@ footer.site-footer {
   font-size: 13px;
 
   p { margin: 0; line-height: 1.8; }
+  @include mobile { .footer-dot { display: block; height: 0; overflow: hidden; } }   // the name, then the two links, rather than one stray word
 }
 
 /*****************/
@@ -2150,7 +2152,8 @@ footer.site-footer {
 
 .volume-num { font-size: 13px; color: $accent; }
 .volume-name { font-size: 15px; font-weight: 600; }
-.volume-sub { .volume-posts { white-space: nowrap; } font-family: $sans; font-size: 14px; color: $textMuted; }
+.volume-posts { display: block; }
+.volume-sub { font-family: $sans; font-size: 14px; color: $textMuted; }
 .volume-hash { font-size: 13px; color: $textMuted; }
 
 // Floppy drive: a clicked volume slides in, shutter first, before its page opens (_includes/volumes.html)

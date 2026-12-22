@@ -17,7 +17,7 @@ lab_tab: overview
 <p>I&rsquo;m building a physical, rack-mounted cybersecurity lab to explore how organisations manage identities, detect threats and respond to security incidents.</p>
 <p>Built around Raspberry Pi, UniFi and open-source software, the lab supports Doe Corp, a fictional company with its own employees, applications and security problems.</p>
 <p>I document the architecture, engineering decisions, experiments and evidence as the environment evolves. Including the things that don&rsquo;t work.</p>
-<p class="lab-go"><a class="retro-btn retro-btn-main" href="#behind-the-pixels">Explore the rack</a> <a class="retro-btn retro-btn-big" href="#experiments">View experiments</a> <a class="retro-btn retro-btn-big" href="#doe-corp-hq">Visit Doe Corp</a></p>
+<p class="lab-go"><a class="retro-btn retro-btn-main" href="#behind-the-pixels">Explore the rack</a> <a class="retro-btn" href="#experiments">View experiments</a> <a class="retro-btn" href="#doe-corp-hq">Visit Doe Corp</a></p>
 </div>
 <figure><a href="#behind-the-pixels"><img src="{{ rk.photo.small | relative_url }}" width="640" height="968" alt="My real lab rack, lit purple, with an orange robot on top. Goes to the rack inspector" /></a><figcaption>The real one, {{ rk.photo.taken | date: "%-d %B %Y" }}</figcaption></figure>
 </div>
