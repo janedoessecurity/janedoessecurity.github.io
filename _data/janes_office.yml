@@ -57,7 +57,8 @@ places:
   - { id: flipper, name: "The Flipper Zero", say: "Also real. For hardware and physical security research, once there's something worth writing up." }
   - { id: espresso, name: "The espresso machine", say: "System status: Operational. Last maintenance: Overdue. Business criticality: High." }
   - { id: elsa, name: "Elsa", say: "Also not my password." }
-  - { id: gymbag, name: "The gym bag", say: "Physical security. Strength training in progress." }
+  - { id: gymshoes, name: "The gym shoes", say: "Physical security. Strength training in progress." }
+  - { id: picture, name: "The small picture", say: "A little piece of home." }
 
 # A:\ on the original disk: the history of the project, opened from the disk on Jane's desk.
 # Add a file whenever something worth keeping happens, with real dates only. Never take one away.
