@@ -94,7 +94,7 @@ networks:
     tests: [CV-004, CV-005]
   home:
     vlan: 1
-    tag: [15, 1.6]
+    tag: [14.4, 0]
     devices: "Household · admin by rule only"
     name: Home
     short: Home
