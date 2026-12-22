@@ -74,7 +74,7 @@ layout: default
 <section class="home-section" aria-labelledby="home-ab-title">
   <h2 class="section-heading" id="home-ab-title"><span class="prompt-sign" aria-hidden="true">$</span> ./awarebyte --play</h2>
   <div class="home-ab">
-    <img src="{{ ep.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" />
+    <img src="{{ ep.preview | default: ep.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" />
     <div>
       <p class="home-ab-mark">{% include awarebyte/wordmark.html id="home" %}<span>{{ site.data.awarebyte.tagline }}</span></p>
       <h3>{{ ep.title }}</h3>

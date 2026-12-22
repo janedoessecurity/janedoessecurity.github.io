@@ -3,9 +3,9 @@
 # lab: the big lab section. `post` is the article that explains the whole project. Keep `built` true to what's really running.
 # selected: up to three posts under "selected research", in this order
 intro:
-  - "I&rsquo;m Jane, a security engineer interested in how identities are compromised, how threats are detected and how human behaviour shapes security."
-  - "I&rsquo;m building Doe Corp, a fictional company running on real infrastructure, to explore what happens when things go wrong, how we spot it and what we can do better."
-  - "I write about the technology, the investigations and the people behind it all."
+  - "I&rsquo;m Jane, a security engineer with a particular interest in identity, threat detection and human risk."
+  - "I&rsquo;m building Doe Corp, a fictional company running on real infrastructure, where I can simulate attacks, investigate incidents and put security controls to the test."
+  - "I write about what works, what doesn&rsquo;t and the people behind it all."
 lab:
   rack: main
   post: /building-my-home-security-lab/

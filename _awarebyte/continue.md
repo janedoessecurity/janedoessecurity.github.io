@@ -9,6 +9,7 @@ description: "Everybody at Doe Corp presses Continue. Alan is the first to ask w
 objective: "Understand why a warning you can't follow is a reason to stop and ask, and never something to click past."
 remember: "If you don't understand it, stop and ask before you click."
 image: /awarebyte/continue.webp
+preview: /awarebyte/continue-preview.webp   # optional: a closer frame for the homepage. Without it, the homepage uses image
 image_alt: "The Doe Corp office on a rainy morning. Alan is at his desk with his laptop, and Viktor stands across from him. Kay and Barbara are at their desks, Clive is by the printer, and Jane is on her way over."
 reviewed: 2026-12-22
 cast: [viktor, alan, kay, barbara, clive, jane]
