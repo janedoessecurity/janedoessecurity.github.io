@@ -132,7 +132,7 @@ The guides and blank starters for AwareByte, Flack, AUTHur and Barry are in the 
 
 AwareByte is the animated series at `/awarebyte/`. Each episode is one file in `_awarebyte/`, and the player, summary, transcript and catalogue entry are all made from it. One episode, one lesson.
 
-Episodes are set in the small office (`set: small`), on the light they choose (`light: rain` is the usual). Its places, marks, cameras and props are under `small:` in `_data/awarebyte.yml`, and the stage that plays them is the end of `~/janedoessecurity/doe-corp-hq/small/small.html`. It never changes the office on the lab page. The series' conventions, the voices and the sounds are in the private `~/janedoessecurity/awarebyte/AWAREBYTE_SERIES_BIBLE.md`. Sound is on once somebody presses Watch, unless they've turned it off before. A spoken line can carry `audio:` (a prepared recording) and `ms:` (its length); without them the words are timed as usual. `mood:` on a line picks the face beside the words, from `awarebyte/faces/`, and how that person stands or sits. `react:` does the same for somebody who isn't speaking. Everything is a finished file: nothing is generated while somebody watches, and no key is ever on the site.
+Episodes are set in the small office (`set: small`), on the light they choose (`light: rain` is the usual). The first six keep the furniture they were made with, because they're under `first_office:`. Its places, marks, cameras and props are under `small:` in `_data/awarebyte.yml`, and the stage that plays them is the end of `~/janedoessecurity/doe-corp-hq/small/small.html`. It never changes the office on the lab page. The series' conventions, the voices and the sounds are in the private `~/janedoessecurity/awarebyte/AWAREBYTE_SERIES_BIBLE.md`. Sound is on once somebody presses Watch, unless they've turned it off before. A spoken line can carry `audio:` (a prepared recording) and `ms:` (its length); without them the words are timed as usual. `mood:` on a line picks the face beside the words, from `awarebyte/faces/`, and how that person stands or sits. `react:` does the same for somebody who isn't speaking. Everything is a finished file: nothing is generated while somebody watches, and no key is ever on the site.
 
 1. **Start:** `python3 _tools/new-post.py awarebyte "My title"`. `_awarebyte/one-size-fits-all.md` is the worked example.
 2. **Write the scenes.** The scene guide lists every place, mark, object, state and pretend screen.
@@ -177,9 +177,37 @@ The room at `/lab/#janes-office` fills itself from what's already on the site:
 - **A post, a case, some research or an episode:** publish it as usual. The notebook, case files, screens and awareness pile show the newest.
 - **A verdict:** confirm it in `_data/verdicts.yml`, and it appears on the typewriter.
 - **What an object says, or where it leads:** `_data/janes_office.yml`. The site checks say if it's out of step with the room.
+- **The room's design is finished,** as of December 2026. New work goes in the lists above, not into more furniture.
 - **A new object, such as another certificate:** this has to be drawn first. The steps are in the small office's own README, in the studio repo.
 
 Only true things go in: nothing unearned, and nothing about home or an employer.
+
+## Keep the archive
+
+The disk in Jane's Office and the page at `/archive/` are the same thing, from `_data/archive.yml`. Each December, about an hour is plenty:
+
+1. **Photograph it.** Save real pictures of the pages as they are in `images/archive/<year>/`, 1200 x 750. Never remake an old look.
+2. **Add the year** to the end of `_data/archive.yml`, with a label, its files and the name of its tag.
+3. **Reflect, if you want to.** `_templates/annual-reflection.md` has the six questions, which are also in the notebook in Jane's Office. Write it privately first. Only the parts anybody may read come here.
+4. [Put it live](#put-it-live), then tag it: `git tag -a archive-2027 -m "The site in December 2027"` and `git push origin archive-2027`. That keeps the whole site and its source exactly as it was.
+
+As things happen, not only in December:
+
+- **A milestone:** `_data/milestones.yml` fills the desk drawer. It needs a date and a link to something published that proves it.
+- **Looking back:** `looking_back:` in a post's front matter, or on a case, adds a dated note underneath. The original stays as it was.
+- **A reading note:** `notes:` on a book in `_data/library.yml`. Add to them and keep the old ones.
+- **Retired equipment:** move it to `retired:` in `_data/hardware.yml`. It's listed on the architecture page.
+- **`doecorp --history`** in the terminal counts everything itself.
+
+## Add a poster to the noticeboard
+
+The corkboard in the main office opens a noticeboard of security posters, from `_data/posters.yml`.
+
+1. Copy an entry, with the next `number:`. Keep it to three things people can do, and link an episode or a post if one fits.
+2. Run the poster maker in the studio repo (it is with the AwareByte guides), from this folder. It makes the picture, the PDF and the preview in `awarebyte/posters/`.
+3. Look at each one at full size. Check the advice, and set `reviewed:`.
+
+To take one down, add `retired:` and `why:`. It moves to the older posters and stays available.
 
 ## Update the staff files
 
@@ -337,6 +365,8 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml`. Also fills the bookcase in Jane's Office |
 | What's in Jane's Office | `_data/janes_office.yml` |
+| The archive, the disk and the desk drawer | [Keep the archive](#keep-the-archive) |
+| The noticeboard | `_data/posters.yml` |
 | Book verdicts and the typewriter | `_data/verdicts.yml` |
 | Kay's announcements | `_data/kay.yml`. Jokes only, never lab status. Add `?kay` to the address to hear one straight away |
 | Volumes (the floppies) | `_data/volumes.yml` |
@@ -366,5 +396,6 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 
 ## Yearly jobs
 
+- Each December, [add the year to the archive](#keep-the-archive).
 - Renew `Expires:` in `.well-known/security.txt` before 2027-11-30, keeping it under a year ahead.
 - When ATT&CK gets a new version, check the codes in `_data/cases.yml` again and update `checked:`.

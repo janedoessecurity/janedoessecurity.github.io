@@ -1,0 +1,112 @@
+# The security noticeboard in the Doe Corp office. Click the corkboard to open it.
+# To add one: write it here, run awarebyte/posters/make.py in the studio, then run the site check. Only finished, reviewed posters go here.
+#   id, number, date    never change once it's up. The files are awarebyte/posters/<id>.webp, .png and .pdf
+#   title, line, points the words on the poster. Three points, each something a person can do
+#   with, shot          who's on it, and which of their pictures: awarebyte/shots/<shot>.webp
+#   ground, ink         the background, and the panel behind them
+#   episodes            slugs of published episodes it goes with. reading: published posts, with title and url
+#   reviewed            the day the advice was last checked against the guidance it follows
+#   retired, why        the month it came down, and the reason. It moves to Older posters. Never delete one
+- id: check-first
+  number: 1
+  date: December 2026
+  title: "If it's urgent, check it twice."
+  line: "Somebody wants money, information or a password reset, and they want it now."
+  points:
+    - "Stop. Rushing you is part of how it works."
+    - "Contact them another way, using details you already have."
+    - "Don't use the number or link they sent. Anyone genuine will wait."
+  with: barbara
+  shot: barbara-disapproving
+  quote: "I'll ring them back."
+  ground: "#dccdf0"
+  ink: "#6b2338"
+  episodes: []
+  reading: []
+  reviewed: 2026-12-22
+- id: not-you
+  number: 2
+  date: December 2026
+  title: "Not you? Don't approve it."
+  line: "A sign-in request you didn't start could mean somebody has your password."
+  points:
+    - "Say no, even if it keeps asking."
+    - "Report it straight away."
+    - "Change that password, going to the site yourself."
+  with: kay
+  shot: kay-surprised
+  quote: "But I'm at lunch!"
+  ground: "#d5c3ee"
+  ink: "#5a2a96"
+  episodes: []
+  reading: []
+  reviewed: 2026-12-22
+- id: tell-us
+  number: 3
+  date: December 2026
+  title: "Is it just me? Ask anyway."
+  line: "One odd thing on one screen can be the first sign of something bigger."
+  points:
+    - "Report it, even if you aren't sure."
+    - "If you clicked, say so. Sooner is easier to put right."
+    - "Asking is never a waste of anybody's time."
+  with: jane
+  shot: jane-fond
+  quote: "It might not be just you."
+  ground: "#cfc4ea"
+  ink: "#3d2f5c"
+  episodes: [is-it-just-me, and-the-award-goes-to]
+  reading:
+    - { title: "Catching a Password Spray", url: /watching-sign-ins-password-spray/ }
+  reviewed: 2026-12-22
+- id: one-each
+  number: 4
+  date: December 2026
+  title: "Same password? Same problem."
+  line: "If one site loses it, every account that shares it is open."
+  points:
+    - "Use a different password for every account."
+    - "Let a password manager remember them."
+    - "Turn on two-step sign-in wherever it's offered."
+  with: viktor
+  shot: viktor-deadpan
+  quote: "I counted. Eleven."
+  ground: "#d2cdec"
+  ink: "#17434a"
+  episodes: [one-size-fits-all]
+  reading: []
+  reviewed: 2026-12-22
+- id: printer
+  number: 5
+  date: December 2026
+  title: "The printer can't keep a secret."
+  line: "Neither can an empty desk or an unlocked screen."
+  points:
+    - "Collect what you print, straight away."
+    - "Lock your screen whenever you get up."
+    - "Lock papers away, or use the confidential waste."
+  with: clive
+  shot: clive-sceptical
+  quote: "Whose is this, then?"
+  ground: "#dad0ec"
+  ink: "#555a2c"
+  episodes: []
+  reading: []
+  reviewed: 2026-12-22
+- id: ask-ai
+  number: 6
+  date: December 2026
+  title: "Think before you paste."
+  line: "AI tools can be useful. They aren't all approved, and they aren't always right."
+  points:
+    - "Use the ones your organisation has agreed to."
+    - "Leave out personal, customer and confidential details."
+    - "Check the answer before you rely on it."
+  with: alan
+  shot: alan-sheepish
+  quote: "It was only the board paper."
+  ground: "#cfc6ee"
+  ink: "#1f2a52"
+  episodes: []
+  reading: []
+  reviewed: 2026-12-22

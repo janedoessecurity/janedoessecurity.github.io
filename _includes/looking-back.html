@@ -1,0 +1,12 @@
+{%- comment -%}
+  Notes added long after something was written, kept apart from it. The original is never edited to match.
+  In a post's front matter:  looking_back: [{ date: 2029-12-20, title: "Revisiting this experiment three years later.", text: "..." }]
+{%- endcomment -%}
+{%- if include.notes.size > 0 %}
+<section class="post-extra post-takeaways" aria-labelledby="looking-back">
+  <h2 id="looking-back">Looking back</h2>
+  <p>Written later. Everything above is as it was at the time.</p>
+  {% for n in include.notes %}<h3><time datetime="{{ n.date | date: "%Y-%m-%d" }}">{{ n.date | date: "%B %Y" }}</time>{% if n.title %} &mdash; {{ n.title | escape }}{% endif %}</h3>
+  {{ n.text | markdownify }}{% endfor %}
+</section>
+{%- endif %}

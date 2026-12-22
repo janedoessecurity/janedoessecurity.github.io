@@ -1,3 +1,4 @@
+# When something stops being used, move it to `retired:` at the end of this file. It stays on record on the architecture page.
 # The lab's hardware. One list feeds both the interactive rack ("Behind the Pixels") and the stack table on /lab/architecture/.
 # Public file: no IP addresses, serial numbers, passwords or locations. How to add or move things is in the README.
 
@@ -186,3 +187,7 @@ items:
   - { id: sensor, phase: Later, kit: Raspberry Pi 5 (network sensor), job: "Zeek and Suricata watching a copy of the traffic between networks, with alerts sent to Loki" }
   - { id: sase, phase: Later, kit: Cloudflare Zero Trust, job: "A small SASE setup: zero trust access to the staff wiki, plus web filtering for staff devices" }
   - { id: helpdesk, phase: Later, kit: AI help desk, job: "A chatbot that can reset staff passwords in Keycloak, to attack with prompt injection and then defend" }
+
+# Equipment that has left the lab. Nothing shows until there's something real to list:
+#   - { name: "The switch", job: "What it did", from: 2026-12-05, until: 2028-03-01, note: "Why it went, and what replaced it", post: /a-post-address/ }
+retired: []

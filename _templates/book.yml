@@ -13,7 +13,9 @@
   status: next                         # optional: the green bookmark. One book at a time
   cases: [CF-007]                      # optional: case files it goes with
   posts: [/a-post-address/]            # optional: posts that mention it. A verdict's own post is added by itself
-  notes: [{ title: "Reading notes: chapter 3", url: /a-post-address/ }]   # optional: bookmarks in this book, shown here and in Jane's Office
+  notes:                               # optional: bookmarks in this book, shown here and in Jane's Office. Add new ones and keep the old
+    - { date: 2027-01-20, title: "Reading notes: chapter 3", url: /a-post-address/ }     # a link to a post or an experiment
+    - { date: 2027-02-02, title: "What I'd got wrong", text: "A sentence or two." }      # or just a dated note
   collection: women-in-security        # optional: written or co-written by women. Shown together in Jane's Office
   clip: "What the paperclip says."     # optional
   spine: "The Title"                   # what's written on the spine. Shorten a long title

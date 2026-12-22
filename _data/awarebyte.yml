@@ -242,6 +242,8 @@ objects:
 # The small office: AwareByte's usual set, at /doe-corp-hq/small/. An episode with `set: small` uses everything below instead of the building's spots, cameras and objects.
 # Same grid as the small office: x runs down to the right, y down to the left, in floor tiles. People find their own way round the furniture, so a spot needs no `to:`.
 small:
+  # These were made in the office as it was before 22 December 2026, and keep it: a shredder, a filing cabinet, a wall clock and a desk clock by the printer. Never add a newer episode
+  first_office: [one-size-fits-all, is-it-just-me, three-strikes, all-quiet, and-the-award-goes-to, continue]
   # the recorded theme and office sounds: one mixed file and a list of where each sound is. Made in the private studio, never while somebody watches
   audio: { pack: /awarebyte/audio/series }
   # The opening credits, for every episode set here. awarebyte-titles.js plays them, to the beat of the theme.
@@ -379,6 +381,11 @@ small:
       states:
         none: {}
         by-printer: { add: { art: notice-0, at: [0.17, 4.98], up: 14.5, depth: 0.12 } }
+    confidential-waste:
+      name: "The confidential waste, by the printer. Only when a story needs it. The first six episodes have one already"
+      states:
+        none: {}
+        by-printer: { add: { art: shred-bin, at: [0.2, 5.06], depth: 0.3, box: [0.2, 5.06, 0.56, 5.38] } }
     noticeboard:
       name: The noticeboard
       states:

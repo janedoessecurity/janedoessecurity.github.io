@@ -248,6 +248,24 @@ def janes_office(site):
         if p.get("go"): yield p["go"][1], None
         if p["shows"] not in (None, "writing", "research", "cases", "awareness", "verdicts", "books"): yield None, f"{p['name']} shows {p['shows']}, which isn't a list"
         for i in p["items"]: yield i["url"], None
+    for m in d["milestones"]:
+        if not (m["date"] and m["title"] and m["url"]): yield None, f"a milestone needs a date, a title and a url that proves it ({m['title']})"
+        else: yield m["url"], None
+    for y in d["archive"]:
+        if not y["label"]: yield None, "a year in _data/archive.yml has no label"
+        for f in y["files"]:
+            if f.get("image") and not f.get("alt"): yield None, f"{f['file']} on the disk has a picture and no alt text"
+            for k in ("url", "image"):
+                if f.get(k): yield f[k], None
+    try: board = json.loads((site / "doe-corp-hq/small/noticeboard.json").read_text())["posters"]
+    except (OSError, ValueError, KeyError) as e: yield None, f"the noticeboard is missing or broken ({e})"; return
+    for k in ("id", "number"):
+        if len({p[k] for p in board}) != len(board): yield None, f"two posters share the same {k}"
+    for p in board:
+        for k in ("title", "line", "points", "reviewed", "date"):
+            if not p[k]: yield None, f"poster {p['id']} has no {k}"
+        if p["retired"] and not p["why"]: yield None, f"poster {p['id']} is retired, but doesn't say why"
+        for u in (p["preview"], p["png"], p["pdf"], *(r["url"] for r in p["related"])): yield u, None
 
 class Anything:
     def __contains__(self, _): return True

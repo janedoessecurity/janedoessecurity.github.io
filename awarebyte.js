@@ -128,7 +128,7 @@
 
   function load() {
     if (loading) return loading; faces();
-    frame = el('iframe'); frame.src = BASE + (EP.set === 'small' ? 'doe-corp-hq/small/?stage=1&' : 'doe-corp-hq/?embed=1&autoplay=0&stage=1&') + VER; frame.allow = 'autoplay'; frame.title = 'Animated picture of the Doe Corp office'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); stageBox.append(frame);
+    frame = el('iframe'); frame.src = BASE + (EP.set === 'small' ? 'doe-corp-hq/small/?stage=1&' + (EP.office ? 'was=' + EP.office + '&' : '') : 'doe-corp-hq/?embed=1&autoplay=0&stage=1&') + VER; frame.allow = 'autoplay'; frame.title = 'Animated picture of the Doe Corp office'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); stageBox.append(frame);
     loading = new Promise(function (ok, no) {
       var late = setTimeout(function () { no(Error('slow')); }, 25000);
       (function look() { var w = null; try { w = frame.contentWindow && frame.contentWindow.DoeStage; } catch (e) {} if (!w) return setTimeout(look, 80); w.ready.then(function () { clearTimeout(late); stage = w; if (stage.sound) { stage.sound(0, { rain: !!EP.rain_sound, pack: EP.audio && EP.audio.pack ? BASE + String(EP.audio.pack).replace(/^\//, '') : null }); } if (stage.loaded) return Promise.race([Promise.all([stage.loaded(), titled, closeups].concat(Object.keys(got).map(arrived))), new Promise(function (go) { setTimeout(go, 4000); })]).then(function () { ok(w); }); ok(w); }); })();

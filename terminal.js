@@ -11,7 +11,7 @@
   var version = document.currentScript.getAttribute('data-version') || '';
   var HOME = '~';
   var DIRS = ['posts', 'volumes'];
-  var PAGES = { lab: 'lab/', posts: 'posts/', awarebyte: 'awarebyte/', library: 'library/', cases: 'case-files/', evidence: 'evidence/', tags: 'tags/', about: 'about/', verify: 'verify/', home: '' };
+  var PAGES = { lab: 'lab/', posts: 'posts/', awarebyte: 'awarebyte/', library: 'library/', cases: 'case-files/', evidence: 'evidence/', archive: 'archive/', tags: 'tags/', about: 'about/', verify: 'verify/', home: '' };
 
   var data = null, cwd = HOME, opener = null;
   var history = [], at = 0, draft = '';
@@ -177,6 +177,7 @@
     ['whoami', 'who you are in here'],
     ['theme', 'light, dark or system'],
     ['history', 'what you\'ve typed'],
+    ['doecorp --history', 'how it\'s going, since the start'],
     ['clear', 'clear the screen'],
     ['exit', 'close the terminal']
   ];
@@ -185,7 +186,7 @@
     help: function () {
       HELP.forEach(function (h) {
         var needsArg = h[0] === 'cat' || h[0] === 'open' || h[0] === 'grep';
-        print(needsArg ? ok(h[0]) : run(h[0]), pad('', 10 - h[0].length), dim(h[1]));
+        print(needsArg ? ok(h[0]) : run(h[0]), pad('', Math.max(1, 10 - h[0].length)), dim(h[1]));
       });
       print('');
       print(dim('Tab completes, ↑ and ↓ go through your history. Not everything is listed.'));
@@ -299,6 +300,15 @@
     history: function () {
       history.forEach(function (h, i) { print(dim(pad(String(i + 1), 4)), h); });
     },
+    doecorp: function (args) {
+      if (args[0] !== '--history') return CMDS.status(args);
+      var r = data.record;   // counted from what's published when the site is built, so nothing here is typed in by hand
+      [['Started', r.started], ['Experiments', r.experiments + ' tested and written up'], ['Articles', r.articles], ['AwareByte', r.episodes + ' episodes']].forEach(function (l) { print(dim(pad(l[0], 13)), String(l[1])); });
+      r.archive.forEach(function (y, i) { print(dim(pad(i ? '' : 'Archive', 13)), y); });
+      print(link('open the archive →', base + 'archive/'));
+      print('');
+      print('Still learning. Still curious.');
+    },
     clear: function () { out.textContent = ''; },
     exit: function () { close(); },
 
@@ -315,7 +325,7 @@
     'az-5': function () { print('That button is on the lab page. It\'s only a drill.'); print(link('find the button →', base + 'lab/#infrastructure')); },
     vim: function () { print('Opened and closed vim for you. You\'re welcome.'); }
   };
-  var ALIAS = { '?': 'help', man: 'help', ll: 'ls', dir: 'ls', less: 'cat', more: 'cat', search: 'grep', about: 'cat about.txt', contact: 'cat contact.txt', motd: 'cat .motd', posts: 'ls ~/posts', volumes: 'ls ~/volumes', lab: 'open lab', library: 'open library', quit: 'exit', logout: 'exit', su: 'sudo', nano: 'vim', vi: 'vim', emacs: 'vim', az5: 'az-5', scram: 'az-5', doecorp: 'status' };
+  var ALIAS = { '?': 'help', man: 'help', ll: 'ls', dir: 'ls', less: 'cat', more: 'cat', search: 'grep', about: 'cat about.txt', contact: 'cat contact.txt', motd: 'cat .motd', posts: 'ls ~/posts', volumes: 'ls ~/volumes', lab: 'open lab', library: 'open library', quit: 'exit', logout: 'exit', su: 'sudo', nano: 'vim', vi: 'vim', emacs: 'vim', az5: 'az-5', scram: 'az-5' };
 
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 

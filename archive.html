@@ -1,0 +1,20 @@
+---
+layout: page
+title: The archive
+permalink: /archive/
+description: "How JaneDoesSecurity, Doe Corp and AwareByte looked, year by year, starting in December 2026. Kept as they were."
+lede: Kept as it was, year by year. Some things are worth keeping.
+---
+{%- comment -%} The same files as the disk in Jane's Office. Change _data/archive.yml, not this page. {%- endcomment -%}
+{% for y in site.data.archive reversed %}
+<h2 id="{{ y.id }}">{{ y.label }}</h2>
+{% for f in y.files %}{% if f.image %}<figure>
+  <img src="{{ f.image | relative_url }}" alt="{{ f.alt | escape }}" width="1200" height="750" loading="lazy" decoding="async">
+  <figcaption>{{ f.text | strip | newline_to_br }}{% if f.url %}<br><a href="{{ f.url | relative_url }}">{{ f.link }}</a>{% endif %}</figcaption>
+</figure>
+{% else %}<h3>{{ f.file }}</h3>
+{{ f.text | markdownify }}
+{% if f.url %}<p><a href="{{ f.url | relative_url }}">{{ f.link }}</a></p>{% endif %}
+{% endif %}{% endfor %}
+<p>The whole site as it was, with its source: <a href="https://github.com/{{ site.footer-links.github }}/janedoessecurity.github.io/tree/{{ y.tag }}">{{ y.tag }}</a> on GitHub.</p>
+{% endfor %}

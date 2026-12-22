@@ -58,6 +58,7 @@ layout: default
   </div>
   {% if page.dosimeter %}{% include dosimeter.html %}{% endif %}
 
+  {% include looking-back.html notes=page.looking_back %}
   {% include article-end.html %}
 
   {% if page.tags.size > 0 %}

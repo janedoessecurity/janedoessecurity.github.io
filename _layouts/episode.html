@@ -31,7 +31,7 @@ layout: default
 "decisions": {{ page.decisions | jsonify | replace: "</", "<\/" }},
 "summary": {{ page.summary | jsonify | replace: "</", "<\/" }},
 {%- assign ab_set = site.data.awarebyte -%}{%- if page.set == "small" -%}{%- assign ab_set = site.data.awarebyte.small -%}{%- endif %}
-"set": {{ page.set | default: "building" | jsonify }}, "light": {{ page.light | jsonify }}, "special": {{ page.special | jsonify }}, "locations": {{ ab_set.locations | jsonify }},
+"set": {{ page.set | default: "building" | jsonify }}, "light": {{ page.light | jsonify }}, {% if site.data.awarebyte.small.first_office contains page.slug %}"office": "2026", {% endif %} "special": {{ page.special | jsonify }}, "locations": {{ ab_set.locations | jsonify }},
 "spots": {{ ab_set.spots | jsonify }},
 "cameras": {{ ab_set.cameras | jsonify }},
 "objects": {{ ab_set.objects | jsonify }},

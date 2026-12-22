@@ -84,7 +84,15 @@ The planned kit and software. It joins in phases, so each step can be checked be
 |---|---|---|
 {% for i in site.data.hardware.items %}{% if i.phase %}| {{ i.phase }} | {{ i.kit }} | {{ i.job }} |
 {% endif %}{% endfor %}
-## Decisions
+{% if site.data.hardware.retired.size > 0 %}### Retired equipment
+
+Retired from service. Retained for historical purposes.
+
+| Kit | Job | In service |
+|---|---|---|
+{% for i in site.data.hardware.retired %}| {% if i.post %}[{{ i.name }}]({{ i.post | relative_url }}){% else %}{{ i.name }}{% endif %} | {{ i.job }}{% if i.note %} {{ i.note }}{% endif %} | {{ i.from | date: "%B %Y" }} to {{ i.until | date: "%B %Y" }} |
+{% endfor %}
+{% endif %}## Decisions
 
 What I chose, what else I looked at, and what I gave up. The longer story is in [Building My Home Security Lab]({% post_url 2026-12-01-building-my-home-security-lab %}).
 

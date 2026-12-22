@@ -62,7 +62,7 @@ places:
   - { id: mysteries, name: "Unsolved mysteries", say: "Things I don't understand yet." }
   - { id: mug, name: "The mug and its coaster", say: "The coaster is a floppy disk labelled TEMP FILES. Nobody has ever deleted them.", more: ["Clive left this earlier. Complained about the kettle, naturally."] }
   - { id: sticky, name: "The sticky note", say: "Stay curious." }
-  - { id: lamp, name: "The banker's lamp", say: "After hours." }
+  - { id: lamp, name: "The banker's lamp", say: "A little light for a little more reading." }
   - { id: card, name: "The Christmas card", say: "Merry Christmas from everybody at Doe Corp. Signed by Kay, Viktor, Barbara, Alan and Clive. The printer has contributed a blank page." }
   - { id: gymshoes, name: "The gym shoes", say: "Physical security. Strength training in progress." }
   - { id: picture, name: "The small picture", say: "A little piece of home." }
@@ -82,11 +82,7 @@ papers:
           - { title: "BSc Computer Science", note: "Where it began." }
           - { title: "MSc Cyber Security" }
           - { title: "CISSP", note: "Certified Information Systems Security Professional." }
-      - name: "Built"
-        items:
-          - { title: "Doe Corp", note: "December 2026. A home security lab, and a fictional company to go with it.", url: /building-my-home-security-lab/ }
-          - { title: "The first documented experiments", note: "3 December 2026. A password spray and a guessing attack, against my own lab, with the evidence.", url: /case-files/ }
-          - { title: "AwareByte", note: "December 2026. A small animated series about security and the people it happens to.", url: /awarebyte/ }
+      - milestones: true          # everything in _data/milestones.yml, a heading for each year
       - name: "Next"
         items:
           - { title: "Some empty space", note: "Left on purpose." }
@@ -115,6 +111,14 @@ papers:
           - { title: "Why sensible people click things" }
       - name: "Security book notes"
         items: []
+      - name: "Once a year, in December"
+        items:
+          - { title: "What I learned" }
+          - { title: "What I built" }
+          - { title: "What surprised me" }
+          - { title: "What I would approach differently" }
+          - { title: "What I am proud of" }
+          - { title: "What I would like to explore next" }
       - name: "Might look into"
         items:
           - { title: "Follow one sign-in from keyboard to Keycloak, and name everything it passes through.", note: "An idea from How the Internet Really Works.", url: "/library/#how-the-internet-really-works" }
@@ -184,42 +188,3 @@ anniversary: |
   Still learning.
   Still curious.
   Still here.
-
-# A:\ on the original disk: the history of the project, opened from the disk on Jane's desk.
-# Add a file whenever something worth keeping happens, with real dates only. Never take one away.
-# Each December, add a reflection written by Jane: what I built, what I learnt, what surprised me, what I'd like to explore next.
-#   file: up to 12 characters, like an old disk. text: what it says. url and link: optional
-archive:
-  - file: README.TXT
-    text: |
-      December 2026
-
-      I wanted somewhere to learn.
-      So I built somewhere to go.
-  - file: 2026.TXT
-    text: |
-      December 2026
-
-      A Raspberry Pi, a few floppy disks and a fictional company with an unusually high number of security incidents.
-
-      This is where it started.
-    url: /building-my-home-security-lab/
-    link: The first post
-  - file: RACK.JPG
-    text: |
-      5 December 2026
-
-      The rack on its first day. A screen, a patch panel, a switch and a vent panel, and a lot of loose cable underneath.
-    url: /lab/#behind-the-pixels
-    link: See the photo
-  - file: FUTURE.TXT
-    text: |
-      December 2026
-
-      I don't know where this will take me.
-
-      I hope I'm still curious. I hope I'm still building things. I hope I've learnt something useful.
-
-      And I hope I've remembered how much I enjoyed starting.
-
-      Jane

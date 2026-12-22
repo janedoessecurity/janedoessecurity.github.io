@@ -1,0 +1,29 @@
+# Things that really happened, oldest first. They fill the desk drawer in Jane's Office.
+# Only add something once it's done and there's something published to show for it: url: is what proves it. No plans, and nothing made to sound bigger than it was.
+#   date, title and url are needed. note: is one or two plain sentences, including what it doesn't show
+#   kind: article, detection, experiment, lab, creative, discovery, certification, talk or open-source
+- date: 2026-12-01
+  kind: article
+  title: "The first article"
+  note: "Building My Home Security Lab. A home lab, and a fictional company to go with it."
+  url: /building-my-home-security-lab/
+- date: 2026-12-03
+  kind: experiment
+  title: "The first documented experiments"
+  note: "A password spray and a guessing attack on sign-in, against my own lab, with the evidence."
+  url: /case-files/
+- date: 2026-12-03
+  kind: detection
+  title: "The first detection rule that caught something"
+  note: "The rule before it missed the spray completely. This one counts accounts, and fired at the fourth. False positives haven't been measured."
+  url: "/lab/#detection-engineering"
+- date: 2026-12-19
+  kind: creative
+  title: "The first AwareByte episode"
+  note: "One Size Fits All. A small animated series about security and the people it happens to."
+  url: /awarebyte/one-size-fits-all/
+- date: 2026-12-21
+  kind: creative
+  title: "The first Christmas special"
+  note: "And the Award Goes To… The printer won something."
+  url: /awarebyte/and-the-award-goes-to/

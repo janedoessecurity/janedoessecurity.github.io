@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%} The noticeboard in the office. Change _data/posters.yml, not this file. {%- endcomment -%}
+{ "posters": [ {%- for p in site.data.posters -%}{%- unless forloop.first -%},{%- endunless %}
+  {%- assign who = site.data.staff.people | where: "id", p.with | first -%}{%- assign file = "/awarebyte/posters/" | append: p.id -%}
+  { "id": {{ p.id | jsonify }}, "number": {{ p.number }}, "date": {{ p.date | jsonify }}, "title": {{ p.title | jsonify }}, "line": {{ p.line | jsonify }}, "points": {{ p.points | jsonify }}, "alt": {{ "A lavender poster with a picture of " | append: who.name | append: ", saying “" | append: p.quote | append: "” The words are beside it." | jsonify }},
+    "preview": {{ file | append: ".webp" | relative_url | jsonify }}, "png": {{ file | append: ".png" | relative_url | jsonify }}, "pdf": {{ file | append: ".pdf" | relative_url | jsonify }}, "reviewed": {{ p.reviewed | date: "%-d %B %Y" | jsonify }}, "retired": {{ p.retired | jsonify }}, "why": {{ p.why | jsonify }},
+    "related": [ {%- assign n = 0 -%}{%- for slug in p.episodes -%}{%- assign e = site.awarebyte | where: "slug", slug | first -%}{%- if e.status == "published" -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ e.title | prepend: "AwareByte: " | jsonify }}, "url": {{ e.url | relative_url | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- for r in p.reading -%}{%- if n > 0 -%},{%- endif -%}{ "title": {{ r.title | jsonify }}, "url": {{ r.url | relative_url | jsonify }} }{%- assign n = n | plus: 1 -%}{%- endfor -%} ] }{%- endfor %} ] }

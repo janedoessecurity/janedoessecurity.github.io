@@ -1,0 +1,102 @@
+# The archive: A:\ on the original disk in Jane's Office, and the page at /archive/. The oldest year is first.
+# Each December, add a year. Never change or take away an old one: these are records, not descriptions of today.
+#   tag:   the Git tag that keeps the whole site exactly as it was. Make it once the year's work is live: git tag -a archive-2027 -m "..."
+#   files: up to 12 characters each, like an old disk. text: what it says. image and alt, url and link: optional
+#   Pictures are photographs of the real pages at the time, never recreations. They go in images/archive/<year>/
+# A reflection is a file here too, such as 2027.TXT. Start from _templates/annual-reflection.md. The private version is never kept in this repo.
+- id: "2026"
+  label: "December 2026 — Where it began."
+  tag: archive-2026
+  files:
+    - file: README.TXT
+      text: |
+        December 2026
+
+        I wanted somewhere to learn.
+        So I built somewhere to go.
+    - file: 2026.TXT
+      text: |
+        December 2026
+
+        A Raspberry Pi, a few floppy disks and a fictional company with an unusually high number of security incidents.
+
+        This is where it started.
+      url: /building-my-home-security-lab/
+      link: The first post
+    - file: RACK.JPG
+      text: |
+        5 December 2026
+
+        The rack on its first day. A screen, a patch panel, a switch and a vent panel, and a lot of loose cable underneath.
+      url: /lab/#behind-the-pixels
+      link: See the photo
+    - file: HQ-1.JPG
+      text: |
+        29 November 2026
+
+        The first drawing of Doe Corp. Everything else grew from this one.
+      image: /images/archive/2026/hq-first.webp
+      alt: "The first pixel drawing of the Doe Corp building: small rooms seen from above, each with its own floor."
+    - file: DOECORP.JPG
+      text: |
+        22 December 2026
+
+        The office. Five desks, one sofa and one very expensive chair.
+      image: /images/archive/2026/doe-corp.webp
+      alt: "The Doe Corp office in the evening: desks, a leather sofa, a kitchen and Jane's own room at the back."
+      url: /lab/#doe-corp-hq
+      link: Visit it as it is today
+    - file: JANE.JPG
+      text: |
+        22 December 2026
+
+        My office. The lamp works.
+      image: /images/archive/2026/janes-office.webp
+      alt: "Jane's Office: a wooden desk with a green banker's lamp, a full bookcase, a small server rack and rain on the window."
+      url: /lab/#janes-office
+      link: Visit it as it is today
+    - file: LAB.JPG
+      text: |
+        22 December 2026
+
+        The design of the lab, while most of it was still a plan.
+      image: /images/archive/2026/lab.webp
+      alt: "The lab architecture page in December 2026, with the network design."
+      url: /lab/architecture/
+      link: The design as it is today
+    - file: CREDITS.JPG
+      text: |
+        19 to 22 December 2026
+
+        AwareByte. Six episodes in the first month, and how each of them opens.
+      image: /images/archive/2026/awarebyte.webp
+      alt: "A frame from the opening credits of AwareByte."
+      url: /awarebyte/
+      link: Watch the episodes
+    - file: THE-END.JPG
+      text: |
+        21 December 2026
+
+        How the first Christmas special ends.
+      image: /images/archive/2026/awarebyte-end.webp
+      alt: "The closing credits of the first AwareByte Christmas special."
+      url: /awarebyte/and-the-award-goes-to/
+      link: Watch it
+    - file: WEBSITE.JPG
+      text: |
+        22 December 2026
+
+        The homepage.
+      image: /images/archive/2026/homepage.webp
+      alt: "The homepage of JaneDoesSecurity in December 2026."
+    - file: FUTURE.TXT
+      text: |
+        December 2026
+
+        I don't know where this will take me.
+
+        I hope I'm still curious. I hope I'm still building things. I hope I've learnt something useful.
+
+        And I hope I've remembered how much I enjoyed starting.
+
+        Jane
