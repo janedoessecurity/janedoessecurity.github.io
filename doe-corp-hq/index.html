@@ -1390,8 +1390,40 @@ function plateFor(p,full,taken){
 }
 function chip(x,y,s,c,taken){ const w=Math.ceil(tw(s,7,FP))+7; x=Math.round(x); y=Math.round(y);
   for(let i=0;i<9&&taken.some(q=>x-w/2<q[0]+q[2]&&x+w/2>q[0]&&y-5<q[1]+q[3]&&y+6>q[1]);i++) y+=4; taken.push([x-w/2,y-5,w,11]); panel(x-w/2,y-5,w,11,c,OUT); hpText(s,x,y-3.4,7,FP,OUT,'center'); }
+/* The five networks, always drawn on: a coloured line round each one's rooms, and a tag. Solid is running, dashed is designed and not built, from label: under networks: in _data/hq.yml.
+   The line is worked out from the rooms, so a new room moves it. A tag goes at the network's tag: [x, y, height]. */
+const VTAGS=[]; let VLINES=null;
+function vlanLines(){
+  const inset=.11, out=[];
+  for(const id in HQ.networks){ const A=HQ.rooms.filter(r=>r.network===id&&!r.drill).map(r=>r.area); if(!A.length) continue;
+    const xs=[...new Set(A.flatMap(a=>[a[0],a[2]]))].sort((a,b)=>a-b), ys=[...new Set(A.flatMap(a=>[a[1],a[3]]))].sort((a,b)=>a-b), full=(i,j)=>i>=0&&j>=0&&i<xs.length-1&&j<ys.length-1&&A.some(([a,b,c,d])=>xs[i]>=a&&xs[i+1]<=c&&ys[j]>=b&&ys[j+1]<=d);
+    const next=new Map(), step=(a,b)=>{ const k=a.join(); next.set(k,[...(next.get(k)||[]),b]); };   // edges, going round with the network on the right
+    for(let i=0;i<xs.length-1;i++) for(let j=0;j<ys.length-1;j++) if(full(i,j)){ if(!full(i,j-1)) step([i,j],[i+1,j]); if(!full(i+1,j)) step([i+1,j],[i+1,j+1]); if(!full(i,j+1)) step([i+1,j+1],[i,j+1]); if(!full(i-1,j)) step([i,j+1],[i,j]); }
+    while(next.size){ const k0=next.keys().next().value, loop=[]; let k=k0; do{ const to=next.get(k), b=to.pop(); if(!to.length) next.delete(k); loop.push(b); k=b.join(); }while(k!==k0&&next.has(k));
+      const n=loop.length, dir=(a,b)=>[Math.sign(b[0]-a[0]),Math.sign(b[1]-a[1])], pts=[];
+      loop.forEach((q,i)=>{ const u=dir(loop[(i+n-1)%n],q), v=dir(q,loop[(i+1)%n]); if(u.join()===v.join()) return; pts.push([xs[q[0]]+inset*(-u[1]-v[1]),ys[q[1]]+inset*(u[0]+v[0])]); });
+      out.push([id,pts]); } }
+  return out;
+}
+const vlansOn=()=>opts.labels&&scene.id==='building-tour'&&HQ.views.length>0;
+function vlanMap(taken){
+  VTAGS.length=0; if(!vlansOn()) return; VLINES||(VLINES=vlanLines()); const k=density(), one=VSEL||(sel&&sel.network);
+  ctx.save(); ctx.lineJoin='round';
+  for(const [id,pts] of VLINES.slice().sort((a,b)=>(a[0]===one)-(b[0]===one))){ const n=HQ.networks[id], w=(id===one?5.5:4)*k; ctx.globalAlpha=VSEL&&id!==VSEL?.4:1;
+    ctx.beginPath(); pts.forEach((q,i)=>{ const [x,y]=P(...q); ctx[i?'lineTo':'moveTo'](x*Z-ox,y*Z-oy); }); ctx.closePath();
+    ctx.setLineDash([]); ctx.strokeStyle='rgba(20,16,28,.55)'; ctx.lineWidth=w+2.4*k; ctx.stroke(); ctx.strokeStyle=mix(n.color,'#ffffff',.62); ctx.lineWidth=w; ctx.stroke();
+    if(n.label!=='operational') ctx.setLineDash([16*k,5*k]); ctx.strokeStyle=n.color; ctx.stroke(); }
+  ctx.restore();
+  words(()=>{ const small=cv.width/k<560; for(const id in HQ.networks){ const n=HQ.networks[id]; if(!n.tag) continue; const [x,y]=seen(...P(...n.tag)); if(x<-10||x>LW+10||y<0||y>cv.height/S+10) continue;
+    const a=`VLAN ${n.vlan}`, b=small?'':n.name.replace('Doe Corp ',''), c=small?'':n.devices||'', wa=Math.ceil(tw(a,8,FP))+8, w=Math.max(wa+(b?Math.ceil(tw(b,8,FP))+7:0),c?Math.ceil(tw(c,6.5,FP))+9:0), h=c?22:12, lx=Math.max(2,Math.min(LW-w-2,Math.round(x-w/2))); let ly=Math.max(small?18:20,Math.round(y-h/2));
+    for(let i=0;i<12&&taken.some(q=>lx<q[0]+q[2]+1&&lx+w+1>q[0]&&ly<q[1]+q[3]+1&&ly+h+1>q[1]);i++) ly+=3;
+    ctx.globalAlpha=VSEL&&id!==VSEL?.6:1; panel(lx,ly,w,h,'#fffefa',OUT); ctx.fillStyle=n.color; ctx.fillRect((lx+1)*S,(ly+1)*S,(b?wa:w-2)*S,(c?11:h-2)*S); hpText(a,lx+4.5,ly+2,8,FP,OUT); if(b) hpText(b,lx+wa+3.5,ly+2,8,FP,INK); if(c) hpText(c,lx+4.5,ly+13,6.5,FP,INK2); ctx.globalAlpha=1;
+    taken.push([lx,ly,w,h]); VTAGS.push([lx*S,ly*S,w*S,h*S,id]); } });
+}
+const tagAt=([x,y])=>(VTAGS.find(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h)||[])[4];
+const pickVlan=id=>{ if(view) setView(null); vbox.querySelector(`[data-id="vlan-${id}"]`)?.click(); };
 function hud(t,b,p){
-  const on=opts.labels?lit():new Map(), taken=[];
+  const on=opts.labels?lit():new Map(), taken=[]; vlanMap(taken);
   words(()=>{
     for(const [pts,c,no,s] of traffic()) if(s){ const [x,y]=along(pts,view.shows==='path'?.5:.42); chip(...seen(x,y),s,c,taken); }
     if(opts.labels&&!who) for(const [q,k] of on) plateFor(q,true,taken);
@@ -1461,14 +1493,14 @@ const spread=()=>{ const [a,b]=[...down.values()]; return {d:Math.hypot(a[0]-b[0
 cv.addEventListener('pointerdown',e=>{ if(e.button) return; down.set(e.pointerId,at(e)); try{ cv.setPointerCapture(e.pointerId); }catch(_){}
   start={p:at(e),x:cam.x,y:cam.y,drag:down.size>1,z:Z}; if(down.size===2) Object.assign(start,spread(),{wx:(spread().x+ox)/Z,wy:(spread().y+oy)/Z}); });
 cv.addEventListener('pointermove',e=>{
-  const q=at(e); if(!down.has(e.pointerId)){ if(e.pointerType==='mouse'){ const w=worldAt(q), h=pick(...w), c=personAt(...w); if(h!==hover||c!==who){ hover=h; who=c; dirty=true; cv.style.cursor=h||c?'pointer':''; } } return; }
+  const q=at(e); if(!down.has(e.pointerId)){ if(e.pointerType==='mouse'){ const w=worldAt(q), v=tagAt(q), h=v?null:pick(...w), c=v?null:personAt(...w); if(h!==hover||c!==who){ hover=h; who=c; dirty=true; } cv.style.cursor=v||h||c?'pointer':''; } return; }
   down.set(e.pointerId,q); if(!start) return;
   if(down.size===2){ const n=spread(); follow=false; Z=Math.max(ZMIN,Math.min(ZMAX,Math.round(start.z*n.d/(start.d||1)))); aim(start.wx-(n.x-cv.width/2)/Z,start.wy-(n.y-cv.height/2)/Z,true); syncTools(); return; }
   const dx=q[0]-start.p[0], dy=q[1]-start.p[1]; if(!start.drag&&Math.hypot(dx,dy)<6*density()) return;
   if(!start.drag){ start.drag=true; hover=who=null; follow=false; cv.classList.add('drag'); } aim(start.x-dx/Z,start.y-dy/Z,true);
 });
 function up(e){ const had=down.delete(e.pointerId); cv.classList.remove('drag'); if(!had||!start) return;
-  if(e.type==='pointerup'&&!start.drag&&!down.size) { const w=worldAt(at(e)), c=personAt(...w); if(c&&staffOf(c.id)) pmOpen(c.id); else { const p=pick(...w); if(p&&p.line&&OPENS[p.opens]) OPENS[p.opens](); else choose(p); } } if(!down.size) start=null; else start={p:[...down.values()][0],x:cam.x,y:cam.y,drag:true,z:Z}; }
+  if(e.type==='pointerup'&&!start.drag&&!down.size) { const w=worldAt(at(e)), v=tagAt(at(e)), c=personAt(...w); if(v) pickVlan(v); else if(c&&staffOf(c.id)) pmOpen(c.id); else { const p=pick(...w); if(p&&p.line&&OPENS[p.opens]) OPENS[p.opens](); else choose(p); } } if(!down.size) start=null; else start={p:[...down.values()][0],x:cam.x,y:cam.y,drag:true,z:Z}; }
 cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{ hover=who=null; dirty=true; });
 cv.addEventListener('dblclick',e=>{ follow=false; zoomTo(Z+Math.max(1,Math.round(Z*.25)),...at(e)); });
