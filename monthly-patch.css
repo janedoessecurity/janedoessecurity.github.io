@@ -63,6 +63,17 @@
 .mp-foot b{color:var(--ink)}.mp-foot i{white-space:nowrap}
 .mp .mp-draft{padding:.35em 0;text-align:center;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:calc(var(--pt)*7.6);color:var(--red)}
 
+/* ---- the launch announcement, before there's an issue ---- */
+.mp .mp-dateline{margin-top:calc(var(--pt)*1.6);padding:calc(var(--pt)*5.5) 0;border-block:calc(var(--pt)*.6) solid var(--ink);color:var(--red);font-size:calc(var(--pt)*9.4);font-weight:700;line-height:1.25;letter-spacing:.14em;text-align:center;text-transform:uppercase}
+.mp .mp-splash{padding:calc(var(--pt)*18) 0 calc(var(--pt)*19);font:700 calc(var(--pt)*61)/.95 'Patch Caslon',Georgia,serif;letter-spacing:-.018em;text-align:center;text-transform:uppercase;text-wrap:balance}
+.mp-news{flex:1;display:grid;grid-template-columns:1fr 2.12fr;gap:calc(var(--pt)*20);align-items:center;padding:calc(var(--pt)*13) 0;border-top:calc(var(--pt)*1.4) solid var(--ink)}
+.mp-news img{display:block;width:100%;height:auto;border:0;border-radius:0;mix-blend-mode:multiply}
+.mp-news .mp-text{align-self:stretch;padding-right:calc(var(--pt)*10);border-right:calc(var(--pt)*.6) solid var(--rule);font-size:calc(var(--pt)*13.2);line-height:1.32}.mp-news .mp-text p{hyphens:manual;-webkit-hyphens:manual}
+.mp-news .mp-text p:first-child::first-letter{float:left;margin:.05em .07em 0 0;font:700 4.5em/.78 'Patch Caslon',Georgia,serif}
+.mp-next{padding-top:calc(var(--pt)*9);border-top:calc(var(--pt)*2.2) solid var(--ink)}
+.mp .mp-next h3{margin-bottom:calc(var(--pt)*5);color:var(--red);font-size:calc(var(--pt)*9.4);font-weight:700;letter-spacing:.14em;text-align:center;text-transform:uppercase}
+.mp .mp-next ul{display:grid;grid-template-columns:repeat(3,1fr);list-style:none}.mp .mp-next li{margin:0;padding:calc(var(--pt)*9) calc(var(--pt)*6);border-top:calc(var(--pt)*.6) solid var(--rule);border-left:calc(var(--pt)*.6) solid var(--rule);font:700 calc(var(--pt)*18)/1.1 'Patch Caslon',Georgia,serif;text-align:center}.mp .mp-next li:nth-child(3n+1){border-left:0}.mp .mp-next li::before{content:none}
+
 /* ---- a narrow screen: one column, in the order you'd read it ---- */
 @media screen{
 .mp{box-shadow:0 1px 1px rgba(29,22,38,.16),0 14px 34px -16px rgba(29,22,38,.42)}
@@ -80,7 +91,10 @@
 .mp-text p{max-width:64ch;hyphens:manual;-webkit-hyphens:manual}.mp .mp-brief li{padding:12px 0}
 .mp .mp-byte img{max-height:240px}.mp-main>.mp-byte figure{display:flex}.mp-main>.mp-byte .mp-label{position:static}.mp .mp-main>.mp-byte figcaption{text-align:center}
 .mp-foot{align-items:start;font-size:14px!important;gap:12px;margin-top:26px!important;padding-top:14px!important}.mp-foot .mp-mark{width:34px;height:34px}
-.mp-ref a{padding:.5em .3em}}
+.mp-ref a{padding:.5em .3em}
+.mp .mp-dateline{margin-top:2px;padding:8px 0;font-size:14px;letter-spacing:.08em}.mp .mp-splash{padding:20px 0 18px;font-size:clamp(38px,12.2cqw,84px)}
+.mp-news{display:flex;flex-direction:column;gap:20px;padding:18px 0 22px}.mp-news .mp-text{order:2;padding:0;border:0;font-size:18px;line-height:1.5}
+.mp-next{padding-top:14px}.mp .mp-next h3{margin-bottom:10px;font-size:14px;letter-spacing:.08em}.mp .mp-next ul{grid-template-columns:1fr 1fr}.mp .mp-next li{padding:12px 6px;font-size:21px}.mp .mp-next li:nth-child(3n+1){border-left:calc(var(--pt)*.6) solid var(--rule)}.mp .mp-next li:nth-child(odd){border-left:0}}
 }
 
 /* ---- the reading page around it ---- */
@@ -105,6 +119,6 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
 .mp{--pt:1pt;height:841.5pt;min-height:0;overflow:hidden;background:#fff!important;box-shadow:none!important;break-inside:avoid;break-after:avoid}
 .mp .mp-title{background:#9D2424!important}.mp .mp-title :is(h1,svg){color:#FBF7EC!important}.mp .mp-title *{color:#FBF7EC!important}
 .mp .mp-title::before{border-color:#FBF7EC!important}
-.mp :is(.mp-label,.mp-ref a){color:#9D2424!important}.mp .mp-side::before,.mp .mp-pair::before{background:#888176!important}
+.mp :is(.mp-label,.mp-ref a,.mp-dateline,.mp-next h3,.mp-next h3 span){color:#9D2424!important}.mp .mp-side::before,.mp .mp-pair::before{background:#888176!important}
 .mp a::after{content:none!important}
 }

@@ -278,7 +278,7 @@ There are no subject filters yet: 20 books don't need them. Every book already h
 
 ## Publish The Monthly Patch
 
-A one-page newspaper in the Library, at `/library/the-monthly-patch/`. It's independent: nothing from Doe Corp goes in it, and nothing about work.
+A one-page newspaper in the Library, at `/library/the-monthly-patch/`. It's independent: nothing from Doe Corp goes in it, and nothing about work. Until the first issue is published, that page, the Library and the office's copy all show the launch announcement in `_includes/monthly-patch-launch.html`.
 
 1. **Start it:** `python3 _tools/monthly-patch.py new YYYY-MM`. The draft is one Markdown file in the private drafts repo, copied from `_templates/monthly-patch.md`. Notes in the file say what goes where.
 2. **Write it:** 600 to 800 words. Number a source under Sources, then cite it with `[1]`. Delete any section you don't need. Start your own opinion with `My view:`, so it's kept apart from the facts.

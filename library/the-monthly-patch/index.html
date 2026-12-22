@@ -4,18 +4,17 @@ title: The Monthly Patch
 description: "An independent review of cybersecurity, research and curiosities, on one page. Published monthly by Jane Does Security. Subject to change control."
 permalink: /library/the-monthly-patch/
 wide: true
-sitemap: false
 ---
-{%- comment -%} The latest issue, then every cover by year. It fills itself: there's nothing to edit when an issue comes out. {%- endcomment -%}
+{%- comment -%} The latest issue, then every cover by year. Until the first one is published, it's the launch announcement. It switches by itself: there's nothing to edit when an issue comes out. {%- endcomment -%}
 {%- assign issues = site.pages | where: "layout", "monthly-patch" | sort: "month" | reverse -%}{%- assign last = issues | first -%}
 <link rel="stylesheet" href="{{ '/monthly-patch.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-<article class="page">
+{% if last %}<article class="page">
   <header class="page-header">
     <h1>The Monthly Patch</h1>
     <p class="page-lede">An independent review of cybersecurity, research and curiosities.</p>
   </header>
   <p><a class="mp-back" href="{{ '/library/' | relative_url }}">&larr; Back to the Library</a></p>
-  {% if last %}<section class="mp-latest" aria-labelledby="mp-last">
+  <section class="mp-latest" aria-labelledby="mp-last">
     <a href="{{ last.url | relative_url }}"><img src="{{ last.cover | relative_url }}" width="900" height="1273" alt="The front page of The Monthly Patch, No. {{ last.number }}, {{ last.month_name }}" /></a>
     <div>
       <h2 id="mp-last">{{ last.edition }}</h2>
@@ -28,5 +27,8 @@ sitemap: false
     <ul class="mp-covers">{% endif %}
       <li><a href="{{ i.url | relative_url }}"><img src="{{ i.cover | relative_url }}" width="900" height="1273" alt="" loading="lazy" /><b>{{ i.edition }}</b><span>No. {{ i.number }}, {{ i.month_name }}</span></a></li>{% endfor %}</ul>
   </div>{% endif %}
-  {% else %}<p>The first issue is still being written.</p>{% endif %}
 </article>
+{% else %}<div class="mp-room">
+  <nav class="mp-tools" aria-label="The Monthly Patch"><a class="mp-back" href="{{ '/library/' | relative_url }}#periodicals">&larr; Back to the Library</a></nav>
+  {% include monthly-patch-launch.html %}
+</div>{% endif %}

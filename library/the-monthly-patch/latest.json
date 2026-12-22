@@ -1,6 +1,6 @@
 ---
 sitemap: false
 ---
-{%- comment -%} What the staff room asks for, to know whether there's a paper to leave out. Empty until an issue is published. {%- endcomment -%}
+{%- comment -%} What the copy in the staff room opens: the latest issue, or the launch announcement until there is one. {%- endcomment -%}
 {%- assign last = site.pages | where: "layout", "monthly-patch" | sort: "month" | last -%}
-{ {% if last %}"url": {{ last.url | jsonify }}, "title": {{ last.title | jsonify }}{% endif %} }
+{ {% if last %}"url": {{ last.url | jsonify }}, "title": {{ last.title | jsonify }}{% else %}"url": "/library/the-monthly-patch/", "title": "The Monthly Patch"{% endif %} }

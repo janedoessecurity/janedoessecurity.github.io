@@ -1,18 +1,19 @@
-{%- comment -%} The magazine rack in the Library. It isn't there until The Monthly Patch has an issue, then it always holds the latest one. {%- endcomment -%}
+{%- comment -%} The magazine rack in the Library. It holds the latest issue of The Monthly Patch, or the launch announcement until there is one. {%- endcomment -%}
 {%- assign issues = site.pages | where: "layout", "monthly-patch" | sort: "month" -%}{%- assign last = issues | last -%}
-{%- if last %}
+{%- if last %}{% assign to = last.url %}{% assign cover = last.cover %}{% else %}{% assign to = '/library/the-monthly-patch/' %}{% assign cover = '/library/the-monthly-patch/launch.webp' %}{% endif %}
 <section class="lib-press" id="periodicals" aria-labelledby="press-title">
   <div class="press-scene">
-    <a class="press-paper" href="{{ last.url | relative_url }}" aria-label="Read The Monthly Patch, No. {{ last.number }}, {{ last.month_name }}"><img src="{{ last.cover | relative_url }}" width="900" height="1273" alt="" loading="lazy" /></a>
+    <a class="press-paper" href="{{ to | relative_url }}" aria-label="{% if last %}Read The Monthly Patch, No. {{ last.number }}, {{ last.month_name }}{% else %}Read the launch announcement for The Monthly Patch{% endif %}"><img src="{{ cover | relative_url }}" width="900" height="1273" alt="" loading="lazy" /></a>
     <div class="press-rack" aria-hidden="true"><i></i><i></i></div>
     <div class="press-shelf" aria-hidden="true"></div>
   </div>
   <div class="press-text">
     <h2 id="press-title">Periodicals</h2>
     <p>The Monthly Patch is my independent, one-page cybersecurity newspaper. Each month I look back at the security stories that caught my attention, what I&rsquo;ve been investigating in the lab and what I&rsquo;ve learnt along the way.</p>
-    <p class="press-no">No. {{ last.number }}, {{ last.month_name }}</p>
+    {% if last %}<p class="press-no">No. {{ last.number }}, {{ last.month_name }}</p>
     <p class="press-go"><a class="retro-btn retro-btn-main" href="{{ last.url | relative_url }}">Read the latest issue</a> <a class="retro-btn retro-btn-big" href="{{ last.pdf | relative_url }}" download>Download PDF</a></p>
     {% if issues.size > 1 %}<p><a href="{{ '/library/the-monthly-patch/' | relative_url }}">Previous issues</a></p>{% endif %}
+    {% else %}<p class="press-no">Inaugural edition, January 2027</p>
+    <p class="press-go"><a class="retro-btn retro-btn-main" href="{{ to | relative_url }}">Read the announcement</a></p>{% endif %}
   </div>
 </section>
-{%- endif %}

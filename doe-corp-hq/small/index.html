@@ -684,8 +684,8 @@ const note=(title,text,go,items,books)=>{ drawer(false); $('term').hidden=true; 
 let FILES={}; const FILE=id=>()=>OS.open('staff',id);
 function choose(id){ picked=id; const f=FILES[id]; if(id) note(f?f.name+'.':id,f?f.role+'.':'',['Staff file',FILE(id)]); else { $('who').hidden=true; drawer(false); } if(ART&&!moving) draw(); }
 // the wall: a photograph, a noticeboard and a poster open on the desktop, and the award says what it's for
-/* The Monthly Patch, on the side table by the sofa. It's a real publication from the blog's Library that the staff happen to read, so it's only here once an issue is out, and never on AwareByte's set. It's drawn here, so the finished table doesn't change */
-let PAPER=null; if(!STAGE) fetch('/library/the-monthly-patch/latest.json').then(r=>r.ok?r.json():null).then(d=>{ if(!/^\/library\/the-monthly-patch\/[\d-]+\/$/.test(d?.url)) return; PAPER={id:'paper',name:'The Monthly Patch',url:d.url,at:P(5.79,6.10,7.3)}; ROOM=''; list(); }).catch(()=>{});
+/* The Monthly Patch, on the side table by the sofa. It's a real publication from the blog's Library that the staff happen to read, so it opens the latest issue, or the launch announcement until there is one, and it's never on AwareByte's set. It's drawn here, so the finished table doesn't change */
+let PAPER=null; if(!STAGE) fetch('/library/the-monthly-patch/latest.json').then(r=>r.ok?r.json():null).then(d=>{ if(!/^\/library\/the-monthly-patch\/([\d-]+\/)?$/.test(d?.url)) return; PAPER={id:'paper',name:'The Monthly Patch',url:d.url,at:P(5.79,6.10,7.3)}; ROOM=''; list(); }).catch(()=>{});
 function paper(g){ const [X,Y]=PAPER.at, a=.14, k=16*Math.cos(a), m=16*Math.sin(a); g.save(); g.transform(k+m,(k-m)/2,m-k,(k+m)/2,X,Y); const box=(c,x,y,w,h)=>{ g.fillStyle=c; g.fillRect(x,y,w,h); };   // one unit is a square of floor, lying flat and slightly askew
   box('rgba(35,18,22,.38)',-.115,-.135,.25,.30); box('#b9ae97',-.112,-.142,.236,.296); box('#d8cfba',-.116,-.146,.236,.296); box('#f4eedf',-.12,-.15,.236,.296); box('#9d2424',-.108,-.134,.212,.058);
   for(const [x,w] of [[-.086,.032],[-.042,.066],[.036,.046]]) box('#f8f1e2',x,-.113,w,.016);
