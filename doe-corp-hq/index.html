@@ -1444,6 +1444,7 @@ function vlanMap(taken){
     taken.push([lx,ly,w,h]); VTAGS.push([lx*S,ly*S,w*S,h*S,id]); } });
 }
 const tagAt=([x,y])=>(VTAGS.find(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h)||[])[4];
+window.tagAtTest=(x,y)=>tagAt([x*density(),y*density()]);   // for the browser tests: which VLAN tag is drawn here
 const pickVlan=id=>{ if(view&&view.shows!=='rules') setView(null); vbox.querySelector(`[data-id="vlan-${id}"]`)?.click(); };
 function hud(t,b,p){
   const on=opts.labels?lit():new Map(), taken=[]; vlanMap(taken);
