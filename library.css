@@ -46,6 +46,21 @@
 .bc a{color:#5A25A0;text-decoration:underline;text-underline-offset:3px}
 .bc-verdict{margin-top:24px}.library .bc .bc-verdict .vd-stamp{margin:0 0 14px}
 
+/* the magazine rack: the latest Monthly Patch, on the same wallpaper and wood as the bookshelf. The paper is a photograph of the real first page */
+.lib-press{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:36px;align-items:center;margin-block:0 56px;scroll-margin-top:96px}
+.press-scene{position:relative;height:400px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--wall) 0 32px,var(--wall2) 32px 64px);border:1px solid var(--border);border-radius:6px}
+.press-paper{position:absolute;z-index:1;left:50%;top:34px;width:300px;height:330px;margin-left:-150px;transform:rotate(-2.2deg);transform-origin:50% 100%;transition:transform .2s;filter:drop-shadow(0 6px 7px rgba(29,22,38,.32))}
+.press-paper::before,.press-paper::after{content:'';position:absolute;inset:0;background:#EAE3D2;box-shadow:inset -1px 0 #C9BFA8,inset 0 1px #FBF8EF}
+.press-paper::before{transform:translate(5px,-3px) rotate(.7deg)}.press-paper::after{z-index:2;background:linear-gradient(90deg,rgba(60,48,30,.16),transparent 3% 97%,rgba(60,48,30,.10));box-shadow:none}
+.library .press-paper img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;border:0;border-radius:0}
+.press-paper:hover{transform:rotate(-1.2deg) translateY(-8px)}.press-paper:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.press-rack{position:absolute;z-index:2;left:50%;bottom:36px;width:372px;height:128px;margin-left:-186px;pointer-events:none}
+.press-rack::before,.press-rack::after{content:'';position:absolute;top:-34px;bottom:0;width:16px;background:linear-gradient(90deg,var(--woodhi) 0 4px,var(--wood) 4px 12px,var(--woodlo) 12px)}.press-rack::before{left:0}.press-rack::after{right:0}
+.press-rack i{position:absolute;left:12px;right:12px;height:28px;background:linear-gradient(var(--woodhi) 0 4px,var(--wood) 4px 22px,var(--woodlo) 22px);box-shadow:0 5px 0 -1px #0002}.press-rack i:first-child{top:22px}.press-rack i:last-child{bottom:14px}
+.press-shelf{position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(var(--woodhi) 0 4px,var(--wood) 4px 26px,var(--woodlo) 26px)}
+.press-text h2{margin:0 0 8px;font:700 24px/1.25 'JetBrains Mono',monospace}.press-text p{margin:0 0 12px;color:var(--text-secondary)}.press-text .press-no{font:14px/1.5 'JetBrains Mono',monospace;color:var(--text-muted)}
+.press-go{display:flex;flex-wrap:wrap;gap:10px}
+
 .lib-real h2{margin:0 0 8px;font:700 24px/1.25 'JetBrains Mono',monospace}
 .lib-real p{max-width:640px;margin:0 0 10px;color:var(--text-secondary)}
 .lib-photos{display:flex;gap:24px;margin-top:20px}
@@ -54,6 +69,6 @@
 .lib-visit{display:flex;gap:28px;align-items:center;margin-block:48px 64px}
 .lib-visit img{width:240px;height:auto;flex:none;border:2px solid var(--border);image-rendering:pixelated}.lib-visit p{margin:0 0 8px;color:var(--text-secondary)}
 
-@media(max-width:800px){.lib-rack{display:none!important}.lib-photos{flex-direction:column}.lib-photos figure{flex:none}.lib-list ul{columns:1}}
-@media(max-width:560px){.lib-plant{display:none!important}.lib-scene{padding:20px 10px 28px}.lib-top{padding:0 6px;gap:16px}.lib-say{font-size:13px}.lib-row{height:318px;padding:0 4px}.lib-case{border-inline-width:8px}.bc{padding:26px 18px 54px}.bc-clip{right:18px}.bc dl>div{grid-template-columns:minmax(0,1fr)}.lib-visit{flex-direction:column;align-items:flex-start;gap:16px}}
-@media(prefers-reduced-motion:reduce){.lib-book{transition:none!important}}
+@media(max-width:800px){.lib-press{grid-template-columns:minmax(0,1fr);gap:22px}.lib-rack{display:none!important}.lib-photos{flex-direction:column}.lib-photos figure{flex:none}.lib-list ul{columns:1}}
+@media(max-width:560px){.press-scene{height:350px}.press-paper{width:244px;height:280px;margin-left:-122px}.press-rack{width:300px;margin-left:-150px}.lib-plant{display:none!important}.lib-scene{padding:20px 10px 28px}.lib-top{padding:0 6px;gap:16px}.lib-say{font-size:13px}.lib-row{height:318px;padding:0 4px}.lib-case{border-inline-width:8px}.bc{padding:26px 18px 54px}.bc-clip{right:18px}.bc dl>div{grid-template-columns:minmax(0,1fr)}.lib-visit{flex-direction:column;align-items:flex-start;gap:16px}}
+@media(prefers-reduced-motion:reduce){.lib-book,.press-paper{transition:none!important}}

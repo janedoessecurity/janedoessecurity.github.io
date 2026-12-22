@@ -85,6 +85,20 @@ def verdicts():
         if re.search(r"(?m)^  scan:", v) and not (field(v, "transcript") and re.search(r"(?m)^  scan:.*alt: \S", v)): yield f"{at}: a scan needs `alt:` and a `transcript:`"
         if re.search(r"\bTODO\b", v): yield f"{at} still has a TODO"
 
+def newspaper():
+    """An issue of The Monthly Patch is made from its source, so the page, the PDF and the cover have to match it, and nothing unfinished gets out."""
+    out = {p.parent.name for p in (ROOT / "library/the-monthly-patch").glob("2*/index.html")}; kept = {p.parent.name for p in (ROOT / "_monthly_patch").glob("*/issue.md")}; seen = {}
+    for m in sorted(out ^ kept): yield f"The Monthly Patch {m}: the {'page' if m in out else 'source'} is here without the {'source' if m in out else 'page'}. Publish it again with _tools/monthly-patch.py"
+    for m in sorted(out & kept):
+        text = (ROOT / f"_monthly_patch/{m}/issue.md").read_text(); page = ROOT / f"library/the-monthly-patch/{m}"; meta = front_matter((page / "index.html").read_text())
+        if hashlib.sha256(text.encode()).hexdigest()[:16] != meta.get("source_hash"): yield f"_monthly_patch/{m}/issue.md has changed since the page and PDF were made. Run: python3 _tools/monthly-patch.py publish {m}"
+        if re.search(r"\bTODO\b", text): yield f"_monthly_patch/{m}/issue.md still has a TODO"
+        for name in (f"the-monthly-patch-{m}.pdf", "cover.webp"):
+            if not (page / name).is_file(): yield f"library/the-monthly-patch/{m}/{name} doesn't exist"
+        n = meta.get("number")
+        if n in seen: yield f"The Monthly Patch {m}: No. {n} is already {seen[n]}"
+        seen[n] = m
+
 def source():
     volumes = set(re.findall(r'(?m)^- num: "(\d+)"', (ROOT / "_data/volumes.yml").read_text()))
     types = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/types.yml").read_text()))
@@ -137,6 +151,7 @@ def source():
         for a in re.findall(r"[\w-]+", (re.search(r"(?m)^attacks:([^#\n]*)", f.read_text()) or [0, ""])[1]):
             if a not in beds | ills: yield f"_awarebyte/{f.name}: attack {a} isn't a `was:` or a note in _data/cases.yml"
     yield from verdicts()
+    yield from newspaper()
     for p in tracked():
         data = (ROOT / p).read_bytes()
         if p.suffix.lower() in BINARY:

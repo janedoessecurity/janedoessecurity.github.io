@@ -43,6 +43,8 @@ The [posters on Doe Corp's noticeboard]({{ '/lab/' | relative_url }}#doe-corp-hq
 | Caprasimo, in the opening credits of AwareByte | © 2023 The Caprasimo Project Authors | SIL Open Font License 1.1 |
 | Silkscreen | © 2001 The Silkscreen Project Authors | SIL Open Font License 1.1 |
 | Pixelify Sans | © 2021 The Pixelify Sans Project Authors | SIL Open Font License 1.1 |
+| Libre Caslon Condensed, in The Monthly Patch | © 2023 The Libre Caslon Condensed Project Authors | SIL Open Font License 1.1 |
+| Source Serif 4, in The Monthly Patch | © 2014 The Source Serif 4 Project Authors | SIL Open Font License 1.1 |
 | The voices in AwareByte | Made with ElevenLabs from its library voices, from scripts written for the series. Nobody real is being imitated | Part of the episodes. Not offered for reuse on their own |
 | The music and office sounds in AwareByte | Made with ElevenLabs from descriptions written for the series | Part of the episodes. Not a sound library, and not offered for reuse on their own |
 | gifenc, which makes the GIFs | © 2017 Matt DesLauriers | MIT |

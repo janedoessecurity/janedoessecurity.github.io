@@ -276,6 +276,17 @@ A verdict is about one idea, not the whole book. `method:` says whether it was p
 
 There are no subject filters yet: 20 books don't need them. Every book already has its `subjects:` for when they do.
 
+## Publish The Monthly Patch
+
+A one-page newspaper in the Library, at `/library/the-monthly-patch/`. It's independent: nothing from Doe Corp goes in it, and nothing about work.
+
+1. **Start it:** `python3 _tools/monthly-patch.py new YYYY-MM`. The draft is one Markdown file in the private drafts repo, copied from `_templates/monthly-patch.md`. Notes in the file say what goes where.
+2. **Write it:** 600 to 800 words. Number a source under Sources, then cite it with `[1]`. Delete any section you don't need. Start your own opinion with `My view:`, so it's kept apart from the facts.
+3. **See it:** `python3 _tools/monthly-patch.py preview YYYY-MM` shows the page and the PDF, and updates when you save. It opens on a phone on the same network too. It picks the largest type that fits, and says roughly how many words to cut if it doesn't.
+4. **Publish it:** `python3 _tools/monthly-patch.py publish YYYY-MM`. It refuses if anything is unfinished, unsourced or cut off. Then commit it and [put it live](#put-it-live). The Library, the archive, previous and next, and the copy on the office's side table update themselves.
+
+**Corrections:** edit `_monthly_patch/YYYY-MM/issue.md`, add a dated line under Corrections, and publish that month again. The page and PDF are made from the same file, so never edit them directly.
+
 ## Put it live
 
 A failed check doesn't stop GitHub Pages publishing `main`, so use a branch:
@@ -368,6 +379,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 | AwareByte wording, floor marks and object states | `_data/awarebyte.yml` |
 | Doe Corp staff files | `_data/staff.yml` |
 | Library shelf | `_data/library.yml`. Also fills the bookcase in Jane's Office |
+| The Monthly Patch | [its own steps](#publish-the-monthly-patch). The design is in `monthly-patch.css`, and the page around it in `_layouts/monthly-patch.html` |
 | What's in Jane's Office | `_data/janes_office.yml` |
 | The archive, the disk and the desk drawer | [Keep the archive](#keep-the-archive) |
 | The noticeboard | `_data/posters.yml` |

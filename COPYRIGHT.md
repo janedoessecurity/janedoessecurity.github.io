@@ -39,11 +39,13 @@ Being able to read something in this repository isn't permission to reuse it. Th
 | Quicksand, on the noticeboard posters | © 2011 The Quicksand Project Authors | SIL Open Font License 1.1 |
 | Silkscreen | © 2001 The Silkscreen Project Authors | SIL Open Font License 1.1 |
 | Pixelify Sans | © 2021 The Pixelify Sans Project Authors | SIL Open Font License 1.1 |
+| Libre Caslon Condensed, in The Monthly Patch | © 2023 The Libre Caslon Condensed Project Authors | SIL Open Font License 1.1 |
+| Source Serif 4, in The Monthly Patch | © 2014 The Source Serif 4 Project Authors | SIL Open Font License 1.1 |
 | The voices in AwareByte | Made with ElevenLabs from its library voices, from scripts written for the series. Nobody real is being imitated | Part of the episodes. Not offered for reuse on their own |
 | The music and office sounds in AwareByte | Made with ElevenLabs from descriptions written for the series | Part of the episodes. Not a sound library, and not offered for reuse on their own |
 | gifenc, which makes the GIFs | © 2017 Matt DesLauriers | MIT |
 
-The fonts are loaded from Google Fonts, and gifenc from jsDelivr. No copies are kept here.
+The fonts are loaded from Google Fonts, and gifenc from jsDelivr. No copies are kept here, except the two in The Monthly Patch, which are in `library/the-monthly-patch/fonts/` with their licence.
 
 Product names, logos, book covers and artwork that appear in articles and photographs belong to their owners. They're there to describe something, and don't mean anybody endorses this site.
 
