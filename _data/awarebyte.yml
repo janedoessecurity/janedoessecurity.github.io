@@ -295,6 +295,7 @@ small:
     printer: { at: [1.15, 4.7], face: nw }
     printer-queue: { at: [1.15, 5.3], face: nw }
     door: { at: [1.9, 5.9], face: ne }
+    way-out: { at: [1.7, 6.85], face: sw }            # out of the door and gone. Walk here with leave: true
     parcels: { at: [1.75, 4.95], face: sw }           # where parcels wait, at the end of Kay's desk. His face shows from here
     it-shelf: { at: [4.15, 0.95], face: sw }          # beside Clive's shelf
     whiteboard: { at: [4.5, 3.3], face: se }          # presenting, beside the board
@@ -373,6 +374,11 @@ small:
         normal: {}
         laptop-issued: { swap: { so-itshelf-0: so-itshelf-1 } }
         returns-waiting: { swap: { so-itshelf-0: so-itshelf-2 } }
+    certificate:
+      name: "Clive's certificate, on the wall by the printer. Only where a story has put it there"
+      states:
+        none: {}
+        by-printer: { add: { art: notice-0, at: [0.17, 4.98], up: 14.5, depth: 0.12 } }
     noticeboard:
       name: The noticeboard
       states:

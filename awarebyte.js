@@ -60,6 +60,10 @@
       var w = el('div', 'retro-win ab-mail'), body = el('div', 'retro-well ab-mail-in' + (s.tone ? ' is-' + s.tone : '')); if (s.heading) body.append(el('p', 'ab-notice-h', s.heading)); list(s.body).forEach(function (p) { body.append(el('p', '', p)); });
       list(s.rows).forEach(function (r) { body.append(el('p', 'ab-mail-h', [el('b', '', r[0] + ': '), r[1]])); }); if (s.buttons) body.append(fake(s.buttons)); w.append(el('div', 'retro-bar', el('span', '', s.title || 'Notice')), body); return w;
     },
+    // a certificate. was: the title it had first, crossed out. The new one is written in by hand
+    certificate: function (s) {
+      var title = [s.was ? el('s', '', s.was) : '', s.award ? el('b', s.was ? 'is-pen' : '', s.award) : '']; return el('div', 'ab-cert' + (s.was ? ' is-changed' : ''), el('div', 'ab-cert-in', [el('p', 'ab-cert-k', s.from || 'Doe Corp Excellence Awards'), el('p', 'ab-cert-t', title), el('p', 'ab-cert-n', s.to || ''), el('p', 'ab-cert-s', s.signed || 'Alan')]));
+    },
     // Clive's IT support queue. Up to five tickets, and the one the story is about can be marked
     queue: function (s) {
       var t = el('div', 'retro-well ab-queue', list(s.tickets).slice(0, 5).map(function (k) { return el('p', k.mark ? 'is-marked' : '', [el('span', 'ab-q-from', k.from), el('b', '', k.about), el('span', 'ab-q-state', k.state || 'New')]); }));
@@ -85,7 +89,7 @@
   var TITLE = steps.findIndex(function (s) { return s.type === 'title'; }), CREDITS = steps.length - 1;
   var CLOSING = 9000;   // the series' closing, in milliseconds. The theme is cut to fit it
   // the opening credits, if this set has them. The office behind them is real: these are the places we see it from
-  var TITLES = window.AwareTitles && EP.titles ? AwareTitles(EP.titles, EP, { base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); }, mark: mark, push: function (z) { stageBox.style.transform = z > 1 ? 'scale(' + z.toFixed(4) + ')' : ''; }, stage: function (c, was) {   // set up once while a portrait covers it, and never moved: the slow push in is done to the finished picture, which any phone can manage
+  var TITLES = window.AwareTitles && EP.titles ? AwareTitles(EP.titles, EP, { base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); }, mark: mark, cue: function (n) { cue(n); }, push: function (z) { stageBox.style.transform = z > 1 ? 'scale(' + z.toFixed(4) + ')' : ''; }, stage: function (c, was) {   // set up once while a portrait covers it, and never moved: the slow push in is done to the finished picture, which any phone can manage
     var set = function () {
     if (!c) { setScene(EP.scenes[steps[TITLE + 1].n]); stage.look({ size: 'office', z: 1.16, at: OPEN }, true); return; }
     if (c.look) { if (was) stage.place(was.id, marked(was.id + '-desk')); (c.clear || []).forEach(function (id) { stage.place(id, marked(id + '-desk')); }); for (var j in c.object || {}) thing(j, c.object[j]); var b2 = root.clientWidth > 620 ? 0.8 : 0.35; stage.look({ size: 'close', z: 3.05, at: [c.look[0] - b2, c.look[1] + b2, 11] }, true); return; }   // not a person: the printer, framed like everybody else
@@ -157,7 +161,8 @@
 
   /* ---------------- doing one step ---------------- */
   function camera(s, jump) { shot = s || shot; if (!stage || !shot) return; var c = {}; for (var k in shot) c[k] = shot[k]; if ((prop || (FLACK && FLACK.isOpen()) || (AUTHUR && AUTHUR.isOpen())) && root.clientWidth > 620) c.beside = true; stage.look(c, jump); }
-  function shotOf(c, l, room) { var known = EP.cameras[typeof c === 'object' ? '' : c]; var near = function (r) { return EP.locations && EP.locations[r] ? EP.locations[r].at : undefined; }; if (known) return { size: known.size, room: known.room, at: known.at || near(known.room), ms: known.ms }; var o = typeof c === 'object' ? c : l || {}; return { size: typeof c === 'object' ? c.size : c, room: o.room || room, at: o.at || near(o.room || room), on: o.of ? list(o.of) : undefined, follow: o.follow, ms: o.ms }; }
+  function shotOf(c, l, room) {   // of, at, room, ms, and z for an exact distance
+    var known = EP.cameras[typeof c === 'object' ? '' : c]; var near = function (r) { return EP.locations && EP.locations[r] ? EP.locations[r].at : undefined; }; if (known) return { size: known.size, room: known.room, at: known.at || near(known.room), ms: known.ms }; var o = typeof c === 'object' ? c : l || {}; return { size: typeof c === 'object' ? c.size : c, room: o.room || room, at: o.at || near(o.room || room), on: o.of ? list(o.of) : undefined, follow: o.follow, z: o.z, ms: o.ms }; }
   function showProp(l) { over.textContent = ''; prop = l && l.show !== 'none' ? l : null; if (!prop) return; var p = SHOW[l.show](l); p.classList.add('ab-prop'); if (l.alt || l.show === 'email') { p.setAttribute('role', 'img'); p.setAttribute('aria-label', l.alt || 'An email from ' + l.from + ': ' + l.subject + '. ' + list(l.body).join(' ')); } over.append(p); fit(); }
   // a long email on a small phone shrinks a little rather than losing its last line
   function fit() { var p = over.firstChild; if (!p) return; p.style.zoom = 1; var room = over.clientHeight - 16, k = room / p.offsetHeight; if (k < 1 && room > 60) p.style.zoom = Math.max(0.6, k); }
@@ -204,6 +209,7 @@
     if (l.turn) { stage.face(l.turn, l.face); return 0; }
     if (l.effects) { stage.effects(l.effects); return 0; }
     if (l.object) { thing(l.object, l.state); return 0; }
+    if (l.light) { stage.light(l.light); return 0; }   // somebody has touched the switch. The next scene goes back to its own
     if (l.place) { stage.place(l.place, marked(l.to, l)); spot[l.place] = l.to; return 0; }
     if (l.hide) { stage.hide(l.hide); return 0; }
     if (l.move) { if (!now) { stage.speaker(null); if (EP.set === 'small') cue('steps'); } var ms = stage.walk(l.move, route(spot[l.move], l.to), marked(l.to, l), { now: now, speed: l.speed, leave: l.leave }); spot[l.move] = l.to; return l.wait === false ? 0 : ms + 150; }
@@ -232,14 +238,15 @@
   // the browser said no. Say so, and let one press put it right
   function silent(v) { if (v === blocked) return; blocked = v; bLoud.hidden = !v; if (v) told.textContent = 'Your browser is holding the sound back. Press Tap for sound to hear it.'; }
   function cue(n) { if (n) setTimeout(function () { if (stage && stage.cue && playing && heard) stage.cue(n); }, 60); }   // after the step has started playing, so a sound never comes from a paused episode
-  function mark() { var m = document.querySelector('.ab-home .ab-mark').cloneNode(true), id = 'ab-card-scan'; m.querySelector('mask').id = id; m.querySelector('.ab-mark-b').setAttribute('mask', 'url(#' + id + ')'); return m; }
+  var marks = 0; function mark() { var m = document.querySelector('.ab-home .ab-mark').cloneNode(true), id = 'ab-card-scan-' + (marks = (marks + 1) % 8);   // its own mask, or it goes when another one is hidden
+    m.querySelector('mask').id = id; m.querySelector('.ab-mark-b').setAttribute('mask', 'url(#' + id + ')'); return m; }
   function card(kind) {
     if (TITLES) TITLES.clear(); bSkip.hidden = kind !== 'opening';
     cardBox.textContent = ''; cardBox.hidden = !kind; cardBox.className = 'ab-card' + (kind ? ' is-' + kind : ''); if (!kind) return;
     if (kind === 'opening') { TITLES.build(cardBox); TITLES.at(0); told.textContent = TITLES.said; return; }
     cardBox.append(mark());
     if (kind === 'title') cardBox.append(el('p', 'ab-card-t', EP.title));
-    else if (EP.set === 'small') { var ul0 = el('ul', 'ab-roll'); list(EP.cast).forEach(function (c) { var p = person(c); ul0.append(el('li', '', [el('span', '', p.role), el('b', '', p.name)])); }); cardBox.append(el('p', 'ab-card-r', [el('span', '', 'Remember'), EP.remember]), ul0, el('p', 'ab-card-s', 'Doe Corp and everyone in it is fictional. Created by Jane Does Security.')); }
+    else if (EP.set === 'small') { var ul0 = el('ul', 'ab-roll'); list(EP.cast).forEach(function (c) { var p = person(c); ul0.append(el('li', '', [el('span', '', p.role), el('b', '', p.name)])); }); if (EP.special) cardBox.classList.add('is-special'); cardBox.append(el('p', 'ab-card-r', [el('span', '', 'Remember'), EP.remember]), ul0, EP.special && EP.special.goodbye ? el('p', 'ab-card-g', EP.special.goodbye) : '', el('p', 'ab-card-s', 'Doe Corp and everyone in it is fictional. Created by Jane Does Security.')); }
     else { var ul = el('ul', 'ab-roll'); list(EP.cast).forEach(function (c) { var p = person(c); ul.append(el('li', '', [el('span', '', p.role), el('b', '', p.name)])); }); cardBox.append(ul, el('p', 'ab-card-s', 'Doe Corp and everyone in it is fictional. Created by Jane Does Security.')); }
   }
   function enter(i) {   // start step i, with everything before it already in place

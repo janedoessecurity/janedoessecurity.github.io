@@ -147,6 +147,8 @@ A draft isn't listed on the site and asks search engines to stay away, but it is
 
 **The opening credits** are the same for every episode in the small office, and nothing needs doing to get them. They're `titles:` in `_data/awarebyte.yml`, `awarebyte-titles.js` and the close-ups in `awarebyte/shots/`, cut to the beat of the theme. A first scene marked `cold: true` plays before them.
 
+**An annual special** adds one line, `special: { stamp: "Christmas Special", year: 2027 }`. After the usual credits, a paper title card appears and gets a rubber stamp. It needs `audio_pack: /awarebyte/audio/series-festive` for the sound. `goodbye:` adds a line to the closing credits.
+
 **Close shots** are a step: `cut: [jane, kay]`, or `cut: jane`. `awarebyte-shots.js` shows them, from the same pictures. The next `camera:` goes back to the office. `over: jane` looks past Jane's shoulder, and `frame: near` leans in. An `action:` with `wait: false` stays up for as long as the `pause:` after it. `ms:` is when the talking stops, not the length of the file.
 
 The catalogue picture is 1200 x 675. `node --experimental-websocket thumbnail.mjs` in `~/janedoessecurity/awarebyte/` photographs a scene. The comment at the top shows how.

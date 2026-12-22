@@ -1,12 +1,13 @@
 /* AwareByte's opening credits. The same for every episode: who's in it, their colours and where we see them come from titles: in _data/awarebyte.yml.
    The picture depends only on the time since the start, at(ms), so pausing, starting again and skipping need nothing special. The player owns the clock and the music.
    A beat is 625 ms, because the theme is 96 beats a minute. 4 beats of the office, 4 for each person, then 4 for everybody together: 20 seconds.
-   The printer, if there's an `also:`, takes the first 2 of everybody's 4. */
+   The printer, if there's an `also:`, takes the first 2 of everybody's 4.
+   An annual special has `special:` in its episode file: { stamp: "Christmas Special", year: 2026 }. The same 20 seconds, then a paper title card, and a rubber stamp comes down on it. */
 (function () {
   'use strict';
   function el(tag, cls, kids) { var e = document.createElement(tag); if (cls) e.className = cls; [].concat(kids == null ? [] : kids).forEach(function (k) { e.append(k); }); return e; }
   window.AwareTitles = function (T, EP, o) {   // T: the settings. o: { base, ver, calm(), mark() makes the wordmark, stage(who, before) sets up the office behind, push(z) leans in on it }
-    var BEAT = 625, OFFICE = 4 * BEAT, EACH = 4 * BEAT, FIRST = OFFICE, LAST = OFFICE + T.cast.length * EACH, LENGTH = LAST + 4 * BEAT, ALSO = T.also ? 2 * BEAT : 0, END = LAST + ALSO, box = null, parts = {}, shot = null, wait = [];
+    var BEAT = 625, OFFICE = 4 * BEAT, EACH = 4 * BEAT, FIRST = OFFICE, LAST = OFFICE + T.cast.length * EACH, LENGTH = LAST + 4 * BEAT, ALSO = T.also ? 2 * BEAT : 0, END = LAST + ALSO, XTRA = EP.special, CARD = LENGTH, STAMP = CARD + 2 * BEAT, FALL = 120, heardAt = -1, box = null, parts = {}, shot = null, wait = [];
     var url = function (id, mood) { return o.base + 'awarebyte/shots/' + id + '-' + mood + '.webp?' + o.ver; };
     // one small thing is different each time, and always the same for the same episode: somebody in the last shot is making their other face
     var pick = String(EP.id).split('').reduce(function (a, c) { return (a * 31 + c.charCodeAt(0)) >>> 0; }, 7) % T.cast.length;
@@ -19,7 +20,11 @@
       });
       parts.all = el('div', 'abt-all', T.last.map(function (id) { var n = T.cast.findIndex(function (c) { return c.id === id; }), c = T.cast[n]; return img(c, c.faces[n === pick ? 1 : 0]); })); parts.title = el('p', 'abt-title', EP.title); parts.end = el('div', 'abt-end', [parts.all, parts.title]);
       if (T.also) { parts.also = el('div', 'abt-shot abt-also', el('p', 'abt-who', [el('b', '', T.also.name), el('span', 'abt-role', T.also.role)])); }
-      box.append(parts.name, parts.starring); parts.people.forEach(function (p) { box.append(p.all); }); if (parts.also) box.append(parts.also); box.append(parts.end);
+      if (XTRA) {   // the ink is a filter, so it's worn in the same places every time
+        parts.ink = el('div', 'abt-ink', [el('b', '', XTRA.stamp), el('span', '', String(XTRA.year))]); parts.paper = el('div', 'abt-paper', [el('div', 'abt-sheet', [o.mark(), el('p', 'abt-sheet-t', EP.title), parts.ink])]);
+        parts.paper.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute"><filter id="abt-worn" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="24" result="fine"/><feColorMatrix in="fine" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.1" result="a"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="broad"/><feColorMatrix in="broad" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.1" result="b"/><feComposite in="SourceGraphic" in2="a" operator="in" result="c"/><feComposite in="c" in2="b" operator="in"/></filter></svg>');
+      }
+      box.append(parts.name, parts.starring); parts.people.forEach(function (p) { box.append(p.all); }); if (parts.also) box.append(parts.also); box.append(parts.end); if (parts.paper) box.append(parts.paper); heardAt = -1;
     }
     var show = function (e, v) { e.style.visibility = v ? 'inherit' : 'hidden'; }, ease = function (k) { k = Math.max(0, Math.min(1, k)); return 1 - Math.pow(1 - k, 3); };
     function at(ms) {
@@ -36,8 +41,14 @@
         show(p.all, i === who); if (i !== who) return; var close = k >= .5, turned = k >= .625; p.all.classList.toggle('is-close', close); show(p.set, close); show(p.a, close && !turned); show(p.b, close && turned); show(p.who, k >= .125);
         p.set.style.setProperty('--z', calm ? 1 : turned ? 1.06 : 1 + .03 * (k - .5) / .125);   // a slow lean in, and then it holds still on the look
       });
-      show(parts.end, ms >= END); show(parts.title, ms >= END + (ALSO ? BEAT / 2 : BEAT)); parts.all.style.setProperty('--z', calm ? 1 : 1 + .035 * ease((ms - END) / 5000));
+      if (XTRA) {
+        var card = ms >= CARD, down = (ms - STAMP) / FALL, jolt = ms - STAMP - FALL; show(parts.paper, card); show(parts.ink, down >= 0); parts.paper.style.opacity = calm ? 1 : ease((ms - CARD) / 420);
+        parts.ink.style.setProperty('--z', calm || down >= 1 ? 1 : 1 + .55 * (1 - down * down)); parts.ink.style.opacity = calm ? 1 : Math.min(1, .25 + .75 * down);
+        parts.paper.firstChild.style.setProperty('--y', !calm && jolt > 0 && jolt < 150 ? (1 - jolt / 150) * .7 + 'cqh' : '0');   // the paper gives a little
+        if (o.cue) [[CARD, 'special'], [STAMP + FALL - 70, 'stamp']].forEach(function (c) { if (ms >= c[0] && heardAt < c[0] && ms < c[0] + 500) o.cue(c[1]); }); heardAt = ms;
+      }
+      show(parts.end, ms >= END && (!XTRA || ms < CARD + 420)); show(parts.title, ms >= END + (ALSO ? BEAT / 2 : BEAT)); parts.all.style.setProperty('--z', calm ? 1 : 1 + .035 * ease((ms - END) / 5000));
     }
-    return { length: LENGTH, load: load, build: build, at: at, clear: function () { if (box) box.removeAttribute('aria-hidden'); if (box) o.push(1); box = null; shot = null; }, said: 'Opening credits. Starring ' + T.cast.map(function (c) { return EP.people[c.id].name; }).join(', ').replace(/, (\w+)$/, ' and $1') + (T.also ? '. ' + T.also.name + ', ' + T.also.role.toLowerCase() : '') + '. This episode: ' + EP.title + '. You can skip them.' };
+    return { length: XTRA ? STAMP + 4 * BEAT : LENGTH, load: load, build: build, at: at, clear: function () { if (box) box.removeAttribute('aria-hidden'); if (box) o.push(1); box = null; shot = null; }, said: 'Opening credits. Starring ' + T.cast.map(function (c) { return EP.people[c.id].name; }).join(', ').replace(/, (\w+)$/, ' and $1') + (T.also ? '. ' + T.also.name + ', ' + T.also.role.toLowerCase() : '') + '. This episode: ' + EP.title + (XTRA ? '. ' + XTRA.stamp + ' ' + XTRA.year : '') + '. You can skip them.' };
   };
 })();

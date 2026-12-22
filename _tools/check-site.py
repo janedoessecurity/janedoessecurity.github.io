@@ -257,7 +257,7 @@ def private_guide(name):
     p = pathlib.Path.home() / "janedoessecurity/awarebyte/guides" / name
     return p.read_text() if p.is_file() else Anything()
 
-SOUNDS = ("sting", "mail", "click", "key", "question", "mug", "printer", "step", "end", "open", "close", "steps", "kettle", "printing", "jam")   # made by the small office's sound, in small.html
+SOUNDS = ("sting", "mail", "click", "key", "question", "mug", "printer", "step", "end", "open", "close", "steps", "kettle", "printing", "jam", "switch")   # made by the small office's sound, in small.html
 LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "autumn", "spring", "late", "evening", "winter", "christmas", "christmas-dark", "november", "dawn", "incident")
 MOODS = {"neutral", "happy", "amused", "curious", "concerned", "sheepish", "surprised", "tired", "confused", "frustrated", "disbelief", "focused", "disappointed", "relieved", "fond"}; OWN = {"jane": "keen", "alan": "pitch", "viktor": "deadpan", "clive": "sceptical", "barbara": "disapproving", "kay": "mischief"}   # the faces in awarebyte/faces/
 
@@ -318,7 +318,7 @@ def episodes(site):
         def steps(lines, where, pos, deep=False):
             total = 0
             for n, l in enumerate(lines or [], 1):
-                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur", "react", "hold_mug", "cut") if k in l]
+                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur", "react", "hold_mug", "cut", "light") if k in l]
                 if l.get("over") and (l.get("cut") in (None, "none", l["over"]) or not isinstance(l["cut"], str) or not (site / f"awarebyte/shots/{l['over']}-behind.webp").is_file()): wrong.append(f"{at}: {w}: `over:` goes with a close shot of one other person, and needs awarebyte/shots/{l['over']}-behind.webp")
                 if l.get("frame") not in (None, "near"): wrong.append(f"{at}: {w}: `frame:` can only be near")
                 if len(kinds) != 1: wrong.append(f"{at}: {w} should do one thing, and does {' and '.join(kinds) or 'nothing the player knows'}"); continue
@@ -341,6 +341,7 @@ def episodes(site):
                 elif k == "speaker" or k == "action" and l.get("wait") is not False: total += 900 + len(l.get("text") or l.get("action") or "") * 60 + (l.get("hold") or 0)
                 if k == "caption" and l.get("wait") is not False: total += 2600
                 if k == "pause": total += l["pause"]
+                if k == "light" and l["light"] not in LIGHTS_SMALL: wrong.append(f"{at}: {w}: there's no light called {l['light']}")
                 if k == "sound" and l["sound"] not in SOUNDS: wrong.append(f"{at}: {w}: there's no sound called {l['sound']}. There's {', '.join(SOUNDS)}")
                 if k == "camera": wrong.extend(shot(l["camera"] if isinstance(l["camera"], dict) else l, w))
                 if k == "object": wrong.extend(state(l["object"], l.get("state"), w))
@@ -351,7 +352,7 @@ def episodes(site):
                     if not bad and k == "move" and l.get("wait") is not False and pos.get(l["move"]) in spots: a, b = spots[pos[l["move"]]]["at"], spots[l["to"]]["at"]; total += (abs(a[0] - b[0]) + abs(a[1] - b[1])) / (0.8 if small else 1.9) / (l.get("speed") or 1) * 1000
                     pos[l[k]] = l.get("to")
                 if k == "show":
-                    if l["show"] not in ("email", "document", "picture", "keys", "chat", "phone", "notice", "none"): wrong.append(f"{at}: {w} shows {l['show']}, which the player can't draw")
+                    if l["show"] not in ("email", "document", "picture", "keys", "chat", "phone", "notice", "certificate", "none"): wrong.append(f"{at}: {w} shows {l['show']}, which the player can't draw")
                     elif l["show"] not in ("none", "email", "chat") and not l.get("alt"): wrong.append(f"{at}: {w} shows something, so it needs `alt:` for people who can't see it")
                     for m2 in l.get("lines") or []: wrong.extend(named(m2.get("from"), w))
                     if re.search(r"https?://|www\.", json.dumps(l)): wrong.append(f"{at}: {w} has a web address in it. Pretend screens use made-up names and no links")
@@ -378,7 +379,7 @@ def episodes(site):
                     used.append(l["decision"]); total += 15000
                     if deep or l["decision"] not in (ep["decisions"] or {}): wrong.append(f"{at}: {w} asks {l['decision']}, which isn't under `decisions:`")
             return total
-        wrong, used, length, ids = [], [], 29000 if small else 7400, []   # the opening and the ending
+        wrong, used, length, ids = [], [], (32750 if ep.get("special") else 29000) if small else 7400, []   # the opening and the ending
         for p in ep["cast"] or []: wrong.extend(named(p, "`cast:`"))
         for s in ep["scenes"] or []:
             w = f"scene {s.get('id')}"; ids.append(s.get("id")); pos = {p: f"{p}-desk" for p in ep["people"]}
