@@ -24,7 +24,7 @@
     'whoami': ['jane, security engineer'],
     'cat ~/philosophy.txt': ['stay curious · question assumptions · test things'],
     'ls certs/': ['bsc-computer-science', 'msc-cyber-security', 'cissp'],
-    'cat hobbies.txt': ['retro computing', 'British workplace humour', 'making new things look thirty years old'],
+    'cat hobbies.txt': ['’90s computing', 'British workplace humour', 'making new things look thirty years old'],
     'ping jane': ['reply from jane: time=1ms', 'reply from jane: time=1ms', 'reply from jane: time=40min (somebody mentioned logs)', 'Faster than a SYN-ACK. Usually.'],
     'sudo get exception': ['Permission denied.', 'Nice try, Alan.']
   };
