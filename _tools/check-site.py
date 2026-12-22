@@ -212,6 +212,27 @@ def floor_plan(site):
     steps = [s for v in hq["views"] for s in v.get("steps") or []]
     for i in [i for beat in hq["tour"] for i in beat] + [i for r in hq["rules"] for i in r["draw"]] + [s[k] for s in steps for k in ("from", "to", "via") if s.get(k)]:
         if i not in ids: yield None, f"nothing in the building is called {i}"
+    # the technical panels: nothing drawn or claimed without a record behind it
+    rec = plan["records"]; refs = lambda k, key="ref": {r[key] for r in rec[k]}; rules = {r["ref"]: r for r in rec["policies"]}
+    for r in hq["rules"] + hq["denies"]:
+        if r["fw"] not in rules: yield None, f"the building has rule {r['fw']}, which isn't in _data/policies.yml"; continue
+        if r.get("ports") and r["ports"] != "admin" and set(re.findall(r"\d+", r["ports"])) != set(re.findall(r"\d+", rules[r["fw"]]["service"])): yield None, f"{r['fw']} has different ports in _data/hq.yml and _data/policies.yml"
+        if r.get("ports") == "admin" and set(re.findall(r"\d+", hq["admin_ports"])) != set(re.findall(r"\d+", rules[r["fw"]]["service"])): yield None, f"{r['fw']} doesn't match admin_ports in _data/hq.yml"
+    for i, n in hq["networks"].items():
+        for a in n.get("assets") or []:
+            if a.get("kit") and a["kit"] not in plan["kit"] or not a.get("kit") and a.get("label") not in plan["labels"]: yield None, f"{i} has an asset without a real kit id or label: {a}"
+        for t in n.get("telemetry") or []:
+            if t not in refs("telemetry", "id"): yield None, f"{i} lists telemetry {t}, which isn't in _data/telemetry.yml"
+        for t in n.get("tests") or []:
+            if t not in refs("validations"): yield None, f"{i} lists {t}, which isn't in _data/validations.yml"
+        if re.search(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", json.dumps(n)): yield None, f"{i} has a network address in it, and this file is public"
+    for s in steps:
+        if s.get("label") not in plan["labels"]: yield None, f"a Log Trail step needs a label: {s['text']}"
+    for a in hq.get("attacks") or []:
+        if a["case"] not in refs("cases"): yield None, f"{a['case']} is drawn as an attack, but it isn't a tested case"
+        if a["design"]["fw"] not in rules: yield None, f"{a['case']} uses {a['design']['fw']}, which isn't in _data/policies.yml"
+        for i in [a["target"], *a["ran"]["draw"], *a["design"]["draw"]]:
+            if i not in ids: yield None, f"{a['case']} goes through {i}, which isn't in the building"
     # the staff files: everyone, everything and every label they name has to exist too
     staff = plan["staff"]; who = {p["id"] for p in staff["people"]}; support = staff.get("support") or []; rows = [*staff["sign_in"], *staff["apps"].values(), *staff["controls"].values(), *staff["incidents"], *plan["files"]]
     for r in rows:

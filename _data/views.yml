@@ -1,4 +1,4 @@
-# Doe Corp on the lab page: one company, seen three ways. The first is what opens when nobody has asked for a view.
+# Doe Corp on the lab page: one company, seen three ways. `default: true` is what opens when nobody has asked for a view.
 # id is also the address: /lab/#infrastructure. `frame` is which page it's on, and two views can share one.
 - id: doe-corp-hq
   name: The Office
@@ -7,10 +7,11 @@
   src: /doe-corp-hq/small/
 - id: infrastructure
   name: Infrastructure
+  default: true
   frame: hq
-  about: "Explore the systems behind Doe Corp. Discover how the network is segmented, what can communicate and where security events are recorded. Hold the AZ-5 button for two seconds to run a shutdown drill."
+  about: "Explore the systems behind Doe Corp. The rooms stand for logical networks: see how they're segmented, what can communicate and where security events are recorded. Hold the AZ-5 button for two seconds to run a shutdown drill."
   src: /doe-corp-hq/?embed=1&scene=building-tour&autoplay=0&drill=1
-  title: "Infrastructure View: the lab drawn as a building. Each room is a network or a system, each wall is a firewall rule, and logs go one way to Security"
+  title: "Infrastructure View: the lab drawn as a building. The rooms and walls stand for logical networks and firewall rules, and by design logs go one way to Security"
 - id: janes-office
   name: Jane's Office
   frame: office

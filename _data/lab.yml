@@ -30,7 +30,7 @@ status:
   - { what: networks, label: designed, check: not-evaluated, detail: "five of them, and who can reach what", question: "Can a compromised machine reach my home network, or the kit that manages the lab?" }
   - { what: containment, label: designed, check: not-evaluated, detail: "nothing real is cut off yet", question: "Can containment be safe, reversible and auditable?" }
   - { what: logging, label: planned, check: not-evaluated, detail: "Grafana and Loki on the second Pi", question: "What evidence survives if Pi 1 is lost, or taken over?" }
-  - { what: lockdown, label: planned, check: not-evaluated, detail: "harden Pi 1, and see what Outside can see when it scans it", question: "What can somebody on the Outside network learn about Pi 1?" }
+  - { what: lockdown, label: planned, check: not-evaluated, detail: "harden Pi 1, and see what the Attack Lab can see when it scans it", question: "What can somebody in the Attack Lab learn about Pi 1?" }
   - { what: canary, label: planned, check: not-evaluated, detail: "a decoy that nobody should ever touch", question: "Would I notice somebody touching something that nobody has a reason to touch?" }
 # What the lab can't tell me yet. Shown folded under "Where it's at". Take a line out when it stops being true
 limits:

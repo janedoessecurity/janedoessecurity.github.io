@@ -181,7 +181,16 @@ button.px#vBefore[aria-pressed="true"]{background:var(--attack);color:#2a1210;bo
   .xinfo{display:block}.xblock{margin-top:12px}
 }
 
-.xvlans{display:block;padding-bottom:4px;margin-bottom:4px;border-bottom:2px solid var(--w-shade)}.xvlans[hidden]{display:none}.xinfo .xnote{margin:0 0 8px;font-size:12px;font-style:italic;line-height:1.35}.xinfo .xin{font-size:13px;line-height:1.4}.xin a{color:var(--w-link)}
+.xvlans{display:block;padding-bottom:4px;margin-bottom:4px;border-bottom:2px solid var(--w-shade)}.xvlans[hidden]{display:none}.xgroup{margin:0;padding:3px 8px 1px;font:400 11px/1.3 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--w-brand)}.xroom i.xmark{background:#ef6a5f;transform:rotate(45deg)}.xinfo .xnote{margin:0 0 8px;font-size:12px;font-style:italic;line-height:1.35}.xinfo .xin{font-size:13px;line-height:1.4}.xin a{color:var(--w-link)}
+/* the technical panels: a VLAN, an attack or the traffic flow. Columns that wrap, and scroll */
+.xflow{position:absolute;top:46px;left:8px;font-family:var(--display);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 22px;align-content:start}
+.xgrid .xmain{grid-column:span 2}.xgrid .xopen{margin-top:3px}
+.xlad{display:inline-flex;flex-wrap:wrap;gap:0 9px;font-size:12px;font-weight:600;color:var(--w-ink-2)}.xlad i{font-style:normal}.xlad .yes{color:#0E7A46}.xlad .bad{color:#B3261E}.xlad .part{color:#8A5A00}
+.xk2{padding:0 5px;border:1px solid var(--w-shade);color:var(--w-ink-2);white-space:nowrap}
+@media (max-width:700px),(max-height:520px) and (min-width:560px){.xinfo.xgrid{display:block}.xflow{top:54px;height:40px;padding:0 8px}}
+/* on a phone the VLANs and the attacks join the row of rooms to swipe, so the details keep their space */
+@media (max-width:700px),(max-height:520px) and (min-width:560px){.xvlans:not([hidden]){display:flex;flex:none;align-items:center;margin:0;padding:0;border-bottom:0;border-right:2px solid var(--w-shade)}.xgroup{white-space:nowrap}}
 /* Personnel Manager 98: personnel.js */
 .embed .stage{position:relative}
 .pm{--up:#fff #6f6880 #6f6880 #fff;--in:#6f6880 #fff #fff #6f6880;position:absolute;z-index:5;top:8px;right:8px;display:grid;grid-template:auto auto minmax(0,1fr) auto/60px minmax(0,1fr);width:min(540px,56%);height:min(620px,calc(100% - 70px));padding:3px;background:#C9C6D3;border:2px solid;border-color:var(--up);box-shadow:0 0 0 1px #1D1626,5px 6px 0 rgba(29,22,38,.35);color:var(--w-ink);font:13px/1.4 var(--body);text-align:left}
@@ -429,11 +438,11 @@ const SCENES = [
       pipeGlow:true, say:[{who:'jane', text:'Logs are coming in.', at:.3}] },
     { phase:'tour', clock:'MON 09:05', dur:5600, caption:"Doe Corp will be able to drop logs into the evidence locker but not open it, so an attacker can't wipe their tracks.",
       flows:[{from:[2,2.2,18], to:[11.5,5,10], color:'#ef6a5f', blocked:true}] },
-    { phase:'tour', clock:'MON 09:08', dur:5400, caption:"The street plays the internet, VLAN 66. By design it reaches the sign-in page and nothing else.",
+    { phase:'tour', clock:'MON 09:08', dur:5400, caption:"The street is the Attack Lab, VLAN 66. It plays the internet, and by design it reaches the sign-in page and nothing else.",
       set:{street:true},
       flows:[{from:'van', to:'reception', color:'#cfd3dc'}, {from:'van', to:[6.5,9,6], color:'#ef6a5f', blocked:true}],
       say:[{who:'attacker', text:'Just looking.', at:.25}] },
-    { phase:'tour', clock:'MON 09:10', dur:5400, caption:"My home network is behind the fence. Nothing in the lab can reach it.",
+    { phase:'tour', clock:'MON 09:10', dur:5400, caption:"My home network is behind the fence. By design I manage the lab from there, and nothing in the lab can reach back.",
       set:{street:false},
       flows:[{from:'office', to:'fence', color:'#ef6a5f', blocked:true}, {from:'soc', to:[14.2,2.5,14], color:'#ef6a5f', blocked:true}] }
   ]}
@@ -501,7 +510,7 @@ const ZONES={
   servers:{vlan:20,name:'Doe Corp Servers',color:'#4f8fe6'},
   security:{vlan:40,name:'Security',color:'#a47cf0'},
   staff:{vlan:30,name:'Doe Corp Staff',color:'#3fc28f'},
-  outside:{vlan:66,name:'Outside',color:'#ef5a4f'},
+  outside:{vlan:66,name:'Attack Lab',color:'#ef5a4f'},
   home:{vlan:1,name:'Home',color:'#f2b84b'}
 };
 const opts={labels:true,network:false,caption:true,names:false,mark:true};
@@ -807,7 +816,7 @@ function legend(){
   const ids=['outside','servers','staff','security','home'], w=150, x=LW-w-8, y=8, h=10+ids.length*9+3;
   panel(x,y,w,h,'rgba(23,22,30,.95)','#0f0e14');
   text('NETWORKS',x+6,y+3.5,5,FS,'#a9a2ba');
-  ids.forEach((id,i)=>{ const z=ZONES[id], yy=y+12+i*9; ctx.fillStyle=z.color; ctx.fillRect((x+6)*S,(yy+1)*S,6*S,6*S); text(`VLAN ${z.vlan} · ${z.name}`,x+16,yy,7,FP,'#f4efe4'); });
+  ids.forEach((id,i)=>{ const z=ZONES[id], yy=y+12+i*9; ctx.fillStyle=z.color; ctx.fillRect((x+6)*S,(yy+1)*S,6*S,6*S); text(`VLAN ${z.vlan} · ${z.short||z.name}`,x+16,yy,7,FP,'#f4efe4'); });
 }
 function overlayHi(t,b,p){
   if(opts.labels) drawLabels();
@@ -1155,11 +1164,14 @@ const HQ={rooms:[],equipment:[],people:[],tour:[],views:[],rules:[],networks:{},
 const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
 const btn=(cls,txt,label,fn)=>{ const b=el('button',cls,txt); b.type='button'; if(label){ b.setAttribute('aria-label',label); b.title=label; } b.addEventListener('click',fn); return b; };
 const TOPLEVEL=(()=>{ try{ return window.self===window.top; }catch(e){ return false; } })();
-let sel=null, hover=null, who=null, view=null, names=false, follow=true, dirty=true, drawnAt=0;
+let sel=null, hover=null, who=null, view=null, names=false, follow=true, dirty=true, drawnAt=0, flow=false;
 const places=()=>[...HQ.rooms,...HQ.equipment];
 const place=id=>places().find(p=>p.id===id);
 const colour=p=>p&&HQ.networks[p.network]?HQ.networks[p.network].color:'#7536c4';
-const there=p=>!p.drill||DRILL;
+const there=p=>!p.drill||DRILL, isPlace=p=>!!p&&!!(p.area||p.line);   // a VLAN or an attack can be chosen too, and neither is a place
+// the lab's own records, from the blog's _data files. built: is it running? Anything that isn't is drawn dashed
+const recs=k=>(XLAB.records||{})[k]||[], policy1=fw=>recs('policies').find(r=>r.ref===fw), built=l=>['operational','configured','tested'].includes(l), dashed=fw=>!built((policy1(fw)||{}).label);
+const short=id=>HQ.networks[id].short||HQ.networks[id].name, flowing=()=>!!view&&view.shows==='rules'&&flow&&!!HQ.flow;
 
 /* ---------------- camera ----------------
    cam is the point of the drawing at the middle of the view. Z is whole screen pixels per drawn pixel, so the art stays sharp. */
@@ -1221,7 +1233,7 @@ const xStatic=drawStatic; drawStatic=function(){
 };
 
 /* ---------------- highlights, and the traffic in a map view ---------------- */
-const lit=()=>{ const on=new Map(); if(!EMBED) return on; const add1=(p,k)=>{ if(p&&there(p)&&!on.has(p)) on.set(p,k); }; if(sel&&sel.vlan) members(sel).forEach(m=>add1(m,'sel')); else add1(sel,'sel'); add1(hover,'hover');
+const lit=()=>{ const on=new Map(); if(!EMBED) return on; const add1=(p,k)=>{ if(p&&there(p)&&!on.has(p)) on.set(p,k); }; if(sel&&sel.vlan) members(sel).forEach(m=>add1(m,'sel')); else if(sel&&sel.attack) [sel.attack.target,...sel.attack.design.draw,...sel.attack.ran.draw].forEach(id=>add1(place(id),'sel')); else add1(sel,'sel'); add1(hover,'hover');
   if(playing&&!view&&scene.id==='building-tour') (HQ.tour[beatIdx]||[]).forEach(id=>add1(place(id),'tour')); return on; };
 function edge(p,k,t){
   if(!p.area) return; const [a,b,c,d]=p.area, C=k==='hover'?'#ffffff':colour(p), w=.13, i=.1, f=hx(colour(p));
@@ -1238,21 +1250,32 @@ function brackets(p,t){
 }
 const spot=p=>P(...(p.spot||p.line[0]));
 const netRoom=n=>HQ.rooms.find(r=>r.network===n), rule=(a,b)=>HQ.rules.find(r=>r.from===a&&r.to===b);
-// what to draw: [points, colour, blocked, words]
+// what to draw: [points, colour, blocked, words, dashed, where the words go along the line]. Solid is running, dashed is designed
+const LINES={allow:'#55c995',admin:'#f2b84b',logs:'#6db4ff',deny:'#ef6a5f'}, kindOf=r=>r.ports==='admin'?'admin':r.kind||'allow', spots=ids=>ids.map(id=>spot(place(id)));
+// the same rules through the gateway. With a network chosen, only its own, and one red line for everything else it might try
+function flowTraffic(n){
+  const hub=spot(place(HQ.flow.gateway)), out=HQ.rules.filter(r=>!n||r.from===n||r.to===n).map((r,i)=>{ const [a,b]=spots(r.draw), d=(i%3-1)*3, all=!n&&kindOf(r)==='admin', to=[hub[0]+d,hub[1]+d]; return [all?[a,to]:[a,to,b],LINES[kindOf(r)],false,`${r.fw} · ${r.ports}${all?', to every lab network':''}`,dashed(r.fw),n&&r.from===n&&kindOf(r)!=='admin'?.78:.2]; });
+  const l=HQ.flow.inside; if(l&&(!n||n===place(l.draw[0]).network)) out.push([spots(l.draw),LINES.logs,false,l.text,!built((recs('telemetry').find(q=>q.id===l.source)||{}).label),.5]);
+  if(n) out.push([[isPlace(sel)?spot(sel):spot(netRoom(n)),[hub[0]+7,hub[1]+5]],LINES.deny,true,'✗ anything else',true,.6]);
+  if(!n) for(let i=out.length-1;i>0;i--) if(out.findIndex(q=>q[3]===out[i][3])<i) out.splice(i,1);   // with nothing chosen, administration is one line and not four
+  const said=new Set(); for(const q of out){ if(said.has(q[3])) q[3]=''; said.add(q[3]); }   // say it once, however many lines it's on
+  return out;
+}
 function traffic(){
-  if(!view) return [];
-  if(view.shows==='path') return view.steps.map((s,i)=>{ const v=s.via&&place(s.via); return [[spot(place(s.from)),...(v?v.line.map(q=>P(...q)):[]),spot(place(s.to))],'#55c995',false,String(i+1)]; });
-  const n=sel&&sel.network, out=HQ.rules.filter(r=>!n||r.from===n||r.to===n).map(r=>[r.draw.map(id=>spot(place(id))),r.ports==='admin'?'#f2b84b':'#55c995',false,r.ports]);
-  if(n) for(const m in HQ.networks) if(m!==n&&!rule(n,m)&&netRoom(m)) out.push([[spot(sel),spot(netRoom(m))],'#ef6a5f',true,'']);
+  if(sel&&sel.attack){ const a=sel.attack; return [[spots(a.design.draw),LINES.deny,false,`${a.design.fw} · by design`,true],[spots(a.ran.draw),LINES.deny,false,a.ran.text,false]]; }
+  if(!view) return []; if(flowing()) return flowTraffic(sel&&sel.network);
+  if(view.shows==='path') return view.steps.map((s,i)=>{ const v=s.via&&place(s.via); return [[spot(place(s.from)),...(v?v.line.map(q=>P(...q)):[]),spot(place(s.to))],'#55c995',false,String(i+1),!built(s.label),.5]; });
+  const n=sel&&sel.network, out=HQ.rules.filter(r=>!n||r.from===n||r.to===n).map(r=>[r.draw.map(id=>spot(place(id))),LINES[kindOf(r)],false,r.ports,dashed(r.fw)]);
+  if(n) for(const m in HQ.networks) if(m!==n&&!rule(n,m)&&netRoom(m)) out.push([[isPlace(sel)?spot(sel):spot(netRoom(n)),spot(netRoom(m))],LINES.deny,true,'',true]);
   return out;
 }
 function along(pts,u){ const L=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1])); let d=u*L.reduce((a,b)=>a+b,0);
   for(let i=0;i<L.length;i++){ if(d<=L[i]||i===L.length-1){ const k=L[i]?d/L[i]:0; return [pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k]; } d-=L[i]; } }
 function drawTraffic(t){
-  for(const [pts,c,no] of traffic()){
-    const n=Math.max(4,Math.floor(pts.slice(1).reduce((a,p,i)=>a+Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]),0)/3));
-    for(let i=0;i<=n;i++){ const [x,y]=along(pts,i/n); G.fillStyle=OUT; G.fillRect(Math.round(x)-1,Math.round(y)-1,3,3); }
-    for(let i=0;i<=n;i++){ const [x,y]=along(pts,i/n); G.fillStyle=c; G.fillRect(Math.round(x),Math.round(y),1,1); }
+  for(const [pts,c,no,,dash] of traffic()){ const gap=i=>dash&&i%13>7;
+    const n=Math.max(4,Math.floor(pts.slice(1).reduce((a,p,i)=>a+Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]),0)/1.5));
+    for(let i=0;i<=n;i++){ if(gap(i)) continue; const [x,y]=along(pts,i/n); G.fillStyle=OUT; G.fillRect(Math.round(x)-1,Math.round(y)-1,3,3); }
+    for(let i=0;i<=n;i++){ if(gap(i)) continue; const [x,y]=along(pts,i/n); G.fillStyle=c; G.fillRect(Math.round(x),Math.round(y),1,1); }
     for(let k=0;k<3;k++){ const u=((reduce?0:t/2200)+k/3)%1; if(no&&u>.9) continue; const [x,y]=along(pts,u); dot(x,y,c,3); }
     if(no) drawX(...pts[pts.length-1]);
   }
@@ -1268,7 +1291,7 @@ const xWorld=world; world=function(t){
   for(const c of HPWALK) if(CARRY[c.carries]&&!c.hidden&&!(HIRES&&c.redrawn)) add(c.x+c.y+.02,()=>{ const [x,y]=P(c.x,c.y); CARRY[c.carries](Math.round(x),Math.round(y)); });
   for(const [p,k] of lit()) add(-98,()=>edge(p,k,t));
 };
-const xLow=overlayLow; overlayLow=function(t,b){ xLow(t,b); drawTraffic(t); if(sel&&sel.vlan) members(sel).forEach(m=>there(m)&&brackets(m,t)); else if(sel&&there(sel)) brackets(sel,t); };
+const xLow=overlayLow; overlayLow=function(t,b){ xLow(t,b); drawTraffic(t); if(sel&&sel.vlan) members(sel).forEach(m=>there(m)&&brackets(m,t)); else if(sel&&sel.attack) brackets(place(sel.attack.target),t); else if(sel&&there(sel)) brackets(sel,t); if(flowing()) brackets(place(HQ.flow.gateway),t); };
 const members=v=>places().filter(p=>p.network===v.network);
 
 /* ---------------- repainting only what changed (new art) ----------------
@@ -1354,7 +1377,7 @@ function zoomTo(z,ax=cv.width/2,ay=cv.height/2){   // ax, ay: the spot on the sc
   z=Math.max(ZMIN,Math.min(ZMAX,Math.round(z))); if(z===Z) return;
   const wx=cam.x+(ax-cv.width/2)/Z, wy=cam.y+(ay-cv.height/2)/Z; Z=z; aim(wx-(ax-cv.width/2)/Z,wy-(ay-cv.height/2)/Z,true); syncTools();
 }
-const zoomStep=d=>{ follow=false; if(sel){ const b=frameOf(sel); cam.x=goal.x=b[0]; cam.y=goal.y=b[1]; } zoomTo(Z+d*Math.max(1,Math.round(Z*.25))); };
+const zoomStep=d=>{ follow=false; if(isPlace(sel)){ const b=frameOf(sel); cam.x=goal.x=b[0]; cam.y=goal.y=b[1]; } zoomTo(Z+d*Math.max(1,Math.round(Z*.25))); };
 function home(jump){ const b=building(); Z=ZFIT; follow=true; aim(b.x+b.w/2,b.y+b.h/2,jump); syncTools(); }
 function frameOf(p){ if(p.area){ const b=bounds([p.area]); return [b.x+b.w/2,b.y+b.h/2+9]; } const m=p.line[p.line.length>>1]; return P(...m); }
 // bring a place into view, and only move if it isn't already
@@ -1388,8 +1411,8 @@ function plateFor(p,full,taken){
   const b=p.area?bounds([p.area]):null, n=HQ.networks[p.network], [wx,wy]=b?[b.x+b.w/2,names&&!full?b.y+b.h*.62:b.y+(p.outdoors?b.h/2:18)]:frameOf(p), [x,y]=seen(wx,wy), W=cv.width/U, H=cv.height/U;
   if(x<-20||x>W+20||y<-20||y>H+30) return; plate(x,y-(b?0:8),p.name,full?[n&&'VLAN '+n.vlan,p.sub].filter(Boolean).join(' · '):'',colour(p),taken);
 }
-function chip(x,y,s,c,taken){ const w=Math.ceil(tw(s,7,FP))+7; x=Math.round(x); y=Math.round(y);
-  for(let i=0;i<9&&taken.some(q=>x-w/2<q[0]+q[2]&&x+w/2>q[0]&&y-5<q[1]+q[3]&&y+6>q[1]);i++) y+=4; taken.push([x-w/2,y-5,w,11]); panel(x-w/2,y-5,w,11,c,OUT); hpText(s,x,y-3.4,7,FP,OUT,'center'); }
+function chip(x,y,s,c,taken){ if(cv.width/density()<560&&/^FW-/.test(s)) s=s.split(' · ')[0]; const w=Math.ceil(tw(s,7,FP))+7; x=Math.round(Math.max(w/2+2,Math.min(LW-w/2-2,x))); y=Math.round(y);
+  for(let i=0;i<18&&taken.some(q=>x-w/2<q[0]+q[2]&&x+w/2>q[0]&&y-5<q[1]+q[3]&&y+6>q[1]);i++) y+=4; taken.push([x-w/2,y-5,w,11]); panel(x-w/2,y-5,w,11,c,OUT); hpText(s,x,y-3.4,7,FP,OUT,'center'); }
 /* The five networks, always drawn on: a coloured line round each one's rooms, and a tag. Solid is running, dashed is designed and not built, from label: under networks: in _data/hq.yml.
    The line is worked out from the rooms, so a new room moves it. A tag goes at the network's tag: [x, y, height]. */
 const VTAGS=[]; let VLINES=null;
@@ -1415,18 +1438,19 @@ function vlanMap(taken){
     if(n.label!=='operational') ctx.setLineDash([16*k,5*k]); ctx.strokeStyle=n.color; ctx.stroke(); }
   ctx.restore();
   words(()=>{ const small=cv.width/k<560; for(const id in HQ.networks){ const n=HQ.networks[id]; if(!n.tag) continue; const [x,y]=seen(...P(...n.tag)); if(x<-10||x>LW+10||y<0||y>cv.height/S+10) continue;
-    const a=`VLAN ${n.vlan}`, b=small?'':n.name.replace('Doe Corp ',''), c=small?'':n.devices||'', wa=Math.ceil(tw(a,8,FP))+8, w=Math.max(wa+(b?Math.ceil(tw(b,8,FP))+7:0),c?Math.ceil(tw(c,6.5,FP))+9:0), h=c?22:12, lx=Math.max(2,Math.min(LW-w-2,Math.round(x-w/2))); let ly=Math.max(small?18:20,Math.round(y-h/2));
+    const a=`VLAN ${n.vlan}`, b=small?'':short(id), c=small?'':n.devices||'', wa=Math.ceil(tw(a,8,FP))+8, w=Math.max(wa+(b?Math.ceil(tw(b,8,FP))+7:0),c?Math.ceil(tw(c,6.5,FP))+9:0), h=c?22:12, lx=Math.max(2,Math.min(LW-w-2,Math.round(x-w/2))); let ly=Math.max(small?18:20,Math.round(y-h/2));
     for(let i=0;i<12&&taken.some(q=>lx<q[0]+q[2]+1&&lx+w+1>q[0]&&ly<q[1]+q[3]+1&&ly+h+1>q[1]);i++) ly+=3;
     ctx.globalAlpha=VSEL&&id!==VSEL?.6:1; panel(lx,ly,w,h,'#fffefa',OUT); ctx.fillStyle=n.color; ctx.fillRect((lx+1)*S,(ly+1)*S,(b?wa:w-2)*S,(c?11:h-2)*S); hpText(a,lx+4.5,ly+2,8,FP,OUT); if(b) hpText(b,lx+wa+3.5,ly+2,8,FP,INK); if(c) hpText(c,lx+4.5,ly+13,6.5,FP,INK2); ctx.globalAlpha=1;
     taken.push([lx,ly,w,h]); VTAGS.push([lx*S,ly*S,w*S,h*S,id]); } });
 }
 const tagAt=([x,y])=>(VTAGS.find(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h)||[])[4];
-const pickVlan=id=>{ if(view) setView(null); vbox.querySelector(`[data-id="vlan-${id}"]`)?.click(); };
+const pickVlan=id=>{ if(view&&view.shows!=='rules') setView(null); vbox.querySelector(`[data-id="vlan-${id}"]`)?.click(); };
 function hud(t,b,p){
   const on=opts.labels?lit():new Map(), taken=[]; vlanMap(taken);
   words(()=>{
-    for(const [pts,c,no,s] of traffic()) if(s){ const [x,y]=along(pts,view.shows==='path'?.5:.42); chip(...seen(x,y),s,c,taken); }
-    if(opts.labels&&!who) for(const [q,k] of on) plateFor(q,true,taken);
+    if(flowing()){ const g=place(HQ.flow.gateway), [x,y]=spot(g); plate(...seen(x,y-12),'UniFi gateway','Policy enforcement point','#7536c4',taken); }
+    for(const [pts,c,no,s,,u] of traffic()) if(s){ const [x,y]=along(pts,u||.42); chip(...seen(x,y),s,c,taken); }
+    if(opts.labels&&!who&&!(flowing()&&sel&&sel.vlan)) for(const [q,k] of on) plateFor(q,true,taken);
     if(opts.labels&&names) for(const r of HQ.rooms) if(!on.has(r)) plateFor(r,false,taken);
     if(opts.names) for(const c of [...Object.values(chars),...HPWALK]) if(!c.hidden&&c.x!=null) nameTag(c);
     if(who&&opts.labels){ const [x,y]=P(who.x,who.y,who.sit?4:0), [n,s]=who.name.split(' · '); plate(...seen(x,y-18),n,s||'',who.bad?'#ef6a5f':'#7536c4'); }
@@ -1444,7 +1468,7 @@ render=function(t,b,p){
   if(exporting) return xRender(t,b,p);
   const gap=moving?0:reduce&&!playing?250:calm()?62:30; if(!dirty&&t-drawnAt<gap) return; drawnAt=t;   // about 30 frames a second is plenty for pixel art
   if(reduce&&!playing) t=0;   // nothing blinks or flows until you press play
-  if(view) b={...b,flows:[],say:[],buzz:null,card:null,pipeGlow:view.shows==='path'};
+  if(view||sel&&sel.attack) b={...b,flows:[],say:[],buzz:null,card:null,pipeGlow:!!view&&view.shows==='path'};
   const dx=goal.x-cam.x, dy=goal.y-cam.y; moving=Math.hypot(dx,dy)>.4; if(moving){ cam.x+=dx*.16; cam.y+=dy*.16; } else { cam.x=goal.x; cam.y=goal.y; }
   const fresh=staticDirty; if(staticDirty) drawStatic();
   ox=Math.round(cam.x*Z-cv.width/2); oy=Math.round(cam.y*Z-cv.height/2); ctx.imageSmoothingEnabled=false;
@@ -1465,11 +1489,11 @@ const tools=el('div','xtools'), views=el('div','xviews'), panel1=el('section','x
 box1.tabIndex=0; box1.setAttribute('role','group'); box1.setAttribute('aria-label','Map of Infrastructure View. Arrow keys move it, plus and minus zoom, 0 shows the whole building. The rooms are listed as buttons after the map.');
 cv.before(box1); box1.append(cv); $('ePhase').after(cap); cap.setAttribute('aria-hidden','true'); $('eLink').hidden=true;
 stage.append(panel1,told); told.setAttribute('role','status'); panel1.setAttribute('aria-label','Department inspector');
-panel1.append(list,info); list.setAttribute('role','group'); list.setAttribute('aria-label','Rooms'); const vbox=el('div','xvlans'); vbox.setAttribute('role','group'); vbox.setAttribute('aria-label','VLANs');
+panel1.append(list,info); list.setAttribute('role','group'); list.setAttribute('aria-label','VLANs, tested attacks and rooms'); const abox=el('div','xvlans xattacks'); abox.setAttribute('role','group'); abox.setAttribute('aria-label','Attacks tested in the lab'); const vbox=el('div','xvlans'); vbox.setAttribute('role','group'); vbox.setAttribute('aria-label','VLANs');
 views.setAttribute('role','group'); views.setAttribute('aria-label','Map view'); tools.setAttribute('role','group'); tools.setAttribute('aria-label','Map controls');
 const bIn=btn('eb','+','Zoom in',()=>zoomStep(1)), bOut=btn('eb','−','Zoom out',()=>zoomStep(-1)), bFit=btn('eb xfit','Fit','Show the whole building',()=>home()),
-  bNames=btn('eb xnames','Names','Show every room name',()=>{ names=!names; dirty=true; syncTools(); });
-tools.append(bNames,bFit,bOut,bIn); box1.append(views,tools);
+  bFlow=btn('eb xflow','Traffic flow','Show the policy as traffic through the gateway',()=>setFlow(!flow)), bNames=btn('eb xnames','Names','Show every room name',()=>{ names=!names; dirty=true; syncTools(); });
+tools.append(bNames,bFit,bOut,bIn); box1.append(views,bFlow,tools); bFlow.hidden=true;
 function syncTools(){ bIn.disabled=Z>=ZMAX; bOut.disabled=Z<=ZMIN; bNames.setAttribute('aria-pressed',String(names)); }
 
 // full screen, or a page of its own where the browser can't do that (iPhones)
@@ -1518,47 +1542,84 @@ function net(id){ const n=HQ.networks[id], s=el('span','xnet'); if(!n) return ''
 function block(title,kids){ const d=el('div','xblock'); d.append(el('h3','',title)); const u=el('ul'); kids.forEach(k=>{ const li=el('li'); li.append(...[].concat(k)); u.append(li); }); d.append(u); return d; }
 const linkTo=l=>{ const a=el('a','',l.title); a.href=l.url; a.target='_top'; return a; };
 function reach(p){   // from the firewall policy, never written by hand
-  const n=p.network, nm=id=>HQ.networks[id].name, others=Object.keys(HQ.networks).filter(m=>m!==n), port=r=>r.ports==='admin'?HQ.admin_ports:r.ports;
+  const n=p.network, nm=short, others=Object.keys(HQ.networks).filter(m=>m!==n), port=r=>r.ports==='admin'?HQ.admin_ports:r.ports;
   const li=(no,s)=>{ const b=el('span',no?'xno':'xyes',no?'✗ ':'✓ '); b.setAttribute('aria-hidden','true'); return [b,s]; };
   const fw=r=>r&&r.fw&&p.vlan?` (${r.fw})`:'', no=(a,b)=>{ if(!p.vlan) return ''; const d=(HQ.denies||[]).find(d=>d.to===b&&(!d.from||d.from===a)); return d?(d.note?`; ${d.fw} denies ${d.note}`:` (${d.fw})`):', by default'; };
   const ok=(a,b,r,m)=>li(0,`${nm(m)}: ${port(r)}${fw(r)}${p.vlan&&(HQ.denies||[]).some(d=>d.from===a&&d.to===b)?no(a,b):''}`);
-  return [block('Its network can reach',others.map(m=>{ const r=rule(n,m); return r?ok(n,m,r,m):li(1,`${nm(m)}: denied${no(n,m)}`); })),
-    block('What can reach its network',others.map(m=>{ const r=rule(m,n); return r?ok(m,n,r,m):li(1,`${nm(m)}: denied${no(m,n)}`); }))];
+  return [block('By design, it can reach',others.map(m=>{ const r=rule(n,m); return r?ok(n,m,r,m):li(1,`${nm(m)}: denied${no(n,m)}`); })),
+    block('By design, what can reach it',others.map(m=>{ const r=rule(m,n); return r?ok(m,n,r,m):li(1,`${nm(m)}: denied${no(m,n)}`); }))];
 }
 const asides={}, asideOf=p=>Array.isArray(p.aside)?p.aside[(asides[p.id]=(asides[p.id]??-1)+1)%p.aside.length]:p.aside;   // a list takes turns, one each time it's opened
-function inspectVlan(p){ const n=HQ.networks[p.network], main=el('div','xmain'), head=el('div','xhead'); head.append(el('h2','',p.name)); main.append(head);
-  const tags=el('p','xtags'); tags.append(net(p.network),tag(n.label||'designed')); main.append(tags); if(n.role) main.append(el('p','xabout',n.role)); if(n.today) main.append(el('p','xaside',n.today));
-  const m=members(p); if(m.length){ const q=el('p','xin'); q.append(el('b','','In the building: ')); m.forEach((r,k)=>{ const a=el('a','',r.name); a.href='#'; a.onclick=e=>{ e.preventDefault(); choose(r,true); }; q.append(...(k?[', ',a]:[a])); }); main.append(q); }
-  if(n.logs){ const q=el('p','xin'); q.append(el('b','','What gets logged: '),n.logs); main.append(q); }
-  info.append(main,...reach(p)); const links=(HQ.vlan_links||[]).map(linkTo), b=block('Look closer',links); b.prepend(el('p','xnote','These are the rules as designed. Nothing has tested them yet, so none of this has been shown to work.')); info.append(b); }
+/* How far something has got, in three steps that are never run together: designed, implemented, validated. label is from _data/labels.yml, check from _data/validation.yml */
+function ladder(label,check){
+  const s=el('span','xlad'), add2=(cls,mark,t,about)=>{ const b=el('span',cls), m=el('i','',mark); m.setAttribute('aria-hidden','true'); b.append(m,' '+t); if(about) b.title=about; s.append(b,' '); }, l=XLAB.labels[label]||{}, c=(XLAB.records&&XLAB.records.checks||{})[check]||{};
+  if(label==='planned') add2('no','○','Planned, not designed',l.about); else add2('yes','✓','Designed');
+  if(built(label)) add2('yes','✓','Implemented',l.about); else add2('no','○',label==='simulated'?'Simulated only':label==='installed'?'Installed, not set up':'Not implemented',l.about);
+  const how={validated:['yes','✓'],failed:['bad','✗'],partial:['part','◐'],inconclusive:['part','?']}[check]; add2(how?how[0]:'no',how?how[1]:'○',how?c.name:'Not tested',c.about); return s;
+}
+const small1=t=>el('small','xk2',t), caseOf=a=>recs('cases').find(c=>c.ref===a.case), refTo=(ref,where)=>linkTo({title:ref,url:where+'#'+ref}), line2=(...kids)=>{ const d=el('div'); d.append(...kids); return d; };
+const lineFw=r=>[refTo(r.ref,'/lab/architecture/'),` ${r.action==='deny'?'Deny':'Allow'} ${r.from} to ${r.to}: ${r.service}`,line2(ladder(r.label,r.check))];
+const lineLog=q=>[el('b','',q.name),' ',small1((XLAB.labels[q.label]||{}).name||''),line2([q.today,q.later&&'Planned: '+q.later].filter(Boolean).join(' '))];
+const lineCv=v=>[refTo(v.ref,'/lab/'),` ${v.control}: ${v.actual||'not tested yet. The test: '+v.scenario[0].toLowerCase()+v.scenario.slice(1)}.`,line2(ladder(v.label,v.check))];
+const attackLink=a=>{ const c=caseOf(a); return btn('eb xopen',`Show ${c.ref}: ${c.name}`,'',()=>pickAttack(a.case)); };
+// the rules that touch a network, from the ones on the map
+const rulesOf=n=>[...new Set([...HQ.rules.filter(r=>r.from===n||r.to===n),...(HQ.denies||[]).filter(d=>d.to===n||d.from===n||!d.from&&d.to!==n)].map(r=>r.fw))].sort().map(policy1).filter(Boolean);
+function wide(){ info.classList.add('xgrid'); }
+function inspectVlan(p){ const n=HQ.networks[p.network], main=el('div','xmain'), head=el('div','xhead'); wide(); head.append(el('h2','',p.name)); main.append(head);
+  const tags=el('p','xtags'); const fw=rulesOf(p.network), check=(recs('validations').find(v=>v.ref===(n.tests||[])[0])||{}).check; tags.append('Network',tag(n.label||'designed'),'Boundary',ladder(fw.length&&fw.every(r=>built(r.label))?'operational':'designed',check)); main.append(tags); if(n.role) main.append(el('p','xabout',n.role)); if(n.today) main.append(el('p','xaside',n.today));
+  const count=ok=>`${fw.filter(ok).length} of ${fw.length}`, facts=[];
+  if(n.trust) facts.push([el('b','','Trust: '),`${n.trust[0]}. ${n.trust[1][0].toUpperCase()+n.trust[1].slice(1)}.`]); if(HQ.subnet_note) facts.push([el('b','','Subnet: '),HQ.subnet_note]);
+  if(fw.length) facts.push([el('b','','Rules implemented: '),count(r=>built(r.label))],[el('b','','Rules validated: '),count(r=>r.check==='validated')]);
+  const assets=(n.assets||[]).map(a=>{ const k=XLAB.kit[a.kit]||{}, up=k.status==='online'||built(a.label); return [`${a.name||k.name}${a.does?': '+a.does:''} `,el('small','xk'+(up?' ok':''),a.label?(XLAB.labels[a.label]||{}).name.toLowerCase():k.state),...(a.where?[` (${a.where})`]:[])]; });
+  const m=members(p); if(m.length){ const q=['Drawn as: ']; m.forEach((r,k)=>{ const a=el('a','',r.name); a.href='#'; a.onclick=e=>{ e.preventDefault(); choose(r,true); }; q.push(...(k?[', ',a]:[a])); }); assets.push(q); }
+  info.append(main,block('At a glance',facts)); if(n.roles) info.append(block('One VLAN, two jobs',n.roles.map(r=>[el('b','',r.what+': '),r.text,...(r.fw?[' ',refTo(r.fw,'/lab/architecture/')]:[])])));
+  info.append(block('Assets',assets),...reach(p),block('Firewall policy',fw.map(lineFw)));
+  const logs=(n.telemetry||[]).map(id=>recs('telemetry').find(q=>q.id===id)).filter(Boolean).map(lineLog); if(n.logs) logs.unshift(n.logs); info.append(block('Logging and monitoring',logs.length?logs:['Nothing documented yet.']));
+  const ran=(HQ.attacks||[]).filter(a=>caseOf(a)&&place(a.target).network===p.network), next=(HQ.attacks||[]).filter(a=>caseOf(a)&&a.from===p.network), cv=(n.tests||[]).map(r=>recs('validations').find(v=>v.ref===r)).filter(Boolean);
+  const ex=[...ran.map(a=>['Its sign-in page was the target. ',line2(attackLink(a))]),...next.map(a=>['Run before this network existed, so not from here yet. ',line2(attackLink(a))]),...cv.map(lineCv)]; if(ex.length) info.append(block('Experiments and tests',ex));
+  info.append(block('Look closer',(HQ.vlan_links||[]).map(linkTo))); }
+// an attack that has been run: everything here is from its case file and the records that name it
+function inspectAttack(a){ const c=caseOf(a), main=el('div','xmain'), head=el('div','xhead'), F1=(policy1(a.design.fw)||{}); wide(); head.append(el('h2','',`${c.ref} · ${c.name}`)); main.append(head);
+  const tags=el('p','xtags'); tags.append(tag(c.progress),`ATT&CK ${c.technique}`); main.append(tags,el('p','xabout',c.summary),el('p','xaside','Where it ran: '+a.where)); info.append(main);
+  const cv=recs('validations').filter(v=>v.case===c.ref), dr=recs('detections').filter(d=>(d.cases||[]).includes(c.ref)), ev=recs('evidence').filter(e=>(e.attack||[]).includes(c.technique));
+  info.append(block('Attack path',[[el('b','','Solid, as tested: '),`${place(a.target).name}, then ${a.ran.text}.`],[el('b','','Dashed, by design: '),`${short(a.from)} to ${short(place(a.target).network)}, ${F1.service||''} `,refTo(a.design.fw,'/lab/architecture/'),line2(ladder(F1.label,F1.check))]]),block('Target assets',a.assets));
+  if(cv.length) info.append(block('Security controls',cv.map(lineCv)));
+  info.append(block('Detection',[...dr.map(d=>[refTo(d.ref,'/lab/'),` ${d.name}: ${d.logic} `,el('b','','Result: '),d.observed,line2(ladder(d.label,d.check))]),...(c.failed?[[el('b','','What missed it: '),c.failed]]:[])]));
+  info.append(block('Evidence',[...ev.map(e=>[refTo(e.ref,'/evidence/'),` ${e.name} `,small1((XLAB.labels[e.label]||{}).name||'')]),[linkTo({title:`${c.ref}, the case file`,url:'/case-files/#'+c.ref})],...(c.posts||[]).map(u=>{ const f=XLAB.files.find(f=>f.url===u); return [linkTo({title:f?f.title:'The write-up',url:u})]; })]));
+  if(c.limitations) info.append(block('Limits',[c.limitations])); }
+function inspectFlow(){ const f=HQ.flow, main=el('div','xmain'), head=el('div','xhead'), o=block('What happens to a connection',f.steps); wide(); head.append(el('h2','',f.name)); main.append(head); const tags=el('p','xtags'); tags.append(tag(view.label)); main.append(tags,el('p','xabout',f.about),el('p','xaside',f.gateway_label)); o.classList.add('xsteps');
+  info.append(main,o,block('Firewall policy',recs('policies').map(lineFw)),block('Security telemetry',recs('telemetry').map(lineLog)),block('Look closer',(view.links||[]).map(linkTo))); }
 function inspect(){
-  if(sel&&sel.vlan){ info.textContent=''; info.scrollTop=0; return inspectVlan(sel); }
+  info.classList.remove('xgrid'); if(sel&&(sel.vlan||sel.attack)||!sel&&flowing()){ info.textContent=''; info.scrollTop=0; return !sel?inspectFlow():sel.vlan?inspectVlan(sel):inspectAttack(sel.attack); }
   const p=sel||view||HQ.overview, policy=sel&&view&&view.shows==='rules'&&sel.network; info.textContent=''; if(!p) return; info.scrollTop=0;
   const main=el('div','xmain'), head=el('div','xhead'), h=el('h2','',p.name); head.append(h); if(p.sub) head.append(el('span','xsub',p.sub)); main.append(head);
   const tags=el('p','xtags'); tags.append(net(p.network),tag(policy?view.label:p.label));   // the rules are only as real as the view says, however well tested the room is
   if(tags.childNodes.length&&tags.textContent) main.append(tags);
   main.append(el('p','xabout',p.about)); if(p.aside) main.append(el('p','xaside',asideOf(p))); if(OPENS[p.opens]) main.append(btn('eb xopen',p.opens_text,'',()=>OPENS[p.opens]())); info.append(main);
   if(policy) return info.append(...reach(p));
-  if(p.steps){ const o=block('Step by step',p.steps.map(s=>s.text)); o.classList.add('xsteps'); info.append(o); }
+  if(p.steps){ const o=block('Step by step',p.steps.map(s=>line2(s.text+' ',small1(built(s.label)?'running today':(XLAB.labels[s.label]||{name:''}).name.toLowerCase())))); o.classList.add('xsteps'); info.append(o); }
   const kit=(p.kit||[]).map(id=>XLAB.kit[id]).filter(Boolean); if(kit.length) info.append(block('In the real lab',kit.map(k=>[k.name,' ',el('small','xk'+(k.status==='online'?' ok':''),k.state)])));
   const links=(p.links||[]).map(linkTo); if(p===HQ.overview){ const a=linkTo({title:'Make a snapshot or GIF',url:$('eLink').href}); links.push(a); } if(links.length) info.append(block('Look closer',links));
 }
-function choose(p,tell){ sel=p&&p===sel&&!tell?null:p; if(sel&&tell&&!sel.vlan) reveal(sel); const vs=sel&&sel.vlan?sel.network:null; if(vs!==VSEL){ VSEL=vs; staticDirty=true; } vbox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!!sel&&b.dataset.id===sel.id))); dirty=true; inspect(); beat(); told.textContent=sel?`${sel.name} selected. ${sel.sub||''}`:'';
+function choose(p,tell){ sel=p&&p===sel&&!tell?null:p; if(sel&&sel.attack&&playing){ userPaused=true; playing=false; syncPlay(); } if(tell&&isPlace(sel)) reveal(sel); const vs=sel&&sel.vlan?sel.network:null; if(vs!==VSEL){ VSEL=vs; staticDirty=true; } vbox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!!sel&&b.dataset.id===sel.id))); dirty=true; inspect(); beat(); told.textContent=sel?`${sel.name} selected. ${sel.sub||''}`:'';
   list.querySelectorAll('button').forEach(b=>{ const on=!!sel&&b.dataset.id===sel.id; b.setAttribute('aria-pressed',String(on)); if(on&&(b.offsetTop<list.scrollTop||b.offsetTop+b.offsetHeight>list.scrollTop+list.clientHeight||b.offsetLeft<list.scrollLeft||b.offsetLeft+b.offsetWidth>list.scrollLeft+list.clientWidth)) list.scrollTo({top:b.offsetTop-list.clientHeight/2+14,left:b.offsetLeft-list.clientWidth/2+40}); }); }
-function setView(v){ view=v; if(v&&playing){ userPaused=true; playing=false; syncPlay(); } const tint1=v?!!v.tint:true; vbox.hidden=!!v; if(v&&sel&&sel.vlan) choose(null); if(opts.network!==tint1){ opts.network=tint1; staticDirty=true; }
+function setFlow(on){ flow=on; bFlow.setAttribute('aria-pressed',String(on)); inspect(); beat(); dirty=true; }
+function setView(v){ view=v; bFlow.hidden=!(v&&v.shows==='rules'&&HQ.flow); if(v&&playing){ userPaused=true; playing=false; syncPlay(); } const tint1=v?!!v.tint:true; vbox.hidden=!!v&&v.shows!=='rules'; if(sel&&(sel.attack||v&&sel.vlan&&v.shows!=='rules')) choose(null); if(opts.network!==tint1){ opts.network=tint1; staticDirty=true; }
   views.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===(v?v.id:'')))); inspect(); beat(); dirty=true; }
-function beat(){ const b=scene.beats[beatIdx]; cap.textContent=playing&&!view?b.caption:sel?sel.name+(sel.sub?': '+sel.sub:''):view?view.about:(HQ.vlan_view||{}).about||b.caption; $('ePhase').hidden=!!view; dirty=true;
+function beat(){ const b=scene.beats[beatIdx]; cap.textContent=playing&&!view?b.caption:sel?sel.name+(sel.sub?': '+sel.sub:''):flowing()?HQ.flow.caption:view?view.about:(HQ.vlan_view||{}).about||b.caption; $('ePhase').hidden=!!view; dirty=true;
   if(!follow||!playing||view||!HQ.rooms.length) return; const p=scene.id==='building-tour'&&place((HQ.tour[beatIdx]||[])[0]); if(p) reveal(p); else { const c=building(); aim(c.x+c.w/2,c.y+c.h/2); } }
 const xSync=syncUI; syncUI=function(){ xSync(); beat(); };
-const xPlay=syncPlay; syncPlay=function(){ xPlay(); dirty=true; if(playing&&view) setView(null); };
-[$('ePlay'),$('ePrev'),$('eNext')].forEach(b=>b.addEventListener('click',()=>{ if(view) setView(null); }));
+const xPlay=syncPlay; syncPlay=function(){ xPlay(); dirty=true; if(playing&&view) setView(null); if(playing&&sel&&sel.attack) choose(null); };
+[$('ePlay'),$('ePrev'),$('eNext')].forEach(b=>b.addEventListener('click',()=>{ if(view) setView(null); if(sel&&sel.attack) choose(null); }));
+const pickAttack=ref=>{ const b=abox.querySelector(`[data-id="attack-${ref}"]`); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); };
 
 onPlan=()=>{
   list.append(...HQ.rooms.map(r=>{ const b=btn('xroom','','',()=>choose(r,r!==sel)); const i=el('i'); i.style.background=colour(r); i.setAttribute('aria-hidden','true'); b.append(i,r.name); b.dataset.id=r.id; b.setAttribute('aria-pressed','false'); return b; }));
-  vbox.append(...Object.entries(HQ.networks).map(([id,n])=>{ const v={id:'vlan-'+id,vlan:true,network:id,name:`VLAN ${n.vlan} · ${n.name}`}; const b=btn('xroom','','',()=>choose(v,v!==sel)), i=el('i'); i.style.background=n.color; i.setAttribute('aria-hidden','true'); b.append(i,v.name); b.dataset.id=v.id; b.setAttribute('aria-pressed','false'); return b; })); list.prepend(vbox);
+  vbox.append(...Object.entries(HQ.networks).map(([id,n])=>{ const v={id:'vlan-'+id,vlan:true,network:id,name:`VLAN ${n.vlan} · ${n.name}`}; const b=btn('xroom','','',()=>choose(v,v!==sel)), i=el('i'); i.style.background=n.color; i.setAttribute('aria-hidden','true'); b.append(i,`VLAN ${n.vlan} · ${short(id)}`); b.dataset.id=v.id; b.setAttribute('aria-pressed','false'); return b; })); list.prepend(vbox,abox);
+  const ran=(HQ.attacks||[]).filter(a=>caseOf(a)); abox.hidden=!ran.length; abox.append(el('p','xgroup','Attacks tested'),...ran.map(a=>{ const c=caseOf(a), v={id:'attack-'+a.case,attack:a,name:`${a.case} · ${c.name}`}, b=btn('xroom','','',()=>choose(v,v!==sel)), i=el('i','xmark'); i.setAttribute('aria-hidden','true'); b.append(i,v.name); b.dataset.id=v.id; b.setAttribute('aria-pressed','false'); return b; }));
   if(HQ.views.length) views.append(...[{id:'',name:'VLANs'},...HQ.views].map(v=>{ const b=btn('eb',v.name,'',()=>setView(v.id?v:null)); b.dataset.id=v.id; b.setAttribute('aria-pressed',String(!v.id)); return b; }));
   if(dims){ refit=true; resize(...dims); }
-  inspect(); const r=place(qs.get('room')); if(r) choose(r,true); const v=HQ.views.find(v=>v.id===(qs.get('view')||(opts.network?'network':''))); if(v) setView(v); else setView(null); pmReady();
+  inspect(); const r=place(qs.get('room')); if(r) choose(r,true); const v=HQ.views.find(v=>v.id===(qs.get('view')||(opts.network?'network':''))); if(v) setView(v); else setView(null); if(qs.get('flow')==='1'&&v) setFlow(true); if(qs.get('attack')) pickAttack(qs.get('attack')); pmReady();
 };
 noPlan=()=>{ panel1.hidden=true; };
 placeArtButton=b=>{ const corner=el('div','xtools'); corner.style.cssText='top:54px;left:8px;right:auto;bottom:auto'; corner.append(b); tools.after(corner); };
@@ -1716,7 +1777,7 @@ const appsReady=()=>{
   const {file,access}=PM_PAGES; PM_PAGES.file=q=>{ const out=file(q); out.splice(2,0,also(q)); return out; }; PM_PAGES.access=q=>[also(q),...access(q)];
   const openBy=s=>{ const f=s.get('flack'), a=s.get('authur'); if(f) FLK.show(f==='1'?null:f); else if(a) AUT.show(staffOf(a)?a:null,staffOf(a)?null:a==='1'?null:a); }; openBy(qs);
   // the same addresses work once it's open: the lab page uses this when a link leads to something in here
-  window.DoeCorp={open(q){ const s=new URLSearchParams(q), r=s.has('room')&&place(s.get('room')), v=s.has('view')&&HQ.views.find(v=>v.id===s.get('view')); if(v) setView(v); if(r){ if(view) setView(null); if(PM.on) pmClose(); for(const A of Object.values(APPS)) if(A.isOpen()) A.hide(true,true); choose(r,true); } if(staffOf(s.get('staff'))) toFile(s.get('staff')); openBy(s); }};
+  window.DoeCorp={open(q){ const s=new URLSearchParams(q), r=s.has('room')&&place(s.get('room')), v=s.has('view')&&HQ.views.find(v=>v.id===s.get('view')); if(v){ setView(v); setFlow(s.get('flow')==='1'); } if(s.has('attack')) pickAttack(s.get('attack')); if(r){ if(view) setView(null); if(PM.on) pmClose(); for(const A of Object.values(APPS)) if(A.isOpen()) A.hide(true,true); choose(r,true); } if(staffOf(s.get('staff'))) toFile(s.get('staff')); openBy(s); }};
   addEventListener('storage',e=>{ if(e.key==='flack-read'){ (e.newValue||'').split(',').filter(Boolean).forEach(id=>FK.read.add(id)); sync(); } });   // read in the office is read in here
 };
 /* ================= BARRY'S WINDOW AND STAFF FILE =================
@@ -1766,7 +1827,7 @@ const SCREENS=[['staff-office',[5.7,7.7,13]],['staff-office',[7.75,5.75,13]],['h
 const LATE_HOME=['kay','barbara','alan'];   // who has gone home by then. Their files still open, and then they're back at their desk
 const lightAt=h=>h>=7&&h<10?'morning':h>=13&&h<16?'rain':h>=16&&h<19?'golden':h>=10&&h<13?'day':'late';   // it is Britain
 function lightNow(){
-  if(LIGHT.force) return MOODS[LIGHT.force]?LIGHT.force:''; if(view||SCRAM.on||!HIRES||document.body.classList.contains('staged')) return '';
+  if(LIGHT.force) return MOODS[LIGHT.force]?LIGHT.force:''; if(view||sel&&sel.attack||SCRAM.on||!HIRES||document.body.classList.contains('staged')) return '';
   if(LIGHT.pick!=='auto') return MOODS[LIGHT.pick]?LIGHT.pick:''; if(scene.id!=='building-tour') return ''; const m=lightAt(new Date().getHours()); return MOODS[m]?m:'';   // a demonstration keeps its daylight unless someone asks
 }
 function lightMaps(m){
@@ -1928,7 +1989,7 @@ beat();
 
 /* ---------------- the plan ---------------- */
 function load(d){
-  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; XLAB.staff=d.staff; XLAB.files=d.files||[]; XLAB.apps=d.apps; XLAB.canary=d.canary; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
+  Object.assign(HQ,d.hq); XLAB.labels=d.labels; XLAB.kit=d.kit; XLAB.records=d.records; XLAB.staff=d.staff; XLAB.files=d.files||[]; XLAB.apps=d.apps; XLAB.canary=d.canary; for(const id in HQ.networks) ZONES[id]={...ZONES[id],...HQ.networks[id]};
   // make the drawing bigger if the plan has outgrown it
   const m=EMBED?20:8, b=bounds([GROUND,...HQ.rooms.map(r=>r.area)]), l=Math.max(0,Math.ceil(m-b.x)), u=Math.max(0,Math.ceil(16-b.y));
   OX+=l; OY+=u; LW=Math.max(LW+l,Math.ceil(b.x+b.w+l+m)); LH=Math.max(LH+u,Math.ceil(b.y+b.h+u+m)); lo.width=st.width=LW; lo.height=st.height=LH; staticDirty=true;

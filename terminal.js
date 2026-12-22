@@ -287,7 +287,7 @@
     },
     whoami: function () {
       print('guest');
-      print(dim('# connecting from VLAN 66 (Outside), like everyone on the internet'));
+      print(dim('# connecting from VLAN 66 (the Attack Lab), which plays the internet'));
     },
     theme: function (args) {
       var t = args[0];

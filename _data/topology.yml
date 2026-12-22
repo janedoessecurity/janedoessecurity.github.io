@@ -24,7 +24,7 @@ target:
   - name: Logical
     about: "Five zones, denied by default. Each wall only opens for the rule written on it."
     flows:
-      - [{ what: "Outside: the attacker", label: planned }, { what: "Servers: Keycloak and the apps", label: planned, wall: true, rule: "8443 only" }, { what: "Security: the logs", label: planned, wall: true, rule: "3100, push only" }]
+      - [{ what: "Attack Lab: a simulated outside", label: planned }, { what: "Servers: Keycloak and the apps", label: planned, wall: true, rule: "8443 only" }, { what: "Security: the logs", label: planned, wall: true, rule: "3100, push only" }]
       - [{ what: "Home: where it's managed from" }, { what: Every lab network, label: planned, wall: true, rule: "admin ports, never back" }]
   - name: Data
     about: "The same journey, with the evidence kept somewhere the attacker can't reach."

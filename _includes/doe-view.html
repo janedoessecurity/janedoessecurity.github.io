@@ -2,12 +2,12 @@
   The one place to look at Doe Corp: three controls, and one view running at a time. The views are in _data/views.yml.
   Links anywhere on the page can open something in it:  <a href="..." data-view="doe-corp-hq" data-open="staff=kay">
 {%- endcomment -%}
-{%- assign dv_first = site.data.views | first -%}
+{%- assign dv_first = site.data.views | where: "default", true | first -%}
 <div class="dv" id="doe-view">
 {% for v in site.data.views offset: 1 %}<span class="dv-at" id="{{ v.id }}"></span>{% endfor %}
-<nav class="dv-tabs" aria-label="Ways to see Doe Corp">{% for v in site.data.views %}<a class="retro-btn" href="{{ v.src | relative_url }}" data-view="{{ v.id }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ v.name }}</a>{% endfor %}</nav>
+<nav class="dv-tabs" aria-label="Ways to see Doe Corp">{% for v in site.data.views %}<a class="retro-btn" href="{{ v.src | relative_url }}" data-view="{{ v.id }}"{% if v.default %} aria-current="true"{% endif %}>{{ v.name }}</a>{% endfor %}</nav>
 <p class="dv-info"><span class="dv-i" aria-hidden="true">i</span> <span id="dv-about" aria-live="polite">{{ dv_first.about }}</span></p>
-<div class="doe-corp-hq doe-corp-hq-wide" id="dv-box"><noscript><iframe src="{{ dv_first.src | relative_url }}" title="The Doe Corp office"></iframe></noscript></div>
+<div class="doe-corp-hq doe-corp-hq-wide" id="dv-box"><noscript><iframe src="{{ dv_first.src | relative_url }}" title="{{ dv_first.name }}"></iframe></noscript></div>
 <p class="dv-about">{% include label.html id="simulated" %} The people and scenarios are fictional. The physical lab and documented experiments behind them are real.</p>
 </div>
 <script>
@@ -17,7 +17,9 @@
   var find = function (id) { return VIEWS.filter(function (v) { return v.id === id; })[0]; };
   var wanted = function () { return find(location.hash.slice(1)) ? location.hash.slice(1) : null; };
   // what may be passed on from this page's own address, such as /lab/?staff=kay#doe-corp-hq
-  var asked = (function () { var q = new URLSearchParams(location.search), out = new URLSearchParams(); ['staff', 'flack', 'authur', 'barry', 'find', 'room', 'view'].forEach(function (k) { if (q.has(k)) out.set(k, q.get(k)); }); return out.toString(); })();
+  var asked = (function () { var q = new URLSearchParams(location.search), out = new URLSearchParams(); ['staff', 'flack', 'authur', 'barry', 'find', 'room', 'view', 'flow', 'attack'].forEach(function (k) { if (q.has(k)) out.set(k, q.get(k)); }); return out.toString(); })();
+  // what opens when the address doesn't say. Links from before Infrastructure came first, such as /lab/?staff=kay, still mean the office
+  var FIRST = VIEWS.filter(function (v) { return v.default; })[0].id, start = /(^|&)(staff|flack|authur|barry|find)=/.test(asked) ? 'doe-corp-hq' : FIRST;
   function show(id, q) {
     var v = find(id), f = FRAMES[v.frame]; DoeView.at = id; about.textContent = v.about;
     [].forEach.call(root.querySelectorAll('.dv-tabs a'), function (a) { if (a.dataset.view === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
@@ -33,11 +35,11 @@
     Object.keys(FRAMES).forEach(function (k) { var o = FRAMES[k], d; o.classList.toggle('is-away', o !== f); if (o !== f) { try { d = o.contentWindow.DoeCorp; if (d && d.rest) d.rest(); } catch (e) {} } });
   }
   var DoeView = window.DoeView = { at: null, go: function (id, q) { if (!find(id)) return; if (location.hash !== '#' + id) history.pushState(null, '', location.pathname + '#' + id); show(id, q); } };
-  addEventListener('popstate', function () { var id = wanted() || VIEWS[0].id; if (id !== DoeView.at) show(id); });
+  addEventListener('popstate', function () { var id = wanted() || FIRST; if (id !== DoeView.at) show(id); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-view]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); DoeView.go(a.dataset.view, a.dataset.open); if (!root.contains(a)) { root.scrollIntoView(); FRAMES[find(a.dataset.view).frame].focus({ preventScroll: true }); }
   });
-  show(wanted() || VIEWS[0].id, asked);
+  show(wanted() || start, asked);
 })();
 </script>

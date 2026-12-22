@@ -38,7 +38,7 @@ cases:
     detected: true
     opened: 2026-12-03
     updated: 2026-12-18
-    lab: "On the single Pi: [caught](/watching-sign-ins-password-spray/), but [lockout missed it](/what-account-lockout-stops/). To repeat from Outside once the networks are up"
+    lab: "On the single Pi: [caught](/watching-sign-ins-password-spray/), but [lockout missed it](/what-account-lockout-stops/). To repeat from the Attack Lab once the networks are up"
     summary: "One wrong password tried against each of six staff accounts. Counting failures per account missed it. Counting how many accounts fail together caught it."
     question: "Would my sign-in alert notice one password tried against everybody?"
     hypothesis: "Counting failures per account would be enough. That's what my first rule did, and it felt complete."
@@ -57,7 +57,7 @@ cases:
     failed: "The rule that counts failures on one account, and account lockout. Both were watching one account at a time."
     human: "A spray never locks anybody out, so nobody sees anything odd and there's nothing for them to report. The only witness is the log."
     limitations: "One Raspberry Pi, six fictional accounts and no separate networks yet. The rule notices a spray, but doesn't stop one."
-    next: "Add a second factor, then repeat it from the Outside network once the networks are up."
+    next: "Add a second factor, then repeat it from the Attack Lab once the networks are up."
     posts: [/watching-sign-ins-password-spray/, /what-account-lockout-stops/]
   - ref: CF-002
     was: password-guessing

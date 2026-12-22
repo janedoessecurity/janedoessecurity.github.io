@@ -2,10 +2,19 @@
 layout: null
 sitemap: false
 ---
-{%- comment -%} The floor plan and staff records for /doe-corp-hq/. Change _data/hq.yml and _data/staff.yml, not this file. Kit names and status come from _data/hardware.yml, and case files from any post or piece of evidence with staff: on it. {%- endcomment -%}
+{%- comment -%} The floor plan and staff records for /doe-corp-hq/. Change _data/hq.yml and _data/staff.yml, not this file. Kit names and status come from _data/hardware.yml, the lab's records from their own files, and case files from any post or piece of evidence with staff: on it. {%- endcomment -%}
 {
   "hq": {{ site.data.hq | jsonify }},
   "labels": {{ site.data.labels | jsonify }},
+  "records": {
+    "checks": {{ site.data.validation | jsonify }},
+    "policies": {{ site.data.policies | jsonify }},
+    "telemetry": {{ site.data.telemetry | jsonify }},
+    "validations": {{ site.data.validations | jsonify }},
+    "detections": {{ site.data.detections | jsonify }},
+    "evidence": {{ site.data.evidence | where: "approved", true | jsonify }},
+    "cases": {{ site.data.cases.cases | where: "progress", "tested" | jsonify }}
+  },
   "staff": {{ site.data.staff | jsonify }},
   "apps": { "v": "{{ site.time | date: '%s' }}", "unread": { {%- assign sep = "" -%}{%- for c in site.data.flack.chats -%}{%- if c.unread -%}{{ sep }}{{ c.id | jsonify }}: {{ c.unread }}{%- assign sep = ", " -%}{%- endif -%}{%- endfor -%} } },
   "canary": {% assign can = site.data.hardware.items | where: "id", site.data.canary.hardware | first %}{ "v": "{{ site.time | date: '%s' }}", "look": {{ site.data.canary.deployments[can.status].look | jsonify }} },

@@ -21,11 +21,11 @@ Those are the five menu places, plus Doe Corp inside the lab. New features go in
 
 **Doe Corp's three views** share one viewer (`_includes/doe-view.html`, `_data/views.yml`):
 
-- **The Office**, `/lab/#doe-corp-hq`: the people. Opens first. DoeOS is how you use it.
-- **Infrastructure**, `/lab/#infrastructure`: the networks and systems, drawn as a building.
+- **The Office**, `/lab/#doe-corp-hq`: the people. DoeOS is how you use it.
+- **Infrastructure**, `/lab/#infrastructure`: the networks and systems, drawn as a building. Opens first.
 - **Jane's Office**, `/lab/#janes-office`: the professional side, up close.
 
-Only the view on show is drawn. Add `staff`, `flack`, `authur`, `barry`, `find`, `room` or `view` to open something, such as `/lab/?staff=kay#doe-corp-hq`.
+Only the view on show is drawn. Add `staff`, `flack`, `authur`, `barry`, `find`, `room`, `view`, `flow` or `attack` to open something, such as `/lab/?staff=kay#doe-corp-hq` or `/lab/?attack=CF-001#infrastructure`.
 
 **How the technical work fits together:**
 

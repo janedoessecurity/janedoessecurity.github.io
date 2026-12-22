@@ -53,18 +53,18 @@
     );
   }
 
-  // ——— Easter egg: type "nmap" to see what the Outside network should see ———
+  // ——— Easter egg: type "nmap" to see what the Attack Lab should see ———
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var typed = '', panel = null, timers = [];
   var lines = [
     ['cmd', '$ nmap -Pn doecorp.lab'],
-    ['', 'Starting Nmap from VLAN 66 (Outside)'],
+    ['', 'Starting Nmap from VLAN 66 (Attack Lab)'],
     ['', 'Nmap scan report for pi1.doecorp.lab'],
     ['', 'Not shown: 999 filtered tcp ports (no-response)'],
     ['', 'PORT     STATE SERVICE'],
     ['open', '8443/tcp open  https-alt   (Keycloak login page)'],
     ['', 'Nmap done: 1 IP address (1 host up)'],
-    ['note', '# default-deny: the login page is all Outside gets to see'],
+    ['note', '# default-deny: the login page is all the Attack Lab gets to see'],
     ['note', '# (once it is built: nothing is running yet)']
   ];
 
