@@ -16,9 +16,9 @@ overview:
 
 # The lab's networks, the same as /lab/architecture/. role is what it's for, today is what's real now, logs only if it's documented
 networks:
-  outside:  { vlan: 66, tag: [5.2, 11.6], devices: "Kali Linux, the attacker", name: Outside, color: "#ef5a4f", label: designed, role: "The attacker: a Kali Linux laptop playing the internet. It only sees the login page.", today: "Not built yet." }
+  outside:  { vlan: 66, tag: [6.4, 12.2], devices: "Kali Linux, the attacker", name: Outside, color: "#ef5a4f", label: designed, role: "The attacker: a Kali Linux laptop playing the internet. It only sees the login page.", today: "Not built yet." }
   servers:  { vlan: 20, tag: [1.6, 0, 30], devices: "Keycloak, HR portal, wiki, canary", name: Doe Corp Servers, color: "#4f8fe6", label: designed, role: "Keycloak, for sign-in, MFA and passkeys, plus an HR portal and a staff wiki that sign in through it, and a canary that should never be touched.", today: "Keycloak is running on Pi 1, but on my home network for now, not on VLAN 20.", logs: "Keycloak's sign-in events. Today they're read on Pi 1, and the plan is for Grafana Alloy to push them one way to Loki in Security." }
-  staff:    { vlan: 30, tag: [5.6, 8.6], devices: "Staff devices and Wi-Fi", name: Doe Corp Staff, color: "#3fc28f", label: designed, role: "The fictional employees' devices and Wi-Fi.", today: "Not built yet." }
+  staff:    { vlan: 30, tag: [5.6, 8.1], devices: "Staff devices and Wi-Fi", name: Doe Corp Staff, color: "#3fc28f", label: designed, role: "The fictional employees' devices and Wi-Fi.", today: "Not built yet." }
   security: { vlan: 40, tag: [12.9, 4.2], devices: "Grafana, Loki, dashboard", name: Security, color: "#a47cf0", label: designed, role: "Where the evidence ends up: Grafana and Loki, the detection rules and a dashboard screen.", today: "Not built yet. Grafana and Loki are planned for the second Pi.", logs: "Planned: Loki keeps the logs, and Grafana's alert rules watch them." }
   home:     { vlan: 1, tag: [15, 1.6], devices: "Admin access", name: Home, color: "#f2b84b", label: operational, role: "My own devices, and the only place the lab is managed from.", today: "My home network is real, and everything in the lab sits on it for now. The rules that keep the lab out of it are designed, and not built." }
 
