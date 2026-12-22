@@ -13,6 +13,8 @@
   status: next                         # optional: the green bookmark. One book at a time
   cases: [CF-007]                      # optional: case files it goes with
   posts: [/a-post-address/]            # optional: posts that mention it. A verdict's own post is added by itself
+  notes: [{ title: "Reading notes: chapter 3", url: /a-post-address/ }]   # optional: bookmarks in this book, shown here and in Jane's Office
+  collection: women-in-security        # optional: written or co-written by women. Shown together in Jane's Office
   clip: "What the paperclip says."     # optional
   spine: "The Title"                   # what's written on the spine. Shorten a long title
   colour: "#26222B"                    # the spine, its lettering and its two bands

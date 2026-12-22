@@ -15,6 +15,7 @@
 {% endif %}{% if b.question %}<div><dt>Question</dt><dd>{{ b.question | escape }}</dd></div>
 {% endif %}{% if b.cases %}<div><dt>Case file</dt><dd>{% for r in b.cases %}{% assign bc_case = site.data.cases.cases | where: "ref", r | first %}<a href="{{ '/case-files/' | relative_url }}#{{ r }}">{{ r }}: {{ bc_case.name }}</a> ({{ site.data.labels[bc_case.progress].name | downcase }}){% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
 {% endif %}{% if b.posts %}<div><dt>Related</dt><dd>{% for u in b.posts %}{% assign q = site.posts | where: "url", u | first %}<a href="{{ u | relative_url }}">{{ q.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+{% endif %}{% if b.notes %}<div><dt>Bookmarks</dt><dd>{% for k in b.notes %}<a href="{{ k.url | relative_url }}">{{ k.title | escape }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
 {% endif %}</dl>
 {% for v in include.done %}{% if v.books contains b.id %}{% assign bc_post = site.posts | where: "url", v.post | first %}
 <div class="bc-verdict">

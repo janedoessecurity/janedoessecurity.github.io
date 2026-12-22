@@ -10,6 +10,7 @@
 #
 # id:    the object in the room. A new object, such as another certificate, has to be drawn first, and given a place in OBJECTS in small.html
 # go:    one link
+# more:  what it says the next time somebody presses it. The people, the pets and the jokes are made up
 # shows: which list appears under it: writing, research, cases, awareness, verdicts or books. An empty list isn't shown
 places:
   - { id: cissp, name: "CISSP", say: "Certified Information Systems Security Professional." }
@@ -35,8 +36,8 @@ places:
     go: { title: "Open the Case Files", url: /case-files/ }
     shows: cases
   - id: notebook
-    name: "The notebook"
-    say: "Every post starts as a page in here."
+    name: "The security notebook"
+    say: "Curiosity is not a job title."
     go: { title: "Read the posts", url: /posts/ }
     shows: writing
   - id: typewriter
@@ -56,9 +57,133 @@ places:
   - { id: yubikey, name: "The YubiKey", say: "A real one. For identity research: passkeys and phishing-resistant MFA. Nothing published on it yet." }
   - { id: flipper, name: "The Flipper Zero", say: "Also real. For hardware and physical security research, once there's something worth writing up." }
   - { id: espresso, name: "The espresso machine", say: "System status: Operational. Last maintenance: Overdue. Business criticality: High." }
-  - { id: elsa, name: "Elsa", say: "Also not my password." }
+  - { id: elsa, name: "Elsa", say: "Also not my password.", more: ["Senior Threat Hunter. Specialises in mice. Currently unavailable.", "Suspicious cursor activity observed. Observation continues.", "Tracking an advanced persistent mouse. No findings yet, and no report either.", "This keyboard has been retained as evidence."], occupied: "Access denied. Document currently occupied." }
+  - { id: drawer, name: "The desk drawer", say: "Evidence of progress. Retain indefinitely." }
+  - { id: mysteries, name: "Unsolved mysteries", say: "Things I don't understand yet." }
+  - { id: mug, name: "The mug and its coaster", say: "The coaster is a floppy disk labelled TEMP FILES. Nobody has ever deleted them.", more: ["Clive left this earlier. Complained about the kettle, naturally."] }
+  - { id: sticky, name: "The sticky note", say: "Stay curious." }
+  - { id: lamp, name: "The banker's lamp", say: "After hours." }
+  - { id: card, name: "The Christmas card", say: "Merry Christmas from everybody at Doe Corp. Signed by Kay, Viktor, Barbara, Alan and Clive. The printer has contributed a blank page." }
   - { id: gymshoes, name: "The gym shoes", say: "Physical security. Strength training in progress." }
   - { id: picture, name: "The small picture", say: "A little piece of home." }
+
+# The papers: what opens from the desk drawer, the notebook and the box of open questions. Curated and public, so nothing private, nothing about any employer, and nothing that hasn't happened.
+# A heading with nothing under it isn't shown, so add one whenever there's something for it (book notes, for example).
+#   drawer     real milestones only. The newest goes last, above the empty space
+#   notebook   questions, lessons and observations that are already published, with a link to where
+#   mysteries  questions that are planned and not tested. When one is answered, move it to the notebook with its link
+papers:
+  - id: drawer
+    open: "Open the drawer"
+    say: "Evidence of progress. Retain indefinitely."
+    groups:
+      - name: "Qualifications"
+        items:
+          - { title: "BSc Computer Science", note: "Where it began." }
+          - { title: "MSc Cyber Security" }
+          - { title: "CISSP", note: "Certified Information Systems Security Professional." }
+      - name: "Built"
+        items:
+          - { title: "Doe Corp", note: "December 2026. A home security lab, and a fictional company to go with it.", url: /building-my-home-security-lab/ }
+          - { title: "The first documented experiments", note: "3 December 2026. A password spray and a guessing attack, against my own lab, with the evidence.", url: /case-files/ }
+          - { title: "AwareByte", note: "December 2026. A small animated series about security and the people it happens to.", url: /awarebyte/ }
+      - name: "Next"
+        items:
+          - { title: "Some empty space", note: "Left on purpose." }
+  - id: notebook
+    open: "Open the notebook"
+    say: "Curiosity is not a job title."
+    groups:
+      - name: "Technical questions"
+        items:
+          - { title: "Would my sign-in alert notice one password tried against everybody?", note: "Not the first one I wrote.", url: "/case-files/#CF-001" }
+          - { title: "Does account lockout really end a guessing attack?", url: "/case-files/#CF-002" }
+          - { title: "Is a kill switch safe to press?", url: /is-your-kill-switch-safe-to-press/ }
+      - name: "Lessons from experiments"
+        items:
+          - { title: "A rule that watches one account at a time can't see a spray.", url: /watching-sign-ins-password-spray/ }
+          - { title: "Lockout stopped guessing at one account. It never noticed one password tried on six.", url: /what-account-lockout-stops/ }
+      - name: "Detection engineering"
+        items:
+          - { title: "Counting how many accounts fail together caught the spray at the fourth account.", note: "A slower spray would get past it.", url: "/lab/#detection-engineering" }
+          - { title: "False positives haven't been measured yet, for either rule.", url: "/lab/#detection-engineering" }
+      - name: "Research interests"
+        items:
+          - { title: "Identity, passkeys and phishing-resistant MFA" }
+          - { title: "AI security" }
+          - { title: "Old incidents, and what they still explain" }
+          - { title: "Why sensible people click things" }
+      - name: "Security book notes"
+        items: []
+      - name: "Might look into"
+        items:
+          - { title: "Follow one sign-in from keyboard to Keycloak, and name everything it passes through.", note: "An idea from How the Internet Really Works.", url: "/library/#how-the-internet-really-works" }
+          - { title: "Pick one break-in from a book, and see which Doe Corp control would have stopped it.", note: "An idea from The Art of Intrusion.", url: "/library/#the-art-of-intrusion" }
+  - id: mysteries
+    open: "Look in the box"
+    say: "Things I don't understand yet."
+    foot: "None of these has been tested yet."
+    groups:
+      - name: "To investigate at Doe Corp"
+        items:
+          - { title: "Would the help desk reset a password for a convincing caller?", note: "CF-007, planned.", url: "/case-files/#CF-007" }
+          - { title: "Why would anybody approve a sign-in they didn't start?", note: "CF-004, planned.", url: "/case-files/#CF-004" }
+          - { title: "If somebody steals a session cookie, how much does the second factor still protect?", note: "CF-005, planned.", url: "/case-files/#CF-005" }
+          - { title: "What can an app still reach after the person who approved it has forgotten about it?", note: "CF-006, planned.", url: "/case-files/#CF-006" }
+          - { title: "What makes somebody report a phishing email, and not just delete it?", note: "CF-003, planned.", url: "/case-files/#CF-003" }
+          - { title: "How many false alarms would my own rules raise on an ordinary day?", url: "/lab/#detection-engineering" }
+
+# Bowie, after his password joke (that one is in small.html). Elsa's are with her place, above. They live in this room and nowhere else
+bowie:
+  - "Security has been notified. Canine response pending."
+  - "Head of Physical Security. Access is granted on production of a biscuit."
+  - "Visitor detected. Visitor assessed. Visitor has no biscuits."
+  - "Perimeter check complete. The warmest part of it is still under observation."
+
+# The unofficial directory. It opens from either of them, once somebody has found both
+directory:
+  say: "Unofficial. Please do not file."
+  foot: "Three members of staff. One can type."
+  groups:
+    - name: "Jane, Security Engineer"
+      items:
+        - { title: "Responsible for", note: "Logs, detection rules, biscuits." }
+        - { title: "Reports to", note: "Both of the others, in practice." }
+    - name: "Bowie, Head of Physical Security"
+      items:
+        - { title: "Specialises in", note: "Perimeter monitoring, visitor detection, and biscuit-based trust decisions." }
+        - { title: "Working pattern", note: "Asleep, on site." }
+        - { title: "Known vulnerability", note: "See biscuits." }
+    - name: "Elsa, Senior Threat Hunter"
+      items:
+        - { title: "Specialises in", note: "Advanced persistent mice, suspicious cursor activity, and unauthorised occupation of equipment." }
+        - { title: "On the third of those", note: "She does the occupying." }
+        - { title: "Last incident report", note: "Sat on." }
+
+# The sticky note on the side of the bookcase. A different one each day. Observations about security, and nothing motivational
+reminders:
+  - "Trust the evidence."
+  - "Question assumptions."
+  - "Verify independently."
+  - "Not every alert is an incident."
+  - "Stay curious."
+  - "Document what you learn."
+  - "Security is a shared responsibility."
+
+# A slip of paper in the bookcase, from the fictional colleagues. A different one each day. Never about a real book by name, and any advice in one has to be right
+slips:
+  - "Chapter 4 might interest you. Chapter 7 is questionable. — V."
+  - "Read the logs before the book. Then read the book. — V."
+  - "If you borrow this, write it down. If you wrote in it, say so. — Barbara"
+  - "Good chapter on backups. Nobody ever tests the restore. — Clive"
+
+# Every 1 December from 2027, the date of the first post: on the original disk, for that day only
+anniversary: |
+  Created December 2026.
+
+  Still learning.
+  Still curious.
+  Still here.
 
 # A:\ on the original disk: the history of the project, opened from the disk on Jane's desk.
 # Add a file whenever something worth keeping happens, with real dates only. Never take one away.

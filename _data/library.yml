@@ -164,6 +164,7 @@
   height: 236
 - id: understand-the-cyber-attacker-mindset
   ref: BK-013
+  collection: women-in-security
   subjects: [attackers]
   title: "Understand the Cyber Attacker Mindset"
   spine: "Understand the Cyber Attacker Mindset"
@@ -203,6 +204,7 @@
   height: 266
 - id: cybersecurity-myths-and-misconceptions
   ref: BK-016
+  collection: women-in-security
   subjects: [strategy]
   title: "Cybersecurity Myths and Misconceptions"
   spine: "Cybersecurity Myths and Misconceptions"
@@ -229,6 +231,7 @@
   height: 254
 - id: securely-yours
   ref: BK-018
+  collection: women-in-security
   subjects: [culture]
   title: "Securely Yours"
   spine: "Securely Yours"
@@ -255,6 +258,7 @@
   height: 272
 - id: practical-ai-security
   ref: BK-020
+  collection: women-in-security
   subjects: [ai]
   title: "Practical AI Security"
   spine: "Practical AI Security"
