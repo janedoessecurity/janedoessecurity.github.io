@@ -404,20 +404,35 @@ button.cursor {
 
 .intro-main { min-width: 0; }
 
-// Pixel avatar, right of the intro (above it on small screens)
+// Jane and her rack, right of the intro (above it on small screens)
 .intro-portrait {
   margin: 30px 0 0;   // level with the name
   justify-self: center;
   width: 100%;
   max-width: 280px;
 
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    image-rendering: pixelated;
+  .ip {
+    position: relative;
+    overflow: hidden;
     border: 2px solid var(--accent-underline);   // softer purple, same as the building
     border-radius: 8px;
+    background: radial-gradient(circle at 42% 36%, #F6F1FD, #E2D6F4 75%);
+  }
+  img { display: block; width: 100%; height: auto; }
+  span, i { position: absolute; opacity: 0; }
+
+  // One quiet thing at a time: a blink, now and then a look at the rack, a few lights. The lengths don't share a rhythm.
+  // The pictures in here are only downloaded when they'll move. Places are in hundredths of the 440-pixel drawing
+  @media (prefers-reduced-motion: no-preference) {
+    .ip-eyes { inset: 0; background: 0 0 / 100% 100% no-repeat; }
+    .ip-blink { background-image: url('images/home-jane-blink.webp'); animation: ip-blink 19s linear infinite; }
+    .ip-glance { background-image: url('images/home-jane-glance.webp'); animation: ip-glance 31s linear infinite; }
+    .ip-glow { left: 62%; top: 40%; width: 31%; height: 14%; background: radial-gradient(closest-side, rgba(150, 200, 255, 0.55), transparent); mix-blend-mode: screen; animation: ip-glow 9s ease-in-out infinite; }
+    .ip-led { width: .46%; background: #14121C; animation: ip-led 7s linear infinite; }
+    .ip-led:nth-of-type(1) { left: 65.68%; top: 79.77%; height: 0.23%; animation-duration: 7s; animation-delay: 0s; }
+    .ip-led:nth-of-type(2) { left: 75.45%; top: 83.64%; height: 0.45%; animation-duration: 11s; animation-delay: -4s; }
+    .ip-led:nth-of-type(3) { left: 86.14%; top: 58.64%; height: 0.23%; animation-duration: 5s; animation-delay: -2s; }
+    .ip-led:nth-of-type(4) { left: 86.36%; top: 58.64%; height: 0.23%; animation-duration: 8.5s; animation-delay: -6s; }
   }
 
   @include tablet {
@@ -427,6 +442,12 @@ button.cursor {
     max-width: 140px;
   }
 }
+
+:root[data-theme="dark"] .intro-portrait .ip { background: radial-gradient(circle at 42% 36%, #4A3670, #211832 75%); }
+@keyframes ip-blink { 0%, 21.9%, 22.9%, 58.9%, 59.9%, 61.4%, 62.3%, 100% { opacity: 0; } 22%, 22.8%, 59%, 59.8%, 61.5%, 62.2% { opacity: 1; } }
+@keyframes ip-glance { 0%, 44.9%, 50.1%, 100% { opacity: 0; } 45%, 50% { opacity: 1; } }
+@keyframes ip-glow { 0%, 100% { opacity: .15; } 50% { opacity: .6; } }
+@keyframes ip-led { 0%, 30%, 34%, 61%, 63%, 71%, 74%, 100% { opacity: 0; } 30.1%, 33.9%, 61.1%, 62.9%, 71.1%, 73.9% { opacity: .85; } }
 
 .intro-prompt {
   font-family: $mono;
