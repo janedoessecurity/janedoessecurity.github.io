@@ -45,7 +45,7 @@ The MIT licence in `LICENSE` covers the parts that came from the Jekyll Now temp
 2. Write it. The headings are suggestions, so delete any that don't fit. Fill in or delete every TODO.
 3. Make the link preview card: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase`. Copy it to `images/og-<slug>.png`.
 4. Move the post to `_posts/YYYY-MM-DD-name.md`, with the same date in `date:`. The name becomes its address, so don't change it later.
-5. If it belongs on the homepage, add it to `selected:` in `_data/home.yml`. Keep that list to three.
+5. If it belongs on the homepage, add it to `selected:` in `_data/home.yml`. Keep that list to three, and give it a line under `summaries:`.
 6. [Put it live](#put-it-live).
 
 The homepage, post list, tags, volumes, related posts, build log and terminal all update themselves. A post labelled `tested` is added to the experiments on the lab page.

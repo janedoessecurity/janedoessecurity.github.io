@@ -2,9 +2,10 @@
 # intro: the paragraphs under my name. HTML is fine
 # lab: the big lab section. `post` is the article that explains the whole project. Keep `built` true to what's really running.
 # selected: up to three posts under "selected research", in this order
+# summaries: a line or two for each of them. Keep them true to the post. Without one, the card shows the post's `result:`
 intro:
-  - "I&rsquo;m Jane, a security engineer with a particular interest in identity, threat detection and human risk."
-  - "I&rsquo;m building Doe Corp, a fictional company running on real infrastructure, where I can simulate attacks, investigate incidents and put security controls to the test."
+  - "I&rsquo;m Jane, a security engineer with a particular interest in how things work, how they fail and what we can learn from both."
+  - "I&rsquo;m building <b>Doe Corp</b>, a fictional company running on real infrastructure, where I simulate attacks, investigate incidents and put security controls to the test."
   - "I write about what works, what doesn&rsquo;t and the people behind it all."
 lab:
   rack: main
@@ -19,3 +20,7 @@ selected:
   - /watching-sign-ins-password-spray/
   - /what-account-lockout-stops/
   - /is-your-kill-switch-safe-to-press/
+summaries:
+  /watching-sign-ins-password-spray/: "Six accounts. One failed attempt each. Why my original detection rule missed them all."
+  /what-account-lockout-stops/: "Five failed attempts triggered a lockout. A password spray never did."
+  /is-your-kill-switch-safe-to-press/: "Chernobyl&rsquo;s emergency shutdown mechanism likely made things worse. Could your security controls do the same?"

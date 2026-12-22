@@ -1,0 +1,14 @@
+{%- comment -%} The Monthly Patch, beside the recent posts on the homepage: the launch announcement, then the latest issue once there is one. Nothing to edit. {%- endcomment -%}
+{%- assign issue = site.pages | where: "layout", "monthly-patch" | sort: "month" | last -%}
+<aside class="home-press" aria-labelledby="home-press-title">
+  <a class="home-press-paper" href="{{ issue.url | default: '/library/the-monthly-patch/' | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ issue.cover | default: '/library/the-monthly-patch/launch.webp' | relative_url }}" width="900" height="1273" alt="" loading="lazy" /></a>
+  <div>
+    <h3 id="home-press-title">The Monthly Patch</h3>
+    {% if issue %}<p class="home-press-no">No. {{ issue.number }}, <time datetime="{{ issue.month }}">{{ issue.month_name }}</time></p>
+    <p>{{ issue.edition }}</p>
+    <p><a class="read-more" href="{{ issue.url | relative_url }}">Read the latest issue &rarr;</a></p>
+    {% else %}<p>An independent review of cybersecurity, research and curiosities.</p>
+    <p class="home-press-no">Inaugural edition coming January 2027.</p>
+    <p><a class="read-more" href="{{ '/library/' | relative_url }}#periodicals">Visit the Library &rarr;</a></p>{% endif %}
+  </div>
+</aside>

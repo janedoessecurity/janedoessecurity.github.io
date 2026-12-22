@@ -28,7 +28,7 @@ layout: default
 
 <link rel="stylesheet" href="{{ '/rack.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <section class="home-section home-lab" aria-labelledby="home-lab-title">
-  <h2 class="section-heading" id="home-lab-title"><span class="prompt-sign" aria-hidden="true">$</span> ./lab --tour</h2>
+  <h2 class="section-heading" id="home-lab-title"><span class="section-no" aria-hidden="true">01</span><span class="prompt-sign" aria-hidden="true">$</span> ./lab --tour</h2>
   <div class="retro-win">
     <div class="retro-bar"><span>The physical lab behind Doe Corp</span></div>
     <div class="home-lab-body">
@@ -52,19 +52,19 @@ layout: default
 <script src="{{ '/rack.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <section class="home-section" aria-labelledby="selected">
-  <h2 class="section-heading" id="selected"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --selected</h2>
+  <h2 class="section-heading" id="selected"><span class="section-no" aria-hidden="true">02</span><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --selected</h2>
   <div class="picks">
     {% for post in selected %}<a class="pick" href="{{ post.url | relative_url }}">
       <span class="pick-phase">{{ post.phase }} {% include label.html id=post.label %}</span>
       <b>{{ post.title }}</b>
-      <span>{{ post.result | default: post.subtitle }}</span>
+      <span>{{ home.summaries[post.url] | default: post.result | default: post.subtitle }}</span>
     </a>
     {% endfor %}
   </div>
 </section>
 
 <section class="home-section home-hq" aria-labelledby="home-hq-title">
-  <h2 class="section-heading" id="home-hq-title"><span class="prompt-sign" aria-hidden="true">$</span> ./lab/doe-corp-hq</h2>
+  <h2 class="section-heading" id="home-hq-title"><span class="section-no" aria-hidden="true">03</span><span class="prompt-sign" aria-hidden="true">$</span> ./lab/doe-corp-hq</h2>
   <a class="home-hq-pic" href="{{ '/lab/' | relative_url }}#doe-corp-hq"><img src="{{ '/images/doe-corp-office.webp' | relative_url }}" alt="The Doe Corp office from above on a rainy evening: lamplit desks, a kitchenette with a sofa, and a small navy-walled security room. Opens the office you can explore." width="1200" height="675" loading="lazy" /></a>
   <div class="home-hq-text">
     <h3>{{ home.hq.title }}</h3>
@@ -75,7 +75,7 @@ layout: default
 
 {% assign ep = site.awarebyte | where: "status", "published" | sort: "number" | last %}{% if ep %}
 <section class="home-section" aria-labelledby="home-ab-title">
-  <h2 class="section-heading" id="home-ab-title"><span class="prompt-sign" aria-hidden="true">$</span> ./awarebyte --play</h2>
+  <h2 class="section-heading" id="home-ab-title"><span class="section-no" aria-hidden="true">04</span><span class="prompt-sign" aria-hidden="true">$</span> ./awarebyte --play</h2>
   <div class="home-ab">
     <img src="{{ ep.preview | default: ep.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" />
     <div>
@@ -89,13 +89,18 @@ layout: default
 {% endif %}
 
 <section class="home-section" aria-labelledby="latest" id="posts">
-  <h2 class="section-heading" id="latest"><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --recent</h2>
+  <h2 class="section-heading" id="latest"><span class="section-no" aria-hidden="true">05</span><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --recent</h2>
   {% if site.posts.size == 0 %}<p class="empty-state">Nothing here yet &mdash; check back soon.</p>{% endif %}
+  <div class="home-index">
+  <div>
   <ul class="post-list home-latest">
     {% for post in latest limit: 4 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}{% if post.subtitle %} <span>{{ post.subtitle }}</span>{% endif %}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time></li>
     {% endfor %}
   </ul>
   <p class="home-all"><a class="read-more" href="{{ '/posts/' | relative_url }}">See all {{ site.posts.size }} posts &rarr;</a></p>
+  </div>
+  {% include home-press.html %}
+  </div>
 </section>
 
 <script>
@@ -124,7 +129,8 @@ layout: default
     var seen = false;
     try { seen = sessionStorage.getItem('typed') === '1'; sessionStorage.setItem('typed', '1'); } catch (e) {}
     if (still || seen) return;
-    var text = el.textContent, i = 0;
+    var text = el.textContent, i = 0, line = el.parentNode;
+    line.style.minHeight = line.offsetHeight + 'px';   // it can take two lines on a phone, so keep the room while it types
     el.textContent = '';
     caret.hidden = false;
     (function next() {
