@@ -382,7 +382,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 
 - Site colours for light and dark live in `_sass/_variables.scss`. The parts for old-school windows live in `_sass/_retro.scss`, and look the same in both themes.
 - New window: `<div class="retro-win"><div class="retro-bar"><span>Title</span></div><div class="retro-well">…</div></div>`.
-- Buttons: `class="retro-btn"`, on a button or a link. Add `retro-btn-main` for the main one in a group. Coloured tags: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
+- Buttons: `class="retro-btn"`, on a button or a link. Add `retro-btn-main` for the main one in a group. Add `retro-btn-big` to one beside it that should match its size. Coloured tags: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
 - A feature's own stylesheet only covers its layout and artwork. Use the names from `_sass/_retro.scss`, such as `var(--w-face)`, and not colour codes.
 - `rack.js` and the filing cabinet keep their own palettes, because those are drawings.
 - Try changes in light, dark, on a phone, with the keyboard and without JavaScript.

@@ -388,34 +388,30 @@ button.cursor {
 // ————— Homepage intro —————
 
 .intro {
-  padding: 56px 0 24px;
+  padding: 48px 0 8px;
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 40px;
-  align-items: start;
+  align-items: center;
 
-  @include tablet {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  @include mobile { padding: 36px 0 8px; }
+  @include tablet { padding-top: 40px; gap: 32px; }
+  @include mobile { grid-template-columns: 1fr; gap: 24px; padding: 32px 0 0; }
 }
 
 .intro-main { min-width: 0; }
 
 // Jane and her rack, right of the intro (above it on small screens)
 .intro-portrait {
-  margin: 30px 0 0;   // level with the name
-  justify-self: center;
+  margin: 0;
+  justify-self: end;   // its edge lines up with the sections below
   width: 100%;
-  max-width: 280px;
+  max-width: 336px;
 
   .ip {
     position: relative;
     overflow: hidden;
     border: 2px solid var(--accent-underline);   // softer purple, same as the building
-    border-radius: 8px;
+    border-radius: $radius;
     background: radial-gradient(circle at 42% 36%, #F6F1FD, #E2D6F4 75%);
   }
   img { display: block; width: 100%; height: auto; }
@@ -435,11 +431,10 @@ button.cursor {
     .ip-led:nth-of-type(4) { left: 86.14%; top: 58.64%; height: 0.23%; animation-duration: 8.5s; animation-delay: -6s; }
   }
 
-  @include tablet {
+  @include mobile {
     order: -1;
-    margin: 0;
     justify-self: start;
-    max-width: 140px;
+    max-width: 200px;
   }
 }
 
@@ -513,7 +508,7 @@ button.cursor {
 
   .intro-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 }
-.intro-go .retro-btn { padding: 9px 20px; font-size: 16px; @include mobile { padding: 9px 11px; font-size: 15px; } }
+.intro-go .retro-btn { @include mobile { padding: 9px 11px; font-size: 15px; } }
 
 // ————— Homepage: the lab, and selected research —————
 
@@ -596,10 +591,13 @@ button.cursor {
   @media (max-width: 700px) { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; }
 }
 :root .home-ab-watch {
-  padding: 9px 18px;
+  padding: 9px 20px;
   background: #88C9B0;
   color: #282333;
+  border-radius: 4px;
   font-weight: 700;
+  line-height: 1.5;
+  transition: background 0.15s ease;
   &:hover { background: #FAF8F2; color: #282333; }
   &:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
 }
@@ -620,9 +618,10 @@ button.cursor {
   padding: 18px 20px;
   background: $surface;
   border: 1px solid $border;
-  border-radius: 6px;
+  border-radius: $radius;
   box-shadow: var(--card-shadow);
   color: $textSecondary;
+  transition: border-color 0.15s ease;
   font-size: 16px;
   line-height: 1.55;
   text-decoration: none;
@@ -637,13 +636,14 @@ button.cursor {
 
 .section-heading {
   font-family: $mono;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0;
+  letter-spacing: -0.2px;
   color: $text;
+  @include mobile { font-size: 16px; }
 
   .prompt-sign { color: $green; margin-right: -6px; }
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -657,9 +657,9 @@ button.cursor {
 }
 
 .home-section {
-  margin-top: 72px;
+  margin-top: $sectionGap;
 
-  @include mobile { margin-top: 56px; }
+  @include mobile { margin-top: $sectionGapSmall; }
 }
 
 .empty-state {
@@ -751,7 +751,7 @@ a.case-id:hover { color: $green; }
 /* POSTS ARCHIVE */
 /*****************/
 
-.archive { padding-top: 64px; @include mobile { padding-top: 40px; } }
+.archive { padding-top: 56px; @include mobile { padding-top: 40px; } }
 
 .archive-head {
   display: flex;
@@ -780,6 +780,7 @@ a.case-id:hover { color: $green; }
 
 .archive-tools { margin-bottom: 12px; }
 .archive-all { margin: 0 0 28px; }
+.archive-more .archive-all { margin: 10px 0 0 10px; }
 
 .archive-search {
   box-shadow: var(--card-shadow);
@@ -821,15 +822,27 @@ a.case-id:hover { color: $green; }
   gap: 4px;
   margin: 14px 0 0 -10px;   // line the text up with the search box
 
-  // Phones: one row that scrolls sideways instead of wrapping
-  @include mobile {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-right: -20px;
-    padding-right: 20px;
-    &::-webkit-scrollbar { display: none; }
-  }
+}
+
+// The rest of the tags, behind "show all tags"
+.archive-more {
+  margin: 6px 0 0 -10px;
+  padding-top: 6px;
+  &[hidden] { display: none; }
+  .archive-tags { margin: 0; }
+}
+.archive-toggle {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: $accent;
+  font: 13px/1 $mono;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  &:hover { color: $accentHover; }
+  &:focus-visible { outline: 2px solid $green; outline-offset: 1px; }
 }
 
 // Same look as the nav: plain text, small green highlight when hovered/active
@@ -872,28 +885,23 @@ a.case-id:hover { color: $green; }
   display: flex;
   flex-direction: column;
   background: $surface;
-  border: 1px solid $borderMuted;
-  border-radius: 8px;
+  border: 1px solid $border;
+  border-radius: $radius;
   overflow: hidden;
   color: $text;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: border-color 0.15s ease;
 
   &[hidden] { display: none; }
 
   &:hover,
   &:focus-visible {
     color: $text;
-    border-color: $border;
-    transform: translateY(-3px);
+    border-color: $accent;
 
     .archive-card-title { color: $accent; }
   }
 
   &:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    &:hover, &:focus-visible { transform: none; }
-  }
 }
 
 .archive-card-media {
@@ -929,10 +937,8 @@ a.case-id:hover { color: $green; }
   gap: 8px;
   margin: 0 0 8px;
   font-family: $mono;
-  font-size: 12.5px;
+  font-size: 13px;
   color: $textMuted;
-
-  .case-id { font-size: 12.5px; }
 }
 
 .archive-card-title {
@@ -946,8 +952,8 @@ a.case-id:hover { color: $green; }
 
 .archive-card-desc {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
   color: $textSecondary;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -983,9 +989,9 @@ a.case-id:hover { color: $green; }
 /*****************/
 
 .post-header {
-  padding-top: 72px;
-  margin-bottom: 48px;
-  padding-bottom: 32px;
+  padding-top: 64px;
+  margin-bottom: 40px;
+  padding-bottom: 28px;
   border-bottom: 1px solid $borderMuted;
 
   @include mobile { padding-top: 44px; }
@@ -1084,7 +1090,7 @@ a.case-id:hover { color: $green; }
 
   img { flex: none; width: 54px; height: 64px; margin: 0; @include retro-sunken; border-radius: 0; }
   b { color: var(--w-brand); }
-  small { color: var(--w-ink-2); font-size: 12px; }
+  small { color: var(--w-ink-2); font-size: 13px; }
   &:hover { background: var(--w-hover); color: var(--w-ink); }
   &:active { @include retro-pressed; }
   &:focus-visible { outline: 3px solid var(--w-focus); outline-offset: 2px; }
@@ -1112,7 +1118,7 @@ a.case-id:hover { color: $green; }
 // ATT&CK techniques for a section: put {: .attack-line} after the paragraph.
 .entry p.attack-line {
   font-family: $mono;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 2;
   color: $textMuted;
   margin: -0.8em 0 1.6em;
@@ -1128,7 +1134,7 @@ a.case-id:hover { color: $green; }
 a.attack-badge {
   display: inline-block;
   font-family: $mono;
-  font-size: 0.8em;
+  font-size: max(13px, 0.8em);
   font-weight: 500;
   line-height: 1.5;
   padding: 0 7px;
@@ -1269,7 +1275,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   dt {
     font-family: $mono;
-    font-size: 12px;
+    font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
     color: $textMuted;
@@ -1563,7 +1569,7 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   .lab-updated {
     margin: 6px 0 0;
-    font-size: 12px;
+    font-size: 13px;
     color: $textMuted;
 
     &.is-stale { color: $accent; }
@@ -2020,68 +2026,62 @@ table {
 /*****************/
 
 .wrapper-footer {
-  margin-top: 112px;
+  margin-top: 88px;
   background: var(--footer-bg);
   color: #FFFFFF;
+
+  @include mobile { margin-top: 64px; }
 }
 
-// Text on the purple: white, with a soft lilac and a light green that both pass AA on it
+// Text on the plum: soft white, with a lilac for headings. Both pass AA on it, in both themes
 footer.site-footer {
-  padding: 80px 0 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
+  padding: 40px 0 20px;
   font-family: $mono;
-  font-size: 13px;
-  color: #F3ECFC;
+  font-size: 14px;
+  color: #DCD3E9;
 
-  @include mobile { padding: 56px 0 32px; gap: 40px; }
+  @include mobile { padding: 36px 0 20px; }
 
-  a { color: #FFFFFF; }
-  a:hover { color: #FFFFFF; text-decoration: underline; }
-  .prompt-sign { color: #A8F5CB; }
+  a { color: #F3ECFC; }
+  a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid #A8F5CB; outline-offset: 2px; }
 }
 
+// The floppy and how to reach me, then three columns. On phones it's two by two
 .footer-main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 56px;
-}
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
 
-.footer-signoff {
-  flex: 999 1 360px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  @include tablet { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  @include mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
 }
-
 
 .footer-col {
-  flex: 1 1 170px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 14px;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 24px;
+
+  a { @include mobile { padding: 4px 0; } }
 }
+.footer-signoff .floppy { margin-bottom: 12px; }
 
 .footer-col-head {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-weight: 700;
-  color: #E8DDFF;
+  line-height: inherit;
+  color: #C9B3EE;
 }
 
-.footer-col-gap { margin-top: 16px; }
-
 .footer-text {
-  margin: 0;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 13px;
 
-  p { margin: 0; line-height: 1.9; }
+  p { margin: 0; line-height: 1.8; }
 }
 
 /*****************/
@@ -2124,7 +2124,7 @@ footer.site-footer {
   padding: 16px;
   background: $surface;
   border: 1px solid $border;
-  border-radius: 6px;
+  border-radius: $radius;
   box-shadow: var(--card-shadow);
   transition: border-color 0.15s ease;
 
@@ -2148,10 +2148,10 @@ footer.site-footer {
   min-width: 0;
 }
 
-.volume-num { font-size: 12px; color: $accent; }
+.volume-num { font-size: 13px; color: $accent; }
 .volume-name { font-size: 15px; font-weight: 600; }
-.volume-sub { font-family: $sans; font-size: 14px; color: $textMuted; }
-.volume-hash { font-size: 12px; color: $textMuted; }
+.volume-sub { .volume-posts { white-space: nowrap; } font-family: $sans; font-size: 14px; color: $textMuted; }
+.volume-hash { font-size: 13px; color: $textMuted; }
 
 // Floppy drive: a clicked volume slides in, shutter first, before its page opens (_includes/volumes.html)
 .drive {

@@ -6,6 +6,7 @@
 //   .retro-bar    its purple title bar (text on the left, buttons on the right)
 //   .retro-well   a sunken cream panel for content
 //   .retro-btn    a raised button or link
+//   .retro-btn-big  the same, as big as the main button beside it
 //   .retro-tag    a small status label. Add is-ok, is-info, is-plan, is-warn or is-bad
 //
 // The windows look the same in light and dark, like a program running on top of the page.
@@ -85,12 +86,16 @@
   font: 600 14px/1.4 $mono;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 
   &:hover { background: var(--w-hover); color: var(--w-ink); }
   &:active, &[aria-pressed="true"] { @include retro-pressed; }
   &:focus-visible { outline: 3px solid var(--w-focus); outline-offset: 2px; }
 }
 :root .retro-bar .retro-btn:focus-visible { outline-color: #fff; }
+
+// The size for a page's own calls to action, so a pair of them match. The main one in a group is always this size
+:root .retro-btn-big { padding: 9px 20px; font-size: 16px; }
 
 // The main thing to press in a group
 :root .retro-btn-main {

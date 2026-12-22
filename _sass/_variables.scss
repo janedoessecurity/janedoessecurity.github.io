@@ -38,14 +38,14 @@ $danger:       var(--danger);
 
 @mixin theme-dark {
   color-scheme: dark;
-  --bg: #0C0A12;
-  --surface: #15111D;
-  --surface-hover: #1B1625;
-  --border: #35233F;
-  --border-muted: #241A2C;
+  --bg: #15121C;
+  --surface: #1E1928;
+  --surface-hover: #262032;
+  --border: #3F324C;
+  --border-muted: #2D2538;
   --text: #EAE3F4;
-  --text-secondary: #A69AAF;
-  --text-muted: #8F8399;
+  --text-secondary: #B5AABF;
+  --text-muted: #9D91A8;
   --accent: #BE83FF;
   --accent-hover: #D4AEFF;
   --accent-2: #9B7BCB;
@@ -55,11 +55,11 @@ $danger:       var(--danger);
   --green-subtle: rgba(112, 229, 165, 0.08);
   --danger: #FF7B8A;
   --code-warm: #E8C48C;
-  --header-bg: rgba(12, 10, 18, 0.86);
+  --header-bg: rgba(21, 18, 28, 0.88);
   --shadow-strong: rgba(0, 0, 0, 0.5);
   --cover-filter: brightness(0.72);   // dims bright post covers on the dark page
   --card-shadow: 0 0 #0000;           // dark cards stand out by colour, no shadow
-  --footer-bg: #4A2283;               // the big purple footer
+  --footer-bg: #2C1B45;               // deep plum
 }
 
 // Light: same purple/green identity, deepened so it reads on a pale background
@@ -86,7 +86,7 @@ $danger:       var(--danger);
   --shadow-strong: rgba(29, 22, 38, 0.18);
   --cover-filter: saturate(0.9);
   --card-shadow: 0 1px 2px rgba(29, 22, 38, 0.04), 0 6px 18px -8px rgba(29, 22, 38, 0.12);
-  --footer-bg: #7536C4;               // the big purple footer
+  --footer-bg: #43216F;               // deep plum
 }
 
 // Legacy aliases — keep so _highlights.scss still compiles
@@ -111,6 +111,11 @@ $mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, m
 $helvetica:    $sans;
 $helveticaNeue: $sans;
 $pixel: 'Silkscreen', $mono;   // retro accent only: site name + section labels
+
+// Shared measurements, so the pages keep the same rhythm
+$radius: 6px;          // cards and framed pictures. Windows and their buttons stay square
+$sectionGap: 64px;     // between sections of a page
+$sectionGapSmall: 48px;
 
 // Breakpoints
 @mixin mobile {

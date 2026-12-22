@@ -7,13 +7,13 @@
 .awarebyte h2{margin:0}.awarebyte [hidden]{display:none!important}
 
 /* ---- landing page ---- */
-.ab-hero{--ab-aware:var(--ab-ivory);--ab-byte:#C4A6FA;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:44px;align-items:center;margin-top:32px;padding:48px 44px;background:var(--ab-deep);color:var(--ab-ivory);border-radius:8px}
+.ab-hero{--ab-aware:var(--ab-ivory);--ab-byte:#C4A6FA;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:44px;align-items:center;margin-top:32px;padding:48px 44px;background:var(--ab-deep);color:var(--ab-ivory);border-radius:6px}
 .ab-hero h1{margin:0;max-width:430px}
 .ab-tag{margin:18px 0 0;font-size:23px;font-weight:600;line-height:1.3}
 .ab-sub{margin:8px 0 0;color:var(--ab-lav)}
 .ab-hero-say{margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(234,226,250,.28);line-height:1.6}
 .ab-hero-say strong{display:block;font-size:18px;color:inherit}.ab-hero-say p{margin:6px 0 0}
-.ab-watch{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:26px;padding:8px 22px;background:var(--ab-mint);color:var(--ab-char)!important;font:700 17px/1.2 'Inter',sans-serif;text-decoration:none!important;border-radius:4px}
+.ab-watch{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:26px;padding:8px 22px;background:var(--ab-mint);color:var(--ab-char)!important;font:700 17px/1.2 'Inter',sans-serif;text-decoration:none!important;border-radius:4px;transition:background .15s}
 .ab-watch:hover{background:var(--ab-ivory)}.ab-watch:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ab-tri{flex:none;width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent currentColor}
 /* an old television */
@@ -27,15 +27,15 @@
 a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{outline:3px solid var(--ab-mint);outline-offset:4px}
 
 .ab-sec{margin-top:64px}.ab-sec>h2{font-size:26px;letter-spacing:-.02em}.ab-sec>p{margin:8px 0 0;max-width:62ch;color:var(--text-secondary)}
-.ab-now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center;margin-top:20px;padding:24px 28px;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--card-shadow)}
+.ab-now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:center;margin-top:20px;padding:24px 28px;background:var(--surface);border:1px solid var(--border);border-radius:6px;box-shadow:var(--card-shadow)}
 .ab-now h3{margin:0;font-size:23px}.ab-now p{margin:6px 0 0;color:var(--text-secondary)}
-.ab-facts{display:flex;flex-wrap:wrap;gap:4px 0;margin:8px 0 0;font:500 14px/1.5 'JetBrains Mono',monospace;color:var(--text-muted)}
-.ab-facts span+span::before{content:'·';margin:0 10px}
+.ab-facts{display:flex;flex-wrap:wrap;gap:4px 0;overflow:hidden;margin:8px 0 0;font:500 14px/1.5 'JetBrains Mono',monospace;color:var(--text-muted)}
+.ab-facts span{position:relative;margin-right:28px}.ab-facts span+span::before{content:'·';position:absolute;left:-18px}
 .ab-now .ab-watch{margin:0;background:var(--ab-violet);color:#fff!important}.ab-now .ab-watch:hover{background:var(--ab-deep)}.ab-now .ab-watch:focus-visible{outline-color:var(--ab-violet)}
 .ab-guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;margin:20px 0 0;padding:0;list-style:none}
-.ab-guide a{display:block;height:100%;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none}
+.ab-guide a{display:block;height:100%;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);text-decoration:none}
 .ab-guide a:hover{border-color:var(--accent)}.ab-guide img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.ab-guide b{display:block;padding:14px 16px 0;font-size:18px}.ab-guide .ab-facts{padding:0 16px 14px;margin-top:4px}
+.ab-guide b{display:block;padding:14px 16px 0;font-size:18px}.ab-guide .ab-facts{margin:4px 0 14px 16px}
 .ab-cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin:24px 0 0;padding:0;list-style:none}
 .ab-cast a{display:grid;grid-template-columns:81px minmax(0,1fr);gap:16px;align-items:start;color:var(--text);text-decoration:none}
 .ab-cast img{display:block;width:81px;height:96px;border:2px solid var(--w-ink);background:var(--ab-lav)}

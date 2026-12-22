@@ -14,7 +14,7 @@ layout: default
   <p class="intro-prompt intro-cmd" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ <span id="typed">{{ site.intro_command }}</span><span class="type-caret" id="typeCaret" hidden>&#9612;</span></p>
   <div class="intro-text">
     {% for p in home.intro %}<p>{{ p }}</p>
-    {% endfor %}<p class="intro-go"><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}">Explore the lab</a> <a class="retro-btn" href="{{ '/posts/' | relative_url }}">Read my work</a></p>
+    {% endfor %}<p class="intro-go"><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}">Explore the lab</a> <a class="retro-btn retro-btn-big" href="{{ '/posts/' | relative_url }}">Read my work</a></p>
   </div>
   </div>
   <figure class="intro-portrait">

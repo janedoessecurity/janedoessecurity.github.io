@@ -4,6 +4,8 @@ title: Posts
 permalink: /posts/
 wide: true
 description: "Every post on JaneDoesSecurity, searchable and filterable by tag."
+# The tags shown first. A tag only appears once a post uses it; all the others are behind "show all tags"
+topics: [identity, detection, incident-response, network-segmentation, homelab]
 ---
 {%- comment -%}
   All posts as a searchable card grid. Search and tag filtering run in the
@@ -27,13 +29,21 @@ description: "Every post on JaneDoesSecurity, searchable and filterable by tag."
       <input type="search" id="archive-search" placeholder="search posts…" autocomplete="off" spellcheck="false" />
     </label>
     <div class="archive-tags" role="group" aria-label="Filter by tag">
-      {% for tag in sorted_tags %}
-      <button type="button" class="archive-tag" data-tag="{{ tag[0] }}" aria-pressed="false">{{ tag[0] }}</button>
-      {% endfor %}
+      {% for t in page.topics %}{% if site.tags[t] %}
+      <button type="button" class="archive-tag" data-tag="{{ t }}" aria-pressed="false">{{ t }}</button>
+      {% endif %}{% endfor %}
+      <button type="button" class="archive-toggle" id="archive-toggle" aria-expanded="false" aria-controls="archive-more">show all tags</button>
+    </div>
+    <div class="archive-more" id="archive-more" hidden>
+      <div class="archive-tags" role="group" aria-label="More tags">
+        {% for tag in sorted_tags %}{% unless page.topics contains tag[0] %}
+        <button type="button" class="archive-tag" data-tag="{{ tag[0] }}" aria-pressed="false">{{ tag[0] }}</button>
+        {% endunless %}{% endfor %}
+      </div>
     </div>
   </div>
 
-  <p class="archive-all"><a class="read-more" href="{{ '/tags/' | relative_url }}">Browse every tag &rarr;</a></p>
+  <p class="archive-all" id="archive-all"><a class="read-more" href="{{ '/tags/' | relative_url }}">Browse every tag &rarr;</a></p>
 
   <div class="archive-grid" id="archive-grid">
     {% for post in site.posts %}
@@ -82,6 +92,20 @@ description: "Every post on JaneDoesSecurity, searchable and filterable by tag."
     if (!tools || !input) return;
     tools.hidden = false;
 
+    // The tags most people want are always there; the rest, and the tag index, open underneath
+    var more = document.getElementById('archive-more'), toggle = document.getElementById('archive-toggle');
+    more.appendChild(document.getElementById('archive-all'));
+    function open(on) {
+      more.hidden = !on;
+      toggle.setAttribute('aria-expanded', String(on));
+      toggle.textContent = on ? 'show fewer tags' : 'show all tags';
+    }
+    toggle.addEventListener('click', function () {
+      if (!more.hidden && more.querySelector('[aria-pressed="true"]')) { active = null; press(); apply(); }   // never leave a hidden filter on
+      open(more.hidden);
+    });
+    function press() { buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tag === active)); }); }
+
     function apply() {
       var q = input.value.trim().toLowerCase();
       var shown = 0;
@@ -100,13 +124,13 @@ description: "Every post on JaneDoesSecurity, searchable and filterable by tag."
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         active = active === btn.dataset.tag ? null : btn.dataset.tag;
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tag === active)); });
+        press();
         apply();
       });
     });
     document.getElementById('archive-reset').addEventListener('click', function () {
       input.value = ''; active = null;
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      press();
       apply(); input.focus();
     });
     // "/" jumps to the search box, like a terminal pager

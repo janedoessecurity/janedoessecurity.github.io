@@ -63,9 +63,12 @@
         <footer class="site-footer">
           {% include volumes-in-use.html %}
           <div class="footer-main">
-            <div class="footer-signoff">
-              {% include floppy.html size=96 face="j" class="floppy-mascot" %}
-            </div>
+            <nav class="footer-col footer-signoff" aria-label="Elsewhere">
+              {% include floppy.html size=72 face="j" class="floppy-mascot" %}
+              {% if site.footer-links.email %}<a href="mailto:{{ site.footer-links.email }}">email</a>{% endif %}
+              {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">github</a>{% endif %}
+              {% if site.footer-links.linkedin %}<a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">linkedin</a>{% endif %}
+            </nav>
             {% if volumes_in_use.size > 0 %}
             <nav class="footer-col" aria-label="Volumes">
               <p class="footer-col-head">Volumes</p>
@@ -87,10 +90,6 @@
               <a href="{{ '/awarebyte/' | relative_url }}">awarebyte</a>
               <a href="{{ '/library/' | relative_url }}">library</a>
               <a href="{{ '/about/' | relative_url }}">about</a>
-              <p class="footer-col-head footer-col-gap">Elsewhere</p>
-              {% if site.footer-links.email %}<a href="mailto:{{ site.footer-links.email }}">email</a>{% endif %}
-              {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">github</a>{% endif %}
-              {% if site.footer-links.linkedin %}<a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">linkedin</a>{% endif %}
             </nav>
           </div>
           <div class="footer-text">

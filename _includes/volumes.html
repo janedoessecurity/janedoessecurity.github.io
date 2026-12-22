@@ -11,7 +11,7 @@
       <span class="volume-text">
         <span class="volume-num">VOL.{{ v.num }}</span>
         <span class="volume-name">{{ v.name }}</span>
-        <span class="volume-sub">{{ v.sub }} · {{ vposts.size }} post{% if vposts.size != 1 %}s{% endif %}</span>
+        <span class="volume-sub">{{ v.sub }} <span class="volume-posts">· {{ vposts.size }} post{% if vposts.size != 1 %}s{% endif %}</span></span>
       </span>
     </a>
     {% endfor %}
