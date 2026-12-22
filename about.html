@@ -1,0 +1,105 @@
+---
+layout: page
+title: About
+permalink: /about/
+lede: Who's writing this, and what you'll find here.
+---
+<link rel="stylesheet" href="{{ '/about.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- comment -%} A staff badge, a small terminal and ABOUT.EXE. Without JavaScript the badge shows its front, the terminal is a still, and every tab is on the page, one under another. {%- endcomment %}
+
+<div class="ab-top">
+<div class="id-badge" id="id-badge">
+<div class="id-strap" aria-hidden="true"></div>
+<div class="id-card">
+<div class="id-face id-front">
+<p class="id-org">DOE CORP</p>
+<img src="{{ '/images/jane-badge.png' | relative_url }}" width="72" height="84" alt="Pixel portrait of Jane: brown ponytail, black polo neck, one eyebrow considering you.">
+<p class="id-name">Jane</p>
+<p class="id-role">Security Engineer</p>
+<svg class="id-bars" viewBox="-6 0 139 24" role="img" aria-label="Barcode for DC-002" preserveAspectRatio="none"><path d="M0 0h1v24h-1zM4 0h1v24h-1zM6 0h3v24h-3zM10 0h3v24h-3zM14 0h1v24h-1zM16 0h1v24h-1zM18 0h1v24h-1zM20 0h3v24h-3zM26 0h1v24h-1zM28 0h3v24h-3zM32 0h3v24h-3zM36 0h3v24h-3zM40 0h1v24h-1zM44 0h1v24h-1zM46 0h1v24h-1zM48 0h1v24h-1zM52 0h1v24h-1zM54 0h1v24h-1zM56 0h3v24h-3zM60 0h3v24h-3zM64 0h1v24h-1zM66 0h1v24h-1zM70 0h3v24h-3zM74 0h3v24h-3zM78 0h1v24h-1zM80 0h1v24h-1zM82 0h1v24h-1zM86 0h3v24h-3zM90 0h3v24h-3zM94 0h1v24h-1zM96 0h1v24h-1zM98 0h3v24h-3zM104 0h1v24h-1zM106 0h1v24h-1zM108 0h3v24h-3zM112 0h1v24h-1zM116 0h1v24h-1zM118 0h3v24h-3zM122 0h3v24h-3zM126 0h1v24h-1z"/></svg>
+<p class="id-num">DC-002</p>
+</div>
+<div class="id-face id-back" aria-hidden="true">
+<p class="id-org">ACCESS</p>
+<dl>
+<div><dt>Server room</dt><dd>Yes</dd></div>
+<div><dt>Logs</dt><dd>All of them</dd></div>
+<div><dt>Printer</dt><dd>Read only</dd></div>
+<div><dt>Exceptions</dt><dd>No, Alan</dd></div>
+</dl>
+<p class="id-found"><b>If found,</b> return to Security. We already know.</p>
+</div>
+</div>
+<button type="button" class="retro-btn id-turn" id="id-turn" hidden>Turn it over</button>
+</div>
+
+<div class="ab-term" id="ab-term">
+<div class="ab-term-bar" aria-hidden="true">jane@doecorp</div>
+<div class="ab-out" id="ab-out" tabindex="0" role="group" aria-label="Terminal output">
+<p class="ab-cmd">whoami</p>
+<p>jane, security engineer</p>
+<p class="ab-cmd">cat ~/philosophy.txt</p>
+<p>stay curious · question assumptions · test things</p>
+</div>
+<div class="ab-try" id="ab-try" role="group" aria-label="Commands to try" hidden></div>
+<p class="sr-only" id="ab-say" role="status"></p>
+</div>
+</div>
+
+<section class="retro-win ab-win" id="ab-win" aria-labelledby="ab-title">
+<div class="retro-bar" id="ab-title"><span>ABOUT.EXE</span></div>
+<div class="ab-tabs" id="ab-tabs" role="tablist" aria-label="About" hidden></div>
+
+<div class="retro-well ab-pane" data-tab="General">
+<h2 id="general">Hello</h2>
+<p>I'm Jane, a security engineer with a background in computer science and a longstanding curiosity about how things work, how they fail and what we can learn from both.</p>
+<p>My experience spans security operations and engineering, with particular interests in identity, threat detection and human risk. I also enjoy exploring unfamiliar technologies, building things and finding creative ways to explain security.</p>
+<p>This is where I document what I'm learning, including the things that don't quite go to plan.</p>
+</div>
+
+<div class="retro-well ab-pane" data-tab="Doe Corp">
+<h2 id="why-doe-corp">Why Doe Corp?</h2>
+<p>I wanted somewhere to experiment with security, investigate incidents and test my assumptions.</p>
+<p>So I'm building a fictional company on a 10-inch rack in my home office.</p>
+<p>A collection of servers felt a little impersonal, so I gave it employees, an office, a temperamental printer and a managing director who would quite like an exception.</p>
+<p>I'm the one doing the security.</p>
+<h2 id="a-note-on-the-work">A note on the work</h2>
+<p>Doe Corp and its employees are fictional. The infrastructure, experiments and technical findings are real.</p>
+<p>I distinguish between simulations, planned work and completed testing, and document the limitations of my findings. Everything published here is independent of my employer.</p>
+</div>
+
+<div class="retro-well ab-pane" data-tab="Programs">
+<h2 id="what-youll-find-here">What you'll find here</h2>
+<ul class="ab-progs">
+<li><a href="{{ '/lab/' | relative_url }}">The Lab</a> <span>The infrastructure, experiments and evidence behind Doe Corp.</span></li>
+<li><a href="{{ '/posts/' | relative_url }}">Posts</a> <span>Technical investigations, research, observations and things I've learnt along the way.</span></li>
+<li><a href="{{ '/awarebyte/' | relative_url }}">AwareByte</a> <span>Short, character-driven security awareness stories about the people behind the incidents.</span></li>
+<li><a href="{{ '/library/' | relative_url }}">The Library</a> <span>Cybersecurity books, interesting ideas and the occasional trip through computing history.</span></li>
+</ul>
+</div>
+
+<div class="retro-well ab-pane" data-tab="Components">
+<h2 id="a-little-more-about-me">A little more about me</h2>
+<p>I hold a BSc in Computer Science, an MSc in Cyber Security and the CISSP certification.</p>
+<p>I have a particular fondness for retro computing, British workplace humour and making modern technology look approximately thirty years older than necessary.</p>
+<table class="ab-parts">
+<caption>Installed components</caption>
+<tbody>
+<tr><th scope="row">BSc Computer Science</th><td>Installed</td></tr>
+<tr><th scope="row">MSc Cyber Security</th><td>Installed</td></tr>
+<tr><th scope="row">CISSP</th><td>Installed</td></tr>
+<tr><th scope="row">Curiosity</th><td>Running since startup</td></tr>
+<tr><th scope="row">British workplace humour</th><td>Cannot be uninstalled</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="retro-well ab-pane" data-tab="Contact">
+<h2 id="get-in-touch">Get in touch</h2>
+<p>Questions, corrections and interesting security problems are always welcome.</p>
+<p><a href="mailto:ping@janedoessecurity.com">ping@janedoessecurity.com</a></p>
+<p>I usually reply faster than a SYN-ACK. Usually.</p>
+<p>Found a security problem with this site itself? Please report it privately using the details in <a href="{{ '/.well-known/security.txt' | relative_url }}">security.txt</a>.</p>
+</div>
+</section>
+<script src="{{ '/about.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
