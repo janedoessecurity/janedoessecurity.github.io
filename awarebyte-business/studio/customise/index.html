@@ -1,0 +1,143 @@
+---
+layout: awarebyte-business
+permalink: /awarebyte-business/studio/customise/
+sitemap: false
+nav_active: studio
+ab_title: "Personalise a video — AwareByte Studio"
+description: "An interactive demonstration: personalise the educational video 'How to report a security incident' to a fictional organisation and preview the storyboard live. Nothing is submitted or stored."
+page_css: /awarebyte-business/studio.css
+---
+
+<section class="band band-paper cz-top">
+  <div class="wrap">
+    <a class="cz-back" href="/awarebyte-business/studio/">&larr; Back to the catalogue</a>
+    <span class="demo-flag">Demonstration — nothing is sent or stored</span>
+    <p class="eyebrow" style="margin-top:1rem">Personalisation studio</p>
+    <h1 class="cz-h1">How to report a security incident</h1>
+    <ol class="cz-steps" aria-label="Steps">
+      <li class="done">Choose your video</li>
+      <li data-go="style">Select your style</li>
+      <li data-go="personalise" class="now">Personalise</li>
+      <li data-go="review">Review storyboard</li>
+      <li data-go="request">Request production</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band-wash cz-main">
+  <div class="wrap cz-grid">
+
+    <!-- Controls -->
+    <form class="cz-controls" id="cz-form" autocomplete="off">
+      <fieldset class="cz-card" id="style">
+        <legend>Presentation style</legend>
+        <div class="seg" role="group" aria-label="Presentation style">
+          <button type="button" data-style="Professional" class="is-on">Professional</button>
+          <button type="button" data-style="Doe Corp">Doe Corp</button>
+        </div>
+        <p class="cz-hint" id="style-hint">Clean, contemporary corporate instruction.</p>
+      </fieldset>
+
+      <fieldset class="cz-card" id="personalise">
+        <legend>Your organisation</legend>
+        <label class="cz-field">Organisation name
+          <input type="text" id="c-org" value="Ashford &amp; Finch Accountants" maxlength="48">
+        </label>
+
+        <span class="cz-label">Brand colour</span>
+        <div class="swatches" id="c-colours" role="group" aria-label="Brand colour"></div>
+
+        <span class="cz-label">Logo</span>
+        <div class="seg seg-sm" id="c-logo" role="group" aria-label="Logo style">
+          <button type="button" data-logo="monogram" class="is-on">Monogram</button>
+          <button type="button" data-logo="wordmark">Wordmark</button>
+          <button type="button" data-logo="none">None</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="cz-card">
+        <legend>Reporting</legend>
+        <label class="cz-field">Security team name
+          <input type="text" id="c-team" value="the IT &amp; Security team" maxlength="40">
+        </label>
+        <label class="cz-field">What you call it
+          <input type="text" id="c-term" value="security incident" maxlength="32">
+        </label>
+        <span class="cz-label">Reporting channels</span>
+        <div class="checks" id="c-channels"></div>
+        <label class="cz-field">Who to contact
+          <input type="text" id="c-contact" value="security@ashfordfinch.example" maxlength="48">
+          <small>Fictional address — for demonstration.</small>
+        </label>
+      </fieldset>
+
+      <fieldset class="cz-card">
+        <legend>Words</legend>
+        <label class="cz-field">Opening message
+          <input type="text" id="c-intro" value="Keeping Ashford &amp; Finch safe is everyone's job." maxlength="80">
+        </label>
+        <label class="cz-field">Closing message
+          <input type="text" id="c-closing" value="Thank you for helping keep us secure." maxlength="80">
+        </label>
+      </fieldset>
+
+      <fieldset class="cz-card">
+        <legend>Delivery</legend>
+        <label class="cz-field">Narration
+          <select id="c-narration"><option>Warm</option><option>Neutral &amp; clear</option><option>Upbeat</option></select>
+        </label>
+        <label class="cz-check-inline"><input type="checkbox" id="c-subs" checked> Show subtitles</label>
+      </fieldset>
+    </form>
+
+    <!-- Live preview -->
+    <div class="cz-preview">
+      <div class="cz-player" id="cz-player">
+        <div class="cz-screen" id="pv-screen" role="img" aria-label="Storyboard preview"></div>
+        <div class="cz-subs" id="pv-caption" aria-live="polite"></div>
+      </div>
+      <div class="cz-transport">
+        <button type="button" id="pv-prev" class="cz-tbtn" aria-label="Previous scene">&#8249;</button>
+        <button type="button" id="pv-play" class="cz-tbtn cz-play" aria-label="Play">&#9654;</button>
+        <button type="button" id="pv-next" class="cz-tbtn" aria-label="Next scene">&#8250;</button>
+        <div class="cz-timeline" id="pv-timeline" role="tablist" aria-label="Scenes"></div>
+      </div>
+      <p class="cz-preview-note">A live storyboard preview. The finished video is produced by hand from this template.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Review storyboard -->
+<section class="band band-paper" id="review">
+  <div class="wrap">
+    <p class="eyebrow">Review your storyboard</p>
+    <h2 class="section-title">Every scene, as you've personalised it.</h2>
+    <p class="section-lede">This is what we'd produce. Happy with it? The next step is a simple request — and a real conversation.</p>
+    <div class="sb-grid" id="sb-grid"></div>
+    <div class="sb-cta" id="request">
+      <div>
+        <h3>Ready to request production?</h3>
+        <p>Indicative price for this video: <strong>from £199</strong> <span class="price-fine">· exploratory</span>. We'd confirm the details with you before any work begins.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="cz-request">Request production</button>
+    </div>
+  </div>
+</section>
+
+<!-- Request (non-submitting) modal -->
+<div class="modal" id="rmodal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box modal-box-sm" role="dialog" aria-modal="true" aria-labelledby="rmodal-title">
+    <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+    <div class="modal-body modal-body-pad">
+      <span class="demo-flag">Demonstration</span>
+      <h2 id="rmodal-title">This is where a request would begin.</h2>
+      <p>In the live service, this would start a short conversation to confirm your brief — no account, no payment taken here. For now, nothing has been sent or stored.</p>
+      <h4>Your demonstration brief</h4>
+      <dl class="rsum" id="rsum"></dl>
+      <button type="button" class="btn btn-ghost" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/awarebyte-business/customise.js"></script>

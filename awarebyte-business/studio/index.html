@@ -1,0 +1,117 @@
+---
+layout: awarebyte-business
+permalink: /awarebyte-business/studio/
+sitemap: false
+nav_active: studio
+ab_title: "AwareByte Studio — personalised educational videos"
+description: "Browse professionally made educational video templates and personalise them to your organisation's own procedures. Professional and character-led editions. In development."
+page_css: /awarebyte-business/studio.css
+---
+
+<!-- Hero -->
+<section class="band band-paper studio-hero">
+  <div class="wrap">
+    <span class="pill pill-dev pill-dot">In development · Flagship product</span>
+    <div class="studio-hero-grid">
+      <div>
+        <p class="eyebrow">AwareByte Studio</p>
+        <h1 class="studio-h1">Training that names <em>your</em> process, your people, your tools.</h1>
+        <p class="section-lede">Choose a professionally made educational video, personalise it to how your organisation actually works, and preview the storyboard before a frame is produced.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-arrow" href="/awarebyte-business/studio/customise/">Personalise a video
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-ghost" href="#catalogue">Browse the catalogue</a>
+        </div>
+      </div>
+      <div class="studio-editions" aria-hidden="true">
+        <div class="ed-chip ed-pro"><span>Professional</span><small>Clean, contemporary instruction</small></div>
+        <div class="ed-chip ed-doe"><span>Doe Corp</span><small>Character-led storytelling</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catalogue -->
+<section class="band band-wash" id="catalogue">
+  <div class="wrap">
+    <div class="cat-head">
+      <div>
+        <p class="eyebrow">The catalogue</p>
+        <h2 class="section-title mb-0">Twelve videos, personalised to you.</h2>
+      </div>
+      <div class="ed-toggle" role="group" aria-label="Presentation style">
+        <button type="button" data-ed="all" class="is-on">Both editions</button>
+        <button type="button" data-ed="Professional">Professional</button>
+        <button type="button" data-ed="Doe Corp">Doe Corp</button>
+      </div>
+    </div>
+
+    <div class="cat-filters">
+      <label>Topic <select id="f-topic"><option value="">All topics</option></select></label>
+      <label>Audience <select id="f-audience"><option value="">Everyone</option></select></label>
+      <label>Duration <select id="f-duration"><option value="">Any length</option><option value="short">Under 3 min</option><option value="med">3–5 min</option></select></label>
+      <button type="button" id="f-clear" class="btn btn-ghost">Clear</button>
+      <span id="cat-count" class="cat-count" aria-live="polite"></span>
+    </div>
+
+    <div id="cat-grid" class="cat-grid"></div>
+    <p id="cat-empty" class="cat-empty" hidden>No videos match those filters. <button type="button" id="cat-reset" class="linkish">Show everything</button></p>
+  </div>
+</section>
+
+<!-- How Studio works -->
+<section class="band band-paper">
+  <div class="wrap">
+    <p class="eyebrow">How Studio works</p>
+    <h2 class="section-title">From template to your inbox, in five steps.</h2>
+    <ol class="steps steps-5">
+      <li><span class="step-n">01</span><h3>Choose your video</h3><p>Pick a template from the catalogue.</p></li>
+      <li><span class="step-n">02</span><h3>Select your style</h3><p>Professional, or character-led Doe Corp.</p></li>
+      <li><span class="step-n">03</span><h3>Personalise it</h3><p>Your process, your team, your terms.</p></li>
+      <li><span class="step-n">04</span><h3>Review the storyboard</h3><p>See it before anything is produced.</p></li>
+      <li><span class="step-n">05</span><h3>Request production</h3><p>We produce and deliver the finished film.</p></li>
+    </ol>
+    <p class="studio-model-note">AwareByte videos are produced personally, from reusable templates — so bespoke content stays genuinely affordable.</p>
+  </div>
+</section>
+
+<!-- Formats & maintenance (planned) -->
+<section class="band band-wash">
+  <div class="wrap two-col-lead">
+    <div>
+      <p class="eyebrow">Delivery formats</p>
+      <h2 class="section-title">Built to fit how you already train.</h2>
+      <p class="section-lede">Every video is planned to be available in the formats your systems expect. <span class="planned-key"><span class="planned-dot"></span>Planned — not yet implemented.</span></p>
+      <ul class="format-list" id="format-list"></ul>
+    </div>
+    <div class="maint-card">
+      <span class="prod-tag">Optional · Planned</span>
+      <h3>Annual content maintenance</h3>
+      <p>Branding changes. Reporting channels move. Policies get rewritten. An optional yearly refresh keeps your videos accurate, so they never quietly go out of date.</p>
+      <p class="maint-price">Indicative: <strong>£59 per video, per year</strong> <span class="price-fine">— exploratory</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="band band-dark cta">
+  <div class="wrap wrap-narrow center">
+    <h2 class="section-title" style="margin-inline:auto">See your organisation on screen.</h2>
+    <p class="section-lede" style="margin-inline:auto">Try the live personalisation studio with our flagship video, <em>How to report a security incident</em>.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn btn-primary" href="/awarebyte-business/studio/customise/">Open the personalisation studio</a>
+    </div>
+  </div>
+</section>
+
+<!-- Video detail modal -->
+<div class="modal" id="vmodal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="vmodal-title">
+    <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+    <div class="modal-body" id="vmodal-body"></div>
+  </div>
+</div>
+
+<script src="/awarebyte-business/studio-data.js"></script>
+<script src="/awarebyte-business/studio.js"></script>

@@ -1,0 +1,103 @@
+/* ============================================================================
+   AwareByte Studio — catalogue data (fictional / illustrative)
+   Twelve educational video templates. Prices are exploratory hypotheses.
+   GLYPHS: an original, consistent icon set (no padlocks, shields or hoodies).
+   ========================================================================== */
+window.AWAREBYTE_STUDIO = (function () {
+
+  // Consistent 24x24 line glyphs; drawn in the card's accent colour.
+  const G = {
+    incident: '<path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/>',
+    email: '<rect x="2.5" y="5" width="15" height="11" rx="1.5"/><path d="M2.5 6.5 10 12l7.5-5.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M21 19.5 23 21.5"/>',
+    mistake: '<path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 6v5h-5"/><path d="M12 8v4"/><circle cx="12" cy="15" r=".6" fill="currentColor" stroke="none"/>',
+    firstday: '<path d="M8.5 3 11 8M15.5 3 13 8"/><rect x="10.5" y="7" width="3" height="2" rx=".5"/><rect x="6" y="9" width="12" height="12" rx="1.5"/><circle cx="12" cy="14" r="2"/><path d="M9 19c.6-1.7 5.4-1.7 6 0"/>',
+    remote: '<rect x="3" y="6" width="18" height="11" rx="1.5"/><path d="M2 20h20"/><path d="M8.5 11a5 5 0 0 1 7 0"/><path d="M10.5 13a2 2 0 0 1 3 0"/>',
+    ai: '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4"/><circle cx="12" cy="4" r="1.2" fill="currentColor" stroke="none"/><circle cx="9.5" cy="12.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/>',
+    data: '<path d="M3 7.5 3 18a1.5 1.5 0 0 0 1.5 1.5H15"/><path d="M3 7.5 3 6a1.5 1.5 0 0 1 1.5-1.5h4L11 7h7A1.5 1.5 0 0 1 19.5 8.5V11"/><circle cx="17.5" cy="16" r="2"/><path d="M14 20c.4-1.6 3.1-1.6 3.5 0"/>',
+    team: '<circle cx="8" cy="9" r="2.4"/><circle cx="16" cy="9" r="2.4"/><circle cx="12" cy="7.5" r="2.6"/><path d="M4.5 19c.6-3 5.4-3 6 0"/><path d="M13.5 19c.6-3 5.4-3 6 0"/><path d="M8.5 18c.7-3.4 6.3-3.4 7 0"/>',
+    policies: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 11h8M8 14h5"/><path d="m14.5 18 1.3 1.3L19 16"/>',
+    account: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16.5c.7-2.4 6.3-2.4 7 0"/><path d="M15 10h3.5M15 13h3.5"/>',
+    social: '<path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h8A1.5 1.5 0 0 1 14 5.5v5A1.5 1.5 0 0 1 12.5 12H7l-3 2.5V12H4.5A1.5 1.5 0 0 1 3 10.5Z"/><circle cx="7" cy="8" r=".6" fill="currentColor" stroke="none"/><circle cx="10" cy="8" r=".6" fill="currentColor" stroke="none"/><path d="M16 10.5h3.5A1.5 1.5 0 0 1 21 12v3.5A1.5 1.5 0 0 1 19.5 17H19v2.5L16 17h-2"/>',
+    onboarding: '<rect x="4" y="3" width="9" height="18" rx="1"/><circle cx="10.5" cy="12" r=".8" fill="currentColor" stroke="none"/><path d="M14 12h7"/><path d="m18 9 3 3-3 3"/>',
+  };
+
+  const EDITIONS = ["Professional", "Doe Corp"];
+  const FORMATS = ["MP4 video", "SCORM package", "Subtitles", "Transcript", "Knowledge check", "Branded thumbnail"];
+
+  const videos = [
+    { id:"report-incident", title:"How to report a security incident", motif:"incident", accent:"sage",
+      topic:"Reporting", audience:"All employees", mins:3, flagship:true,
+      blurb:"The one video every employee should see: exactly what to do, and who to tell, the moment something looks wrong.",
+      objectives:["Recognise what counts as a security incident","Know your organisation's reporting route","Understand that early reporting is always welcomed"],
+      customise:["Organisation name","Brand colours","Logo","Security team name","Reporting channels","Approved procedures","Internal terminology","Intro & closing message","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"suspicious-email", title:"How to report a suspicious email", motif:"email", accent:"lavender",
+      topic:"Email", audience:"All employees", mins:2,
+      blurb:"Spotting the tell-tale signs, and the single click that sends it to the right place for review.",
+      objectives:["Identify common phishing signals","Use your reporting button or inbox","Avoid replying, clicking or forwarding"],
+      customise:["Organisation name","Brand colours","Logo","Reporting channels","Internal terminology","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"made-a-mistake", title:"I've made a security mistake — what now?", motif:"mistake", accent:"amber",
+      topic:"Reporting", audience:"All employees", mins:3,
+      blurb:"A reassuring, no-blame guide to owning up quickly — because speed matters far more than fault.",
+      objectives:["Feel safe to report a mistake","Take the right first steps","Understand what happens next"],
+      customise:["Organisation name","Brand colours","Logo","Security team name","Reporting channels","Intro & closing message","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"first-day", title:"Your first day of security", motif:"firstday", accent:"sage",
+      topic:"Onboarding", audience:"New starters", mins:4,
+      blurb:"A warm welcome to how your organisation keeps itself, its people and its clients safe.",
+      objectives:["Understand the basics from day one","Know where to find help","Meet the people who've got your back"],
+      customise:["Organisation name","Brand colours","Logo","Security team name","Internal terminology","Intro & closing message","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"remote-working", title:"Working remotely securely", motif:"remote", accent:"lavender",
+      topic:"Remote & devices", audience:"Remote workers", mins:4,
+      blurb:"Practical habits for the kitchen table, the café and the train — without the lecture.",
+      objectives:["Keep devices and connections safe","Handle information away from the office","Know the rules for your own kit"],
+      customise:["Organisation name","Brand colours","Logo","Approved procedures","Internal terminology","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"using-ai", title:"Using AI responsibly", motif:"ai", accent:"plum",
+      topic:"AI", audience:"All employees", mins:3,
+      blurb:"What's safe to paste into an AI tool, what absolutely isn't, and how to tell the difference.",
+      objectives:["Understand the risks of sharing data with AI","Follow your organisation's AI guidance","Use AI tools without leaking information"],
+      customise:["Organisation name","Brand colours","Logo","Approved procedures","Internal terminology","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"customer-data", title:"Protecting customer information", motif:"data", accent:"sage",
+      topic:"Data protection", audience:"All employees", mins:4,
+      blurb:"Handling the information clients trust you with — the everyday care that keeps that trust.",
+      objectives:["Recognise personal and client data","Share and store it appropriately","Respond well if it goes astray"],
+      customise:["Organisation name","Brand colours","Logo","Approved procedures","Internal terminology","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"meet-your-team", title:"Meet your security team", motif:"team", accent:"amber",
+      topic:"People & culture", audience:"All employees", mins:2,
+      blurb:"Putting friendly faces to the people you can turn to — so asking never feels awkward.",
+      objectives:["Know who to contact and when","See security as approachable","Understand how the team can help"],
+      customise:["Organisation name","Brand colours","Logo","Security team name","Reporting channels","Intro & closing message","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"your-policies", title:"Understanding your security policies", motif:"policies", accent:"lavender",
+      topic:"People & culture", audience:"All employees", mins:3,
+      blurb:"The policies that matter, in plain English — what they ask of you, and why.",
+      objectives:["Find and read the key policies","Understand your responsibilities","Know where to ask questions"],
+      customise:["Organisation name","Brand colours","Logo","Approved procedures","Internal terminology","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"protect-account", title:"Protecting your account", motif:"account", accent:"plum",
+      topic:"Accounts", audience:"All employees", mins:3,
+      blurb:"Strong sign-in, extra verification and spotting the moment someone's after your login.",
+      objectives:["Use strong, unique sign-in","Set up extra verification","Recognise account-takeover attempts"],
+      customise:["Organisation name","Brand colours","Logo","Approved procedures","Internal terminology","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"social-engineering", title:"Recognising social engineering", motif:"social", accent:"sage",
+      topic:"Email", audience:"All employees", mins:4,
+      blurb:"How attackers use urgency, authority and helpfulness against us — and how to slow it down.",
+      objectives:["Spot manipulation techniques","Pause before acting on pressure","Verify through a trusted channel"],
+      customise:["Organisation name","Brand colours","Logo","Reporting channels","Internal terminology","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+    { id:"onboarding-offboarding", title:"Secure onboarding and offboarding", motif:"onboarding", accent:"lavender",
+      topic:"Onboarding", audience:"Managers", mins:4,
+      blurb:"For managers: bringing people in, and letting them go, without leaving access behind.",
+      objectives:["Grant the right access from day one","Review access as roles change","Remove access promptly when people leave"],
+      customise:["Organisation name","Brand colours","Logo","Security team name","Approved procedures","Internal terminology","Narration","Subtitles","Presentation style"],
+      editions:EDITIONS },
+  ];
+
+  return { videos, glyphs: G, editions: EDITIONS, formats: FORMATS, priceFrom: 199 };
+})();
