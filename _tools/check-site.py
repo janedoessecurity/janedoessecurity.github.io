@@ -11,7 +11,8 @@ SITE = "https://janedoessecurity.com"
 LEAKS = {"IP address": r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])", "MAC address": r"\b(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b",
          "email address": r"[\w.+-]+@[\w-]+\.[a-z]{2,}\b", "home folder": r"/home/\w+", "local hostname": r"\b[\w-]+\.(?:local|lan|ts\.net)\b",
          "private key": r"BEGIN [A-Z ]*PRIVATE KEY", "access token": r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[\w-]{10,})"}
-FINE = {"ping@janedoessecurity.com", "security@janedoessecurity.com", "/home/jane", "/home/guest", "127.0.0.1", "0.0.0.0"}   # public on purpose
+FINE = {"ping@janedoessecurity.com", "security@janedoessecurity.com", "/home/jane", "/home/guest", "127.0.0.1", "0.0.0.0",
+        "security@ashfordfinch.example"}   # public on purpose; last one is the fictional AwareByte Studio demo contact (.example)
 NEEDED = ["title", "date", "description", "tags", "volume", "image", "image_alt"]
 BINARY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".pdf", ".mp3"}
 
