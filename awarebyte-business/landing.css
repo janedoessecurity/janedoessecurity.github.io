@@ -273,3 +273,8 @@
 .value { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.7rem; }
 .value h3 { font-size: 1.25rem; margin-bottom: .4rem; }
 .value p { margin: 0; font-size: .97rem; }
+
+/* "In development" placeholder pages */
+.soon { padding-block: clamp(64px, 11vw, 140px); }
+.soon .pill { margin-bottom: 1.2rem; }
+.soon-note { margin-top: 2rem; font-family: var(--mono); font-size: .8rem; color: var(--ink-3); }
