@@ -255,3 +255,7 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 /* a special ends slowly, over the dark office */
 .ab-card.is-credits.is-special{animation:ab-slow 2.2s ease-in both}@keyframes ab-slow{0%,15%{opacity:0}100%{opacity:1}}.ab-card-g{margin:0;font:400 20px/1.3 Caprasimo,Georgia,serif;color:#ffe2ac}
 @media (prefers-reduced-motion:reduce){.ab-card.is-credits.is-special{animation:none}}@media (max-width:620px){.ab-card-g{font-size:16px}}
+
+/* Discreet link to the commercial AwareByte service (noindex) */
+.ab-made .ab-aside { margin-top: 1.1rem; font-size: .85rem; opacity: .7; }
+.ab-made .ab-aside a { color: inherit; }

@@ -7,5 +7,6 @@ permalink: /robots.txt
 
 User-agent: *
 Disallow: /admin/   # Doe Corp's admin paths are only reachable from VLAN 1. You're on VLAN 66.
+Disallow: /awarebyte-business/   # Commercial product, in development — not for indexing yet.
 
 Sitemap: https://janedoessecurity.com/sitemap.xml

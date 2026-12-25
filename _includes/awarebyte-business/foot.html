@@ -1,0 +1,41 @@
+{%- comment -%} AwareByte microsite footer. {%- endcomment -%}
+<footer class="ab-foot">
+  <div class="wrap">
+    <div class="brandcol">
+      <span class="wordmark">
+        <svg class="byte-mark" viewBox="0 0 32 32"><rect class="bit" x="0.4" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="8.8" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="17.2" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit-on" x="25.6" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="0.4" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="8.8" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="17.2" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="25.6" y="17.2" width="6" height="6" rx="1.6"/></svg>
+        <span>Aware<span class="m-byte">Byte</span></span>
+      </span>
+      <p style="color:var(--lavender);max-width:32ch">Security awareness with a human touch. Personally researched, professionally delivered. In development.</p>
+      <p style="color:var(--plum);font-size:.82rem">United Kingdom</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <a href="/awarebyte-business/studio/">Studio</a>
+      <a href="/awarebyte-business/managed/">Managed Awareness</a>
+      <a href="/awarebyte-business/research/">Research</a>
+      <a href="/awarebyte-business/demo/">Customer demo</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="/awarebyte-business/about/">About</a>
+      <a href="/awarebyte-business/resources/">Resources</a>
+      <a href="/awarebyte-business/pricing/">Pricing</a>
+      <a href="/awarebyte-business/the-monthly-patch/">The Monthly Patch</a>
+    </div>
+    <p class="fine">AwareByte is an independent service in development. All organisations, people, figures and research entries shown are fictional or illustrative and for demonstration only. No live simulations, tracking, data collection, billing or sign-ups are offered here. &copy; 2026 AwareByte &middot; United Kingdom.</p>
+  </div>
+</footer>
+<script>
+/* Mobile nav toggle — restrained, accessible, no dependency. */
+{
+  const t = document.querySelector('.ab-nav-toggle'), n = document.getElementById('ab-nav');
+  if (t && n) {
+    t.addEventListener('click', () => {
+      const open = n.classList.toggle('is-open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    n.addEventListener('click', e => { if (e.target.tagName === 'A') { n.classList.remove('is-open'); t.setAttribute('aria-expanded','false'); } });
+  }
+}
+</script>
