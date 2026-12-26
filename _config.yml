@@ -1,6 +1,7 @@
 # Site settings
-name: JaneDoesSecurity
-description: Security engineer building, attacking and defending a homelab company, written up as I go.
+name: Jane Does Security
+description: An independent cybersecurity publication by a practising security engineer. Research and experiments on identity, threats and human risk, tested on a fictional company.
+strapline: Independent security research, tested on a company that doesn’t exist.
 tagline: Build. Attack. Detect. Defend.
 role: Security Engineer
 focus: Identity · Detection · Human Risk
@@ -26,6 +27,11 @@ footer-links:
   email: ping@janedoessecurity.com
   github: janedoessecurity
   # linkedin: your-profile
+
+# AwareByte, the business. To move it to its own domain: copy awarebyte-business/, its layout and its includes,
+# set awarebyte_base to "" and awarebyte_parent to https://janedoessecurity.com. Nothing else has the address in it
+awarebyte_base: /awarebyte-business
+awarebyte_parent: ""
 
 plugins:
   - jekyll-feed

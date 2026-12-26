@@ -1,18 +1,23 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-base="{{ site.awarebyte_base }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>{{ page.ab_title | default: "AwareByte" }}</title>
-  <meta name="description" content="{{ page.description | default: 'An independent, research-led security awareness business for small and medium-sized organisations. In development.' }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/awarebyte-business/brand.css">
-  {% if page.page_css %}<link rel="stylesheet" href="{{ page.page_css }}">{% endif %}
+  <meta name="theme-color" content="#211833">
+  <title>{{ page.ab_title | default: "awarebyte." }}</title>
+  <meta name="description" content="{{ page.description | default: 'Human security, rethought. A research-led human security company, in development.' }}">
+  <meta property="og:title" content="{{ page.ab_title | default: 'awarebyte.' }}">
+  <meta property="og:description" content="{{ page.description | default: 'Human security, rethought.' }}">
+  <meta property="og:image" content="{{ site.awarebyte_base | append: '/brand/share.png' | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ site.awarebyte_base }}/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ site.awarebyte_base }}/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="{{ site.awarebyte_base }}/brand/apple-touch-icon.png">
+  <link rel="preload" href="{{ site.awarebyte_base }}/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ site.awarebyte_base }}/brand.css?v={{ site.time | date: '%s' }}">
+  {% if page.page_css %}<link rel="stylesheet" href="{{ site.awarebyte_base }}/{{ page.page_css }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 <a class="skip-link" href="#main">Skip to content</a>

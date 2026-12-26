@@ -3,6 +3,7 @@ layout: post
 title: "Catching a Password Spray"
 subtitle: "I was counting the wrong thing."
 date: 2026-12-03
+desk: identity
 type: experiment
 label: tested
 phase: Detect

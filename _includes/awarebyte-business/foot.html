@@ -1,29 +1,28 @@
-{%- comment -%} AwareByte microsite footer. {%- endcomment -%}
+{%- comment -%} The commercial site's footer. {%- endcomment -%}
 <footer class="ab-foot">
   <div class="wrap">
     <div class="brandcol">
-      <span class="wordmark">
-        <svg class="byte-mark" viewBox="0 0 32 32"><rect class="bit" x="0.4" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="8.8" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="17.2" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit-on" x="25.6" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="0.4" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="8.8" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="17.2" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="25.6" y="17.2" width="6" height="6" rx="1.6"/></svg>
-        <span>Aware<span class="m-byte">Byte</span></span>
-      </span>
-      <p style="color:var(--lavender);max-width:32ch">Security awareness with a human touch. Personally researched, professionally delivered. In development.</p>
-      <p style="color:var(--plum);font-size:.82rem">United Kingdom</p>
+      <a class="ab-home" href="{{ site.awarebyte_base }}/" aria-label="awarebyte. home">{% include awarebyte-business/logo.html %}</a>
+      <p>Human security. Rethought.</p>
     </div>
     <div>
-      <h4>Products</h4>
-      <a href="/awarebyte-business/studio/">Studio</a>
-      <a href="/awarebyte-business/managed/">Managed Awareness</a>
-      <a href="/awarebyte-business/research/">Research</a>
-      <a href="/awarebyte-business/demo/">Customer demo</a>
+      <h2>Here now</h2>
+      <a href="{{ site.awarebyte_base }}/studio/">Studio demo</a>
+      <a href="{{ site.awarebyte_parent }}/awarebyte/">The AwareByte series</a>
+      <a href="{{ site.awarebyte_parent }}/posts/">Published research</a>
+      <a href="{{ site.awarebyte_base }}/brand/">Brand</a>
+      <a href="{{ site.awarebyte_base }}/about/">About</a>
     </div>
     <div>
-      <h4>Company</h4>
-      <a href="/awarebyte-business/about/">About</a>
-      <a href="/awarebyte-business/resources/">Resources</a>
-      <a href="/awarebyte-business/pricing/">Pricing</a>
-      <a href="/awarebyte-business/the-monthly-patch/">The Monthly Patch</a>
+      <h2>Planned</h2>
+      <a href="{{ site.awarebyte_base }}/managed/">Managed</a>
+      <a href="{{ site.awarebyte_base }}/research/">Research</a>
+      <a href="{{ site.awarebyte_base }}/resources/">Resources</a>
+      <a href="{{ site.awarebyte_base }}/pricing/">Pricing</a>
+      <a href="{{ site.awarebyte_base }}/demo/">Customer dashboard</a>
+      <a href="{{ site.awarebyte_base }}/the-monthly-patch/">Research briefing</a>
     </div>
-    <p class="fine">AwareByte is an independent service in development. All organisations, people, figures and research entries shown are fictional or illustrative and for demonstration only. No live simulations, tracking, data collection, billing or sign-ups are offered here. &copy; 2026 AwareByte &middot; United Kingdom.</p>
+    <p class="fine">AwareByte is in development. It has no customers yet and nothing here is on sale. Organisations and people in the demonstrations are fictional, and nothing you type into them is sent or stored. &copy; {{ site.time | date: '%Y' }} AwareByte, United Kingdom.</p>
   </div>
 </footer>
 <script>

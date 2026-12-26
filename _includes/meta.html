@@ -1,7 +1,7 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F7F5FA" id="theme-color" />
+    <meta name="theme-color" content="#F7F2E7" id="theme-color" />
     <script>
       // Theme: runs before the page draws, so there's no flash of the wrong one.
       // Light by default; a visitor can pick dark or "match my device".
@@ -15,7 +15,7 @@
           root.setAttribute('data-theme', mode);
           root.setAttribute('data-theme-choice', choice === 'dark' || choice === 'system' ? choice : 'light');
           var meta = document.getElementById('theme-color');
-          if (meta) meta.setAttribute('content', mode === 'dark' ? '#15121C' : '#F7F5FA');
+          if (meta) meta.setAttribute('content', mode === 'dark' ? '#1A171C' : '#F7F2E7');
         }
         window.setTheme = function (c) {
           choice = c;
@@ -63,7 +63,8 @@
     <meta name="twitter:image:alt" content="{{ meta_image_alt }}" />
     {% endif %}
 
-    <!-- Fonts -->
+    <!-- Fonts: the reading face is served from here; Inter, JetBrains Mono and Silkscreen come from Google -->
+    <link rel="preload" href="{{ '/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet" />

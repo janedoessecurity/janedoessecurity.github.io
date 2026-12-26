@@ -14,26 +14,19 @@
     {% include meta.html %}
   </head>
 
-  <body>
+  <body{% if page.front %} class="is-front"{% endif %}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="accent-bar" aria-hidden="true"></div>
-
-    <!-- Header -->
-    <div class="wrapper-masthead">
-      <div class="container container-wide">
-        <header class="masthead">
-          <a href="{{ site.baseurl }}/" class="site-brand" aria-label="{{ site.name }}, home">
-            <img class="show-light" src="{{ '/images/logo-light.svg' | relative_url }}" alt="" width="36" height="36" />
-            <img class="show-dark" src="{{ '/images/favicon.svg' | relative_url }}" alt="" width="36" height="36" />
-            <span class="site-name" aria-hidden="true">Jane<span class="site-name-does">Does</span>Security</span>
-          </a>
-          {%- comment -%} Five places, in this order. A new feature belongs inside one of them, not in this menu. {%- endcomment %}
-          {%- assign here = page.url | split: "/" | slice: 1 | first -%}
-          {%- if page.layout == "post" or here == "tags" %}{% assign here = "posts" %}{% elsif page.parent == "/lab/" %}{% assign here = "lab" %}{% endif %}
+    {%- comment -%} The menu is _data/menu.yml. The front page gets the full nameplate, and every other page a small one. {%- endcomment %}
+    {%- assign here = page.url | split: "/" | slice: 1 | first -%}
+    {%- if page.layout == "post" or here == "tags" %}{% assign here = "posts" %}{% elsif page.parent == "/lab/" %}{% assign here = "lab" %}{% elsif page.url contains "/the-monthly-patch/" %}{% assign here = "patch" %}{% endif -%}
+    {%- capture menu -%}
           <nav class="site-nav" aria-label="Main">
-            {% assign places = "lab,posts,awarebyte,library,about" | split: "," %}{% for n in places %}{% capture n_url %}/{{ n }}/{% endcapture %}<a href="{{ n_url | relative_url }}"{% if page.url == n_url %} aria-current="page"{% elsif here == n %} aria-current="true"{% endif %}>{{ n }}</a>
+            {% for m in site.data.menu %}<a href="{{ m.url | relative_url }}"{% if m.label %} aria-label="{{ m.label }}"{% endif %}{% if m.apart %} class="is-apart"{% endif %}{% if page.url == m.url %} aria-current="page"{% elsif here == m.at %} aria-current="true"{% endif %}>{{ m.name }}</a>
             {% endfor %}
           </nav>
+    {%- endcapture -%}
+    {%- capture tools %}
+          <div class="tools">
           <button type="button" class="term-open" id="term-open" aria-expanded="false" aria-label="Open the terminal" title="Terminal (press `)" hidden>&gt;_</button>
           <div class="theme-switch" id="theme-switch" role="group" aria-label="Colour theme" hidden>
             <button type="button" data-theme-set="light" aria-pressed="false" title="Light">
@@ -49,25 +42,65 @@
               <span class="sr-only">Match my device</span>
             </button>
           </div>
+          </div>
+    {%- endcapture %}
+
+    {% if page.front %}<header class="nameplate">
+      <div class="container container-wide">
+        <div class="masthead nameplate-top">
+          <p>Latest story <time datetime="{{ site.posts.first.date | date_to_xmlschema }}">{{ site.posts.first.date | date: "%-d %B %Y" }}</time></p>
+          {{ tools }}
+        </div>
+        <div class="nameplate-main">
+          <p class="ear">{% include floppy.html size=32 face="j" %}<span>Build. Attack.<br>Detect. Defend.</span></p>
+          <div>
+            <h1><a href="{{ '/' | relative_url }}" aria-current="page">Jane <i>Does</i> Security</a></h1>
+            <p class="strapline">{{ site.strapline }}</p>
+          </div>
+          <p class="ear ear-right"><span>No adverts.<br>No cookies.<br>No analytics.</span></p>
+        </div>
+        {{ menu }}
+      </div>
+    </header>{% else %}<div class="wrapper-masthead">
+      <div class="container container-wide">
+        <header class="masthead">
+          <a href="{{ '/' | relative_url }}" class="site-brand" aria-label="{{ site.name }}, home">
+            <img class="show-light" src="{{ '/images/logo-light.svg' | relative_url }}" alt="" width="32" height="32" />
+            <img class="show-dark" src="{{ '/images/favicon.svg' | relative_url }}" alt="" width="32" height="32" />
+            <span class="site-name" aria-hidden="true">Jane <i>Does</i> Security</span>
+          </a>
+          {{ menu }}
+          {{ tools }}
         </header>
       </div>
-    </div>
+    </div>{% endif %}
 
     <main id="main" class="container{% if page.url == "/" or page.wide or page.collection == "awarebyte" %} container-wide{% endif %}" tabindex="-1">
       {{ content }}
     </main>
 
-    <!-- Footer: the big purple one -->
+    <!-- Footer: how it all fits together -->
     <div class="wrapper-footer">
       <div class="container container-wide">
         <footer class="site-footer">
           {% include volumes-in-use.html %}
+          <div class="family">
+            <div class="family-first">
+              <p class="family-name"><a href="{{ '/' | relative_url }}">Jane <i>Does</i> Security</a></p>
+              <p>{{ site.strapline }} Written by a practising security engineer, and independent of any employer.</p>
+            </div>
+            <div><h2><a href="{{ '/library/the-monthly-patch/' | relative_url }}">The Monthly Patch</a></h2><p>The newspaper. One page a month, with opinions.</p></div>
+            <div><h2><a href="{{ '/lab/' | relative_url }}">Doe Corp</a></h2><p>The fictional company in a real rack, where things get tested.</p></div>
+            <div><h2><a href="{{ '/awarebyte/' | relative_url }}">AwareByte</a></h2><p>The office sitcom with a security lesson in it.</p></div>
+            <div><h2><a href="{{ site.awarebyte_base }}/">AwareByte for Business</a></h2><p>Human security for workplaces. In development.</p></div>
+          </div>
           <div class="footer-main">
-            <nav class="footer-col footer-signoff" aria-label="Elsewhere">
-              {% include floppy.html size=72 face="j" class="floppy-mascot" %}
-              {% if site.footer-links.email %}<a href="mailto:{{ site.footer-links.email }}">email</a>{% endif %}
-              {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">github</a>{% endif %}
-              {% if site.footer-links.linkedin %}<a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">linkedin</a>{% endif %}
+            <nav class="footer-col" aria-label="Read">
+              <p class="footer-col-head">Read</p>
+              <a href="{{ '/posts/' | relative_url }}">All articles</a>
+              <a href="{{ '/tags/' | relative_url }}">Tags</a>
+              <a href="{{ '/library/' | relative_url }}">The Library</a>
+              <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
             </nav>
             {% if volumes_in_use.size > 0 %}
             <nav class="footer-col" aria-label="Volumes">
@@ -77,22 +110,21 @@
             {% endif %}
             <nav class="footer-col" aria-label="Doe Corp">
               <p class="footer-col-head">Doe Corp</p>
-              <a href="{{ '/lab/' | relative_url }}">the lab</a>
-              <a href="{{ '/lab/' | relative_url }}#doe-corp-hq">the office</a>
-              <a href="{{ '/lab/' | relative_url }}#infrastructure">infrastructure</a>
-              <a href="{{ '/case-files/' | relative_url }}">case files</a>
-              <a href="{{ '/evidence/' | relative_url }}">evidence locker</a>
+              <a href="{{ '/lab/' | relative_url }}#doe-corp-hq">The office</a>
+              <a href="{{ '/lab/' | relative_url }}#infrastructure">Infrastructure</a>
+              <a href="{{ '/case-files/' | relative_url }}">Case files</a>
+              <a href="{{ '/evidence/' | relative_url }}">Evidence locker</a>
             </nav>
-            <nav class="footer-col" aria-label="Site">
-              <p class="footer-col-head">Site</p>
-              <a href="{{ '/posts/' | relative_url }}">posts</a>
-              <a href="{{ '/tags/' | relative_url }}">tags</a>
-              <a href="{{ '/awarebyte/' | relative_url }}">awarebyte</a>
-              <a href="{{ '/library/' | relative_url }}">library</a>
-              <a href="{{ '/about/' | relative_url }}">about</a>
+            <nav class="footer-col" aria-label="Contact">
+              <p class="footer-col-head">Contact</p>
+              <a href="{{ '/about/' | relative_url }}">About Jane</a>
+              {% if site.footer-links.email %}<a href="mailto:{{ site.footer-links.email }}">Email</a>{% endif %}
+              {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">GitHub</a>{% endif %}
+              {% if site.footer-links.linkedin %}<a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">LinkedIn</a>{% endif %}
             </nav>
           </div>
           <div class="footer-text">
+            {% include floppy.html size=40 face="j" class="floppy-mascot" %}
             <p>&copy; {{ site.time | date: '%Y' }} {{ site.name }}<span class="footer-dot"> &middot; </span><a href="{{ '/verify/' | relative_url }}">Verify this site</a> &middot; <a href="{{ '/copyright/' | relative_url }}">Copyright</a></p>
           </div>
         </footer>

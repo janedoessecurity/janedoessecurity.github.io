@@ -103,6 +103,7 @@ def newspaper():
 def source():
     volumes = set(re.findall(r'(?m)^- num: "(\d+)"', (ROOT / "_data/volumes.yml").read_text()))
     types = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/types.yml").read_text()))
+    desks = set(re.findall(r"(?m)^- \{ id: ([\w-]+)", (ROOT / "_data/desks.yml").read_text()))
     labels = set(re.findall(r"(?m)^([a-z-]+):", (ROOT / "_data/labels.yml").read_text()))
     guide = (ROOT / "README.md").read_text()   # the handbook mustn't point at files or headings that have gone
     for name in sorted(set(re.findall(r"`((?:[\w.-]+/)*[\w.-]+\.(?:yml|html|md|js|css|scss|py|svg|png|txt)|(?:[\w.-]+/)+)`", guide))):
@@ -180,6 +181,7 @@ def source():
             if meta.get("image") and not (ROOT / meta["image"].lstrip("/")).is_file(): yield f"{p}: image {meta['image']} doesn't exist"
             kind = meta.get("type")
             if kind and kind not in types: yield f"{p}: type {kind} isn't in _data/types.yml"
+            if meta.get("desk") not in desks: yield f"{p}: `desk:` should be one from _data/desks.yml: {', '.join(sorted(desks))}"
             if not kind and not meta.get("series"): yield f"Note: {p} has no `type:`"
             if meta.get("label") and meta["label"] not in labels: yield f"{p}: label {meta['label']} isn't in _data/labels.yml"
             if meta.get("label") == "tested" and not meta.get("result"): yield f"{p}: labelled tested, so it needs a `result:`"

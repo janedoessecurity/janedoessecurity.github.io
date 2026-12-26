@@ -8,7 +8,7 @@
   const X = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
   const COLOURS = [
-    { name:"Sage",     v:"#6f9a7e" }, { name:"Ocean", v:"#2f6f8f" },
+    { name:"Violet",   v:"#7a4fd0" }, { name:"Ocean", v:"#2f6f8f" },
     { name:"Indigo",   v:"#4b4b8f" }, { name:"Claret", v:"#8a3b4c" },
     { name:"Aubergine",v:"#6b3f70" }, { name:"Amber",  v:"#b06f2a" },
   ];
@@ -39,12 +39,12 @@
   function logoMark(x, y) {
     if (state.logo === "none") return "";
     if (state.logo === "wordmark")
-      return `<text x="${x}" y="${y}" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="600" fill="var(--pick)">${X(state.org)}</text>`;
-    return `<g><rect x="${x}" y="${y - 26}" width="40" height="40" rx="9" fill="var(--pick)"/><text x="${x + 20}" y="${y + 1}" text-anchor="middle" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="#fff">${X(initials(state.org))}</text></g>`;
+      return `<text x="${x}" y="${y}" font-family="Onest, sans-serif" font-size="22" font-weight="600" fill="var(--pick)">${X(state.org)}</text>`;
+    return `<g><rect x="${x}" y="${y - 26}" width="40" height="40" rx="9" fill="var(--pick)"/><text x="${x + 20}" y="${y + 1}" text-anchor="middle" font-family="Onest, sans-serif" font-size="19" font-weight="600" fill="#fff">${X(initials(state.org))}</text></g>`;
   }
   function person(cx, baseY, s, col) {
     return `<g transform="translate(${cx},${baseY}) scale(${s})">
-      <ellipse cx="0" cy="6" rx="26" ry="7" fill="rgba(45,26,48,.12)"/>
+      <ellipse cx="0" cy="6" rx="26" ry="7" fill="rgba(33,24,51,.12)"/>
       <rect x="-20" y="-44" width="40" height="44" rx="18" fill="${col}"/>
       <circle cx="0" cy="-54" r="15" fill="#f0d9c4"/>
       <path d="M-15 -58a15 15 0 0 1 30 0l-4 -2a13 13 0 0 0 -22 0z" fill="#3a2a2a"/></g>`;
@@ -54,68 +54,68 @@
   // ---- the six scenes -----------------------------------------------------
   const SCENES = [
     { t: "Title", build() {
-      const bg = doe() ? "var(--pick)" : "#faf7f1";
+      const bg = doe() ? "var(--pick)" : "#faf8f5";
       return { cap: state.intro, svg: `
         <rect width="${W}" height="${H}" fill="${bg}"/>
-        ${doe() ? `<rect width="${W}" height="${H}" fill="rgba(45,26,48,.12)"/>${person(150, 250, 1.5, "#f0e2c0")}${person(410, 255, 1.6, "#cbbbe3")}` : `<circle cx="470" cy="60" r="120" fill="var(--pick)" opacity=".10"/><circle cx="70" cy="280" r="90" fill="var(--pick)" opacity=".08"/>`}
+        ${doe() ? `<rect width="${W}" height="${H}" fill="rgba(33,24,51,.12)"/>${person(150, 250, 1.5, "#f0e2c0")}${person(410, 255, 1.6, "#cbbbe3")}` : `<circle cx="470" cy="60" r="120" fill="var(--pick)" opacity=".10"/><circle cx="70" cy="280" r="90" fill="var(--pick)" opacity=".08"/>`}
         <g transform="translate(46,70)">${logoMark(0, 20)}</g>
-        <text x="46" y="170" font-family="Fraunces, serif" font-size="34" font-weight="600" fill="${doe() ? "#fff" : "#2d1a30"}">How to report</text>
-        <text x="46" y="210" font-family="Fraunces, serif" font-size="34" font-weight="600" fill="${doe() ? "#fff" : "#2d1a30"}">a ${X(state.term)}</text>
-        <text x="47" y="246" font-family="Space Mono, monospace" font-size="14" fill="${doe() ? "rgba(255,255,255,.85)" : "#7b7482"}">for ${X(state.org)}</text>` };
+        <text x="46" y="170" font-family="Onest, sans-serif" font-size="34" font-weight="600" fill="${doe() ? "#fff" : "#211833"}">How to report</text>
+        <text x="46" y="210" font-family="Onest, sans-serif" font-size="34" font-weight="600" fill="${doe() ? "#fff" : "#211833"}">a ${X(state.term)}</text>
+        <text x="47" y="246" font-family="Onest, sans-serif" font-size="14" fill="${doe() ? "rgba(255,255,255,.85)" : "#7b7482"}">for ${X(state.org)}</text>` };
     } },
     { t: "What it is", build() {
       return { cap: `A ${state.term} is anything that looks wrong — a dodgy email, a lost laptop, a click you regret.`, svg: `
-        <rect width="${W}" height="${H}" fill="#faf7f1"/>
-        <rect x="150" y="70" width="260" height="150" rx="10" fill="#fff" stroke="#e6ddd0"/>
+        <rect width="${W}" height="${H}" fill="#faf8f5"/>
+        <rect x="150" y="70" width="260" height="150" rx="10" fill="#fff" stroke="#e3dcec"/>
         <rect x="150" y="70" width="260" height="34" rx="10" fill="var(--pick)" opacity=".16"/>
         <rect x="168" y="124" width="150" height="9" rx="4" fill="#d8cfe0"/>
-        <rect x="168" y="144" width="200" height="9" rx="4" fill="#e6ddd0"/>
-        <rect x="168" y="164" width="120" height="9" rx="4" fill="#e6ddd0"/>
-        <g transform="translate(372,186)"><circle r="30" fill="var(--pick)"/><text y="9" text-anchor="middle" font-family="Fraunces,serif" font-size="34" fill="#fff">!</text></g>
+        <rect x="168" y="144" width="200" height="9" rx="4" fill="#e3dcec"/>
+        <rect x="168" y="164" width="120" height="9" rx="4" fill="#e3dcec"/>
+        <g transform="translate(372,186)"><circle r="30" fill="var(--pick)"/><text y="9" text-anchor="middle" font-family="Onest, sans-serif" font-size="34" fill="#fff">!</text></g>
         ${doe() ? person(70, 250, 1.2, "#f0e2c0") : ""}` };
     } },
     { t: "Spot it", build() {
       return { cap: `Trust your instincts. Urgency, odd requests and unexpected links are the usual signs.`, svg: `
-        <rect width="${W}" height="${H}" fill="#faf7f1"/>
-        <rect x="120" y="60" width="300" height="150" rx="10" fill="#fff" stroke="#e6ddd0"/>
+        <rect width="${W}" height="${H}" fill="#faf8f5"/>
+        <rect x="120" y="60" width="300" height="150" rx="10" fill="#fff" stroke="#e3dcec"/>
         <rect x="120" y="60" width="300" height="32" rx="10" fill="#f3ece0"/>
-        <text x="138" y="82" font-family="Space Mono,monospace" font-size="12" fill="#8a5a1e">⚑ urgent: action required</text>
-        <rect x="138" y="110" width="180" height="9" rx="4" fill="#e6ddd0"/>
-        <rect x="138" y="130" width="230" height="9" rx="4" fill="#e6ddd0"/>
+        <text x="138" y="82" font-family="Onest, sans-serif" font-size="12" fill="#8a5a1e">⚑ urgent: action required</text>
+        <rect x="138" y="110" width="180" height="9" rx="4" fill="#e3dcec"/>
+        <rect x="138" y="130" width="230" height="9" rx="4" fill="#e3dcec"/>
         <rect x="138" y="150" width="90" height="22" rx="5" fill="var(--pick)" opacity=".2"/>
         <g transform="translate(372,196)"><circle r="34" fill="none" stroke="var(--pick)" stroke-width="5"/><line x1="24" y1="24" x2="46" y2="46" stroke="var(--pick)" stroke-width="5" stroke-linecap="round"/></g>` };
     } },
     { t: "Report it", build() {
       const chips = state.channels.map((c, i) => `
         <g transform="translate(${90 + i * 130},150)" color="var(--pick)">
-          <rect x="-46" y="-40" width="92" height="80" rx="12" fill="#fff" stroke="#e6ddd0"/>
+          <rect x="-46" y="-40" width="92" height="80" rx="12" fill="#fff" stroke="#e3dcec"/>
           <g transform="translate(-11,-28)" color="var(--pick)">${chip(CH[c].ic)}</g>
-          <text y="20" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="12" fill="#26222b">${X(CH[c].label)}</text>
+          <text y="20" text-anchor="middle" font-family="Onest, sans-serif" font-size="12" fill="#26222b">${X(CH[c].label)}</text>
         </g>`).join("");
       return { cap: `Tell ${state.team} straight away — by ${andList(chList())}. Reach them at ${state.contact}.`, svg: `
-        <rect width="${W}" height="${H}" fill="#faf7f1"/>
-        <text x="46" y="56" font-family="Fraunces,serif" font-size="22" font-weight="600" fill="#2d1a30">Tell ${X(state.team)}</text>
-        ${chips || `<text x="46" y="150" font-family="Hanken Grotesk,sans-serif" font-size="15" fill="#7b7482">Choose at least one reporting channel.</text>`}
+        <rect width="${W}" height="${H}" fill="#faf8f5"/>
+        <text x="46" y="56" font-family="Onest, sans-serif" font-size="22" font-weight="600" fill="#211833">Tell ${X(state.team)}</text>
+        ${chips || `<text x="46" y="150" font-family="Onest, sans-serif" font-size="15" fill="#7b7482">Choose at least one reporting channel.</text>`}
         <rect x="46" y="238" width="468" height="36" rx="8" fill="var(--pick)" opacity=".12"/>
-        <text x="64" y="261" font-family="Space Mono,monospace" font-size="13" fill="var(--pick)">${X(state.contact)}</text>` };
+        <text x="64" y="261" font-family="Onest, sans-serif" font-size="13" fill="var(--pick)">${X(state.contact)}</text>` };
     } },
     { t: "What happens next", build() {
       return { cap: `No blame, ever. Reporting early helps ${state.team} put things right quickly.`, svg: `
-        <rect width="${W}" height="${H}" fill="${doe() ? "#f3ece0" : "#faf7f1"}"/>
-        <rect x="60" y="80" width="200" height="120" rx="12" fill="#fff" stroke="#e6ddd0"/>
+        <rect width="${W}" height="${H}" fill="${doe() ? "#f3ece0" : "#faf8f5"}"/>
+        <rect x="60" y="80" width="200" height="120" rx="12" fill="#fff" stroke="#e3dcec"/>
         <path d="M150 120l10 10 18 -20" fill="none" stroke="var(--pick)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(10,20)"/>
         <circle cx="160" cy="130" r="34" fill="none" stroke="var(--pick)" stroke-width="4"/>
-        ${doe() ? person(380, 250, 1.7, "#cbbbe3") + person(460, 245, 1.5, "#f0e2c0") : `<rect x="320" y="110" width="170" height="60" rx="10" fill="var(--pick)" opacity=".14"/><text x="405" y="146" text-anchor="middle" font-family="Fraunces,serif" font-size="17" fill="var(--pick)">On it.</text>`}` };
+        ${doe() ? person(380, 250, 1.7, "#cbbbe3") + person(460, 245, 1.5, "#f0e2c0") : `<rect x="320" y="110" width="170" height="60" rx="10" fill="var(--pick)" opacity=".14"/><text x="405" y="146" text-anchor="middle" font-family="Onest, sans-serif" font-size="17" fill="var(--pick)">On it.</text>`}` };
     } },
     { t: "Closing", build() {
       return { cap: state.closing, svg: `
         <rect width="${W}" height="${H}" fill="var(--pick)"/>
-        <rect width="${W}" height="${H}" fill="rgba(45,26,48,.14)"/>
+        <rect width="${W}" height="${H}" fill="rgba(33,24,51,.14)"/>
         <g transform="translate(46,76)">${state.logo === "none" ? "" : state.logo === "wordmark"
-          ? `<text y="16" font-family="Fraunces,serif" font-size="20" font-weight="600" fill="#fff">${X(state.org)}</text>`
-          : `<rect y="-18" width="38" height="38" rx="9" fill="#fff"/><text x="19" y="7" text-anchor="middle" font-family="Fraunces,serif" font-size="18" font-weight="600" fill="var(--pick)">${X(initials(state.org))}</text>`}</g>
-        <text x="46" y="180" font-family="Fraunces,serif" font-size="27" font-weight="500" fill="#fff" ${""}>${X(state.closing)}</text>
-        <text x="47" y="214" font-family="Space Mono,monospace" font-size="13" fill="rgba(255,255,255,.8)">— ${X(state.team)}</text>` };
+          ? `<text y="16" font-family="Onest, sans-serif" font-size="20" font-weight="600" fill="#fff">${X(state.org)}</text>`
+          : `<rect y="-18" width="38" height="38" rx="9" fill="#fff"/><text x="19" y="7" text-anchor="middle" font-family="Onest, sans-serif" font-size="18" font-weight="600" fill="var(--pick)">${X(initials(state.org))}</text>`}</g>
+        <text x="46" y="180" font-family="Onest, sans-serif" font-size="27" font-weight="500" fill="#fff" ${""}>${X(state.closing)}</text>
+        <text x="47" y="214" font-family="Onest, sans-serif" font-size="13" fill="rgba(255,255,255,.8)">— ${X(state.team)}</text>` };
     } },
   ];
 

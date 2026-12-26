@@ -1,8 +1,6 @@
 # janedoessecurity.com
 
-Personal cybersecurity blog built with Jekyll and hosted on GitHub Pages.
-
-Written by Jane, documenting the journey along the way.
+An independent cybersecurity publication, built with Jekyll and hosted on GitHub Pages. Written by Jane.
 
 **How to:** [publish a post](#publish-a-post) · [record a lab result](#record-a-lab-result) · [log evidence](#log-evidence) · [keep the lab's records](#keep-the-labs-records) · [add hardware](#add-hardware) · [open a case file](#open-a-case-file) · [change the building](#change-infrastructure-view) · [add to Jane's Office](#add-to-janes-office) · [update the staff files](#update-the-staff-files) · [add a book result](#add-a-book-or-a-verdict-on-one) · [put it live](#put-it-live)
 
@@ -45,7 +43,7 @@ The MIT licence in `LICENSE` covers the parts that came from the Jekyll Now temp
 2. Write it. The headings are suggestions, so delete any that don't fit. Fill in or delete every TODO.
 3. Make the link preview card: `~/janedoessecurity/cards/make_card.py out.png VOL "Title" "Subtitle" Phase`. Copy it to `images/og-<slug>.png`.
 4. Move the post to `_posts/YYYY-MM-DD-name.md`, with the same date in `date:`. The name becomes its address, so don't change it later.
-5. If it belongs on the homepage, add it to `selected:` in `_data/home.yml`. Keep that list to three, and give it a line under `summaries:`.
+5. Give it a `desk:` from `_data/desks.yml`. That puts it on the front page by itself, newest first. To make it the main story, change `lead:` in `_data/home.yml`. A line under `summaries:` replaces its subtitle there.
 6. [Put it live](#put-it-live).
 
 The homepage, post list, tags, volumes, related posts, build log and terminal all update themselves. A post labelled `tested` is added to the experiments on the lab page.
@@ -309,6 +307,7 @@ Every post needs `title`, `date`, `description`, `tags`, `volume`, `image` and `
 |---|---|
 | `subtitle` | the hook, under the title and on the card |
 | `type` | the kind of article, beside the date (`_data/types.yml`) |
+| `desk` | the section it belongs to: `threat-research`, `identity`, `human-risk` or `lab` (`_data/desks.yml`). Every post needs one |
 | `label` | how real it is: `operational`, `tested`, `in-progress`, `designed`, `planned` or `simulated` (`_data/labels.yml`). A tested post needs a `result` |
 | `phase` | `Build`, `Attack`, `Detect` or `Defend`. Lab posts need one |
 | `result` | one line saying what the post found. Lab posts should have one |
@@ -356,8 +355,10 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 
 | Page or feature | Change it in |
 |---|---|
-| Homepage words, lab section and selected posts | `_data/home.yml` |
-| Main menu | `_layouts/default.html`. Keep it to five places, and put new features inside one of them |
+| The front page: main story, pictures, summaries and the business notice | `_data/home.yml`. The layout is `index.html` |
+| Desks, the sections of the publication | `_data/desks.yml`. A desk with nothing to show stays off the front page |
+| Main menu | `_data/menu.yml`. Put new features inside one of these places, and don't add to the list |
+| AwareByte for Business | `awarebyte-business/`. See [its brand](#awarebyte-for-business) |
 | Lab menu | `_includes/lab-nav.html`. A Markdown page joins it with `parent: /lab/` and `lab_tab: architecture` |
 | The lab's System Properties, status list and build log | `_data/lab.yml` |
 | Experiments on the lab page | nothing: it lists every post labelled `tested`, after the one under `featured:` |
@@ -392,6 +393,8 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 
 ## Design system
 
+- The publication is ink on ivory paper with one lavender: the front page, articles, archive, header and footer are in `_sass/_editorial.scss`. A thick rule starts a section and a thin one divides it. No boxes, shadows or round corners.
+- Newsreader is for headlines and articles, Inter for labels and the lab's pages, JetBrains Mono for anything technical. The Monthly Patch has its own typefaces, so it always looks like a different paper.
 - Site colours for light and dark live in `_sass/_variables.scss`. The parts for old-school windows live in `_sass/_retro.scss`, and look the same in both themes.
 - New window: `<div class="retro-win"><div class="retro-bar"><span>Title</span></div><div class="retro-well">…</div></div>`.
 - Buttons: `class="retro-btn"`, on a button or a link. Add `retro-btn-main` for the main one in a group. Add `retro-btn-big` to one beside it that should match its size. Coloured tags: `class="retro-tag is-ok"`, or `is-info`, `is-plan`, `is-warn`, `is-bad`.
@@ -405,6 +408,15 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 - Phases: Build › Attack › Detect › Defend. The tagline matches.
 - Titles say what the post is about, and the hook goes in `subtitle:`.
 - Preview cards for Advent of Cyber use `N/4` instead of the phase, for the week strip.
+
+## AwareByte for Business
+
+The commercial site is `awarebyte-business/`, with its own layout, styles, font and logo files. The rules for the logo, colours and type are on its brand page, `awarebyte-business/brand/index.html`.
+
+- **Say what exists.** Anything not built yet is marked planned. No made-up customers, figures or prices.
+- **It's hidden from search** for now, in `robots.txt` and by `noindex` in `_layouts/awarebyte-business.html`. Both have to change before launch.
+- **To move it to its own domain:** copy the folder, `_layouts/awarebyte-business.html` and `_includes/awarebyte-business/`. Then set `awarebyte_base: ""` and `awarebyte_parent: "https://janedoessecurity.com"` in `_config.yml`.
+- The logos and the stand pictures are made by scripts in the private studio, in its awarebyte-brand folder.
 
 ## Retired pages
 

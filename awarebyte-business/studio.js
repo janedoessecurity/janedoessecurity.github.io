@@ -2,6 +2,7 @@
    AwareByte Studio — catalogue rendering, filtering and detail modal
    ========================================================================== */
 {
+  const BASE = document.documentElement.dataset.base;   // where this site lives; set once in the layout
   const S = window.AWAREBYTE_STUDIO;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -33,7 +34,7 @@
         <p class="vcard-meta">${esc(v.audience)} &middot; ${v.mins} min &middot; from £${S.priceFrom}</p>
         <div class="vcard-actions">
           <button type="button" class="btn btn-ghost btn-sm" data-open="${v.id}">View details</button>
-          <a class="btn btn-primary btn-sm" href="/awarebyte-business/studio/customise/">${v.flagship ? "Personalise" : "Try the demo"}</a>
+          <a class="btn btn-primary btn-sm" href="${BASE}/studio/customise/">${v.flagship ? "Personalise" : "Try the demo"}</a>
         </div>
       </div>
     </article>`;
@@ -87,7 +88,7 @@
         <h4>Delivery formats <span class="planned-key"><span class="planned-dot"></span>planned</span></h4>
         <div class="vm-chips vm-chips-muted">${S.formats.map(f => `<span>${esc(f)}</span>`).join("")}</div>
         <div class="vm-actions">
-          <a class="btn btn-primary" href="/awarebyte-business/studio/customise/">${v.flagship ? "Personalise this video" : "Try the personalisation demo"}</a>
+          <a class="btn btn-primary" href="${BASE}/studio/customise/">${v.flagship ? "Personalise this video" : "Try the personalisation demo"}</a>
           <button type="button" class="btn btn-ghost" data-close>Close</button>
         </div>
       </div>`;

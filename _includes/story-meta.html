@@ -1,0 +1,3 @@
+{%- comment -%} The small print under a headline: kind of article, date and reading time. {%- endcomment -%}
+{%- assign kind = site.data.types[include.post.type] -%}
+<p class="story-meta">{% if kind %}<span>{{ kind.name }}</span> {% endif %}<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%-d %B %Y" }}</time> <span>{% include read-time.html post=include.post %}</span></p>

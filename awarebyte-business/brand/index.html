@@ -1,0 +1,107 @@
+---
+layout: awarebyte-business
+sitemap: false
+nav_active: brand
+ab_title: "The brand. awarebyte."
+description: "The awarebyte. identity: symbol, wordmark, colour, type and interface, with concepts for a conference stand, a notebook and a presentation."
+page_css: brand-page.css
+---
+{% assign b = site.awarebyte_base | append: "/brand" %}
+<section class="band-dark b-hero">
+  <div class="wrap">
+    <h1 class="sr-only">The awarebyte. brand</h1>
+    {% include awarebyte-business/logo.html %}
+    <p>One symbol, one typeface, two backgrounds and one bright colour. That&rsquo;s nearly all of it.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap b-idea">
+    <div class="b-build on-light" aria-hidden="true">
+      <svg viewBox="-6 -6 76 76"><path d="M0 0H64V64H0z" fill="none" stroke="#A797C2" stroke-width=".5" stroke-dasharray="1.6 1.6"/><circle cx="46" cy="18" r="24" fill="none" stroke="#A797C2" stroke-width=".5" stroke-dasharray="1.6 1.6"/><path d="M0 0H22V18A24 24 0 0 0 46 42H64V64H0z" fill="#211833"/><circle cx="46" cy="18" r="18" fill="#7A4FD0"/></svg>
+    </div>
+    <div>
+      <h2>The system makes room for the person</h2>
+      <p>The block is the system: the policies, the platform, the process. The dot is a person. The block is cut back to give them space, with the same gap all the way round.</p>
+      <p>The same dot ends the name, as its full stop. On its own, the symbol still says everything it needs to at 16 pixels.</p>
+      <p class="b-sizes on-light" aria-hidden="true">{% for s in (1..5) %}{% include awarebyte-business/logo.html part="symbol" %}{% endfor %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="b-logos" aria-label="Logo variations">
+  <figure class="on-dark"><img src="{{ b }}/logo-dark.svg" alt="awarebyte. in white and lavender" width="6007" height="953" /><figcaption>On dark. <a href="{{ b }}/logo-dark.svg" download>Logo</a>, <a href="{{ b }}/wordmark-dark.svg" download>wordmark</a>, <a href="{{ b }}/symbol-dark.svg" download>symbol</a></figcaption></figure>
+  <figure class="on-paper"><img src="{{ b }}/logo-light.svg" alt="awarebyte. in aubergine and purple" width="6007" height="953" /><figcaption>On light. <a href="{{ b }}/logo-light.svg" download>Logo</a>, <a href="{{ b }}/wordmark-light.svg" download>wordmark</a>, <a href="{{ b }}/symbol-light.svg" download>symbol</a></figcaption></figure>
+  <figure class="on-lav"><img src="{{ b }}/logo-mono-black.svg" alt="awarebyte. in black" width="6007" height="953" /><figcaption>One colour, for print and engraving. <a href="{{ b }}/logo-mono-black.svg" download>Black</a>, <a href="{{ b }}/logo-mono-white.svg" download>white</a></figcaption></figure>
+  <figure class="on-soft b-icons"><div><img src="{{ b }}/app-icon.svg" alt="App icon" width="96" height="96" /><img src="{{ b }}/favicon.svg" alt="Favicon at 48 pixels" width="48" height="48" /><img src="{{ b }}/favicon.svg" alt="Favicon at 32 pixels" width="32" height="32" /><img src="{{ b }}/favicon.svg" alt="Favicon at 16 pixels" width="16" height="16" /></div><figcaption>App icon and favicon. <a href="{{ b }}/app-icon-512.png" download>PNG</a>, <a href="{{ b }}/favicon.svg" download>SVG</a></figcaption></figure>
+</section>
+
+<section class="band">
+  <div class="wrap b-rules">
+    <div class="b-clear on-light" role="img" aria-label="The logo with clear space on every side, equal to the width of the symbol's dot.">{% include awarebyte-business/logo.html %}</div>
+    <div>
+      <h2>Using it</h2>
+      <ul>
+        <li>Leave a gap the size of the dot on every side.</li>
+        <li>Keep the logo at least 90 pixels or 24 millimetres wide. Below that, use the symbol.</li>
+        <li>In a sentence, write AwareByte. The lowercase name with its full stop is the logo.</li>
+        <li>Don&rsquo;t outline it, tilt it, fill it with a gradient or add a shield.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band-rule">
+  <div class="wrap">
+    <h2 class="section-title">Colour</h2>
+    <p class="section-lede">Aubergine or warm white fills the space. Lavender is the voice, so it&rsquo;s used once in a view and not all over it.</p>
+    <ul class="b-colours">
+      <li style="background:#211833;color:#fff"><b>Aubergine</b><span>#211833</span><span>White text 16.9:1</span></li>
+      <li style="background:#BE9BFF;color:#211833"><b>Lavender</b><span>#BE9BFF</span><span>Aubergine text 7.5:1</span></li>
+      <li style="background:#FAF8F5;color:#211833"><b>Warm white</b><span>#FAF8F5</span><span>Aubergine text 15.9:1</span></li>
+      <li style="background:#6A3FC0;color:#fff"><b>Ink purple</b><span>#6A3FC0</span><span>Links on warm white 6.4:1</span></li>
+      <li style="background:#E9DFFC;color:#211833"><b>Wash</b><span>#E9DFFC</span><span>Quiet panels</span></li>
+    </ul>
+    <p class="b-note">Lavender text only goes on aubergine. On warm white it&rsquo;s too pale to read, so links use ink purple, and the byte. in the logo is #7A4FD0.</p>
+  </div>
+</section>
+
+<section class="band band-tint">
+  <div class="wrap b-type">
+    <div><p class="b-aa" aria-hidden="true">Aa</p></div>
+    <div>
+      <h2>Onest, for everything</h2>
+      <p>An open-source sans with round shapes and plain manners. Size and weight do the work a second typeface would.</p>
+      <dl>
+        <div><dt>Display, 800</dt><dd class="t1">Human security.</dd></div>
+        <div><dt>Heading, 700</dt><dd class="t2">Ring the number you already have</dd></div>
+        <div><dt>Text, 400</dt><dd class="t3">If something feels off, tell the security team. Early is better than certain.</dd></div>
+        <div><dt>Label, 600</dt><dd class="t4">Preview lesson</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark">
+  <div class="wrap">
+    <h2 class="section-title">In the product</h2>
+    <p class="section-lede">A concept for the campaign screen. The dark rail carries the brand, the work happens on white, and purple marks whatever belongs to the organisation. The dashboard is planned, and this is a picture of it.</p>
+    {% include awarebyte-business/product.html %}
+  </div>
+</section>
+
+<section class="b-world" aria-labelledby="world">
+  <div class="wrap"><h2 class="section-title" id="world">Out in the world</h2>
+  <p class="section-lede">Concepts, all of them. AwareByte hasn&rsquo;t exhibited anywhere, and these were rendered to see whether the identity holds up at full size.</p></div>
+  <figure class="b-full"><img src="{{ b }}/stand.webp" alt="Concept render of a conference stand. A dark aubergine back wall carries the headline Human security. Rethought. beside a large sculpture of the symbol, with a reception counter in front." width="1760" height="1100" loading="lazy" /><figcaption class="wrap">Concept: a conference stand, with the symbol built as an object you can walk up to.</figcaption></figure>
+  <div class="wrap b-pair">
+    <figure><img src="{{ b }}/desk.webp" alt="Concept render of a desk with an awarebyte. notebook, a badge, a pen and a laptop showing the landing page." width="1600" height="1050" loading="lazy" /><figcaption>Concept: notebook, badge and laptop.</figcaption></figure>
+    <figure>
+      <div class="b-slide" role="img" aria-label="Concept for a presentation slide that reads: Attackers do their research. So should we.">
+        <p>Attackers do their research. <span>So should we.</span></p>
+        <div>{% include awarebyte-business/logo.html %}<small>Human security. Rethought.</small></div>
+      </div>
+      <figcaption>Concept: a presentation title slide.</figcaption>
+    </figure>
+  </div>
+</section>

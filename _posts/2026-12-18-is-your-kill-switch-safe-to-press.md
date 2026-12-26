@@ -7,6 +7,7 @@ stack: [Raspberry Pi, Keycloak]
 description: "What the Chernobyl disaster can teach incident responders about emergency shutdowns, quiet dashboards and known flaws nobody fixed, and the tests I'm planning for an AZ-5 button in my home lab."
 tags: [doe-corp, homelab, incident-response, identity, keycloak]
 date: 2026-12-18
+desk: threat-research
 type: research
 label: designed
 volume: "01"

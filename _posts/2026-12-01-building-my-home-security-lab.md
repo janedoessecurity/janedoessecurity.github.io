@@ -3,6 +3,7 @@ layout: post
 title: "Building My Home Security Lab"
 subtitle: "I’m building a small company so that I can attack it."
 date: 2026-12-01
+desk: lab
 type: build-journal
 label: designed
 case: 1

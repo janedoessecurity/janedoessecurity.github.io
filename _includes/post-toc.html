@@ -13,7 +13,7 @@
     {%- if toc_head contains 'id="' -%}
     {%- assign toc_id = toc_head | split: 'id="' | last | split: '"' | first -%}
     {%- assign toc_title = part | split: '</h2>' | first | remove_first: toc_head | remove_first: '>' | strip_html | strip -%}
-    <li><a href="#{{ toc_id }}" title="{{ toc_title }}">{{ toc_id }}</a></li>
+    <li><a href="#{{ toc_id }}">{{ toc_title }}</a></li>
     {%- endif -%}
   {%- endfor -%}
   </ol>

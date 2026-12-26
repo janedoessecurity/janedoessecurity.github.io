@@ -1,11 +1,10 @@
 ---
 layout: awarebyte-business
-permalink: /awarebyte-business/studio/
 sitemap: false
 nav_active: studio
 ab_title: "AwareByte Studio — personalised educational videos"
 description: "Browse professionally made educational video templates and personalise them to your organisation's own procedures. Professional and character-led editions. In development."
-page_css: /awarebyte-business/studio.css
+page_css: studio.css
 ---
 
 <!-- Hero -->
@@ -18,7 +17,7 @@ page_css: /awarebyte-business/studio.css
         <h1 class="studio-h1">Training that names <em>your</em> process, your people, your tools.</h1>
         <p class="section-lede">Choose a professionally made educational video, personalise it to how your organisation actually works, and preview the storyboard before a frame is produced.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-arrow" href="/awarebyte-business/studio/customise/">Personalise a video
+          <a class="btn btn-primary btn-arrow" href="{{ site.awarebyte_base }}/studio/customise/">Personalise a video
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-ghost" href="#catalogue">Browse the catalogue</a>
         </div>
@@ -37,7 +36,7 @@ page_css: /awarebyte-business/studio.css
     <div class="cat-head">
       <div>
         <p class="eyebrow">The catalogue</p>
-        <h2 class="section-title mb-0">Twelve videos, personalised to you.</h2>
+        <h2 class="section-title mb-0">Twelve planned videos, personalised to you.</h2>
       </div>
       <div class="ed-toggle" role="group" aria-label="Presentation style">
         <button type="button" data-ed="all" class="is-on">Both editions</button>
@@ -99,7 +98,7 @@ page_css: /awarebyte-business/studio.css
     <h2 class="section-title" style="margin-inline:auto">See your organisation on screen.</h2>
     <p class="section-lede" style="margin-inline:auto">Try the live personalisation studio with our flagship video, <em>How to report a security incident</em>.</p>
     <div class="hero-cta" style="justify-content:center">
-      <a class="btn btn-primary" href="/awarebyte-business/studio/customise/">Open the personalisation studio</a>
+      <a class="btn btn-primary" href="{{ site.awarebyte_base }}/studio/customise/">Open the personalisation studio</a>
     </div>
   </div>
 </section>
@@ -113,5 +112,5 @@ page_css: /awarebyte-business/studio.css
   </div>
 </div>
 
-<script src="/awarebyte-business/studio-data.js"></script>
-<script src="/awarebyte-business/studio.js"></script>
+<script src="{{ site.awarebyte_base }}/studio-data.js"></script>
+<script src="{{ site.awarebyte_base }}/studio.js"></script>

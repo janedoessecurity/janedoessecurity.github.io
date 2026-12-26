@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Posts
+title: Articles
 permalink: /posts/
 wide: true
-description: "Every post on JaneDoesSecurity, searchable and filterable by tag."
+description: "Every article on Jane Does Security, searchable, and sorted by desk and tag."
 # The tags shown first. A tag only appears once a post uses it; all the others are behind "show all tags"
 topics: [identity, detection, incident-response, network-segmentation]
 ---
@@ -15,19 +15,21 @@ topics: [identity, detection, incident-response, network-segmentation]
 
 <section class="archive" aria-labelledby="archive-title">
   <div class="archive-head">
-    <h1 class="section-heading archive-title" id="archive-title">
-      <span class="sr-only">All posts</span>
-      <span aria-hidden="true"><span class="prompt-sign">$</span> grep -ri "<span class="grep-term" id="grep-term">*</span>" ~/posts</span>
-    </h1>
-    <p class="archive-count" aria-live="polite"><span id="post-count">{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}</span></p>
+    <h1 id="archive-title">Articles</h1>
+    <p class="archive-count" aria-live="polite"><span id="post-count">{{ site.posts.size }} article{% if site.posts.size != 1 %}s{% endif %}</span></p>
   </div>
+  <p class="archive-cmd" aria-hidden="true"><span class="prompt-sign">$</span> grep -ri "<span class="grep-term" id="grep-term">*</span>" ~/posts</p>
 
   <div class="archive-tools" id="archive-tools" hidden>
     <label class="archive-search">
       <span class="archive-search-prompt" aria-hidden="true">/</span>
-      <span class="sr-only">Search posts</span>
-      <input type="search" id="archive-search" placeholder="search posts…" autocomplete="off" spellcheck="false" />
+      <span class="sr-only">Search articles</span>
+      <input type="search" id="archive-search" placeholder="search articles…" autocomplete="off" spellcheck="false" />
     </label>
+    <div class="archive-desks" role="group" aria-label="Filter by desk">
+      {% for d in site.data.desks %}{% assign n = site.posts | where: "desk", d.id %}{% if n.size > 0 %}<button type="button" class="archive-desk" id="{{ d.id }}" data-desk="{{ d.id }}" aria-pressed="false">{{ d.name }}</button>
+      {% endif %}{% endfor %}
+    </div>
     <div class="archive-tags" role="group" aria-label="Filter by tag">
       {% for t in page.topics %}{% if site.tags[t] %}
       <button type="button" class="archive-tag" data-tag="{{ t }}" aria-pressed="false">{{ t }}</button>
@@ -51,23 +53,15 @@ topics: [identity, detection, incident-response, network-segmentation]
     {% assign read_time = words | divided_by: 200 %}
     {% if read_time == 0 %}{% assign read_time = 1 %}{% endif %}
     {% capture search_text %}{{ post.title }} {{ post.description }} {{ post.tags | join: ' ' }}{% endcapture %}
+    {% assign desk = site.data.desks | where: "id", post.desk | first %}
     <a class="archive-card" href="{{ post.url | relative_url }}"
-       data-tags="{{ post.tags | join: ' ' }}"
+       data-tags="{{ post.tags | join: ' ' }}" data-desk="{{ post.desk }}"
        data-text="{{ search_text | strip | downcase | escape }}">
-      {% if post.image %}
-      <div class="archive-card-media">
-        <img src="{{ post.image | relative_url }}" alt="" loading="lazy" width="1200" height="630" />
-      </div>
-      {% endif %}
+      <p class="kicker">{{ desk.name }}</p>
       <div class="archive-card-body">
-        <p class="archive-card-meta">
-          {% if post.case %}{% assign case_num = post.case | prepend: "00" | slice: -3, 3 %}<span class="case-id">DC-{{ case_num }}</span><span class="meta-sep" aria-hidden="true">&middot;</span>{% endif %}
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
-          <span class="meta-sep" aria-hidden="true">&middot;</span>
-          <span>{{ read_time }} min read</span>
-        </p>
         <h2 class="archive-card-title">{{ post.title }}</h2>
         {% if post.description %}<p class="archive-card-desc">{{ post.description }}</p>{% endif %}
+        <p class="story-meta">{% assign kind = site.data.types[post.type] %}{% if kind %}<span>{{ kind.name }}</span> {% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time> <span>{{ read_time }} min read</span>{% if post.label %} {% include label.html id=post.label %}{% endif %}</p>
       </div>
     </a>
     {% endfor %}
@@ -88,7 +82,7 @@ topics: [identity, detection, incident-response, network-segmentation]
     var term = document.getElementById('grep-term');
     var count = document.getElementById('post-count');
     var empty = document.getElementById('archive-empty');
-    var active = null;
+    var active = null, desk = null, desks = [].slice.call(document.querySelectorAll('.archive-desk'));
     if (!tools || !input) return;
     tools.hidden = false;
 
@@ -104,7 +98,7 @@ topics: [identity, detection, incident-response, network-segmentation]
       if (!more.hidden && more.querySelector('[aria-pressed="true"]')) { active = null; press(); apply(); }   // never leave a hidden filter on
       open(more.hidden);
     });
-    function press() { buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tag === active)); }); }
+    function press() { desks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.desk === desk)); }); buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tag === active)); }); }
 
     function apply() {
       var q = input.value.trim().toLowerCase();
@@ -112,11 +106,11 @@ topics: [identity, detection, incident-response, network-segmentation]
       cards.forEach(function (card) {
         var okText = !q || card.dataset.text.indexOf(q) !== -1;
         var okTag = !active || (' ' + card.dataset.tags + ' ').indexOf(' ' + active + ' ') !== -1;
-        card.hidden = !(okText && okTag);
+        card.hidden = !(okText && okTag && (!desk || card.dataset.desk === desk));
         if (!card.hidden) shown++;
       });
-      term.textContent = q || (active ? '#' + active : '*');
-      count.textContent = shown + (shown === 1 ? ' post' : ' posts');
+      term.textContent = q || (active ? '#' + active : desk || '*');
+      count.textContent = shown + (shown === 1 ? ' article' : ' articles');
       empty.hidden = shown !== 0;
     }
 
@@ -128,8 +122,25 @@ topics: [identity, detection, incident-response, network-segmentation]
         apply();
       });
     });
+    desks.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        desk = desk === btn.dataset.desk ? null : btn.dataset.desk;
+        history.replaceState(null, '', desk ? '#' + desk : location.pathname);
+        press();
+        apply();
+      });
+    });
+    function fromAddress() {
+      var want = location.hash.slice(1);
+      if (!desks.some(function (b) { return b.dataset.desk === want; })) return;
+      desk = want;
+      press();
+      apply();
+    }
+    window.addEventListener('hashchange', fromAddress);
+    fromAddress();
     document.getElementById('archive-reset').addEventListener('click', function () {
-      input.value = ''; active = null;
+      input.value = ''; active = null; desk = null;
       press();
       apply(); input.focus();
     });

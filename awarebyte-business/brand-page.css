@@ -1,0 +1,40 @@
+/* awarebyte. The brand page. Depends on brand.css */
+.b-hero .wrap { padding-block: clamp(80px, 13vw, 190px) clamp(48px, 6vw, 80px); }
+.b-hero .ab-logo { width: 100%; height: auto; color: #fff; }
+.b-hero p { margin: clamp(2.5rem, 6vw, 5rem) 0 0; max-width: 34ch; font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.45; color: #fff; }
+.b-idea, .b-rules, .b-type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem clamp(2rem, 7vw, 7rem); align-items: center; }
+.b-idea p, .b-type p { font-size: 1.12rem; }
+:is(.b-idea, .b-rules, .b-type) h2 { font-size: clamp(1.9rem, 3.7vw, 3.1rem); }
+.b-build svg { width: 100%; max-width: 440px; }
+.b-sizes { display: flex; align-items: flex-end; gap: 1.6rem; margin: 2rem 0 0; color: var(--aubergine); }
+.b-sizes .ab-logo:nth-child(1) { height: 72px; } .b-sizes .ab-logo:nth-child(2) { height: 48px; } .b-sizes .ab-logo:nth-child(3) { height: 32px; } .b-sizes .ab-logo:nth-child(4) { height: 24px; } .b-sizes .ab-logo:nth-child(5) { height: 16px; }
+.b-logos { display: grid; grid-template-columns: 1fr 1fr; }
+.b-logos figure { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; min-height: 340px; margin: 0; padding: clamp(24px, 4vw, 56px); }
+.b-logos figure > img { width: min(100%, 430px); margin-block: auto; }
+.b-logos figcaption { font-size: 1rem; }
+.b-logos a { color: inherit; } .b-logos a:hover { color: inherit; text-decoration-thickness: 2px; }
+.b-logos .on-dark { background: var(--aubergine); color: #fff; } .b-logos .on-dark :focus-visible { outline-color: var(--accent); }
+.b-logos .on-paper { background: #F1EDF6; color: var(--aubergine); }
+.b-logos .on-lav { background: var(--accent); color: var(--aubergine); } .b-logos .on-lav :focus-visible { outline-color: var(--aubergine); }
+.b-logos .on-soft { background: var(--aubergine-soft); color: #fff; } .b-logos .on-soft :focus-visible { outline-color: var(--accent); }
+.b-icons div { display: flex; align-items: flex-end; gap: 1.6rem; margin-block: auto; }
+.b-clear { padding: 13%; background: #fff; border: 1px solid var(--line); position: relative; color: var(--aubergine); }
+.b-clear::before { content: ""; position: absolute; inset: 5%; border: 1px dashed var(--ink-3); }
+.b-clear .ab-logo { width: 100%; height: auto; }
+.b-rules ul { margin: 0; padding: 0; list-style: none; } .b-rules li { padding: .85rem 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 1.08rem; }
+.b-colours { display: grid; grid-template-columns: 3fr 1.6fr 2fr 1.2fr 1.2fr; margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); }
+.b-colours li { display: flex; flex-direction: column; justify-content: flex-end; min-height: 280px; padding: 1.2rem; font-size: .95rem; line-height: 1.45; } .b-colours b { font-size: 1.2rem; }
+.b-note { margin: 1.2rem 0 0; max-width: 64ch; }
+.b-type { align-items: start; }
+.b-aa { margin: -.12em 0 0; font-size: clamp(9rem, 27vw, 22rem) !important; font-weight: 800; line-height: 1; letter-spacing: -.07em; color: var(--aubergine); }
+.b-type dl { margin: 2rem 0 0; } .b-type dl div { padding: 1rem 0; border-top: 1px solid #CBB9EC; } .b-type dt { color: var(--ink-2); font-size: .95rem; } .b-type dd { margin: .2rem 0 0; color: var(--aubergine); }
+.t1 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); font-weight: 800; letter-spacing: -.05em; line-height: 1.1; } .t2 { font-size: 1.7rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; } .t3 { font-size: 1.06rem; } .t4 { font-weight: 600; }
+.b-world { padding: clamp(56px, 8vw, 104px) 0; }
+.b-world figure { margin: 0; } .b-world figcaption { padding-top: .8rem; color: var(--ink-2); font-size: 1rem; }
+.b-full img { width: 100%; }
+.b-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+.b-pair img { width: 100%; aspect-ratio: 16 / 10.5; object-fit: cover; }
+.b-slide { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 16 / 10.5; padding: 7%; background: var(--aubergine); color: #fff; container-type: inline-size; }
+.b-slide p { margin: 0; font-size: 10.4cqw; font-weight: 800; line-height: 1; letter-spacing: -.05em; color: #fff; } .b-slide p span { display: block; color: var(--accent); }
+.b-slide div { display: flex; justify-content: space-between; align-items: flex-end; } .b-slide .ab-logo { width: 34%; height: auto; } .b-slide small { font-size: 2.9cqw; color: var(--lavender); }
+@media (max-width: 860px) { .b-idea, .b-rules, .b-type, .b-logos, .b-pair { grid-template-columns: minmax(0, 1fr); } .b-logos figure { min-height: 240px; } .b-colours { grid-template-columns: 1fr 1fr; } .b-colours li { min-height: 160px; } .b-colours li:first-child { grid-column: 1 / -1; } }

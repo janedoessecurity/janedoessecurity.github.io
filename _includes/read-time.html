@@ -1,0 +1,2 @@
+{%- comment -%} Reading time for a post, at 200 words a minute. {%- endcomment -%}
+{%- assign rt = include.post.content | number_of_words | divided_by: 200 | at_least: 1 -%}{{ rt }} min read

@@ -24,7 +24,7 @@
     <h2>{% if eps.size > 1 %}Latest episode{% else %}Now showing{% endif %}</h2>
     <div class="ab-now">
       <div><h3>{{ now.title }}</h3><p>{{ now.description }}</p><p class="ab-facts"><span>{{ now.topic }}</span> <span>{{ now.duration }} minutes</span></p></div>
-      <a class="ab-watch" href="{{ now.url | relative_url }}" aria-label="Watch {{ now.title | escape }}"><span class="ab-tri" aria-hidden="true"></span>Watch Episode</a>
+      <a class="ab-watch" href="{{ now.url | relative_url }}"><span class="ab-tri" aria-hidden="true"></span>Watch Episode<span class="sr-only">: {{ now.title | escape }}</span></a>
     </div>
   </section>{% endif %}
 
@@ -50,8 +50,8 @@
 
   <section class="ab-sec">
     <h2>Behind the Byte</h2>
-    <p>The stories are fiction, and the office is too. For anyone who wants the technical side, each episode can link to related work from <a href="{{ '/lab/' | relative_url }}">my homelab</a>, where I build, attack and defend a small company&rsquo;s network for real.</p>
+    <p>The stories are fiction, and the office is too. For anyone who wants the technical side, each episode can link to related work from <a href="{{ '/lab/' | relative_url }}" style="text-decoration:underline;text-underline-offset:3px">my homelab</a>, where I build, attack and defend a small company&rsquo;s network for real.</p>
   </section>
 
-  <footer class="ab-made"><p>Created by <a href="{{ '/about/' | relative_url }}">Jane Does Security</a>.</p><p>Doe Corp and everyone who works there is fictional.</p><p class="ab-aside"><a href="{{ '/awarebyte-business/' | relative_url }}" rel="nofollow">Exploring AwareByte as a managed service for businesses &rarr;</a></p></footer>
+  <footer class="ab-made"><p>Created by <a href="{{ '/about/' | relative_url }}">Jane Does Security</a>.</p><p>Doe Corp and everyone who works there is fictional.</p><p class="ab-aside"><a href="{{ '/awarebyte-business/' | relative_url }}" rel="nofollow">AwareByte for Business: human security for workplaces, in development</a></p></footer>
 </article>

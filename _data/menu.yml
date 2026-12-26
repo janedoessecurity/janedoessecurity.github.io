@@ -1,0 +1,9 @@
+# The main menu, in this order. `at` is the part of the site it stands for, so the right one lights up
+# apart: true puts a rule before it. The footer explains how they all fit together
+- { name: Articles, url: /posts/, at: posts }
+- { name: The Lab, url: /lab/, at: lab }
+- { name: The Monthly Patch, url: /library/the-monthly-patch/, at: patch }
+- { name: AwareByte, url: /awarebyte/, at: awarebyte }
+- { name: Library, url: /library/, at: library }
+- { name: About, url: /about/, at: about }
+- { name: For business, label: "AwareByte for Business", url: /awarebyte-business/, at: business, apart: true }

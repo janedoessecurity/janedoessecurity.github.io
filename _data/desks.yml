@@ -1,0 +1,7 @@
+# The sections of the publication. A post joins one with `desk:` in its front matter, and shows it above its title.
+# The homepage gives each desk its newest articles. A desk with nothing to show stays off the page, so there's never an empty one.
+# front: false keeps a desk out of that row, because it has a place of its own further down
+- { id: threat-research, name: Threat research, about: "Past incidents, emerging threats and what they'd do to you." }
+- { id: identity, name: Identity security, about: "Sign-ins, passwords and who gets to be whom." }
+- { id: human-risk, name: Human risk, about: "Phishing, persuasion and ordinary people having an ordinary day." }
+- { id: lab, name: The lab, about: "How Doe Corp's network is built.", front: false }

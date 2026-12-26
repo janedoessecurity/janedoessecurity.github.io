@@ -2,10 +2,10 @@
 ---
 
 //
-// JaneDoesSecurity: a minimal purple/green terminal journal.
-// Purple = brand, links, accents. Green = terminal prompts, commands, status.
-// Sans for reading, mono for anything technical, Silkscreen (pixel) only
-// for the site name and section labels.
+// Jane Does Security: a cybersecurity publication with a 1990s computer in the back office.
+// The publication (front page, articles, header and footer) is _sass/_editorial.scss: serif, ruled, ink on paper.
+// This file has the shared base, and the pages behind it: the lab, the library and the terminal.
+// Serif for headlines and articles, sans for the lab's pages, mono for anything technical.
 //
 
 @import "reset";
@@ -227,109 +227,6 @@ button.cursor {
 /* LAYOUT / SECTIONS */
 /*********************/
 
-.accent-bar {
-  height: 2px;
-  background: $accent;
-  opacity: 0.8;
-}
-
-// ————— Masthead —————
-
-.wrapper-masthead {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--header-bg);   // $bg, slightly see-through
-  -webkit-backdrop-filter: saturate(140%) blur(8px);
-  backdrop-filter: saturate(140%) blur(8px);
-  border-bottom: 1px solid $borderMuted;
-}
-
-.masthead {
-  padding: 16px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-
-  @include mobile { padding: 14px 0; row-gap: 10px; }
-}
-
-.site-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: $text;
-
-  &:hover { color: $text; }
-
-  img {
-    width: 36px;
-    height: 36px;
-    border-radius: 7px;
-
-    @include mobile { width: 28px; height: 28px; }
-  }
-}
-
-.site-name {
-  font-family: $pixel;
-  font-size: 22px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: $text;
-  line-height: 1;
-
-  @include mobile { font-size: clamp(11px, 3.7vw, 15px); letter-spacing: 0; }
-}
-
-.site-nav {
-  display: flex;
-  gap: 6px;
-  font-family: $mono;
-  font-size: 14px;
-
-  a {
-    color: $textSecondary;
-    padding: 5px 10px;
-    border-radius: 4px;
-    transition: color 0.15s ease, background 0.15s ease;
-
-    &::before {
-      content: './';
-      color: $green;
-      opacity: 0.75;
-    }
-
-    // The menu is terminal commands, so the whole command lights up green
-    &:hover,
-    &[aria-current] {
-      color: $green;
-      background: $greenSubtle;
-
-      &::before { opacity: 1; }
-    }
-  }
-
-  // Phones: one row under the name, evenly spread and big enough to tap
-  @include mobile {
-    order: 3;
-    width: 100%;
-    gap: 0;
-    justify-content: space-between;
-    font-size: 13px;
-    a { padding: 6px 5px; }
-  }
-  @media screen and (max-width: 374px) { a::before { content: none; } }   // no room for ./ as well
-}
-@media screen and (max-width: 374px) {   // and the rest of the header, kept to two rows
-  .masthead { gap: 4px 6px; }
-  .masthead .site-name { font-size: 10px; }
-  .masthead .site-brand { gap: 5px; min-height: 28px; img { width: 22px; height: 22px; } }
-  .masthead .theme-switch button { width: 25px; }
-}
-
 // ————— Theme switch (light / dark / match device) —————
 
 .theme-switch {
@@ -375,30 +272,6 @@ button.cursor {
     .fill { fill: currentColor; stroke: none; }
   }
 }
-
-// Brand left; nav and theme switch right
-.masthead .site-nav { margin-left: auto; }
-
-@include mobile {
-  .masthead { gap: 4px 8px; padding: 8px 0 4px; }
-  .masthead .site-nav { margin-left: 0; }
-  .site-brand { gap: 8px; margin-right: auto; }
-}
-
-// ————— Homepage intro —————
-
-.intro {
-  padding: 48px 0 8px;
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 40px;
-  align-items: center;
-
-  @include tablet { padding-top: 40px; gap: 32px; }
-  @include mobile { grid-template-columns: 1fr; gap: 24px; padding: 32px 0 0; }
-}
-
-.intro-main { min-width: 0; }
 
 // Jane and her rack, right of the intro (above it on small screens)
 .intro-portrait {
@@ -460,18 +333,6 @@ button.cursor {
   .type-caret { color: $green; animation: blink 1.1s step-end infinite; }
 }
 
-.intro-title {
-  font-family: $mono;
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: -0.5px;
-  margin: 0 0 6px;
-
-  .prompt-sign { color: $green; }
-
-  @include mobile { font-size: 28px; }
-}
-
 .intro-role {
   font-family: $mono;
   font-size: 20px;
@@ -485,32 +346,6 @@ button.cursor {
   // the sudo easter egg borrows this line
   &.is-sudo { color: $textSecondary; font-size: 14px; font-weight: 400; }
 }
-
-.intro-focus {
-  font-family: $mono;
-  font-size: 14px;
-  color: $textMuted;
-  line-height: 1.5;   // stays tight when it wraps on phones
-  margin: 0 0 40px;   // .intro-cmd pulls itself up 16px
-}
-
-
-.intro-text {
-  max-width: 580px;
-
-  p {
-    font-size: 17px;
-    line-height: 1.65;
-    color: $textSecondary;
-    margin: 0 0 12px;
-
-    @include mobile { font-size: 16px; }
-  }
-
-  b { font-weight: 600; color: $text; }
-  .intro-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-}
-.intro-go .retro-btn { @include mobile { padding: 9px 11px; font-size: 15px; } }
 
 // ————— Homepage: the lab, and selected research —————
 
@@ -614,74 +449,6 @@ button.cursor {
   &:hover { background: #FAF8F2; color: #282333; }
   &:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
 }
-// Recent posts, with The Monthly Patch beside them. Its print look stays inside its own block
-@font-face { font-family: 'Patch Caslon'; src: url('library/the-monthly-patch/fonts/caslon.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-.home-index {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 28px 32px;
-  align-items: start;
-  @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); }
-}
-.home-press {
-  display: grid;
-  grid-template-columns: 124px minmax(0, 1fr);
-  gap: 22px;
-  align-items: center;
-  padding: 4px 0 4px 32px;
-  border-left: 1px solid $border;   // a column rule, as in a newspaper
-  @media (max-width: 860px) { padding: 24px 0 0; border-left: 0; border-top: 1px solid $borderMuted; }
-
-  h3 { margin: 0 0 6px; font: 700 25px/1.05 'Patch Caslon', Georgia, serif; letter-spacing: -0.2px; }
-  p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: $textSecondary; text-wrap: balance; }
-  .home-press-no { color: $text; }
-  p:last-child { margin: 0; }
-}
-.home-press-paper {   // the front page, folded in half
-  position: relative;
-  display: block;
-  height: 118px;
-  transform: rotate(-2.5deg);
-  filter: drop-shadow(0 4px 5px rgba(29, 22, 38, 0.28));
-
-  &::before { content: ''; position: absolute; inset: 0; background: #E4DBC6; transform: translate(3px, 3px); }
-  img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; }
-  &::after { content: ''; position: absolute; inset: auto 0 0; height: 9px; background: linear-gradient(transparent, rgba(60, 48, 30, 0.28)); }
-  @media (prefers-reduced-motion: no-preference) { transition: transform 0.2s ease; &:hover { transform: rotate(-1deg) translateY(-2px); } }
-}
-.home-all { margin: 4px 0 0; }
-.home-latest { margin: 0; li span { display: block; margin-top: 2px; font-weight: 400; font-size: 15px; color: $textSecondary; } }
-
-.picks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-
-  @media (max-width: 700px) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-}
-.pick {   // label, title and summary line up across the row
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
-  gap: 8px;
-  padding: 18px;
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: $radius;
-  box-shadow: var(--card-shadow);
-  color: $textSecondary;
-  transition: border-color 0.15s ease;
-  font-size: 16px;
-  line-height: 1.55;
-  text-decoration: none;
-
-  b { font-size: 17.5px; line-height: 1.35; color: $text; text-wrap: balance; }
-  > span:last-child { text-wrap: pretty; }
-  &:hover, &:focus-visible { border-color: $accent; color: $textSecondary; b { color: $accent; } }
-  &:focus-visible { outline: 2px solid $accent; outline-offset: 3px; }
-}
-.pick-phase { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 600 13px/1.4 $mono; color: $green; }
-
 // ————— Section heading (pixel label with a rule) —————
 
 .section-heading {
@@ -693,7 +460,6 @@ button.cursor {
   @include mobile { font-size: 16px; }
 
   .prompt-sign { color: $green; margin-right: -6px; }
-  .section-no { font-size: 13px; font-weight: 500; letter-spacing: 0; color: $accent2; }   // the homepage only, like a section reference
   margin: 0 0 20px;
   display: flex;
   align-items: center;
@@ -717,17 +483,6 @@ button.cursor {
   color: $textMuted;
   font-size: 15px;
   padding: 24px 0;
-}
-
-.post-header .post-meta {
-  font-family: $mono;
-  font-size: 13px;
-  color: $textMuted;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 .meta-sep {
@@ -809,16 +564,6 @@ a.case-id:hover { color: $green; }
   align-items: baseline;
   gap: 16px;
   margin-bottom: 20px;
-}
-
-.archive-title {
-  flex: 1;
-  margin: 0;
-  min-width: 0;
-  overflow-wrap: anywhere;
-
-  .grep-term { color: $accent; }
-  .prompt-sign { margin-right: 0; }
 }
 
 .archive-count {
@@ -923,95 +668,6 @@ a.case-id:hover { color: $green; }
   &:focus-visible { outline: 2px solid $green; outline-offset: 1px; }
 }
 
-.archive-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-
-  @include mobile { grid-template-columns: 1fr; }
-}
-
-.archive-card {
-  box-shadow: var(--card-shadow);
-  display: flex;
-  flex-direction: column;
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: $radius;
-  overflow: hidden;
-  color: $text;
-  transition: border-color 0.15s ease;
-
-  &[hidden] { display: none; }
-
-  &:hover,
-  &:focus-visible {
-    color: $text;
-    border-color: $accent;
-
-    .archive-card-title { color: $accent; }
-  }
-
-  &:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
-}
-
-.archive-card-media {
-  aspect-ratio: 1200 / 630;
-  border-bottom: 1px solid $borderMuted;
-  background: $bg;
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    // Toned down in the grid so the bright covers don't shout; full colour on hover
-    filter: var(--cover-filter);
-    transition: filter 0.2s ease;
-  }
-}
-
-.archive-card:hover .archive-card-media img,
-.archive-card:focus-visible .archive-card-media img { filter: none; }
-
-.archive-card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 18px 20px 20px;
-}
-
-.archive-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 8px;
-  font-family: $mono;
-  font-size: 13px;
-  color: $textMuted;
-}
-
-.archive-card-title {
-  font-family: $sans;      // matches the homepage post cards
-  font-size: 18px;
-  line-height: 1.35;
-  letter-spacing: -0.3px;
-  margin: 0 0 10px;
-  transition: color 0.15s ease;
-}
-
-.archive-card-desc {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: $textSecondary;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
 .archive-empty {
   font-family: $mono;
   font-size: 14px;
@@ -1039,51 +695,6 @@ a.case-id:hover { color: $green; }
 /* ARTICLES      */
 /*****************/
 
-.post-header {
-  padding-top: 64px;
-  margin-bottom: 40px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid $borderMuted;
-
-  @include mobile { padding-top: 44px; }
-
-  h1 {
-    margin: 0 0 20px;
-    font-family: $mono;
-    font-size: 32px;
-    letter-spacing: -0.8px;
-    line-height: 1.25;
-    display: inline-block;
-    padding-bottom: 8px;
-    border-bottom: 2px solid $accent;
-
-    @include mobile { font-size: 25px; }
-  }
-
-  .post-meta { margin-bottom: 12px; }
-}
-
-.post-cmd {
-  font-family: $mono;
-  font-size: 13px;
-  color: $textMuted;
-  margin: 0 0 10px;
-  overflow-wrap: anywhere;
-
-  .prompt-sign { color: $green; }
-}
-
-.post-back {
-  font-family: $mono;
-  font-size: 13px;
-  color: $textMuted;
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 3px 0;
-
-  &:hover { color: $accent; }
-}
-
 // Reading text: slightly larger for long technical posts
 .post .entry,
 .page .entry {
@@ -1092,18 +703,6 @@ a.case-id:hover { color: $green; }
   @include mobile { font-size: 16px; }
 
   p, li { line-height: 1.8; }
-}
-
-// Heading spacing in posts
-.post .entry {
-  h2, h3, h4 { font-family: $mono; letter-spacing: -0.4px; }
-  h2 { margin-top: 2.4em; font-size: 22px; }
-  h3 { margin-top: 2em; font-size: 17px; }
-
-  // Markdown-style marker before section headings
-  h2::before { content: '## '; color: $textMuted; font-weight: 400; }
-
-  @include mobile { h2 { font-size: 19px; } }
 }
 
 // Blockquotes and callouts.
@@ -1342,41 +941,6 @@ a.attack-badge.attack-mitigation { border-style: dashed; background: transparent
 
   .case-id { font-size: 14px; }
 
-}
-
-// Contents panel: ls sections/
-.post-toc {
-  margin: 0 0 40px;
-  padding: 16px 22px;
-  border: 1px solid $borderMuted;
-  border-radius: 8px;
-  font-family: $mono;
-  font-size: 13px;
-
-  .post-toc-cmd {
-    margin: 0 0 8px;
-    color: $textMuted;
-    line-height: 1.6;
-
-    &::before { content: '$ '; color: $green; }
-  }
-
-  ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-  }
-
-  li { margin: 0; line-height: 1.8; }
-
-  a {
-    color: $accent;
-
-    &:hover { color: $green; }
-  }
 }
 
 // Links between the parts of a series (_includes/series-nav.html)
@@ -2076,50 +1640,6 @@ table {
 /* FOOTER        */
 /*****************/
 
-.wrapper-footer {
-  margin-top: 88px;
-  background: var(--footer-bg);
-  color: #FFFFFF;
-
-  @include mobile { margin-top: 64px; }
-}
-
-// Text on the plum: soft white, with a lilac for headings. Both pass AA on it, in both themes
-footer.site-footer {
-  padding: 56px 0 24px;
-  font-family: $mono;
-  font-size: 14px;
-  color: #DCD3E9;
-
-  @include mobile { padding: 36px 0 20px; }
-
-  a { color: #F3ECFC; }
-  a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
-  a:focus-visible { outline: 2px solid #A8F5CB; outline-offset: 2px; }
-}
-
-// The floppy and how to reach me, then three columns. On phones it's two by two
-.footer-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
-  gap: 32px;
-
-  @include tablet { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  @include mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
-}
-
-.footer-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  line-height: 24px;
-
-  a { @include mobile { padding: 4px 0; } }
-}
-.footer-signoff .floppy { margin-bottom: 12px; }
-:root[data-theme="dark"] .footer-signoff .floppy-body { fill: #6A3DB0; }   // ink would vanish into the dark plum
-
 .footer-col-head {
   margin: 0 0 6px;
   font-weight: 700;
@@ -2378,19 +1898,6 @@ footer.site-footer {
   .cursor { animation: none; }
 }
 
-// Wordmark: the pun. Jane *Does* Security, and everyone at Doe Corp is a Doe.
-.site-name-does { color: $green; }
-
-// Post subtitle: the hook line, same as on the link preview card
-.post-subtitle {
-  margin: 10px 0 0;
-  font-size: 19px;
-  line-height: 1.45;
-  color: $textSecondary;
-
-  @include mobile { font-size: 17px; }
-}
-
 // Case-file phase strip: build › attack › detect › defend, current one lit
 .phase-steps {
   display: flex;
@@ -2589,3 +2096,5 @@ footer.site-footer {
   .term-hint { display: none; }
   .term-close { margin-left: auto; }
 }
+
+@import "editorial";   // last, so the publication has the final word

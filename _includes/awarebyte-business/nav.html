@@ -1,25 +1,16 @@
-{%- comment -%} AwareByte microsite header. Its own nav, deliberately separate from the Jane Does Security site nav. {%- endcomment -%}
+{%- comment -%} The commercial site's own header. The strip above it is the only link back to the publication, so it can go when this moves to its own domain. {%- endcomment -%}
 {%- assign active = page.nav_active -%}
+<div class="ab-parent" role="region" aria-label="About this site"><a href="{{ site.awarebyte_parent }}/"><span aria-hidden="true">&larr;</span> Jane Does Security</a><span>AwareByte for Business is in development</span></div>
 <header class="ab-head">
   <div class="wrap">
-    <a class="wordmark" href="/awarebyte-business/" aria-label="AwareByte home">
-      <svg class="byte-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect class="bit" x="0.4" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="8.8" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="17.2" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit-on" x="25.6" y="8.8" width="6" height="6" rx="1.6"/>
-        <rect class="bit" x="0.4" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="8.8" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="17.2" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="25.6" y="17.2" width="6" height="6" rx="1.6"/>
-      </svg>
-      <span>Aware<span class="m-byte">Byte</span></span>
-    </a>
-    <button type="button" class="ab-nav-toggle" aria-expanded="false" aria-controls="ab-nav" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="ab-home" href="{{ site.awarebyte_base }}/" aria-label="awarebyte. home">{% include awarebyte-business/logo.html %}</a>
+    <button type="button" class="ab-nav-toggle" aria-expanded="false" aria-controls="ab-nav" aria-label="Menu"><span></span><span></span></button>
     <nav id="ab-nav" class="ab-nav" aria-label="AwareByte">
-      <a href="/awarebyte-business/studio/"{% if active == 'studio' %} aria-current="page"{% endif %}>Studio</a>
-      <a href="/awarebyte-business/managed/"{% if active == 'managed' %} aria-current="page"{% endif %}>Managed</a>
-      <a href="/awarebyte-business/research/"{% if active == 'research' %} aria-current="page"{% endif %}>Research</a>
-      <a href="/awarebyte-business/resources/"{% if active == 'resources' %} aria-current="page"{% endif %}>Resources</a>
-      <a href="/awarebyte-business/pricing/"{% if active == 'pricing' %} aria-current="page"{% endif %}>Pricing</a>
-      <a href="/awarebyte-business/about/"{% if active == 'about' %} aria-current="page"{% endif %}>About</a>
-      <a class="btn btn-primary ab-nav-cta" href="/awarebyte-business/demo/">Customer demo</a>
+      <a href="{{ site.awarebyte_base }}/#approach">Approach</a>
+      <a href="{{ site.awarebyte_base }}/#building">What we&rsquo;re building</a>
+      <a href="{{ site.awarebyte_base }}/studio/"{% if active == 'studio' %} aria-current="page"{% endif %}>Studio demo</a>
+      <a href="{{ site.awarebyte_base }}/about/"{% if active == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a class="btn btn-primary ab-nav-cta" href="mailto:{{ site.footer-links.email }}?subject=AwareByte%20for%20Business">Start a conversation</a>
     </nav>
   </div>
 </header>

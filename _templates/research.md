@@ -4,6 +4,7 @@ title: "TITLE"
 subtitle: "TODO the hook, or delete this line"
 date: DATE
 type: research
+desk: threat-research   # threat-research, identity, human-risk or lab
 # updated: 2027-01-31          # only after a real change
 description: "TODO one or two full sentences, for cards and link previews"
 # summary: "A short introduction in larger text, if the article needs one"

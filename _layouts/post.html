@@ -10,42 +10,21 @@ layout: default
 
 <article class="post">
   <header class="post-header">
-    <a href="{{ '/posts/' | relative_url }}" class="post-back" aria-label="Back to all posts">cd ..</a>
-    <p class="post-cmd" aria-hidden="true"><span class="prompt-sign">$</span> cat ~/posts/{{ page.slug }}.md</p>
-    {% if page.volume %}{% assign vol = site.data.volumes | where: "num", page.volume | first %}{% if vol %}
-    <a class="volume-badge" href="{{ '/tags/' | relative_url }}#{{ vol.tag }}">
-      {% include floppy.html size=44 %}
-      <span class="volume-text">
-        <span class="volume-num">VOL.{{ vol.num }}</span>
-        <span class="volume-name">{{ vol.name }}</span>
-        <span class="volume-hash">{{ vol.hash }}</span>
-      </span>
-    </a>
-    {% endif %}{% endif %}
+    <p class="post-cmd"><a href="{{ '/posts/' | relative_url }}" class="post-back">cd ..<span class="sr-only"> back to all articles</span></a> <span aria-hidden="true"><span class="prompt-sign">$</span> cat ~/posts/{{ page.slug }}.md</span></p>
+    {% assign desk = site.data.desks | where: "id", page.desk | first %}{% assign kind = site.data.types[page.type] %}
+    <p class="kicker">{% if desk %}<a href="{{ '/posts/' | relative_url }}#{{ desk.id }}">{{ desk.name }}</a>{% endif %}{% if kind %} <span title="{{ kind.about }}">{{ kind.name }}</span>{% endif %}</p>
     <h1>{{ page.title }}</h1>
-    {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
-
-    <div class="post-meta">
-      {% assign kind = site.data.types[page.type] %}{% if kind %}<span class="post-type" title="{{ kind.about }}">{{ kind.name }}</span>
-      <span class="meta-sep" aria-hidden="true">&middot;</span>
-      {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
-      {% if page.updated %}<span class="meta-sep" aria-hidden="true">&middot;</span>
-      <span>updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%d %B %Y" }}</time></span>
-      {% endif %}      <span class="meta-sep" aria-hidden="true">&middot;</span>
-      <span>{{ read_time }} min read</span>
-      {% if is_lab_post and page.case == nil %}
-      <span class="meta-sep" aria-hidden="true">&middot;</span>
-      <a href="{{ '/lab/' | relative_url }}" class="meta-series">doe-corp lab</a>
-      {% endif %}
+    {% if page.subtitle %}<p class="standfirst">{{ page.subtitle }}</p>{% endif %}
+    <div class="byline">
+      <p class="post-meta">By <a href="{{ '/about/' | relative_url }}" rel="author">Jane</a>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+        {% if page.updated %}<span>Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%-d %B %Y" }}</time></span>
+        {% endif %}<span>{{ read_time }} min read</span></p>
+      {% if page.volume %}{% assign vol = site.data.volumes | where: "num", page.volume | first %}{% if vol %}<a class="volume-badge" href="{{ '/tags/' | relative_url }}#{{ vol.tag }}">
+        {% include floppy.html size=32 %}
+        <span class="volume-text"><span class="volume-num">VOL.{{ vol.num }} {{ vol.name }}</span> <span class="volume-hash">{{ vol.hash }}</span></span>
+      </a>{% endif %}{% endif %}
     </div>
-
-    {% if page.tags.size > 0 %}
-    <div class="tags">
-      {% for tag in page.tags %}
-        <a href="{{ '/tags/' | relative_url }}#{{ tag }}" class="tag-pill">{{ tag }}</a>
-      {% endfor %}
-    </div>
-    {% endif %}
   </header>
 
   {% if page.summary %}<div class="post-summary">{{ page.summary | markdownify }}</div>{% endif %}

@@ -12,7 +12,7 @@ Those parts are mainly `_sass/_highlights.scss` and `_sass/_reset.scss`, with so
 
 Unless a file says otherwise, everything else is © 2025–2026 Jane Does Security. All rights reserved. That includes:
 
-- AwareByte: its episodes, scripts, name and wordmark
+- AwareByte: its episodes, scripts, name and wordmark, and the awarebyte. symbol and logo
 - Doe Corp: the building, the story, and the characters Kay, Jane, Clive, Barbara, Alan, Viktor and Barry, with their portraits, expressions and artwork
 - Flack, AUTHur, Personnel Manager 98 and Canary Monitor 98
 - the articles, diagrams and photographs
@@ -35,6 +35,8 @@ Being able to read something in this repository isn't permission to reuse it. Th
 | Jekyll Now | © 2015 Barry Clark | MIT, in [`LICENSE`](LICENSE) |
 | CSS reset in `_sass/_reset.scss` | Eric Meyer | Public domain |
 | Inter. The AwareByte wordmark is drawn from it | © 2020 The Inter Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| Newsreader, for headlines and articles | © 2020 The Newsreader Project Authors | SIL Open Font License 1.1 |
+| Onest, in AwareByte for Business. The awarebyte. wordmark is drawn from it | © 2021 The Onest Project Authors | SIL Open Font License 1.1 |
 | JetBrains Mono | © 2020 The JetBrains Mono Project Authors | SIL Open Font License 1.1 |
 | Quicksand, on the noticeboard posters | © 2011 The Quicksand Project Authors | SIL Open Font License 1.1 |
 | Silkscreen | © 2001 The Silkscreen Project Authors | SIL Open Font License 1.1 |
@@ -45,7 +47,7 @@ Being able to read something in this repository isn't permission to reuse it. Th
 | The music and office sounds in AwareByte | Made with ElevenLabs from descriptions written for the series | Part of the episodes. Not a sound library, and not offered for reuse on their own |
 | gifenc, which makes the GIFs | © 2017 Matt DesLauriers | MIT |
 
-The fonts are loaded from Google Fonts, and gifenc from jsDelivr. No copies are kept here, except the two in The Monthly Patch, which are in `library/the-monthly-patch/fonts/` with their licence.
+Inter, JetBrains Mono, Quicksand, Silkscreen and Pixelify Sans are loaded from Google Fonts, and gifenc from jsDelivr. The others are kept here with their licence, in `fonts/`, `awarebyte-business/fonts/` and `library/the-monthly-patch/fonts/`.
 
 Product names, logos, book covers and artwork that appear in articles and photographs belong to their owners. They're there to describe something, and don't mean anybody endorses this site.
 

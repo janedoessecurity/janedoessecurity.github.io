@@ -1,39 +1,80 @@
 ---
 layout: default
+front: true
 ---
 {% assign home = site.data.home %}{% assign home_rack = site.data.hardware.racks | where: "id", home.lab.rack | first %}
-{% assign selected = "" | split: "" %}{% for u in home.selected %}{% assign p = site.posts | where: "url", u | first %}{% if p %}{% assign selected = selected | push: p %}{% endif %}{% endfor %}
-{% assign latest = "" | split: "" %}{% for p in site.posts %}{% unless home.selected contains p.url %}{% assign latest = latest | push: p %}{% endunless %}{% endfor %}
+{% assign lead = site.posts | where: "url", home.lead.post | first | default: site.posts.first %}
+{% assign placed = "" | split: "" | push: lead.url | push: home.lab.post %}
 
-<section class="intro" aria-labelledby="intro-title">
-  <div class="intro-main">
-  <p class="intro-prompt" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ whoami</p>
-  <h1 class="intro-title" id="intro-title"><span class="prompt-sign" aria-hidden="true">&gt;</span> jane<button type="button" class="cursor sudo" id="sudo" aria-label="Run sudo">_</button></h1>
-  <p class="intro-role" id="tagline" aria-live="polite">{{ site.role }}</p>
-  {% if site.focus %}<p class="intro-focus"><span aria-hidden="true"># </span>{{ site.focus }}</p>{% endif %}
-  <p class="intro-prompt intro-cmd" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ <span id="typed">{{ site.intro_command }}</span><span class="type-caret" id="typeCaret" hidden>&#9612;</span></p>
-  <div class="intro-text">
-    {% for p in home.intro %}<p>{{ p }}</p>
-    {% endfor %}<p class="intro-go"><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}">Explore the lab</a> <a class="retro-btn retro-btn-big" href="{{ '/posts/' | relative_url }}">Read my work</a></p>
+<div class="front-top">
+  {% if lead %}<article class="lead">
+    {% assign desk = site.data.desks | where: "id", lead.desk | first %}
+    <p class="kicker">{{ desk.name | default: "Latest" }}</p>
+    <h2><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h2>
+    <p class="standfirst">{{ home.summaries[lead.url] | default: lead.subtitle }}</p>
+    {% include story-meta.html post=lead %}
+    {% if home.lead.image and lead.url == home.lead.post %}<figure>
+      <a href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ home.lead.image | relative_url }}" width="{{ home.lead.width }}" height="{{ home.lead.height }}" alt="" fetchpriority="high" /></a>
+      <figcaption>{{ home.lead.caption }}</figcaption>
+    </figure>{% endif %}
+    {% if lead.result %}<p class="finding"><b>{% if lead.label == "tested" %}What the test found{% else %}In short{% endif %}</b> {{ lead.result }}</p>{% endif %}
+  </article>{% endif %}
+
+  <div class="rail">
+    {% include home-press.html %}
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Lab notes</h2>
+      <ul>{% assign notes = site.data.lab.log | sort: "date" | reverse %}{% for n in notes limit: 4 %}
+        <li><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%-d %b" }}</time> {{ n.what }}.</li>{% endfor %}
+      </ul>
+      <p><a href="{{ '/lab/' | relative_url }}#build-log">The full build log</a></p>
+    </section>
   </div>
-  </div>
-  <figure class="intro-portrait">
-    <div class="ip">
-      <img src="{{ '/images/home-jane.webp' | relative_url }}" alt="Jane, in a black polo neck with her arms folded, standing at a desk beside her lab rack. A small orange robot sits on top of the rack." width="880" height="880" />
-      <span class="ip-eyes ip-glance" aria-hidden="true"></span><span class="ip-eyes ip-blink" aria-hidden="true"></span>
-      <span class="ip-glow" aria-hidden="true"></span><i class="ip-led" aria-hidden="true"></i><i class="ip-led" aria-hidden="true"></i><i class="ip-led" aria-hidden="true"></i><i class="ip-led" aria-hidden="true"></i>
-    </div>
-  </figure>
-</section>
+</div>
+
+<div class="desks">
+  {% for desk in site.data.desks %}{% unless desk.front == false %}
+  {% assign mine = site.posts | where: "desk", desk.id %}{% assign show = "" | split: "" %}
+  {% for p in mine %}{% unless placed contains p.url %}{% if show.size < 3 %}{% assign show = show | push: p %}{% assign placed = placed | push: p.url %}{% endif %}{% endunless %}{% endfor %}
+  {% if show.size > 0 %}{% assign first = show | first %}{% assign pic = home.pictures[first.url] %}
+  <section class="desk desk-{{ desk.id }}" aria-labelledby="desk-{{ desk.id }}">
+    <h2 class="desk-name" id="desk-{{ desk.id }}"><a href="{{ '/posts/' | relative_url }}#{{ desk.id }}">{{ desk.name }}</a></h2>
+    <article class="desk-lead{% if pic %} has-pic{% endif %}">
+      {% if pic %}<a class="desk-pic" href="{{ first.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ pic.small | default: pic.src | relative_url }}" srcset="{{ pic.small | relative_url }} 640w, {{ pic.src | relative_url }} 1200w" sizes="(max-width: 700px) 100vw, 300px" width="{{ pic.width }}" height="{{ pic.height }}" alt="" loading="lazy" /></a>{% endif %}
+      <div>
+        <h3><a href="{{ first.url | relative_url }}">{{ first.title }}</a></h3>
+        <p>{{ home.summaries[first.url] | default: first.subtitle }}</p>
+        {% include story-meta.html post=first %}
+      </div>
+    </article>
+    {% if show.size > 1 %}<ul class="desk-more">{% for p in show offset: 1 %}
+      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d %b" }}</time></li>{% endfor %}
+    </ul>{% endif %}
+  </section>
+  {% endif %}{% endunless %}{% endfor %}
+</div>
+{% assign rest = "" | split: "" %}{% for p in site.posts %}{% unless placed contains p.url %}{% assign rest = rest | push: p %}{% endunless %}{% endfor %}
+{% if rest.size > 0 %}<ul class="also" aria-label="More articles">{% for p in rest limit: 6 %}
+  <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d %b" }}</time></li>{% endfor %}
+</ul>{% endif %}
+<p class="front-all"><a href="{{ '/posts/' | relative_url }}">All {{ site.posts.size }} articles</a></p>
 
 <link rel="stylesheet" href="{{ '/rack.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-<section class="home-section home-lab" aria-labelledby="home-lab-title">
-  <h2 class="section-heading" id="home-lab-title"><span class="section-no" aria-hidden="true">01</span><span class="prompt-sign" aria-hidden="true">$</span> ./lab --tour</h2>
-  <div class="retro-win">
+<section class="front-lab" aria-labelledby="front-lab-title">
+  <header class="front-head"><h2 id="front-lab-title">The lab behind the stories</h2><p class="front-cmd" aria-hidden="true"><span class="prompt-sign">$</span> ./lab --tour</p></header>
+  <div class="home-hq">
+    <a class="home-hq-pic" href="{{ '/lab/' | relative_url }}#doe-corp-hq"><img src="{{ '/images/doe-corp-office.webp' | relative_url }}" alt="The Doe Corp office from above on a rainy evening: lamplit desks, a kitchenette with a sofa, and a small navy-walled security room. Opens the office you can explore." width="1200" height="675" loading="lazy" /></a>
+    <div class="home-hq-text">
+      <h3>{{ home.hq.title }}</h3>
+      {% for p in home.hq.about %}<p>{{ p }}</p>
+      {% endfor %}<p><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}#doe-corp-hq">Look around the office</a></p>
+    </div>
+  </div>
+  <div class="retro-win home-lab">
     <div class="retro-bar"><span>The physical lab behind Doe Corp</span></div>
     <div class="home-lab-body">
       <a class="home-lab-pics" href="{{ '/lab/' | relative_url }}#behind-the-pixels">
-        <img src="{{ home_rack.photo.small | relative_url }}" width="640" height="968" alt="My real homelab rack, lit purple, with an orange robot sitting on top. Opens the rack inspector." />
+        <img src="{{ home_rack.photo.small | relative_url }}" width="640" height="968" alt="My real homelab rack, lit purple, with an orange robot sitting on top. Opens the rack inspector." loading="lazy" />
         <span class="rk-mini rk-stage" hidden><canvas aria-hidden="true"></canvas>{% include rack-data.html id=home.lab.rack %}</span>
         <span class="home-lab-cap">The real rack, and the one you can click on</span>
       </a>
@@ -51,58 +92,52 @@ layout: default
 </section>
 <script src="{{ '/rack.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
-<section class="home-section" aria-labelledby="selected">
-  <h2 class="section-heading" id="selected"><span class="section-no" aria-hidden="true">02</span><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --selected</h2>
-  <div class="picks">
-    {% for post in selected %}<a class="pick" href="{{ post.url | relative_url }}">
-      <span class="pick-phase">{{ post.phase }} {% include label.html id=post.label %}</span>
-      <b>{{ post.title }}</b>
-      <span>{{ home.summaries[post.url] | default: post.result | default: post.subtitle }}</span>
-    </a>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="home-section home-hq" aria-labelledby="home-hq-title">
-  <h2 class="section-heading" id="home-hq-title"><span class="section-no" aria-hidden="true">03</span><span class="prompt-sign" aria-hidden="true">$</span> ./lab/doe-corp-hq</h2>
-  <a class="home-hq-pic" href="{{ '/lab/' | relative_url }}#doe-corp-hq"><img src="{{ '/images/doe-corp-office.webp' | relative_url }}" alt="The Doe Corp office from above on a rainy evening: lamplit desks, a kitchenette with a sofa, and a small navy-walled security room. Opens the office you can explore." width="1200" height="675" loading="lazy" /></a>
-  <div class="home-hq-text">
-    <h3>{{ home.hq.title }}</h3>
-    {% for p in home.hq.about %}<p>{{ p }}</p>
-    {% endfor %}<p><a class="retro-btn retro-btn-main" href="{{ '/lab/' | relative_url }}#doe-corp-hq">Look around the office</a></p>
-  </div>
-</section>
-
-{% assign ep = site.awarebyte | where: "status", "published" | sort: "number" | last %}{% if ep %}
-<section class="home-section" aria-labelledby="home-ab-title">
-  <h2 class="section-heading" id="home-ab-title"><span class="section-no" aria-hidden="true">04</span><span class="prompt-sign" aria-hidden="true">$</span> ./awarebyte --play</h2>
+{% assign eps = site.awarebyte | where: "status", "published" | sort: "number" | reverse %}{% assign ep = eps | first %}{% if ep %}
+<section class="front-aware" aria-labelledby="front-aware-title">
+  <header class="front-head"><h2 id="front-aware-title">Security awareness</h2><p class="front-cmd" aria-hidden="true"><span class="prompt-sign">$</span> ./awarebyte --play</p></header>
   <div class="home-ab">
     <img src="{{ ep.preview | default: ep.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" />
     <div>
       <p class="home-ab-mark">{% include awarebyte/wordmark.html id="home" %}<span>{{ site.data.awarebyte.tagline }}</span></p>
       <h3>{{ ep.title }}</h3>
       <p>{{ ep.description }}</p>
-      <p class="home-ab-go"><a class="home-ab-watch" href="{{ ep.url | relative_url }}" aria-label="Watch {{ ep.title | escape }}">Watch the episode</a> <span>{{ ep.topic }}, {{ ep.duration }} minutes</span></p>
+      <p class="home-ab-go"><a class="home-ab-watch" href="{{ ep.url | relative_url }}">Watch the episode<span class="sr-only">: {{ ep.title | escape }}</span></a> <span>{{ ep.topic }}, {{ ep.duration }} minutes</span></p>
     </div>
   </div>
+  {% if eps.size > 1 %}<ul class="eps" aria-label="Earlier episodes">{% for e in eps offset: 1 limit: 5 %}
+    <li><a href="{{ e.url | relative_url }}">{{ e.title }}</a> <span>{{ e.topic }}, {{ e.duration }} minutes</span></li>{% endfor %}
+  </ul>{% endif %}
 </section>
 {% endif %}
 
-<section class="home-section" aria-labelledby="latest" id="posts">
-  <h2 class="section-heading" id="latest"><span class="section-no" aria-hidden="true">05</span><span class="prompt-sign" aria-hidden="true">$</span> ls ~/posts --recent</h2>
-  {% if site.posts.size == 0 %}<p class="empty-state">Nothing here yet &mdash; check back soon.</p>{% endif %}
-  <div class="home-index">
-  <div>
-  <ul class="post-list home-latest">
-    {% for post in latest limit: 4 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}{% if post.subtitle %} <span>{{ post.subtitle }}</span>{% endif %}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time></li>
-    {% endfor %}
-  </ul>
-  <p class="home-all"><a class="read-more" href="{{ '/posts/' | relative_url }}">See all {{ site.posts.size }} posts &rarr;</a></p>
-  </div>
-  {% include home-press.html %}
-  </div>
-</section>
+<div class="front-end">
+  <section class="editor" aria-labelledby="intro-title">
+    <figure class="intro-portrait">
+      <div class="ip">
+        <img src="{{ '/images/home-jane.webp' | relative_url }}" alt="Jane, in a black polo neck with her arms folded, standing at a desk beside her lab rack. A small orange robot sits on top of the rack." width="880" height="880" loading="lazy" />
+        <span class="ip-eyes ip-glance" aria-hidden="true"></span><span class="ip-eyes ip-blink" aria-hidden="true"></span>
+        <span class="ip-glow" aria-hidden="true"></span><i class="ip-led" aria-hidden="true"></i><i class="ip-led" aria-hidden="true"></i><i class="ip-led" aria-hidden="true"></i><i class="ip-led" aria-hidden="true"></i>
+      </div>
+    </figure>
+    <div class="editor-text">
+      <p class="intro-prompt" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ whoami</p>
+      <h2 id="intro-title"><span class="prompt-sign" aria-hidden="true">&gt;</span> jane<button type="button" class="cursor sudo" id="sudo" aria-label="Run sudo">_</button></h2>
+      <p class="intro-role" id="tagline" aria-live="polite">{{ site.role }}</p>
+      <p class="intro-prompt intro-cmd" aria-hidden="true"><span class="prompt-user">jane@doecorp</span>:~$ <span id="typed">{{ site.intro_command }}</span><span class="type-caret" id="typeCaret" hidden>&#9612;</span></p>
+      {% for p in home.intro %}<p>{{ p }}</p>
+      {% endfor %}<p><a href="{{ '/about/' | relative_url }}">More about me</a></p>
+    </div>
+  </section>
 
+  <aside class="notice" aria-labelledby="notice-title">
+    <p class="notice-top">A notice from the business side</p>
+    <a class="notice-logo" id="notice-title" href="{{ site.awarebyte_base }}/" aria-label="AwareByte for Business">{% include awarebyte-business/logo.html %}</a>
+    <p class="notice-line">Human security. Rethought.</p>
+    <p>{{ home.business.about }}</p>
+    <p>{{ home.business.now }} {{ home.business.next }}</p>
+    <p class="notice-go"><a href="{{ site.awarebyte_base }}/">AwareByte for Business</a></p>
+  </aside>
+</div>
 <script>
   // Easter egg: try to sudo
   (function () {
@@ -127,8 +162,16 @@ layout: default
     if (!el || !caret) return;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = false;
-    try { seen = sessionStorage.getItem('typed') === '1'; sessionStorage.setItem('typed', '1'); } catch (e) {}
-    if (still || seen) return;
+    try { seen = sessionStorage.getItem('typed') === '1'; } catch (e) {}
+    if (still || seen || !window.IntersectionObserver) return;
+    var watch = new IntersectionObserver(function (hits) {   // it's near the end of the page, so wait until somebody's looking
+      if (!hits[0].isIntersecting) return;
+      watch.disconnect();
+      try { sessionStorage.setItem('typed', '1'); } catch (e) {}
+      type();
+    });
+    watch.observe(el);
+    function type() {
     var text = el.textContent, i = 0, line = el.parentNode;
     line.style.minHeight = line.offsetHeight + 'px';   // it can take two lines on a phone, so keep the room while it types
     el.textContent = '';
@@ -141,5 +184,6 @@ layout: default
         setTimeout(function () { caret.hidden = true; }, 700);
       }
     })();
+    }
   })();
 </script>

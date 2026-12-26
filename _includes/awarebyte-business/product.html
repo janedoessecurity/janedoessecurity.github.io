@@ -1,0 +1,30 @@
+{%- comment -%} The product interface concept. It's a picture made of HTML: nothing in it works, so it's described once and hidden from assistive technology. No figures, because there aren't any. {%- endcomment -%}
+<figure class="app-fig">
+<div class="app" role="img" aria-label="Design concept for a campaign screen. A threat briefing about a changed bank account leads to a simulated email from a supplier, then to a short lesson that names the organisation's own reporting team.">
+  <div class="app-side" aria-hidden="true">
+    {% include awarebyte-business/logo.html part="symbol" %}
+    <span>Briefings</span><span class="is-on">Campaigns</span><span>Templates</span><span>Reporting</span><span>Library</span>
+  </div>
+  <div class="app-main" aria-hidden="true">
+    <div class="app-bar"><div><small>Campaign</small><b>The supplier&rsquo;s new bank details</b></div><span class="app-chip">Draft</span></div>
+    <div class="app-steps">
+      <div class="app-card">
+        <small>1. Briefing</small><b>Why this works</b>
+        <p>The request arrives in a real conversation, from a person the finance team already knows. Nothing about it looks unusual.</p>
+        <dl><div><dt>Relies on</dt><dd>Trust and routine</dd></div><div><dt>Aimed at</dt><dd>Finance, purchasing</dd></div></dl>
+      </div>
+      <div class="app-card app-mail">
+        <small>2. Simulation</small><b>Updated remittance details</b>
+        <p class="app-from"><i></i><span>Accounts, Harlow Print<br><em>harlow-print.example</em></span></p>
+        <p>Hi, we&rsquo;ve moved banks this month. Could you use the attached details for <mark>invoice 0417</mark>? Happy to chat if that&rsquo;s easier.</p>
+      </div>
+      <div class="app-card app-learn">
+        <small>3. Follow-up</small><b>Ring the number you already have</b>
+        <p>At <mark>Ashford &amp; Finch</mark>, changes to bank details are always confirmed by phone. If something feels off, tell <mark>the IT &amp; Security team</mark>. Early is better than certain.</p>
+        <span class="app-btn">Preview lesson</span>
+      </div>
+    </div>
+    <p class="app-key"><mark>Highlighted</mark> words come from the organisation&rsquo;s own settings.</p>
+  </div>
+</div>
+</figure>

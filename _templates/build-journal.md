@@ -4,6 +4,7 @@ title: "TITLE"
 subtitle: "TODO the hook, or delete this line"
 date: DATE
 type: build-journal
+desk: lab   # threat-research, identity, human-risk or lab
 label: TODO tested, simulated, designed or planned
 # updated: 2027-01-31          # only after a real change
 description: "TODO one or two full sentences, for cards and link previews"

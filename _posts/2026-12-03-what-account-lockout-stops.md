@@ -3,6 +3,7 @@ layout: post
 title: "What Account Lockout Really Stops"
 subtitle: "It kills the guessing. The spray walks straight past it."
 date: 2026-12-03
+desk: identity
 type: experiment
 label: tested
 phase: Defend

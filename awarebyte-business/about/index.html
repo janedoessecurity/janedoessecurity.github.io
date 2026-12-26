@@ -1,11 +1,10 @@
 ---
 layout: awarebyte-business
-permalink: /awarebyte-business/about/
 sitemap: false
 nav_active: about
 ab_title: "About — AwareByte"
 description: "AwareByte is built by Jane, a practising security engineer with a CISSP and an MSc in Cyber Security Management, working where threat research meets human behaviour. In development."
-page_css: /awarebyte-business/landing.css
+page_css: landing.css
 ---
 
 <!-- Intro -->
@@ -14,7 +13,7 @@ page_css: /awarebyte-business/landing.css
     <span class="pill pill-dev pill-dot">In development</span>
     <p class="eyebrow">About</p>
     <h1 class="about-h1">Security, explained by someone who actually does it.</h1>
-    <p class="section-lede">AwareByte is an independent security awareness business, built and run by one security engineer — with reusable craft behind it, so good work can reach organisations that could never justify an enterprise platform.</p>
+    <p class="section-lede">AwareByte is an independent human security company in the making, built by one practising security engineer. The research comes first, and the product follows from it.</p>
   </div>
 </section>
 
@@ -22,8 +21,8 @@ page_css: /awarebyte-business/landing.css
 <section class="band band-wash">
   <div class="wrap about-founder">
     <div class="about-card">
-      <div class="about-monogram" aria-hidden="true">
-        <svg class="byte-mark" viewBox="0 0 32 32"><rect class="bit" x="0.4" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="8.8" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="17.2" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit-on" x="25.6" y="8.8" width="6" height="6" rx="1.6"/><rect class="bit" x="0.4" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="8.8" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="17.2" y="17.2" width="6" height="6" rx="1.6"/><rect class="bit" x="25.6" y="17.2" width="6" height="6" rx="1.6"/></svg>
+      <div class="about-monogram on-light" aria-hidden="true">
+        {% include awarebyte-business/logo.html part="symbol" %}
       </div>
       <p class="about-name">Jane</p>
       <p class="about-role">Founder &amp; security engineer</p>
@@ -81,8 +80,8 @@ page_css: /awarebyte-business/landing.css
     <h2 class="section-title" style="margin-inline:auto">Early days, by design.</h2>
     <p class="section-lede" style="margin-inline:auto">AwareByte is in active development, built in the open alongside <a href="/">Jane Does Security</a>. There are no customers or published research yet — this site shows where it's heading, with everything demonstrated on fictional data.</p>
     <div class="hero-cta" style="justify-content:center">
-      <a class="btn btn-primary" href="/awarebyte-business/studio/">Explore AwareByte Studio</a>
-      <a class="btn btn-ghost" href="/awarebyte-business/research/">Read the research</a>
+      <a class="btn btn-primary" href="{{ site.awarebyte_base }}/studio/">Explore AwareByte Studio</a>
+      <a class="btn btn-ghost" href="{{ site.awarebyte_base }}/research/">Read the research</a>
     </div>
   </div>
 </section>

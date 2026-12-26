@@ -1,8 +1,20 @@
-# The words and choices on the homepage.
-# intro: the paragraphs under my name. HTML is fine
-# lab: the big lab section. `post` is the article that explains the whole project. Keep `built` true to what's really running.
-# selected: up to three posts under "selected research", in this order
-# summaries: a line or two for each of them. Keep them true to the post. Without one, the card shows the post's `result:`
+# The words and choices on the front page.
+# lead: the main story. Any post; leave `post:` out and it's the newest one. The picture is optional, and should come from the article
+# intro: the paragraphs beside my picture. HTML is fine
+# lab: the rack window. `post` is the article that explains the whole project. Keep `built` true to what's really running
+# pictures: a photo for an article when it leads its desk
+# summaries: a line or two for an article, used instead of its subtitle. Keep them true to the post
+# business: the notice about AwareByte for Business. Say what exists and what's planned, and nothing else
+# Everything else fills itself in: the desks from each post's `desk:`, the lab notes from _data/lab.yml, the newspaper and the episodes
+lead:
+  post: /watching-sign-ins-password-spray/
+  image: /images/doe-corp-screen-desk.jpg
+  width: 1600
+  height: 1205
+  alt: "A silver 10-inch rack on a wooden desk, lit purple from inside. The wide screen at the top shows a pixel-art office in the middle of an alert."
+  caption: "One Pi, one odd little screen, and a receptionist who notices."
+pictures:
+  /is-your-kill-switch-safe-to-press/: { src: /images/lab-buttons-1200.jpg, small: /images/lab-buttons-640.jpg, width: 1200, height: 1180, alt: "Two mushroom-shaped emergency stop buttons, wired up on a desk for the lab." }
 intro:
   - "I&rsquo;m Jane, a security engineer with a particular interest in how things work, how they fail and what we can learn from both."
   - "I&rsquo;m building <b>Doe Corp</b>, a fictional company running on real infrastructure, where I simulate attacks, investigate incidents and put security controls to the test."
@@ -16,11 +28,11 @@ hq:
   title: "Step inside Doe Corp"
   about:
     - "Meet the people in the office, look at the infrastructure behind their working day, or visit Jane&rsquo;s Office to see what I&rsquo;m building. The printer is temperamental."
-selected:
-  - /watching-sign-ins-password-spray/
-  - /what-account-lockout-stops/
-  - /is-your-kill-switch-safe-to-press/
 summaries:
   /watching-sign-ins-password-spray/: "Six accounts. One failed attempt each. Why my original detection rule missed them all."
   /what-account-lockout-stops/: "Five failed attempts triggered a lockout. A password spray never did."
   /is-your-kill-switch-safe-to-press/: "Chernobyl&rsquo;s emergency shutdown mechanism likely made things worse. Could your security controls do the same?"
+business:
+  about: "The research here is the start of something else: awareness material for workplaces that keeps up with the way people are really targeted. It&rsquo;s in development, and there&rsquo;s nothing to buy yet."
+  now: "You can try a demo that personalises a storyboard about reporting an incident."
+  next: "Phishing simulation templates, campaigns and refreshed resources are planned."

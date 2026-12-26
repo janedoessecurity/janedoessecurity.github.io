@@ -1,12 +1,12 @@
 {
-  "name": "JaneDoesSecurity",
+  "name": "Jane Does Security",
   "short_name": "JaneDoesSec",
-  "description": "Security engineer building, attacking and defending a homelab company, written up as I go.",
+  "description": "An independent cybersecurity publication by a practising security engineer.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0C0A12",
-  "theme_color": "#0C0A12",
+  "background_color": "#F7F2E7",
+  "theme_color": "#F7F2E7",
   "icons": [
     { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
