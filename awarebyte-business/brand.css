@@ -141,7 +141,7 @@ strong { color: var(--ink); font-weight: 600; }
 .ab-nav a { color: var(--lavender-soft); text-decoration: none; font-size: .98rem; font-weight: 500; white-space: nowrap; }
 .ab-nav a:hover { color: #fff; }
 .ab-nav a[aria-current="page"] { color: #fff; box-shadow: 0 6px 0 -4px var(--accent); }
-.ab-head .btn { padding: .65rem 1.1rem; min-height: 42px; font-size: .95rem; font-weight: 600; }
+.ab-head .btn { padding: .65rem 1.1rem; min-height: 44px; font-size: .95rem; font-weight: 600; }
 .ab-nav-toggle { display: none; margin-left: auto; width: 44px; height: 44px; padding: 10px; background: none; border: 0; cursor: pointer; flex-direction: column; justify-content: center; gap: 8px; }
 .ab-nav-toggle span { display: block; height: 3px; background: #fff; transition: transform .2s ease; }
 .ab-nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }

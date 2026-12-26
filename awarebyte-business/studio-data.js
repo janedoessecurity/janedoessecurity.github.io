@@ -1,6 +1,6 @@
 /* ============================================================================
    AwareByte Studio — catalogue data (fictional / illustrative)
-   Twelve educational video templates. Prices are exploratory hypotheses.
+   Twelve educational film templates. One has a working demo (flagship: true); the rest are planned.
    GLYPHS: an original, consistent icon set (no padlocks, shields or hoodies).
    ========================================================================== */
 window.AWAREBYTE_STUDIO = (function () {
@@ -99,5 +99,5 @@ window.AWAREBYTE_STUDIO = (function () {
       editions:EDITIONS },
   ];
 
-  return { videos, glyphs: G, editions: EDITIONS, formats: FORMATS, priceFrom: 199 };
+  return { videos, glyphs: G, editions: EDITIONS, formats: FORMATS };
 })();

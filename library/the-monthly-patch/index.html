@@ -27,8 +27,10 @@ wide: true
     <ul class="mp-covers">{% endif %}
       <li><a href="{{ i.url | relative_url }}"><img src="{{ i.cover | relative_url }}" width="900" height="1273" alt="" loading="lazy" /><b>{{ i.edition }}</b><span>No. {{ i.number }}, {{ i.month_name }}</span></a></li>{% endfor %}</ul>
   </div>{% endif %}
+  <p class="mp-follow"><a href="{{ '/library/the-monthly-patch/feed.xml' | relative_url }}">Follow new issues by RSS</a>. The Monthly Patch is independent: nobody pays to be in it, and it isn&rsquo;t written to sell anything.</p>
 </article>
 {% else %}<div class="mp-room">
   <nav class="mp-tools" aria-label="The Monthly Patch"><a class="mp-back" href="{{ '/library/' | relative_url }}#periodicals">&larr; Back to the Library</a></nav>
   {% include monthly-patch-launch.html %}
+  <p class="mp-follow mp-notes"><a href="{{ '/library/the-monthly-patch/feed.xml' | relative_url }}">Follow new issues by RSS</a>, and the first one will find you.</p>
 </div>{% endif %}

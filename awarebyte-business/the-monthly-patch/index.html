@@ -1,12 +1,18 @@
 ---
 layout: awarebyte-business
 sitemap: false
-nav_active: 
-ab_title: "The Monthly Patch — in development"
-description: "The Monthly Patch is coming. Part of AwareByte, an independent human security company in development."
+ab_title: "The Monthly Patch"
+description: "The Monthly Patch is an independent monthly paper from Jane Does Security. It isn't part of AwareByte."
 page_css: landing.css
-soon_kicker: "The Monthly Patch"
-soon_title: "The Monthly Patch is coming"
-soon_body: "A free, independent monthly cybersecurity publication for research, practical advice and a little British wit. No editions have been published yet."
 ---
-{% include awarebyte-business/soon.html %}
+{%- comment -%} The Monthly Patch belongs to the publication, not the business. This page only says so, and points to it. {%- endcomment -%}
+<section class="band band-paper soon">
+  <div class="wrap wrap-narrow center">
+    <p class="eyebrow" style="justify-content:center">The Monthly Patch</p>
+    <h1 class="about-h1">Independent, and staying that way</h1>
+    <p class="section-lede" style="margin-inline:auto">The Monthly Patch is a one-page monthly paper published by Jane Does Security. AwareByte reads it, and sometimes builds a resource on research that first appeared there. When that happens, the paper says so. Nobody pays to be in it.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn btn-primary" href="{{ site.awarebyte_parent }}/library/the-monthly-patch/">Read The Monthly Patch</a>
+    </div>
+  </div>
+</section>

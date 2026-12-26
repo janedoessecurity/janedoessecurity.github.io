@@ -110,6 +110,7 @@
 .kicker { margin: 0 0 10px; font: 600 16px/1.3 $sans; color: $accent; a { color: inherit; } a:hover { text-decoration: underline; text-underline-offset: 3px; } span { margin-left: 12px; padding-left: 12px; border-left: 1px solid $border; font-weight: 400; color: $textSecondary; } }
 .standfirst { margin: 0; font: 400 clamp(20px, 2vw, 25px)/1.36 $serif; color: $textSecondary; text-wrap: pretty; }
 .story-meta { margin: 12px 0 0; font: 400 14.5px/1.5 $sans; color: $textMuted; > * { display: inline-block; white-space: nowrap; } > * + * { margin-left: 9px; padding-left: 10px; border-left: 1px solid $border; } .retro-tag { border-left: 0; padding: 0 8px; font-size: 12.5px; } }
+.story-by { color: $text; font-weight: 600; }
 .front-all { margin: 22px 0 0; }
 :is(.front-all, .notes, .home-press, .editor-text) a:not(.home-press-paper) { text-decoration: underline; text-decoration-color: var(--accent-underline); text-underline-offset: 3px; }
 
@@ -333,6 +334,7 @@
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .post :is(.series-nav, .post-takeaways) { border-radius: 0; }
+.post-business p { font-size: 18px; a { text-decoration: underline; text-decoration-color: var(--accent-underline); text-underline-offset: 3px; } }
 .post-extra { font-family: $serif; h2 { @include headline(27px); padding-top: 12px; border-top: 3px solid $text; } li, li span { font-size: 18px; } }
 .post-takeaways h2 { border-top: 0; padding-top: 0; }
 

@@ -17,7 +17,6 @@
       ${doe ? '<span class="poster-cast" aria-hidden="true"><i></i><i></i><i></i></span>' : ""}
       <span class="poster-dur">${v.mins} min</span>
       <span class="poster-ed">${doe ? "Doe Corp" : "Professional"}</span>
-      <span class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
     </div>`;
   }
 
@@ -25,16 +24,17 @@
   function card(v) {
     return `<article class="vcard"${v.flagship ? ' data-flag="1"' : ""}>
       <button type="button" class="vcard-poster" data-open="${v.id}" aria-label="View details: ${esc(v.title)}">
-        ${poster(v)}${v.flagship ? '<span class="vcard-flag">Flagship</span>' : ""}
+        ${poster(v)}
       </button>
       <div class="vcard-body">
         <span class="vcard-topic">${esc(v.topic)}</span>
         <h3>${esc(v.title)}</h3>
         <p>${esc(v.blurb)}</p>
-        <p class="vcard-meta">${esc(v.audience)} &middot; ${v.mins} min &middot; from £${S.priceFrom}</p>
+        <p class="vcard-meta">${esc(v.audience)} &middot; about ${v.mins} min</p>
+        <p class="status${v.flagship ? " is-here" : ""}">${v.flagship ? "Demo you can try" : "Planned"}</p>
         <div class="vcard-actions">
-          <button type="button" class="btn btn-ghost btn-sm" data-open="${v.id}">View details</button>
-          <a class="btn btn-primary btn-sm" href="${BASE}/studio/customise/">${v.flagship ? "Personalise" : "Try the demo"}</a>
+          ${v.flagship ? `<a class="btn btn-primary btn-sm" href="${BASE}/studio/customise/">Personalise it</a>` : ""}
+          <button type="button" class="btn btn-ghost btn-sm" data-open="${v.id}">What it covers</button>
         </div>
       </div>
     </article>`;
@@ -58,7 +58,7 @@
   function render() {
     const list = current();
     grid.innerHTML = list.map(card).join("");
-    count.textContent = `${list.length} of ${S.videos.length} videos`;
+    count.textContent = `${list.length} of ${S.videos.length} templates`;
     empty.hidden = list.length > 0;
     grid.hidden = list.length === 0;
   }
@@ -77,8 +77,8 @@
         <p class="vm-blurb">${esc(v.blurb)}</p>
         <dl class="vm-facts">
           <div><dt>Audience</dt><dd>${esc(v.audience)}</dd></div>
-          <div><dt>Duration</dt><dd>${v.mins} minutes</dd></div>
-          <div><dt>From</dt><dd>£${S.priceFrom} <span class="price-fine">· exploratory</span></dd></div>
+          <div><dt>Length</dt><dd>About ${v.mins} minutes</dd></div>
+          <div><dt>Status</dt><dd>${v.flagship ? "Demo you can try" : "Planned"}</dd></div>
           <div><dt>Editions</dt><dd>${v.editions.join(" · ")}</dd></div>
         </dl>
         <h4>Learning objectives</h4>
@@ -88,7 +88,7 @@
         <h4>Delivery formats <span class="planned-key"><span class="planned-dot"></span>planned</span></h4>
         <div class="vm-chips vm-chips-muted">${S.formats.map(f => `<span>${esc(f)}</span>`).join("")}</div>
         <div class="vm-actions">
-          <a class="btn btn-primary" href="${BASE}/studio/customise/">${v.flagship ? "Personalise this video" : "Try the personalisation demo"}</a>
+          <a class="btn btn-primary" href="${BASE}/studio/customise/">${v.flagship ? "Personalise it" : "Try the demo with the reporting film"}</a>
           <button type="button" class="btn btn-ghost" data-close>Close</button>
         </div>
       </div>`;
@@ -114,7 +114,14 @@
       render();
     }
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+  document.addEventListener("keydown", e => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") return closeModal();
+    if (e.key !== "Tab") return;
+    const f = [...modal.querySelectorAll("a[href], button")], first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   ["#f-topic", "#f-audience", "#f-duration"].forEach(s => $(s).addEventListener("change", render));
   $("#f-clear").addEventListener("click", () => { $("#f-topic").value = ""; $("#f-audience").value = ""; $("#f-duration").value = ""; render(); });
   $("#cat-reset").addEventListener("click", () => { $("#f-clear").click(); });

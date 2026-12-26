@@ -2,141 +2,145 @@
 layout: awarebyte-business
 sitemap: false
 nav_active: studio
-ab_title: "Personalise a video — AwareByte Studio"
-description: "An interactive demonstration: personalise the educational video 'How to report a security incident' to a fictional organisation and preview the storyboard live. Nothing is submitted or stored."
+ab_title: "Personalise a storyboard. AwareByte Studio"
+description: "A working demonstration: personalise the storyboard for 'How to report a security incident' with an organisation's own name, colour, team and reporting channels. Nothing you type leaves the page."
 page_css: studio.css
+body_class: cz-page
 ---
-
-<section class="band band-paper cz-top">
+{%- comment -%}
+  The Studio demo. Everything on this page works in the browser and nothing is sent anywhere.
+  The scenes are drawn by customise.js. What isn't built yet is listed under "Planned", with no controls.
+{%- endcomment -%}
+<section class="band-dark cz-top">
   <div class="wrap">
-    <a class="cz-back" href="{{ site.awarebyte_base }}/studio/">&larr; Back to the catalogue</a>
-    <span class="demo-flag">Demonstration — nothing is sent or stored</span>
-    <p class="eyebrow" style="margin-top:1rem">Personalisation studio</p>
-    <h1 class="cz-h1">How to report a security incident</h1>
-    <ol class="cz-steps" aria-label="Steps">
-      <li class="done">Choose your video</li>
-      <li data-go="style">Select your style</li>
-      <li data-go="personalise" class="now">Personalise</li>
-      <li data-go="review">Review storyboard</li>
-      <li data-go="request">Request production</li>
-    </ol>
+    <p class="cz-back"><a href="{{ site.awarebyte_base }}/studio/"><span aria-hidden="true">&larr;</span> Studio</a></p>
+    <h1>Make it about your organisation.</h1>
+    <p class="cz-lede">This is the storyboard for a short film, <b>How to report a security incident</b>. Change the details and every scene changes with you.</p>
+    <p class="status is-here">Working demo. Nothing you type leaves this page.</p>
+    <nav aria-label="Steps">
+      <ol class="cz-steps" id="cz-steps">
+        <li><a href="#style" aria-current="step"><b>1</b> Choose a style</a></li>
+        <li><a href="#details"><b>2</b> Add your details</a></li>
+        <li><a href="#review"><b>3</b> Review the storyboard</a></li>
+      </ol>
+    </nav>
   </div>
 </section>
 
-<section class="band band-wash cz-main">
+<section class="band cz-main">
   <div class="wrap cz-grid">
 
-    <!-- Controls -->
-    <form class="cz-controls" id="cz-form" autocomplete="off">
-      <fieldset class="cz-card" id="style">
-        <legend>Presentation style</legend>
-        <div class="seg" role="group" aria-label="Presentation style">
-          <button type="button" data-style="Professional" class="is-on">Professional</button>
-          <button type="button" data-style="Doe Corp">Doe Corp</button>
+    <form class="cz-controls" id="cz-form" autocomplete="off" onsubmit="return false">
+      <fieldset class="cz-set" id="style">
+        <legend><span>1</span> Choose a style</legend>
+        <div class="seg" id="c-style">
+          <label><input type="radio" name="style" value="Professional" checked><span>Professional</span></label>
+          <label><input type="radio" name="style" value="Doe Corp"><span>Doe Corp</span></label>
         </div>
-        <p class="cz-hint" id="style-hint">Clean, contemporary corporate instruction.</p>
+        <p class="cz-hint" id="style-hint">Clear instruction in your own colours.</p>
       </fieldset>
 
-      <fieldset class="cz-card" id="personalise">
-        <legend>Your organisation</legend>
-        <label class="cz-field">Organisation name
-          <input type="text" id="c-org" value="Ashford &amp; Finch Accountants" maxlength="48">
-        </label>
+      <fieldset class="cz-set" id="details">
+        <legend><span>2</span> Add your details</legend>
 
-        <span class="cz-label">Brand colour</span>
-        <div class="swatches" id="c-colours" role="group" aria-label="Brand colour"></div>
+        <h3 class="cz-sub">Your organisation</h3>
+        <label class="cz-field" for="c-org">Organisation name</label>
+        <input type="text" id="c-org" value="Ashford &amp; Finch Accountants" maxlength="48">
 
-        <span class="cz-label">Logo</span>
-        <div class="seg seg-sm" id="c-logo" role="group" aria-label="Logo style">
-          <button type="button" data-logo="monogram" class="is-on">Monogram</button>
-          <button type="button" data-logo="wordmark">Wordmark</button>
-          <button type="button" data-logo="none">None</button>
-        </div>
-      </fieldset>
+        <fieldset class="cz-group">
+          <legend>Brand colour</legend>
+          <div class="swatches" id="c-colours"></div>
+        </fieldset>
 
-      <fieldset class="cz-card">
-        <legend>Reporting</legend>
-        <label class="cz-field">Security team name
-          <input type="text" id="c-team" value="the IT &amp; Security team" maxlength="40">
-        </label>
-        <label class="cz-field">What you call it
-          <input type="text" id="c-term" value="security incident" maxlength="32">
-        </label>
-        <span class="cz-label">Reporting channels</span>
-        <div class="checks" id="c-channels"></div>
-        <label class="cz-field">Who to contact
-          <input type="text" id="c-contact" value="security@ashfordfinch.example" maxlength="48">
-          <small>Fictional address — for demonstration.</small>
-        </label>
-      </fieldset>
+        <fieldset class="cz-group">
+          <legend>Logo</legend>
+          <div class="seg seg-sm" id="c-logo">
+            <label><input type="radio" name="logo" value="monogram" checked><span>Initials</span></label>
+            <label><input type="radio" name="logo" value="wordmark"><span>Name</span></label>
+            <label><input type="radio" name="logo" value="none"><span>None</span></label>
+          </div>
+        </fieldset>
 
-      <fieldset class="cz-card">
-        <legend>Words</legend>
-        <label class="cz-field">Opening message
-          <input type="text" id="c-intro" value="Keeping Ashford &amp; Finch safe is everyone's job." maxlength="80">
-        </label>
-        <label class="cz-field">Closing message
-          <input type="text" id="c-closing" value="Thank you for helping keep us secure." maxlength="80">
-        </label>
-      </fieldset>
+        <h3 class="cz-sub">How people report</h3>
+        <label class="cz-field" for="c-team">Who they tell</label>
+        <input type="text" id="c-team" value="the IT &amp; Security team" maxlength="40">
 
-      <fieldset class="cz-card">
-        <legend>Delivery</legend>
-        <label class="cz-field">Narration
-          <select id="c-narration"><option>Warm</option><option>Neutral &amp; clear</option><option>Upbeat</option></select>
-        </label>
-        <label class="cz-check-inline"><input type="checkbox" id="c-subs" checked> Show subtitles</label>
+        <label class="cz-field" for="c-term">What you call it</label>
+        <input type="text" id="c-term" value="security incident" maxlength="32" aria-describedby="c-term-h">
+        <p class="cz-hint" id="c-term-h">Some places say &ldquo;security concern&rdquo; or &ldquo;cyber incident&rdquo;.</p>
+
+        <fieldset class="cz-group">
+          <legend>Reporting channels</legend>
+          <div class="checks" id="c-channels"></div>
+        </fieldset>
+
+        <label class="cz-field" for="c-contact">Address or number</label>
+        <input type="text" id="c-contact" value="security@ashfordfinch.example" maxlength="48" aria-describedby="c-contact-h">
+        <p class="cz-hint" id="c-contact-h">The example organisation is made up.</p>
+
+        <h3 class="cz-sub">Your words</h3>
+        <label class="cz-field" for="c-intro">Opening line</label>
+        <input type="text" id="c-intro" value="Keeping Ashford &amp; Finch safe is everyone's job." maxlength="80">
+
+        <label class="cz-field" for="c-closing">Closing line</label>
+        <input type="text" id="c-closing" value="Thank you for helping keep us secure." maxlength="80">
+
+        <label class="chk cz-subs-toggle"><input type="checkbox" id="c-subs" checked> Show the narration under each scene</label>
+
+        <p class="cz-reset"><button type="button" class="linkish" id="cz-reset">Start again with the example</button></p>
       </fieldset>
     </form>
 
-    <!-- Live preview -->
-    <div class="cz-preview">
+    <div class="cz-preview" id="cz-preview">
       <div class="cz-player" id="cz-player">
-        <div class="cz-screen" id="pv-screen" role="img" aria-label="Storyboard preview"></div>
-        <div class="cz-subs" id="pv-caption" aria-live="polite"></div>
+        <div class="cz-screen" id="pv-screen"></div>
+        <p class="cz-subs" id="pv-caption"></p>
       </div>
       <div class="cz-transport">
-        <button type="button" id="pv-prev" class="cz-tbtn" aria-label="Previous scene">&#8249;</button>
-        <button type="button" id="pv-play" class="cz-tbtn cz-play" aria-label="Play">&#9654;</button>
-        <button type="button" id="pv-next" class="cz-tbtn" aria-label="Next scene">&#8250;</button>
-        <div class="cz-timeline" id="pv-timeline" role="tablist" aria-label="Scenes"></div>
+        <button type="button" id="pv-prev" class="cz-tbtn" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="pv-play" class="cz-tbtn cz-play" aria-label="Play the scenes in turn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button type="button" id="pv-next" class="cz-tbtn" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="cz-timeline" id="pv-timeline" role="group" aria-label="Scenes"></div>
       </div>
-      <p class="cz-preview-note">A live storyboard preview. The finished video is produced by hand from this template.</p>
+      <p class="sr-only" id="pv-status" role="status"></p>
     </div>
   </div>
 </section>
 
-<!-- Review storyboard -->
-<section class="band band-paper" id="review">
+<section class="band band-rule" id="review">
   <div class="wrap">
-    <p class="eyebrow">Review your storyboard</p>
-    <h2 class="section-title">Every scene, as you've personalised it.</h2>
-    <p class="section-lede">This is what we'd produce. Happy with it? The next step is a simple request — and a real conversation.</p>
-    <div class="sb-grid" id="sb-grid"></div>
-    <div class="sb-cta" id="request">
-      <div>
-        <h3>Ready to request production?</h3>
-        <p>Indicative price for this video: <strong>from £199</strong> <span class="price-fine">· exploratory</span>. We'd confirm the details with you before any work begins.</p>
+    <h2 class="section-title cz-review-title"><span class="cz-num">3</span> Review the storyboard</h2>
+    <p class="section-lede">All six scenes, as you&rsquo;ve set them. A storyboard is the plan for a film: the finished one would be animated and narrated from this.</p>
+    <ol class="sb-grid" id="sb-grid"></ol>
+
+    <div class="brief" data-email="{{ site.footer-links.email }}">
+      <div class="brief-text">
+        <h3>Your brief</h3>
+        <p>These are the choices you made. If this is close to something your organisation needs, send it over and tell me what&rsquo;s missing. It opens your own email, so you see exactly what&rsquo;s sent.</p>
+        <p class="brief-go">
+          <a class="btn btn-primary" id="brief-mail" href="mailto:{{ site.footer-links.email }}?subject=AwareByte%20Studio">Email this brief</a>
+          <button type="button" class="btn btn-ghost" id="brief-copy">Copy it</button>
+          <span class="brief-done" id="brief-done" role="status"></span>
+        </p>
       </div>
-      <button type="button" class="btn btn-primary" id="cz-request">Request production</button>
+      <dl class="brief-list" id="brief-list"></dl>
     </div>
   </div>
 </section>
 
-<!-- Request (non-submitting) modal -->
-<div class="modal" id="rmodal" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-box modal-box-sm" role="dialog" aria-modal="true" aria-labelledby="rmodal-title">
-    <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
-    <div class="modal-body modal-body-pad">
-      <span class="demo-flag">Demonstration</span>
-      <h2 id="rmodal-title">This is where a request would begin.</h2>
-      <p>In the live service, this would start a short conversation to confirm your brief — no account, no payment taken here. For now, nothing has been sent or stored.</p>
-      <h4>Your demonstration brief</h4>
-      <dl class="rsum" id="rsum"></dl>
-      <button type="button" class="btn btn-ghost" data-close>Close</button>
+<section class="band band-tint">
+  <div class="wrap cz-later">
+    <div>
+      <h2 class="section-title">What this demo doesn&rsquo;t do yet</h2>
+      <p>It draws a storyboard in your browser. It doesn&rsquo;t make a film, and it doesn&rsquo;t keep anything. These are the parts planned next, in the order they&rsquo;d be most useful.</p>
     </div>
+    <ul class="later">
+      <li><h3>Your own logo and colours</h3><p>Upload a logo and pick any brand colour, once there&rsquo;s a safe place to keep them.</p><span class="status">Planned</span></li>
+      <li><h3>More templates</h3><p>Suspicious email, a mistake you&rsquo;ve made, and a first day at work come next.</p><span class="status">Planned</span></li>
+      <li><h3>Narration styles</h3><p>A choice of voices and pace, with subtitles and a transcript.</p><span class="status">Planned</span></li>
+      <li><h3>Material to download</h3><p>A poster, a one-page guide and a note for managers that match the film.</p><span class="status">Planned</span></li>
+    </ul>
   </div>
-</div>
+</section>
 
-<script src="{{ site.awarebyte_base }}/customise.js"></script>
+<script src="{{ site.awarebyte_base }}/customise.js?v={{ site.time | date: '%s' }}"></script>

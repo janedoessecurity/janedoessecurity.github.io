@@ -12,7 +12,7 @@ front: true
     <p class="kicker">{{ desk.name | default: "Latest" }}</p>
     <h2><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h2>
     <p class="standfirst">{{ home.summaries[lead.url] | default: lead.subtitle }}</p>
-    {% include story-meta.html post=lead %}
+    {% include story-meta.html post=lead byline=true %}
     {% if home.lead.image and lead.url == home.lead.post %}<figure>
       <a href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ home.lead.image | relative_url }}" width="{{ home.lead.width }}" height="{{ home.lead.height }}" alt="" fetchpriority="high" /></a>
       <figcaption>{{ home.lead.caption }}</figcaption>
@@ -44,7 +44,7 @@ front: true
       <div>
         <h3><a href="{{ first.url | relative_url }}">{{ first.title }}</a></h3>
         <p>{{ home.summaries[first.url] | default: first.subtitle }}</p>
-        {% include story-meta.html post=first %}
+        {% include story-meta.html post=first byline=true %}
       </div>
     </article>
     {% if show.size > 1 %}<ul class="desk-more">{% for p in show offset: 1 %}
@@ -132,7 +132,7 @@ front: true
   <aside class="notice" aria-labelledby="notice-title">
     <p class="notice-top">A notice from the business side</p>
     <a class="notice-logo" id="notice-title" href="{{ site.awarebyte_base }}/" aria-label="AwareByte for Business">{% include awarebyte-business/logo.html %}</a>
-    <p class="notice-line">Human security. Rethought.</p>
+    <p class="notice-line">Security awareness. Without the friction.</p>
     <p>{{ home.business.about }}</p>
     <p>{{ home.business.now }} {{ home.business.next }}</p>
     <p class="notice-go"><a href="{{ site.awarebyte_base }}/">AwareByte for Business</a></p>

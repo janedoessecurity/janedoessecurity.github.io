@@ -6,7 +6,8 @@ published:               # filled in when you publish
 status: draft
 ---
 <!-- The Monthly Patch. One A4 page, 600 to 800 words in all.
-     Leave out any section you like: delete it, heading and all, and the page closes up.
+     There are more sections here than fit. Keep the lead story and choose four or five of the others for this month.
+     Delete the rest, heading and all, and the page closes up. The preview says when it's too long.
      Notes like this one never reach the page, or the public copy of this file.
      [1] points to a source in the list at the end. A CVE number links to its record by itself.
      Start a paragraph with "My view:" to keep opinion apart from fact. -->
@@ -33,6 +34,12 @@ TODO [2]
 
 TODO
 
+## In practice
+<!-- 45 to 90 words. What somebody running security should check or do because of the lead story. A short list is fine. -->
+### TODO
+
+TODO
+
 ## The human factor
 <!-- 75 to 100 words. -->
 ### TODO
@@ -50,6 +57,11 @@ TODO
 
 TODO
 
+## Worth reading
+<!-- Two or three things you'd recommend, each with its link and a few words on why. -->
+- [TODO](https://example.com), TODO
+- [TODO](https://example.com), TODO
+
 ## The last byte
 <!-- Optional. One line, or a picture in this folder with a caption underneath: ![what it shows](picture.svg) -->
 TODO
@@ -63,6 +75,11 @@ TODO
 ## Related
 <!-- Articles of yours to list under the web edition. Delete it if there are none. -->
 - [TODO](/posts/)
+
+## From this research
+<!-- Optional, and usually absent. One or two sentences, only when AwareByte for Business has really made something from this
+     month's research. It's shown under the web edition with a note that it's your own business. It never goes on the page or in the PDF. -->
+TODO
 
 ## Corrections
 <!-- For a later fix to this issue, or one from last month. Start each with "- ". Empty shows nothing. -->

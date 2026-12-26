@@ -275,6 +275,6 @@
 
 /* "In development" placeholder pages */
 .soon { padding-block: clamp(64px, 11vw, 140px); }
-.soon .pill { margin-bottom: 1.2rem; }
+.soon .status { margin-bottom: 1.2rem; }
 .soon-note { margin-top: 2rem; font-family: var(--mono); font-size: .8rem; color: var(--ink-3); }
 .about-monogram .ab-logo { height: auto; width: 100%; }

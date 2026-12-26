@@ -1,7 +1,7 @@
 # Site settings
 name: Jane Does Security
-description: An independent cybersecurity publication by a practising security engineer. Research and experiments on identity, threats and human risk, tested on a fictional company.
-strapline: Independent security research, tested on a company that doesn’t exist.
+description: An independent cybersecurity publication by a practising security engineer. Research and experiments on identity, threats and human risk.
+strapline: Independent cybersecurity research.
 tagline: Build. Attack. Detect. Defend.
 role: Security Engineer
 focus: Identity · Detection · Human Risk

@@ -16,7 +16,8 @@ LEADS, PICS = [5.2, 4.9, 4.6, 4.3, 4, 3.7, 3.4], [110, 92, 78, 64, 54]   # how b
 MONTHS = "January February March April May June July August September October November December".split()
 # the heading in the file: (class, the label's small print, fewest words, most words)
 SECTIONS = {"The lead story": ("lead", "", 150, 200), "Under the microscope": ("scope", "", 100, 150), "From the workbench": ("bench", "", 100, 150),
-            "The human factor": ("human", "", 75, 100), "In brief": ("brief", "", 45, 130), "Unpatched": ("opinion", "Opinion", 60, 130), "The last byte": ("byte", "", 0, 40)}
+            "In practice": ("practice", "", 45, 90), "The human factor": ("human", "", 75, 100), "In brief": ("brief", "", 45, 130), "Unpatched": ("opinion", "Opinion", 60, 130),
+            "Worth reading": ("reading", "", 25, 80), "The last byte": ("byte", "", 0, 40)}
 MARK = '<svg class="mp-mark" viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 3h33l5 5v33H3zM12 5v12h18V5zM24 7h4v8h-4zM9 22v17h26V22z"/><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 26h14v10H15z"/><path stroke-width="1.5" d="M13 28.500h4M13 33.500h4M27 28.500h4M27 33.500h4M19 24v4M25 24v4M19 34v4M25 34v4"/></g></svg>'
 class Stop(Exception): pass
 
@@ -53,7 +54,7 @@ def read(f):
     if not it.get("issue", "").isdigit(): raise Stop("issue: should be a number")
     it["no"] = f"{int(it['issue']):03d}"; body = re.sub(r"<!--.*?-->", "", m[2], flags=re.S); it["raw"] = text; it["body"] = body
     parts = re.split(r"^## +(.+?) *$", body, flags=re.M); it["sections"] = {}
-    known = {k.lower(): k for k in [*SECTIONS, "Sources", "Corrections", "Related"]}
+    known = {k.lower(): k for k in [*SECTIONS, "Sources", "Corrections", "Related", "From this research"]}
     for name, words_ in zip(parts[1::2], parts[2::2]):
         if name.lower() not in known: raise Stop(f'"## {name}" isn\'t one of the sections. They are: {", ".join(known.values())}')
         if words_.strip(): it["sections"][known[name.lower()]] = words_.strip()
@@ -88,7 +89,7 @@ def paper(it, size, byte_below=False, draft=False, lead=3.7, pic=92):
     refs = []; made = {n: article(n, it["sections"][n], it, refs) for n in SECTIONS if n in it["sections"]}; get = lambda n: made.get(n, "")
     pair = [get("Under the microscope"), get("From the workbench")]; pair = [p for p in pair if p]
     main = get("The lead story") + (f'<div class="mp-pair{" is-one" if len(pair) == 1 else ""}">{"".join(pair)}</div>' if pair else "") + (get("The last byte") if byte_below else "")
-    side = "".join(get(n) for n in ("In brief", "The human factor", "Unpatched")) + ("" if byte_below else get("The last byte"))
+    side = "".join(get(n) for n in ("In practice", "In brief", "The human factor", "Unpatched", "Worth reading")) + ("" if byte_below else get("The last byte"))
     it["refs"] = refs; src = "; ".join(f'<span>{n} <a href="#source-{n}">{html.escape(smart(s["who"]))}</a></span>' for n, s in enumerate(it["sources"], 1))
     fix = " ".join(inline(x.strip(), []) for x in re.sub(r"^- ", "", it["sections"].get("Corrections", ""), flags=re.M).split("\n") if x.strip())
     foot = (f"<b>Sources</b> {src}. " if src else "") + (f"<b>Corrections and clarifications</b> {fix} " if fix else "") + f'<b>Read online</b> <a href="{HOME}{it["month"]}/">janedoessecurity.com{HOME}{it["month"]}</a>. &copy; {it["month"][:4]} Jane Does Security. The opinions are my own.'
@@ -105,6 +106,8 @@ def notes(it):
     out = ""
     if it["sources"]: out += '<h2 id="sources">Sources</h2>\n<ol>' + "".join(f'<li id="source-{n}">{html.escape(smart(s["who"]))}: <a href="{html.escape(s["url"])}">{html.escape(smart(s["title"]))}</a>{", " + html.escape(s["when"]) if s["when"] else ""}</li>' for n, s in enumerate(it["sources"], 1)) + "</ol>\n"
     if "Related" in it["sections"]: out += "<h2>More from the lab</h2>\n<ul>" + "".join(f"<li>{inline(x, [])}</li>" for x in re.findall(r"^- +(.+)$", it["sections"]["Related"], re.M)) + "</ul>\n"
+    # the one place the business is mentioned: under the web edition, labelled, and never on the printed page
+    if "From this research" in it["sections"]: out += '<aside class="mp-business"><h2>From this research</h2>\n' + "".join(f"<p>{inline(re.sub(chr(10), ' ', b), [])}</p>" for b in re.split(r"\n\s*\n", it["sections"]["From this research"]) if b.strip()) + '<p class="mp-declare">AwareByte for Business is my own commercial work. The Monthly Patch is written independently of it, and nothing here is paid for.</p></aside>\n'
     if "Corrections" in it["sections"]: out += "<h2>Corrections and clarifications</h2>\n<ul>" + "".join(f"<li>{inline(x, [])}</li>" for x in re.findall(r"^- +(.+)$", it["sections"]["Corrections"], re.M)) + "</ul>\n"
     return f'<div class="mp-notes">{out}</div>' if out else ""
 
@@ -148,7 +151,7 @@ def build(f, to, draft=False):
     count = {k: words(re.sub(r"^[#>]+ ?", "", v, flags=re.M)) for k, v in it["sections"].items() if k in SECTIONS}; it["words"] = sum(count.values())
     line = best["size"] * 1.25 * 1.3333; side_words = lambda px, cols: max(5, round(px / line * 7.2 * cols / 5) * 5)
     if not fits:
-        for where, tall, cols in (("the two wide columns (lead story, microscope, workbench)", best["main"], 2), ("the narrow column (in brief, human factor, unpatched)", best["side"], 1)):
+        for where, tall, cols in (("the two wide columns (lead story, microscope, workbench)", best["main"], 2), ("the narrow column (in practice, in brief, human factor, unpatched, worth reading)", best["side"], 1)):
             if tall > best["room"]: wrong.append(f"Too long for one page. Cut about {side_words(tall - best['room'], cols)} words from {where}")
     else:
         for where, tall, cols in (("the two wide columns", best["main"], 2), ("the narrow column", best["side"], 1)):
@@ -167,6 +170,8 @@ def build(f, to, draft=False):
         if k in count and not re.search(r"\[\d", it["sections"][k]): wrong.append(f"{k} has no source. Put [1] after the fact it supports")
     for i in re.findall(r"^- +(.+(?:\n(?!- ).+)*)", it["sections"].get("In brief", ""), re.M):
         if not re.search(r"\[\d", i): wrong.append(f'An "In brief" item has no source: {i[:50]}')
+    for i in re.findall(r"^- +(.+(?:\n(?!- ).+)*)", it["sections"].get("Worth reading", ""), re.M):
+        if "](" not in i: wrong.append(f'A "Worth reading" item has no link: {i[:50]}')
     for k, c in count.items():
         lo, hi = SECTIONS[k][2:]
         if c > hi * 1.15 or c < lo * .8: tips.append(f"{k} is {c} words. The usual length is {lo} to {hi}")

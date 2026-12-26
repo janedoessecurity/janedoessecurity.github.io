@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /library/the-monthly-patch/feed.xml
+sitemap: false
+---
+{%- comment -%} A feed of The Monthly Patch alone, one entry an issue. It fills itself in from the published issues: nothing to edit. {%- endcomment -%}
+{%- assign issues = site.pages | where: "layout", "monthly-patch" | sort: "month" | reverse -%}{%- assign last = issues | first -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-GB">
+  <title>The Monthly Patch</title>
+  <subtitle>An independent review of cybersecurity, research and curiosities. One page, once a month.</subtitle>
+  <link href="{{ '/library/the-monthly-patch/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/library/the-monthly-patch/' | absolute_url }}" rel="alternate" type="text/html" />
+  <id>{{ '/library/the-monthly-patch/' | absolute_url }}</id>
+  <updated>{% if last %}{{ last.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  <author><name>Jane</name></author>
+  {% for i in issues limit: 24 %}<entry>
+    <title>No. {{ i.number }}, {{ i.month_name }}: {{ i.edition | xml_escape }}</title>
+    <link href="{{ i.url | absolute_url }}" rel="alternate" type="text/html" />
+    <id>{{ i.url | absolute_url }}</id>
+    <published>{{ i.date | date_to_xmlschema }}</published>
+    <updated>{{ i.date | date_to_xmlschema }}</updated>
+    <summary>{{ i.description | xml_escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

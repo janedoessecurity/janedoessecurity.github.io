@@ -50,8 +50,8 @@
 .mp-lead .mp-stand{margin-bottom:.65em;font-size:1.25em}
 .mp-lead .mp-text{columns:2;column-gap:calc(var(--pt)*18);column-rule:calc(var(--pt)*.6) solid var(--rule)}
 .mp-lead .mp-text p:first-child::first-letter{float:left;margin:.05em .07em 0 0;font:700 3.35em/.78 'Patch Caslon',Georgia,serif}
-.mp .mp-brief ul{list-style:none}.mp .mp-brief li{margin:0;padding:.5em 0;border-top:calc(var(--pt)*.5) solid var(--rule)}.mp .mp-brief li:first-child{padding-top:0;border:0}.mp .mp-brief li:last-child{padding-bottom:0}.mp .mp-brief li::before{content:none}
-.mp-human .mp-head{font-size:1.75em}
+.mp :is(.mp-brief,.mp-reading) ul{list-style:none}.mp :is(.mp-brief,.mp-reading) li{margin:0;padding:.5em 0;border-top:calc(var(--pt)*.5) solid var(--rule)}.mp :is(.mp-brief,.mp-reading) li:first-child{padding-top:0;border:0}.mp :is(.mp-brief,.mp-reading) li:last-child{padding-bottom:0}.mp :is(.mp-brief,.mp-reading) li::before{content:none}
+.mp-human .mp-head,.mp-practice .mp-head{font-size:1.75em}
 .mp-opinion .mp-head{font-style:normal;font-weight:400;font-size:2.15em}.mp-opinion .mp-text{font-style:italic}.mp-opinion .mp-text em{font-style:normal}
 .mp-byte figure{display:flex;flex-direction:column;align-items:center;gap:.6em}.mp-byte img{display:block;width:100%;max-height:calc(var(--pt)*var(--pic,92));object-fit:contain;border:0;border-radius:0;mix-blend-mode:multiply}
 .mp .mp-byte :is(figcaption,.mp-line){font-style:italic;line-height:1.3;text-align:center;text-wrap:balance}
@@ -86,9 +86,9 @@
 .mp-pair{display:block;border:0;padding:0}
 .mp-main>*+*,.mp-pair>*,.mp-side>*,.mp-side>*+*,.mp-main>.mp-byte{margin-top:26px;padding-top:16px;border-top:1px solid var(--ink)}
 .mp-main>.mp-pair{margin:0;padding:0;border:0}
-.mp .mp-label{font-size:14px}.mp .mp-head,.mp-human .mp-head,.mp-opinion .mp-head{font-size:1.75em;line-height:1.1}
+.mp .mp-label{font-size:14px}.mp .mp-head,.mp-human .mp-head,.mp-practice .mp-head,.mp-opinion .mp-head{font-size:1.75em;line-height:1.1}
 .mp-lead .mp-head{font-size:clamp(34px,9.6cqw,52px);line-height:1.02}.mp-lead .mp-stand{font-size:1.15em}.mp-lead .mp-text,.mp-pair.is-one .mp-text{columns:auto}
-.mp-text p{max-width:64ch;hyphens:manual;-webkit-hyphens:manual}.mp .mp-brief li{padding:12px 0}
+.mp-text p{max-width:64ch;hyphens:manual;-webkit-hyphens:manual}.mp :is(.mp-brief,.mp-reading) li{padding:12px 0}
 .mp .mp-byte img{max-height:240px}.mp-main>.mp-byte figure{display:flex}.mp-main>.mp-byte .mp-label{position:static}.mp .mp-main>.mp-byte figcaption{text-align:center}
 .mp-foot{align-items:start;font-size:14px!important;gap:12px;margin-top:26px!important;padding-top:14px!important}.mp-foot .mp-mark{width:34px;height:34px}
 .mp-ref a{padding:.5em .3em}
@@ -122,3 +122,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
 .mp :is(.mp-label,.mp-ref a,.mp-dateline,.mp-next h3,.mp-next h3 span){color:#9D2424!important}.mp .mp-side::before,.mp .mp-pair::before{background:#888176!important}
 .mp a::after{content:none!important}
 }
+/* Under the web edition only: the one mention of the business, set apart and labelled */
+.mp-business{margin-top:34px;padding:14px 0 0;border-top:3px double var(--ink,#1D1626)}.mp-notes .mp-business h2{margin-top:0}.mp-declare{font-style:italic;font-size:.92em}
+.mp-follow{margin-top:28px;font-size:16px}.mp-follow a{text-decoration:underline;text-underline-offset:3px}
+.mp .mp-practice ul{margin-left:1.05em}

@@ -2,6 +2,7 @@
   Everything after an article. Each block only shows when there's something to put in it.
   takeaways: ["...", "..."]                                 -> Key takeaways
   references: [{ title: "...", url: "https://...", by: "NIST" }] -> References
+  awarebyte: "One sentence."                                -> From this research: what AwareByte for Business is making from it. Only say what's true
   A typewritten verdict comes from _data/verdicts.yml, when a record names this post.
   "Elsewhere at Doe Corp" is elsewhere.html: evidence, charts, hardware, books and episodes that name this post.
   Related posts are worked out from shared tags and ATT&CK codes, and lab posts favour each other. To choose them yourself: related: [/post-name/]
@@ -21,6 +22,12 @@
   <h2 id="references">References</h2>
   <ol>{% for r in page.references %}<li><a href="{{ r.url }}">{{ r.title }}</a>{% if r.by %}, {{ r.by }}{% endif %}</li>{% endfor %}</ol>
 </section>
+{%- endif %}
+{%- if page.awarebyte %}
+<aside class="post-extra post-business" aria-labelledby="from-research">
+  <h2 id="from-research">From this research</h2>
+  <p>{{ page.awarebyte }} <a href="{{ site.awarebyte_base }}/">AwareByte for Business</a> turns research like this into awareness material for workplaces. It&rsquo;s in development.</p>
+</aside>
 {%- endif %}
 {% include elsewhere.html post=page %}
 {%- assign picks = "" | split: "" -%}

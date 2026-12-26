@@ -276,12 +276,16 @@ There are no subject filters yet: 20 books don't need them. Every book already h
 
 ## Publish The Monthly Patch
 
-A one-page newspaper in the Library, at `/library/the-monthly-patch/`. It's independent: nothing from Doe Corp goes in it, and nothing about work. Until the first issue is published, that page, the Library and the office's copy all show the launch announcement in `_includes/monthly-patch-launch.html`.
+A one-page newspaper in the Library, at `/library/the-monthly-patch/`. It's independent: nothing from the fictional Doe Corp goes in it, nothing about work, and nobody pays to be in it. Real findings from the lab belong in "From the workbench". Until the first issue is published, that page, the Library and the office's copy all show the launch announcement in `_includes/monthly-patch-launch.html`.
 
 1. **Start it:** `python3 _tools/monthly-patch.py new YYYY-MM`. The draft is one Markdown file in the private drafts repo, copied from `_templates/monthly-patch.md`. Notes in the file say what goes where.
-2. **Write it:** 600 to 800 words. Number a source under Sources, then cite it with `[1]`. Delete any section you don't need. Start your own opinion with `My view:`, so it's kept apart from the facts.
+2. **Write it:** 600 to 800 words. The template has more sections than fit on a page: keep the lead story, choose four or five of the others and delete the rest. They are the lead story, Under the microscope, From the workbench, In practice (what a practitioner should do about it), The human factor, In brief, Unpatched (opinion), Worth reading and The last byte. Number a source under Sources, then cite it with `[1]`. Start your own opinion with `My view:`, so it's kept apart from the facts.
 3. **See it:** `python3 _tools/monthly-patch.py preview YYYY-MM` shows the page and the PDF, and updates when you save. It opens on a phone on the same network too. It picks the largest type that fits, and says roughly how many words to cut if it doesn't.
 4. **Publish it:** `python3 _tools/monthly-patch.py publish YYYY-MM`. It refuses if anything is unfinished, unsourced or cut off. Then commit it and [put it live](#put-it-live). The Library, the archive, previous and next, and the copy on the office's side table update themselves.
+
+**Following it:** `/library/the-monthly-patch/feed.xml` is a feed of the issues alone. It fills itself in.
+
+**The business:** AwareByte is mentioned in one place only, a `## From this research` section in the issue file. It's shown under the web edition with a note that it's my own business, and never on the page or in the PDF. Leave it out unless AwareByte has really made something from that month's research.
 
 **Corrections:** edit `_monthly_patch/YYYY-MM/issue.md`, add a dated line under Corrections, and publish that month again. The page and PDF are made from the same file, so never edit them directly.
 
@@ -318,6 +322,7 @@ Every post needs `title`, `date`, `description`, `tags`, `volume`, `image` and `
 | `summary` | a short introduction in larger text |
 | `updated` | `2027-01-31`, after a real change |
 | `takeaways`, `references` | lists shown after the article |
+| `awarebyte` | one true sentence on what AwareByte for Business is making from this research. Adds "From this research" after the article |
 | `related` | `[/post-name/]` chooses the related posts by hand. Otherwise they come from shared tags and ATT&CK codes |
 | `series`, `series_part` | joins a series from `_data/series.yml` |
 | `toc: false` | hides the contents panel, which shows with three or more `##` headings |
@@ -414,9 +419,27 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 The commercial site is `awarebyte-business/`, with its own layout, styles, font and logo files. The rules for the logo, colours and type are on its brand page, `awarebyte-business/brand/index.html`.
 
 - **Say what exists.** Anything not built yet is marked planned. No made-up customers, figures or prices.
+- **The tagline** is "Security awareness. Without the friction." It's written in `awarebyte-business/index.html`, the layout, the footer include, the brand page and the notice on the front page (`index.html`). The stand picture on the brand page still shows the earlier line until it's rendered again.
+- **The Studio demo** is `awarebyte-business/studio/customise/index.html`, drawn by `awarebyte-business/customise.js`. Each scene is HTML sized in container units: words go in `.fr-in` and pictures in `.fr-side`, which never share space. Add a scene to `SCENES`, and a setting to `DEFAULTS`, the form and a scene. The cast pictures in `awarebyte-business/studio/cast/` are copies, so the folder still moves by itself. The catalogue is `awarebyte-business/studio-data.js`: `flagship: true` marks the one template with a demo, and the rest show as planned.
+- **Say what exists.** A filled dot (`status is-here`) is something that works today. An empty one (`status`) is planned. No prices, customers or figures until they're real.
+- **Early access** is an email link with three questions in it (`#shape` on the landing page). Nothing is collected on the site.
 - **It's hidden from search** for now, in `robots.txt` and by `noindex` in `_layouts/awarebyte-business.html`. Both have to change before launch.
 - **To move it to its own domain:** copy the folder, `_layouts/awarebyte-business.html` and `_includes/awarebyte-business/`. Then set `awarebyte_base: ""` and `awarebyte_parent: "https://janedoessecurity.com"` in `_config.yml`.
 - The logos and the stand pictures are made by scripts in the private studio, in its awarebyte-brand folder.
+
+### Before it becomes an application
+
+Today it's static pages: no accounts, no uploads, nothing stored, and it should stay that way until each of these has been designed and reviewed. None of them belongs in this repo.
+
+| When it needs | Decide first |
+|---|---|
+| Uploaded logos and brand files | where they're kept, who can read them, file types and size limits, scanning, and how they're deleted |
+| Accounts | a hosted identity provider over anything home-made, MFA, and what a customer's staff can see |
+| More than one customer | every record carries its organisation, checked on the server, and tested by trying to read somebody else's |
+| Payments | a hosted checkout, so card details never touch the site |
+| Customer information | what's collected and why, how long it's kept, a privacy notice, and UK GDPR registration |
+
+The static site can stay as the public front on its own domain, with the application beside it on a subdomain. Templates, campaigns and research would then share one described format, starting from `awarebyte-business/studio-data.js`.
 
 ## Retired pages
 
@@ -427,3 +450,19 @@ The commercial site is `awarebyte-business/`, with its own layout, styles, font 
 - Each December, [add the year to the archive](#keep-the-archive).
 - Renew `Expires:` in `.well-known/security.txt` before 2027-11-30, keeping it under a year ahead.
 - When ATT&CK gets a new version, check the codes in `_data/cases.yml` again and update `checked:`.
+
+## How the four fit together
+
+- **Jane Does Security** is the publication: research, the lab and the portfolio. It builds reputation.
+- **The Monthly Patch** is its monthly paper. It builds an audience, and it's independent.
+- **AwareByte for Business** is the commercial product. It builds the business, and it's always labelled as mine.
+- **Doe Corp** is where ideas are tested and where the episodes are set. Readers find it; it doesn't define the rest.
+
+One piece of research can become several things, in this order, and it can stop at any step:
+
+1. Research it, with sources.
+2. Write about it in The Monthly Patch, or as an article.
+3. If it can be tried safely, try it in the lab and record the result.
+4. If it would help a workplace, make an AwareByte resource from it.
+
+The links go one way at a time and only where they're true: `awarebyte:` on an article, and `## From this research` in an issue. There are no other calls to action for the business in editorial pages.
