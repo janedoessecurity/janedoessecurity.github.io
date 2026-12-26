@@ -419,7 +419,7 @@ The tag `doe-corp` puts a post in the lab's build log. Leave out any setting tha
 The commercial site is `awarebyte-business/`, with its own layout, styles, font and logo files. The rules for the logo, colours and type are on its brand page, `awarebyte-business/brand/index.html`.
 
 - **Say what exists.** Anything not built yet is marked planned. No made-up customers, figures or prices.
-- **The tagline** is "Security awareness. Without the friction." It's written in `awarebyte-business/index.html`, the layout, the footer include, the brand page and the notice on the front page (`index.html`). The stand picture on the brand page still shows the earlier line until it's rendered again.
+- **The tagline** is "Security awareness. Without the friction." It's written in `awarebyte-business/index.html`, the layout, the footer include, the brand page and the notice on the front page (`index.html`).
 - **The Studio demo** is `awarebyte-business/studio/customise/index.html`, drawn by `awarebyte-business/customise.js`. Each scene is HTML sized in container units: words go in `.fr-in` and pictures in `.fr-side`, which never share space. Add a scene to `SCENES`, and a setting to `DEFAULTS`, the form and a scene. The cast pictures in `awarebyte-business/studio/cast/` are copies, so the folder still moves by itself. The catalogue is `awarebyte-business/studio-data.js`: `flagship: true` marks the one template with a demo, and the rest show as planned.
 - **Say what exists.** A filled dot (`status is-here`) is something that works today. An empty one (`status`) is planned. No prices, customers or figures until they're real.
 - **Early access** is an email link with three questions in it (`#shape` on the landing page). Nothing is collected on the site.
