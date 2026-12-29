@@ -260,14 +260,14 @@ scenes:
       - { move: clive, to: door }
       - { react: clive, mood: tired }
       - { cut: [clive, jane] }
-      - { speaker: jane, text: "Morning, Clive. Have we got a spare laptop?", mood: neutral }
-      - { speaker: clive, text: "Morning. Who for?", mood: tired }
+      - { speaker: jane, text: "Morning, Clive. Have we got a spare laptop?", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/23-jane.mp3, ms: 2480 }
+      - { speaker: clive, text: "Morning. Who for?", mood: tired, audio: /awarebyte/voices/an-exciting-opportunity/24-clive.mp3, ms: 1560 }
       - { speaker: jane, text: "Viktor.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/25-jane.mp3, ms: 650 }
       - { speaker: clive, text: "What's wrong with his?", mood: sceptical, audio: /awarebyte/voices/an-exciting-opportunity/26-clive.mp3, ms: 2250 }
       - { cut: jane }
       - { speaker: jane, text: "I've just isolated it.", mood: concerned, audio: /awarebyte/voices/an-exciting-opportunity/27-jane.mp3, ms: 1670 }
       - { cut: clive, frame: near }
-      - { speaker: clive, text: "Blinking heck. I've only just got in.", mood: tired }
+      - { speaker: clive, text: "Blinking heck. I've only just got in.", mood: tired, perform: "[weary] Blinking heck. I've only just got in.", audio: /awarebyte/voices/an-exciting-opportunity/28-clive.mp3, ms: 3210 }
       - pause: 1300
       - { cut: viktor }
       - { speaker: viktor, text: "Clive. The Wi-Fi is down.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/29-viktor.mp3, ms: 2310 }
@@ -324,15 +324,15 @@ scenes:
       - { cut: jane, over: viktor }
       - { speaker: jane, text: "Viktor. I'm considerably more interested in what you've just run than where you're planning to work.", mood: fond, audio: /awarebyte/voices/an-exciting-opportunity/45-jane.mp3, ms: 5550 }
       - pause: 1200
-      - { speaker: jane, text: "Who sent you the assessment?", mood: curious }
+      - { speaker: jane, text: "Who sent you the assessment?", mood: curious, audio: /awarebyte/voices/an-exciting-opportunity/46-jane.mp3, ms: 1440 }
       - { cut: viktor }
-      - { speaker: viktor, text: "A recruiter. She contacted me yesterday.", mood: neutral }
+      - { speaker: viktor, text: "A recruiter. She contacted me yesterday.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/47-viktor.mp3, ms: 3050 }
       - { cut: jane, over: viktor }
       - { speaker: jane, text: "Did she ask for anything else? A password, a code from your phone?", mood: curious, audio: /awarebyte/voices/an-exciting-opportunity/48-jane.mp3, ms: 4160 }
       - { cut: viktor }
       - { speaker: viktor, text: "No. Only that I run it.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/49-viktor.mp3, ms: 2100 }
       - { cut: jane }
-      - { speaker: jane, text: "Okay. Thank you.", mood: neutral }
+      - { speaker: jane, text: "Okay. Thank you.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/50-jane.mp3, ms: 1350 }
       - pause: 1000
       - { cut: viktor }
       - { speaker: viktor, text: "Did they get anything?", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/51-viktor.mp3, ms: 1710 }
@@ -344,9 +344,9 @@ scenes:
       - { speaker: jane, text: "We stopped it running. That's different.", mood: concerned, audio: /awarebyte/voices/an-exciting-opportunity/54-jane.mp3, ms: 2880 }
       - { cut: viktor, frame: near }
       - pause: 1400
-      - { speaker: viktor, text: "I see.", mood: neutral }
+      - { speaker: viktor, text: "I see.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/55-viktor.mp3, ms: 1000 }
       - { cut: jane }
-      - { speaker: jane, text: "I've isolated your laptop and signed you out of your accounts. I'll let you know when I know more.", mood: neutral }
+      - { speaker: jane, text: "I've isolated your laptop and signed you out of your accounts. I'll let you know when I know more.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/56-jane.mp3, ms: 4990 }
       - { cut: viktor, frame: near }
       - pause: 1600
       - { speaker: viktor, text: "I have been doing this for nineteen years.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/57-viktor.mp3, ms: 2820 }
@@ -367,27 +367,27 @@ scenes:
       - { move: clive, to: clive-desk }
       - { react: clive, mood: tired }
       - { cut: [clive, viktor] }
-      - { speaker: clive, text: "There you go, Viktor. Give me a shout if you need anything.", mood: tired }
-      - { speaker: viktor, text: "Thank you, Clive.", mood: neutral }
+      - { speaker: clive, text: "There you go, Viktor. Give me a shout if you need anything.", mood: tired, audio: /awarebyte/voices/an-exciting-opportunity/59-clive.mp3, ms: 3320 }
+      - { speaker: viktor, text: "Thank you, Clive.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/60-viktor.mp3, ms: 1180 }
       - { cut: none }
       - { camera: { size: close, of: [viktor, jane] } }
       - pause: 1000
       - { cut: viktor }
-      - { speaker: viktor, text: "She knew how long I had worked here. The projects I had worked on. Even the tools I had built.", mood: neutral }
+      - { speaker: viktor, text: "She knew how long I had worked here. The projects I had worked on. Even the tools I had built.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/61-viktor.mp3, ms: 6120 }
       - { cut: jane, over: viktor }
-      - { speaker: jane, text: "How much of that is on your profile?", mood: curious }
+      - { speaker: jane, text: "How much of that is on your profile?", mood: curious, audio: /awarebyte/voices/an-exciting-opportunity/62-jane.mp3, ms: 1850 }
       - { cut: viktor, frame: near }
       - pause: 1500
-      - { speaker: viktor, text: "All of it.", mood: deadpan }
+      - { speaker: viktor, text: "All of it.", mood: deadpan, audio: /awarebyte/voices/an-exciting-opportunity/63-viktor.mp3, ms: 910 }
       - { cut: jane }
-      - { speaker: jane, text: "They do their research. You'd be surprised how much someone can learn from your social media.", mood: neutral }
+      - { speaker: jane, text: "They do their research. You'd be surprised how much someone can learn from your social media.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/64-jane.mp3, ms: 4850 }
       - { cut: viktor }
-      - { speaker: viktor, text: "It was a very convincing message.", mood: neutral }
+      - { speaker: viktor, text: "It was a very convincing message.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/65-viktor.mp3, ms: 2460 }
       - { cut: [jane, viktor] }
       - { speaker: jane, text: "It was written for you. Mine would've been different.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/66-jane.mp3, ms: 2970 }
       - { speaker: viktor, text: "What would yours say?", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/67-viktor.mp3, ms: 1500 }
       - { cut: jane }
-      - { speaker: jane, text: "We've read your documentation.", mood: neutral, perform: "[deadpan] We've read your documentation." }
+      - { speaker: jane, text: "We've read your documentation.", mood: neutral, perform: "[deadpan] We've read your documentation.", audio: /awarebyte/voices/an-exciting-opportunity/68-jane.mp3, ms: 1850 }
       - pause: 2000
 
 # The viewer advises, and the story then shows what Viktor really did. `label`, `context`, `go` and an answer's `heading` are what make it that kind of question
