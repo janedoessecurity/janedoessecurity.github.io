@@ -8,5 +8,6 @@
     <div><h3>Why does it matter?</h3><p>{{ sm.matters }}</p></div>
     <div><h3>What should you do?</h3>{% if include.episode.takeaways %}<ul class="ab-take">{% for t in include.episode.takeaways %}<li><b>{{ t.word }}</b> {{ t.text }}</li>{% endfor %}</ul>{% else %}<ul>{% for d in sm.do %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}</div>
   </div>
+  {% if include.episode.reassure %}<p class="ab-sum-re">{% for r in include.episode.reassure %}<span>{{ r }}</span>{% endfor %}</p>{% endif %}
   {%- if include.episode.behind %}<p class="ab-sum-more"><a href="#behind-the-byte">Behind the Byte</a>: the technical side, for anyone curious.</p>{% endif %}
 </div>

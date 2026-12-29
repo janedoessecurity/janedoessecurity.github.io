@@ -270,3 +270,7 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 
 /* a question that asks for advice: what is going on, above the question, and room between the paragraphs of the answer */
 .ab-player .is-advice .ab-ask-k{letter-spacing:.06em;text-transform:uppercase}.ab-ask .ab-ask-c{margin:0 0 10px;font-size:17px;line-height:1.5}.ab-q h2+p~p{margin-top:10px}
+
+/* the reassurance under the takeaways: the calmest and largest thing on the card after the headline */
+.ab-sum-re{margin:22px 0 4px;padding:14px 18px;border-left:4px solid var(--ab-mint);background:rgba(255,255,255,.08);font-size:20px;line-height:1.45;font-weight:600;color:#fff}.ab-sum-re span{display:block}
+@media (max-width:620px){.ab-sum-re{font-size:18px}}

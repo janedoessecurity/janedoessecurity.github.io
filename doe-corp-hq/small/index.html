@@ -770,6 +770,7 @@ function soundscape(x){
     mug(){ hit(210,1.6,.22,.16); hit(1300,4,.03,.06,.01); },
     printer(){ for(let i=0;i<9;i++) hit(rnd(500,900),2.5,.05,.09,i*.11); hit(160,1.2,.16,.2,1.05); },   // it tries, and gives up
     step(){ hit(rnd(240,320),1.4,.08,.07); },
+    alert(){ [0,.26].forEach(w=>{ note(932.33,w,.11,.05,'sine'); note(698.46,w+.012,.14,.03,'sine'); }); },   // a security tool asking to be looked at: two short, level pips. Not a tune
     end(){ note(783.99,0,.3,.06); note(1046.5,.18,.7,.065); } };
   const LIKE={open:'sting',close:'end',steps:'step',printing:'printer',jam:'printer'}, cue=n=>{ if(n==='jam') quiet(); if(play(n)) return; const m=CUES[n]?n:LIKE[n]; if(m) CUES[m](); };
   beat(); return {out,beat,drawer,chain,cue,quiet}; }
@@ -871,6 +872,8 @@ if(STAGE){
     effects(){}, picture:()=>cv.toDataURL('image/png'),
     light(m){ sky=LIGHTS[m]||'morning'; relight(); redraw(); },
     pause(v){ STG.paused=!!v; if(v&&anim){ cancelAnimationFrame(anim); anim=0; frameShot(true); } if(SAYING&&v) SAYING=null; else if(!v&&talker) SAYING={id:talker,text:'• • •',until:1e12}; if(SOUND.ctx){ if(v) SOUND.ctx.suspend(); else if(SOUND.level) SOUND.ctx.resume(); } redraw(); },
+    /** Fades whatever one-off sound is playing, the theme included. For a viewer who turns the music off */
+    quiet(){ if(SOUND.room) SOUND.room.quiet(); },
     /** 0 is off, 1 the office's own quiet sound. Off unless the viewer asks, and it stops whenever the episode does */
     sound(level,o){ if(o&&'rain' in o) SOUND.rain=!!o.rain; if(o&&o.pack) record(o.pack); if(level) hear(1); else hush(); return SOUND.level; },
     cue(n){ if(SOUND.level&&SOUND.room&&!STG.paused) SOUND.room.cue(n); } };

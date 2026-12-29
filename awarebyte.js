@@ -99,7 +99,7 @@
     var p = EP.spots[c.at].at, by = root.clientWidth > 620 ? 0.8 : 0.35; stage.place(c.id, marked(c.at)); if (stage.mood) stage.mood(c.id, c.mood); for (var k in c.object || {}) thing(k, c.object[k]); stage.look({ size: 'close', z: 3.05, at: [p[0] - by, p[1] + by, 11] }, true);
     }; if (stage.together) stage.together(set); else set();
   } }) : null;
-  var titled = null, heard = false, OPEN = [4.3, 3.2, 10]; try { heard = localStorage.getItem('awarebyte-sound') !== 'off'; } catch (e) {}   // on, unless the viewer turned it off. It still only starts when they press Watch
+  var titled = null, heard = false, OPEN = [4.3, 3.2, 10]; try { heard = localStorage.getItem('awarebyte-sound') !== 'off'; } catch (e) {} var music = true; try { music = localStorage.getItem('awarebyte-music') !== 'off'; } catch (e) {}   // the theme, at the opening and the closing. Separate from Sound, so the office and the voices can stay   // on, unless the viewer turned it off. It still only starts when they press Watch
   var PACES = [['Normal', 1], ['Relaxed', 1.5], ['Brisk', 0.75], ['My own', 0]], pace = 0;
   try { pace = Math.max(0, PACES.findIndex(function (p) { return p[0] === localStorage.getItem('awarebyte-pace'); })); } catch (e) {}
   var speed = function () { return PACES[pace][1] || 1; };
@@ -123,8 +123,9 @@
     bAgain = btn('retro-btn ab-icon', pixels(ICONS.again, ''), 'Start again', function () { seek(0, true); }), bPace = btn('retro-btn ab-pace', '', '', function () { pace = (pace + 1) % PACES.length; try { localStorage.setItem('awarebyte-pace', PACES[pace][0]); } catch (e) {} sync(); told.textContent = 'Reading speed: ' + PACES[pace][0]; }),
     bFull = btn('retro-btn ab-full', 'Full screen', '', full),
     bSound = btn('retro-btn ab-sound', '', '', function () { heard = !heard; try { localStorage.setItem('awarebyte-sound', heard ? 'on' : 'off'); } catch (e) {} if (heard) unlock(); else { hush(); silent(false); } if (stage && stage.sound) stage.sound(heard && playing ? 1 : 0); if (heard && stage && stage.cue) stage.cue('click'); sync(); told.textContent = heard ? 'Sound on' : 'Sound off'; });
+    var bMusic = btn('retro-btn ab-sound ab-music', '', '', function () { music = !music; try { localStorage.setItem('awarebyte-music', music ? 'on' : 'off'); } catch (e) {} if (!music && stage && stage.quiet) stage.quiet(); sync(); told.textContent = music ? 'Music on' : 'Music off'; });
   var bar = el('ol', 'ab-bar'), segs = EP.scenes.map(function (s, i) { var b = btn('ab-seg', el('i'), 'Scene ' + (i + 1) + ': ' + s.name, function () { seek(starts[i], playing || !began); }); bar.append(el('li', '', b)); return b; });
-  bar.setAttribute('aria-label', 'Scenes'); ctrl.append(el('div', 'ab-btns', [bPlay, bBack, bOn, bAgain]), bar, el('div', 'ab-btns', EP.set === 'small' ? [bSound, bPace, bFull] : [bPace, bFull]));
+  bar.setAttribute('aria-label', 'Scenes'); ctrl.append(el('div', 'ab-btns', [bPlay, bBack, bOn, bAgain]), bar, el('div', 'ab-btns', EP.set === 'small' ? [bSound, bMusic, bPace, bFull] : [bPace, bFull]));
   root.append(talk, ask, ctrl, told); root.classList.add('is-ready'); summary.hidden = true; talk.hidden = true;
   var start = el('button', 'ab-start', [el('span', 'ab-tri'), 'Watch the episode']); start.type = 'button'; start.addEventListener('click', function () { if (heard) unlock(); play(); }); screen.append(start);
 
@@ -239,7 +240,7 @@
   function start1(a) { a.play().then(function () { silent(false); }, function (e) { if (voice !== a || e.name === 'AbortError') return; voice = null; if (e.name === 'NotAllowedError') silent(true); }); }
   // the browser said no. Say so, and let one press put it right
   function silent(v) { if (v === blocked) return; blocked = v; bLoud.hidden = !v; if (v) told.textContent = 'Your browser is holding the sound back. Press Tap for sound to hear it.'; }
-  function cue(n) { if (n) setTimeout(function () { if (stage && stage.cue && playing && heard) stage.cue(n); }, 60); }   // after the step has started playing, so a sound never comes from a paused episode
+  function cue(n) { if ((n === 'open' || n === 'close') && !music) return; if (n) setTimeout(function () { if (stage && stage.cue && playing && heard) stage.cue(n); }, 60); }   // after the step has started playing, so a sound never comes from a paused episode
   var marks = 0; function mark() { var m = document.querySelector('.ab-home .ab-mark').cloneNode(true), id = 'ab-card-scan-' + (marks = (marks + 1) % 8);   // its own mask, or it goes when another one is hidden
     m.querySelector('mask').id = id; m.querySelector('.ab-mark-b').setAttribute('mask', 'url(#' + id + ')'); return m; }
   function card(kind) {
@@ -350,7 +351,7 @@
   function sync() {
     bPlay.textContent = done ? 'Replay' : playing ? 'Pause' : 'Play'; bPace.textContent = 'Pace: ' + PACES[pace][0]; bPace.setAttribute('aria-label', 'Reading speed: ' + PACES[pace][0] + '. Press to change');
     if (waiting && PACES[pace][1]) waiting = null; root.classList.toggle('is-waiting', !!waiting && playing); root.classList.toggle('is-asking', !ask.hidden); bBack.disabled = at === 0 && !done; bOn.disabled = done;
-    bSound.textContent = 'Sound: ' + (heard ? 'on' : 'off'); bSound.setAttribute('aria-pressed', String(heard));
+    bSound.textContent = 'Sound: ' + (heard ? 'on' : 'off'); bSound.setAttribute('aria-pressed', String(heard)); bMusic.textContent = 'Music: ' + (music ? 'on' : 'off'); bMusic.setAttribute('aria-pressed', String(music)); bMusic.disabled = !heard;
     bFull.textContent = document.fullscreenElement || root.classList.contains('is-full') ? 'Close' : 'Full screen'; paint();
   }
   document.addEventListener('fullscreenchange', sync);
