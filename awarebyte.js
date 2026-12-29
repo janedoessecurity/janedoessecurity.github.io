@@ -84,9 +84,11 @@
   /* ---------------- the episode as one list of steps ---------------- */
   // a first scene marked `cold: true` plays before the credits
   var steps = EP.scenes[0].cold ? [] : [{ type: 'title' }], starts = [];
-  EP.scenes.forEach(function (s, i) { if (i === 1 && EP.scenes[0].cold) steps.push({ type: 'title' }); starts.push(steps.length); steps.push({ type: 'scene', scene: s, n: i }); s.dialogue.forEach(function (d) { steps.push({ type: 'line', line: d, n: i }); }); });
-  steps.push({ type: 'credits' });
-  var TITLE = steps.findIndex(function (s) { return s.type === 'title'; }), CREDITS = steps.length - 1;
+  // a last scene marked `after: true` plays once the closing credits have finished, for whoever stayed
+  var AFT = EP.scenes.findIndex(function (s) { return s.after; });
+  EP.scenes.forEach(function (s, i) { if (i === 1 && EP.scenes[0].cold) steps.push({ type: 'title' }); if (i === AFT) steps.push({ type: 'credits' }); starts.push(steps.length); steps.push({ type: 'scene', scene: s, n: i }); s.dialogue.forEach(function (d) { steps.push({ type: 'line', line: d, n: i }); }); });
+  if (AFT < 0) steps.push({ type: 'credits' });
+  var TITLE = steps.findIndex(function (s) { return s.type === 'title'; }), CREDITS = steps.findIndex(function (s) { return s.type === 'credits'; });
   var CLOSING = 9000;   // the series' closing, in milliseconds. The theme is cut to fit it
   // the opening credits, if this set has them. The office behind them is real: these are the places we see it from
   var TITLES = window.AwareTitles && EP.titles ? AwareTitles(EP.titles, EP, { base: BASE, ver: VER, calm: function () { return !!(calm && calm.matches); }, mark: mark, cue: function (n) { cue(n); }, push: function (z) { stageBox.style.transform = z > 1 ? 'scale(' + z.toFixed(4) + ')' : ''; }, stage: function (c, was) {   // set up once while a portrait covers it, and never moved: the slow push in is done to the finished picture, which any phone can manage
@@ -275,7 +277,7 @@
   }
   function advance() { if (at >= steps.length - 1) return ended(true); enter(at + 1); if (left === 0 && !waiting) tick0(); }
   function tick0() { var guard = 0; while (left <= 0 && !waiting && !done && !asked && guard++ < 50) { finishStep(); if (track) branch(); else { if (at >= steps.length - 1) { ended(true); return; } enter(at + 1); } } }
-  function hop(d) { var n = steps[at].n; if (at === TITLE) { if (d > 0) return seek(TITLE + 1); n = TITLE ? 1 : -1; } else if (n === undefined) n = EP.scenes.length; if (d < 0 && at - starts[n] > 4) d = 0; var t = n + d; if (done && d < 0) t = EP.scenes.length - 1; if (t >= EP.scenes.length) seek(steps.length - 1); else seek(t < 0 ? 0 : starts[t]); }
+  function hop(d) { var n = steps[at].n, end = AFT < 0 ? EP.scenes.length : AFT; if (at === TITLE) { if (d > 0) return seek(TITLE + 1); n = TITLE ? 1 : -1; } else if (n === undefined) { if (d > 0 && AFT >= 0) return seek(starts[AFT]); n = end; } if (d < 0 && at - starts[n] > 4) d = 0; var t = n + d; if (done && d < 0) t = EP.scenes.length - 1; if (n < end && t >= end) seek(CREDITS); else if (t >= EP.scenes.length) seek(steps.length - 1); else seek(t < 0 ? 0 : starts[t]); }
 
   /* ---------------- the question ---------------- */
   function question(id) {
@@ -319,10 +321,16 @@
   }
   function toggle() { if (!began || !stage) return play(); if (done) { seek(0, true); root.focus({ preventScroll: true }); return; } run(!playing); }
   function play(i) {
-    began = true; start.disabled = true; start.lastChild.textContent = 'Opening the office…'; load().then(function () {
-      start.remove(); poster.hidden = true; root.classList.add('is-on'); talk.hidden = false; seek(typeof i === 'number' ? i : 0, true); root.focus({ preventScroll: true }); intoView(true);
-    }, function () { start.disabled = false; loading = null; stageBox.textContent = ''; start.lastChild.textContent = 'The office didn’t open. Try again?'; });
+    began = true; start.disabled = true; start.classList.add('is-loading'); var words = start.lastChild, turn = 0; words.textContent = 'Opening the office…'; told.textContent = 'Opening the office.';
+    var waits = setInterval(function () { words.textContent = WAITS[turn++ % WAITS.length]; }, 1800);   // only ever seen if it's slow. Nothing waits for them
+    load().then(function () {
+      clearInterval(waits); start.remove(); poster.hidden = true; root.classList.add('is-on'); talk.hidden = false; seek(typeof i === 'number' ? i : 0, true); root.focus({ preventScroll: true }); intoView(true);
+    }, function () { clearInterval(waits); start.classList.remove('is-loading'); start.disabled = false; loading = null; stageBox.textContent = ''; start.lastChild.textContent = 'The office didn’t open. Try again?'; });
   }
+  var WAITS = ['Connecting to Doe Corp…', 'Waking up the printer…', 'Locating Clive…', 'Preparing an unnecessary meeting…', 'Waiting for Alan to finish speaking…', 'Opening the office…'];
+  // the office starts loading as soon as somebody points at Watch, or tabs to it, so there's less to wait for once they press it. It stays still and silent until then
+  function warm() { if (began || loading) return; load().then(function (w) { if (!began && w.pause) w.pause(true); }, function () { if (!began) { loading = null; stageBox.textContent = ''; } }); }
+  ['pointerenter', 'focus', 'touchstart'].forEach(function (e) { start.addEventListener(e, warm, { once: true, passive: true }); });
   function ended(v) {
     if (v === done) return; done = v; root.classList.toggle('is-done', v);
     if (v) { hush(); run(false); say(null); cut(null); card(null); asked = null; ask.hidden = talk.hidden = true; screen.before(sumHome); told.textContent = 'The end. Here is the summary.'; fire('end'); var h = sumHome.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); var r = root.getBoundingClientRect(); if (r.top < 0) root.scrollIntoView({ block: 'start' }); }
@@ -335,7 +343,7 @@
   }
   function fill() { root.classList.toggle('is-full'); document.documentElement.classList.toggle('ab-held', root.classList.contains('is-full')); sync(); }   // phones that can't give a page the whole screen
   function paint() {
-    var n = steps[at].n, i = n === undefined ? (at === TITLE ? (TITLE ? 0 : -1) : EP.scenes.length) : n; segs.forEach(function (b, k) { var f = k < i || done ? 1 : k > i ? 0 : (at - starts[k] + 0.5) / ((starts[k + 1] || steps.length - 1) - starts[k]); b.firstChild.style.width = f * 100 + '%'; if (k === i && !done) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var n = steps[at].n, i = n === undefined ? (at === TITLE ? (TITLE ? 0 : -1) : AFT < 0 ? EP.scenes.length : AFT) : n; if (AFT >= 0) segs[AFT].parentNode.hidden = !done && at <= CREDITS; segs.forEach(function (b, k) { var f = k < i || done ? 1 : k > i ? 0 : (at - starts[k] + 0.5) / ((k + 1 === AFT ? CREDITS : starts[k + 1] || steps.length - (AFT < 0 ? 1 : 0)) - starts[k]); b.firstChild.style.width = f * 100 + '%'; if (k === i && !done) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
   function sync() {
     bPlay.textContent = done ? 'Replay' : playing ? 'Pause' : 'Play'; bPace.textContent = 'Pace: ' + PACES[pace][0]; bPace.setAttribute('aria-label', 'Reading speed: ' + PACES[pace][0] + '. Press to change');

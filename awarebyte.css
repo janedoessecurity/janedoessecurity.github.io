@@ -259,3 +259,11 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 /* Discreet link to the commercial AwareByte service (noindex) */
 .ab-made .ab-aside { margin-top: 1.1rem; font-size: .95rem; }
 .ab-made p a { text-decoration: underline; text-underline-offset: 3px; }
+/* a teaser above the player, the wait before it opens, and three words to take away */
+.ab-teaser{margin:6px 0 0;font-size:19px;line-height:1.4;color:var(--text)}.ab-ep-head .ab-teaser+.ab-facts{margin-top:6px;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.ab-start.is-loading{justify-content:flex-start;min-width:min(22.5em,94%)}
+.ab-start.is-loading .ab-tri{width:26px;height:10px;border:0;background:linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px,currentColor 10px 16px,transparent 16px 20px,currentColor 20px 26px);animation:ab-wait 1.2s steps(1) infinite}
+@keyframes ab-wait{0%{clip-path:inset(0 100% 0 0)}25%{clip-path:inset(0 76% 0 0)}50%{clip-path:inset(0 38% 0 0)}75%{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.ab-start.is-loading .ab-tri{animation:none}}@media (max-width:620px){.ab-start.is-loading{font-size:16px;padding:10px 16px;gap:10px}}
+.ab-sum-k{margin:0 0 8px;font:500 13px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ab-mint)}
+.ab-sum ul.ab-take{padding:0;list-style:none}.ab-take li+li{margin-top:12px}.ab-take b{display:block;margin-bottom:2px;font:700 13px/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ab-mint)}

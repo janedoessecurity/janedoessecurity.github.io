@@ -9,7 +9,9 @@ layout: default
   <header class="ab-ep-head">
     <a class="ab-home" href="{{ '/awarebyte/' | relative_url }}" aria-label="AwareByte, all about the series">{% include awarebyte/wordmark.html id="top" %}</a>
     <h1>{{ page.title }}</h1>
-    <p class="ab-facts"><span>{{ page.topic }}</span> <span>{{ page.duration }} minutes</span> <span>One question</span></p>
+    {% if page.teaser %}{%- comment -%} A teaser stands in for the topic, so the story isn't given away before it's watched. The topic is in the summary afterwards. {%- endcomment -%}<p class="ab-teaser">{{ page.teaser }}</p>
+    <p class="ab-facts"><span>Episode {{ page.number | prepend: "0" | slice: -2, 2 }}</span> <span>{{ page.duration }} minutes</span> <span>Interactive</span></p>
+    {% else %}<p class="ab-facts"><span>{{ page.topic }}</span> <span>{{ page.duration }} minutes</span> <span>One question</span></p>{% endif %}
   </header>
 
   <section class="ab-player retro-win" id="player" aria-label="Episode player" data-image="{{ ep_first | relative_url }}">

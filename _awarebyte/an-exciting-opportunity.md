@@ -2,13 +2,14 @@
 # DRAFT. Words not yet approved, nothing recorded. The readable version, the storyboard and the open decisions are in
 # an-exciting-opportunity-production.md. The copy in the blog's _awarebyte/ was pushed as a draft on 29 December 2026, at the user's request, with the five cuts made. Keep the two the same.
 # Still to do: lines have no `audio:` or `ms:` until they're recorded, so `duration:` is the unrecorded length. Imogen has no voice yet.
-# The scene after the credits (Kay and the dentist) is in the production file. The player can't show one yet.
+# Refined on 29 December 2026 from the user's second brief: Jane isolates the laptop herself, downloading and opening are separate, and there's a scene after the credits (`after: true`).
 title: "An Exciting Opportunity"
 status: draft
 number: 7
 topic: "Fake recruiters"
 duration: 8              # the unrecorded length, which the site check wants. Set it again once the lines are recorded
-description: "Viktor has been headhunted. He would like that kept quiet, and so would whoever did it."
+teaser: "Viktor receives an offer that's rather difficult to refuse."   # shown above the player in place of the topic, so the story isn't given away
+description: "Viktor receives an offer that's rather difficult to refuse."
 objective: "Understand how a job offer can be a way in, and why telling Security at once matters more than why you were there."
 remember: "An exciting opportunity shouldn't become a security incident."
 image: /awarebyte/doe-corp.webp
@@ -40,10 +41,10 @@ scenes:
           - { from: imogen, text: "Viktor, I'll be direct. Nine years at one company, and three internal tools still in daily use. People like you don't usually come onto the market." }
           - { from: imogen, text: "My client is Halvering Group. Principal Engineer. Fully remote. The salary is rather more than you'd expect." }
           - { from: imogen, text: "Might you have twenty minutes this week?" }
-      - pause: 6500
+      - pause: 5000
       - show: none
       - { action: "Viktor reads it. Then he straightens the rubber duck on his desk.", by: viktor, wait: false }
-      - pause: 2000
+      - pause: 1600
       - { react: clive, mood: tired }
       - { cut: clive }
       - pause: 800
@@ -52,7 +53,7 @@ scenes:
       - pause: 800
       - { cut: viktor, frame: near }
       - { action: "Nobody is watching. He adjusts his glasses, catches himself in the dark second monitor, and sits up very slightly.", by: viktor, wait: false }
-      - pause: 2600
+      - pause: 2200
       - { speaker: viktor, text: "Well. Somebody has finally noticed.", mood: amused, perform: "[quietly, to himself, pleased and hiding it] Well. Somebody has finally noticed." }
       - { cut: [viktor, clive] }
       - { speaker: clive, text: "Noticed what?", mood: tired, perform: "[not looking up, mild] Noticed what?" }
@@ -64,7 +65,7 @@ scenes:
       - { camera: { size: close, of: [viktor] } }
       - { sound: key }
       - { action: "Viktor types a reply. Yes. He deletes it. I would be delighted. He deletes that too.", by: viktor, wait: false }
-      - pause: 3000
+      - pause: 2600
       - show: chat
         title: "Lanyard: messages"
         me: viktor
@@ -125,7 +126,7 @@ scenes:
         alt: "Kay's desk diary, open at Wednesday. In her handwriting: Viktor. Teeth. In late."
         title: "Front desk diary"
         body: ["Wednesday", "Viktor. Teeth. In late."]
-      - pause: 2200
+      - pause: 1800
       - show: none
 
   # An empty office, and a clock that belongs to somebody else
@@ -140,19 +141,19 @@ scenes:
       - { caption: "Wednesday. Eight minutes to eight.", wait: false }
       - { sound: open }
       - { action: "The office is empty. Viktor stops, and looks at the Security door. There is light under it, as there always is.", by: viktor, wait: false }
-      - pause: 2200
+      - pause: 1800
       - { camera: security-door }
-      - pause: 1400
+      - pause: 1100
       - { camera: viktor-desk }
       - { move: viktor, to: viktor-desk }
       - { action: "He sits down more quietly than usual, opens his laptop and puts in his earphones.", by: viktor, wait: false }
-      - pause: 2000
+      - pause: 1600
       - show: notice
         alt: "A video call on Viktor's laptop, in a program called Parley Rooms. Halvering Group: first conversation. One other person is in the room: Imogen Vale, of Northmere Search. The time is two minutes to eight."
         title: "Parley Rooms"
         heading: "Halvering Group: first conversation"
         rows: [["In the room", "Imogen Vale, Northmere Search"], ["Time", "07:58"]]
-      - pause: 3000
+      - pause: 2200
       - show: none
       - { camera: { size: close, of: [viktor] } }
       - { speaker: imogen, text: "Viktor. Thank you for making the time. I know it's early.", perform: "[warm, unhurried] Viktor. Thank you for making the time. I know it's early." }
@@ -174,31 +175,32 @@ scenes:
       - pause: 2400
       - { speaker: viktor, text: "That is optimistic.", mood: deadpan, perform: "[after a pause, controlled] That is optimistic." }
       - { cut: none }
-      - { speaker: imogen, text: "It's approved. Now, the panel join us at five past for a short technical conversation, and I'm afraid your video isn't reaching us. Sound's fine. The picture's frozen.", perform: "[easily] It's approved. Now, the panel join us at five past for a short technical conversation, and I'm afraid your video isn't reaching us. Sound's fine. The picture's frozen." }
+      - { speaker: imogen, text: "It's approved. Now, the panel join us at five past, and I'm afraid your video isn't reaching us. Sound's fine. The picture's frozen.", perform: "[easily] It's approved. Now, the panel join us at five past, and I'm afraid your video isn't reaching us. Sound's fine. The picture's frozen." }
       - { cut: viktor }
       - { speaker: viktor, text: "It is working here.", mood: neutral }
       - { cut: none }
-      - { speaker: imogen, text: "It always is, at your end. Halvering insist on the Parley Companion for anything recorded. It's a thirty-second install. I'll put it in the chat.", perform: "[a small laugh] It always is, at your end. Halvering insist on the Parley Companion for anything recorded. It's a thirty-second install. I'll put it in the chat." }
+      - { speaker: imogen, text: "It always is, at your end. Halvering insist on the Parley Companion for anything recorded. It takes thirty seconds. I'll put it in the chat.", perform: "[a small laugh] It always is, at your end. Halvering insist on the Parley Companion for anything recorded. It takes thirty seconds. I'll put it in the chat." }
       - { sound: mail }
       - show: chat
         title: "Parley Rooms: chat"
         me: viktor
         lines:
-          - { from: imogen, text: "Parley Companion: install to continue." }
+          - { from: imogen, text: "Parley Companion: download and open to continue." }
           - { from: imogen, text: "Panel joining in 4 minutes." }
-      - pause: 3200
+      - pause: 2400
       - show: none
       - { cut: viktor }
       - { speaker: viktor, text: "This is a work laptop.", mood: neutral, perform: "[hesitating] This is a work laptop." }
       - { cut: none }
-      - { speaker: imogen, text: "Oh, of course. If you need to ask your IT department's permission, I can try to find the panel another slot. They're across three time zones, so it may be a few weeks.", perform: "[kindly, as if to somebody junior] Oh, of course. If you need to ask your IT department's permission, I can try to find the panel another slot. They're across three time zones, so it may be a few weeks." }
+      - { speaker: imogen, text: "Oh, of course. If you need to ask your IT department's permission, I can find the panel another slot. It may be a few weeks.", perform: "[kindly, as if to somebody junior] Oh, of course. If you need to ask your IT department's permission, I can find the panel another slot. It may be a few weeks." }
       - { camera: security-door }
-      - { action: "Viktor looks at the Security door, and the light under it. Then back at the screen. Panel joining in 3 minutes.", by: viktor, wait: false }
-      - pause: 2600
-      - { camera: { size: close, of: [viktor] } }
+      - { action: "Viktor looks at the Security door, and the light under it. His cursor has stopped over the link. Panel joining in 3 minutes.", by: viktor, wait: false }
+      - pause: 2800
+      - { camera: { size: closer, of: [viktor] } }
       - { speaker: imogen, text: "Honestly, most candidates at your level have it already.", perform: "[lightly, in passing] Honestly, most candidates at your level have it already." }
       - { cut: viktor, frame: near }
-      - pause: 1500
+      - { action: "Viktor adjusts his glasses. The cursor moves.", by: viktor, wait: false }
+      - pause: 2000
       - { sound: click }
       - show: notice
         alt: "A warning from the browser. ParleyCompanion isn't commonly downloaded. It could harm your device. Keep it anyway? The buttons say Keep and Discard. Under it: panel joining in 2 minutes."
@@ -207,34 +209,47 @@ scenes:
         body: ["It could harm your device. Keep it anyway?", "Panel joining in 2 minutes."]
         buttons: ["Keep", "Discard"]
         tone: warning
-      - pause: 3000
+      - pause: 2400
       - decision: install
       - { sound: click }
       - show: notice
-        alt: "Viktor has pressed Keep. Parley Companion is ready."
+        alt: "Viktor has pressed Keep. The file is saved in his downloads at three minutes past eight. Nothing has run yet."
+        title: "Downloads"
+        heading: "ParleyCompanion"
+        body: ["Saved to Downloads at 08:03.", "Not opened."]
+      - pause: 2200
+      - show: none
+      - { camera: { size: closer, of: [viktor] } }
+      - { speaker: imogen, text: "Lovely. Just open it, and we'll be with you.", perform: "[pleased, light] Lovely. Just open it, and we'll be with you." }
+      - { cut: viktor, frame: near }
+      - { action: "The file sits there. Viktor looks at it for longer than he needs to. Nobody says anything. Panel joining in 1 minute.", by: viktor, wait: false }
+      - pause: 2800
+      - { sound: click }
+      - show: notice
+        alt: "Viktor has opened the program, at four minutes past eight. A small window says: Parley Companion. Setting up your camera."
         title: "Parley Companion"
-        heading: "Parley Companion is ready"
-        body: ["Installed at 08:04."]
-      - pause: 1800
+        heading: "Setting up your camera…"
+        body: ["Opened at 08:04."]
+      - pause: 2200
       - show: none
       - { cut: viktor }
-      - { speaker: viktor, text: "It is installed.", mood: neutral, perform: "[quick, a little proud] It is installed." }
-      - pause: 1600
+      - { speaker: viktor, text: "It is open.", mood: neutral, perform: "[quick, a little proud] It is open." }
+      - pause: 1300
       - show: notice
         alt: "The call window. Imogen Vale has left the room. This room is no longer available."
         title: "Parley Rooms"
         heading: "Imogen Vale has left the room"
         body: ["This room is no longer available."]
-      - pause: 3000
+      - pause: 2400
       - show: none
       - { cut: viktor }
       - { speaker: viktor, text: "Hello?", mood: neutral, perform: "[after a silence] Hello?" }
-      - pause: 1500
+      - pause: 1200
       - { cut: viktor, frame: near }
       - { speaker: viktor, text: "Imogen.", mood: deadpan, perform: "[quieter, already knowing] Imogen." }
-      - pause: 2000
+      - pause: 1700
 
-  # At the Security door. Nobody sees in
+  # At the Security door. Nobody sees in. Jane contains it herself
   - id: something-isnt-right
     name: "Something isn't right"
     room: security-door
@@ -244,24 +259,32 @@ scenes:
     camera: security-door
     dialogue:
       - { sound: mug }
-      - { action: "The Security door, closed, with warm light under it. Behind it, a spoon goes round a mug. A page turns. It is very peaceful.", wait: false }
-      - pause: 4200
+      - { action: "The Security door, closed, with warm light under it. Behind it, Jane is stirring her tea. A page turns. It is very peaceful.", wait: false }
+      - pause: 3400
       - { sound: sting }
       - { action: "A soft chime. The spoon stops.", wait: false }
       - pause: 1800
       - show: notice
-        alt: "An alert from Doe Corp's endpoint protection: a program we've never seen before. Device, LAP-07. Signed in, viktor. Program, ParleyCompanion, downloaded at 08:04, publisher unknown. What it's doing: reading sign-ins saved in the browser, and contacting an address first seen today. State: running. The buttons say Isolate device and Look closer."
+        alt: "An alert from Doe Corp's endpoint protection: a program we've never seen before, on LAP-07, signed in as viktor. At 08:03, ParleyCompanion was downloaded, publisher unknown. At 08:04, viktor opened it. Since then it has been reading what the browser keeps, saved sign-ins and open sessions, and contacting an address first seen today. State: running. The buttons say Stop and isolate, and Look closer."
         title: "Doe Corp endpoint protection"
         heading: "A program we've never seen before"
-        rows: [["Device", "LAP-07"], ["Signed in", "viktor"], ["Program", "ParleyCompanion. Downloaded 08:04. Publisher unknown"], ["What it's doing", "Reading sign-ins saved in the browser. Contacting an address first seen today"], ["State", "Running"]]
-        buttons: ["Isolate device", "Look closer"]
+        rows: [["Device", "LAP-07, signed in as viktor"], ["08:03", "ParleyCompanion downloaded. Publisher unknown"], ["08:04", "Opened by viktor"], ["08:04", "Reading what the browser keeps: saved sign-ins and open sessions"], ["08:04", "Contacting an address first seen today"], ["State", "Running"]]
+        buttons: ["Stop and isolate", "Look closer"]
         tone: warning
-      - pause: 5500
+      - pause: 5200
+      - { sound: click }
+      - show: notice
+        alt: "Jane has pressed Stop and isolate. At 08:05 the program was stopped, and LAP-07 was cut off from the network by jane. Security tools can still reach it."
+        title: "Doe Corp endpoint protection"
+        heading: "LAP-07 is isolated from the network"
+        rows: [["08:05", "ParleyCompanion stopped"], ["08:05", "Device isolated by jane"]]
+        body: ["Security tools can still reach it."]
+      - pause: 2600
       - show: none
       - { sound: open }
       - { hold_mug: jane }
       - { move: jane, to: security-door }
-      - { action: "Jane comes out with her mug still in her hand, and stops. Across the office, Viktor is at his desk with his earphones in, pressing the same key again and again.", by: jane, wait: false }
+      - { action: "Jane comes out with her tea still in her hand, and stops. Across the office, Viktor is at his desk with his earphones in, pressing the same key again and again.", by: jane, wait: false }
       - pause: 2800
       - { camera: office }
       - { sound: open }
@@ -273,9 +296,9 @@ scenes:
       - { speaker: jane, text: "So did I.", mood: neutral, perform: "[quietly, eyes elsewhere] So did I." }
       - { cut: viktor }
       - { sound: key }
-      - pause: 1200
+      - pause: 900
       - { cut: jane }
-      - { speaker: jane, text: "Clive. Can you isolate Viktor's laptop?", mood: concerned, perform: "[calm, low] Clive. Can you isolate Viktor's laptop?" }
+      - { speaker: jane, text: "Clive. I've isolated Viktor's laptop. Can you go and collect it?", mood: concerned, perform: "[calm, low] Clive. I've isolated Viktor's laptop. Can you go and collect it?" }
       - { react: clive, mood: sceptical }
       - { cut: clive }
       - { speaker: clive, text: "What's he done?", mood: sceptical, perform: "[low] What's he done?" }
@@ -284,15 +307,8 @@ scenes:
       - { cut: none }
       - { camera: technical-desks }
       - { move: clive, to: clive-desk, speed: 1.3 }
-      - { sound: key }
-      - { action: "Clive sits down beside Viktor with his coat still on, and types. Four keys.", by: clive, wait: false }
+      - { action: "Clive crosses the office with his coat still on, and sits down at his own desk, beside Viktor. He doesn't take the laptop yet.", by: clive, wait: false }
       - pause: 2200
-      - show: notice
-        alt: "Clive's screen. LAP-07 is isolated from the network. Security tools can still reach it."
-        title: "Doe Corp endpoint protection"
-        heading: "LAP-07 is isolated from the network"
-        body: ["Security tools can still reach it."]
-      - pause: 2600
       - show: notice
         alt: "Viktor's screen. No connection. Trying again."
         title: "Parley Rooms"
@@ -301,8 +317,6 @@ scenes:
       - pause: 2200
       - show: none
       - { react: clive, mood: tired }
-      - { cut: viktor }
-      - { speaker: viktor, text: "Come on.", mood: neutral, perform: "[under his breath, to a laptop] Come on." }
       - { cut: [viktor, clive] }
       - { speaker: viktor, text: "Clive. The Wi-Fi is down.", mood: neutral, perform: "[irritated, not turning round] Clive. The Wi-Fi is down." }
       - { speaker: clive, text: "Is it.", mood: tired, perform: "[a breath, giving nothing away] Is it." }
@@ -311,11 +325,11 @@ scenes:
       - { react: clive, mood: sceptical }
       - { cut: clive }
       - { action: "Viktor glares at the ceiling, where the Wi-Fi lives. Clive looks at Jane.", by: clive, wait: false }
-      - pause: 1800
+      - pause: 1400
       - { cut: jane }
       - { hold_mug: jane, empty: true }
       - { action: "Jane puts her tea down.", by: jane, wait: false }
-      - pause: 1400
+      - pause: 1100
 
   # The strongest scene. Keep every pause
   - id: define-installed
@@ -336,7 +350,7 @@ scenes:
       - { cut: viktor }
       - { speaker: viktor, text: "No.", mood: neutral, perform: "[too quickly] No." }
       - { cut: jane }
-      - pause: 1400
+      - pause: 1200
       - { cut: viktor, frame: near }
       - { action: "A long pause. Viktor straightens the duck. Jane waits, which she is very good at.", by: viktor, wait: false }
       - pause: 2400
@@ -345,36 +359,50 @@ scenes:
       - { camera: { size: medium, of: [viktor, jane] } }
       - { sound: step }
       - { action: "Jane slowly pulls up a chair.", by: jane, wait: false }
-      - pause: 2600
+      - pause: 2200
       - { cut: viktor }
       - { speaker: viktor, text: "Is this conversation confidential?", mood: neutral, perform: "[quietly] Is this conversation confidential?" }
       - { cut: jane }
       - { speaker: jane, text: "I'm considerably more interested in what's running on your laptop than where you're planning to work.", mood: fond, perform: "[calm, dry, and kind underneath] I'm considerably more interested in what's running on your laptop than where you're planning to work." }
       - { cut: viktor, frame: near }
-      - pause: 1500
+      - pause: 1200
       - { react: clive, mood: tired }
       - { cut: clive }
       - { action: "Clive has become extremely interested in his own screen.", by: clive, wait: false }
       - pause: 1500
       - { cut: [viktor, jane] }
-      - { speaker: viktor, text: "There was an interview. A recruiter, on Lanyard. The video failed, and she sent a program to repair it. Then she left.", mood: neutral, perform: "[plainly, getting it over with] There was an interview. A recruiter, on Lanyard. The video failed, and she sent a program to repair it. Then she left." }
-      - { speaker: jane, text: "When did you run it?", mood: curious }
-      - { speaker: viktor, text: "Four minutes past eight.", mood: neutral }
+      - { speaker: viktor, text: "There was an interview. A recruiter, on Lanyard. The video failed, and she sent a program to repair it. I opened it. Then she left.", mood: neutral, perform: "[plainly, getting it over with] There was an interview. A recruiter, on Lanyard. The video failed, and she sent a program to repair it. I opened it. Then she left." }
+      - { speaker: jane, text: "I can see it arrive at three minutes past, and you open it at four. I can't see the conversation. What did she ask you to do?", mood: curious }
+      - { speaker: viktor, text: "To download it, and to open it. A panel was four minutes away. For some time.", mood: deadpan }
       - { speaker: jane, text: "Thank you. That's the part I couldn't see.", mood: keen, perform: "[warm, meaning it] Thank you. That's the part I couldn't see." }
       - { cut: viktor }
       - { speaker: viktor, text: "The browser warned me. I knew what it meant.", mood: neutral, perform: "[quieter, cross with himself] The browser warned me. I knew what it meant." }
       - { cut: jane }
       - { speaker: jane, text: "I know you did. It wasn't aimed at what you know.", mood: fond, perform: "[gently] I know you did. It wasn't aimed at what you know." }
       - { cut: clive }
-      - { speaker: clive, text: "What did she say? To get you to press it.", mood: tired, perform: "[gently curious] What did she say? To get you to press it." }
+      - { speaker: clive, text: "What did she say? To get you to open it.", mood: tired, perform: "[gently curious] What did she say? To get you to open it." }
       - { cut: viktor }
       - { speaker: viktor, text: "That most candidates at my level already had it.", mood: neutral, perform: "[reluctant] That most candidates at my level already had it." }
       - { cut: clive, frame: near }
       - pause: 700
       - { speaker: clive, text: "That'd do it.", mood: tired, perform: "[a breath out, with sympathy] That'd do it." }
-      - pause: 900
+      - pause: 1000
+      # It lands. No music, nothing hurried
+      - { cut: viktor }
+      - { speaker: viktor, text: "Did they get anything?", mood: neutral, perform: "[quietly, the first time he has thought it] Did they get anything?" }
+      - { cut: jane, over: viktor }
+      - { speaker: jane, text: "I don't know yet.", mood: concerned, perform: "[honest, steady] I don't know yet." }
+      - { cut: viktor }
+      - { speaker: viktor, text: "But you stopped it.", mood: neutral }
+      - { cut: jane, over: viktor }
+      - { speaker: jane, text: "We stopped it running. That's different.", mood: concerned, perform: "[gently, not softening it] We stopped it running. That's different." }
+      - { cut: viktor, frame: near }
+      - { action: "Viktor looks at his laptop.", by: viktor, wait: false }
+      - pause: 2600
+      - { speaker: viktor, text: "Right.", mood: neutral, perform: "[very quietly] Right." }
+      - pause: 2800
 
-  # What they know, what they don't, and the lesson before the joke
+  # Containment has happened. Now the investigation, the repairs, and getting him back to work
   - id: the-aftermath
     name: "The aftermath"
     room: viktor-desk
@@ -385,36 +413,35 @@ scenes:
     dialogue:
       - { caption: "Twenty to nine.", wait: false }
       - { move: clive, to: clive-desk }
-      - { action: "Clive has taken Viktor's laptop away, closed. He comes back from his shelf with an older, thicker one.", by: clive, wait: false }
-      - pause: 2600
+      - { action: "Clive has collected Viktor's laptop, closed. He comes back from his shelf with an older one. It is very large.", by: clive, wait: false }
+      - pause: 2000
       - { react: clive, mood: tired }
       - { cut: [clive, viktor] }
-      - { speaker: clive, text: "Yours is going back to nothing. Have this. It's the 2019.", mood: tired, perform: "[practical] Yours is going back to nothing. Have this. It's the 2019." }
+      - { speaker: clive, text: "Jane takes a copy, then I wipe it. Have this. It's the 2019.", mood: tired, perform: "[practical] Jane takes a copy, then I wipe it. Have this. It's the 2019." }
+      - { react: viktor, mood: deadpan }
+      - pause: 900
+      - { speaker: clive, text: "It was built to last.", mood: sceptical, perform: "[entirely serious] It was built to last." }
       - { cut: jane }
-      - { speaker: jane, text: "Right. What we know. It started at four minutes past. It went looking for sign-ins saved in your browser, and it tried to ring home. Clive cut it off at eight minutes past.", mood: neutral, perform: "[businesslike, steady] Right. What we know. It started at four minutes past. It went looking for sign-ins saved in your browser, and it tried to ring home. Clive cut it off at eight minutes past." }
+      - { speaker: jane, text: "Right. What we know. The alert caught it starting, at four minutes past. I stopped it and cut the laptop off a minute later.", mood: neutral, perform: "[businesslike, steady] Right. What we know. The alert caught it starting, at four minutes past. I stopped it and cut the laptop off a minute later." }
+      - { speaker: jane, text: "In between, it went through what your browser keeps, and it tried to ring home.", mood: neutral }
       - { cut: viktor }
-      - { speaker: viktor, text: "There are no sign-ins in my browser. They are in the password manager.", mood: neutral, perform: "[precise, a little defensive] There are no sign-ins in my browser. They are in the password manager." }
-      - { cut: jane }
-      - { speaker: jane, text: "I know. That helped.", mood: happy, perform: "[a small warmth] I know. That helped." }
+      - { speaker: viktor, text: "There are no passwords in my browser. They are in the password manager.", mood: neutral, perform: "[precise, a little defensive] There are no passwords in my browser. They are in the password manager." }
       - { cut: jane, over: viktor }
-      - { speaker: jane, text: "I've signed you out of everything, and you'll choose a new password. I can't find a sign-in that isn't you. I'll keep looking for a few days.", mood: neutral }
-      - { cut: viktor }
-      - { speaker: viktor, text: "And files?", mood: neutral }
-      - { cut: jane, over: viktor }
-      - { speaker: jane, text: "Nothing left the laptop that I can see. It had four minutes. I'm going through all four.", mood: neutral, perform: "[careful, exact] Nothing left the laptop that I can see. It had four minutes. I'm going through all four." }
+      - { speaker: jane, text: "That helps. But you were signed in, and the browser remembers that too. Something running as you can borrow it.", mood: concerned }
+      - { speaker: jane, text: "So I've signed you out of everything, everywhere, and you'll choose a new password. That's done.", mood: neutral }
+      - { speaker: jane, text: "So far, I can't find a sign-in that wasn't you, or anything that looks like files leaving. That's so far. I'll keep looking for a few days.", mood: neutral, perform: "[careful, exact] So far, I can't find a sign-in that wasn't you, or anything that looks like files leaving. That's so far. I'll keep looking for a few days." }
       - { cut: viktor, frame: near }
       - pause: 1100
       - { speaker: viktor, text: "She knew how long I have been here. She knew about the tools.", mood: neutral, perform: "[quietly, the part that stings] She knew how long I have been here. She knew about the tools." }
       - { cut: [jane, viktor] }
       - { speaker: jane, text: "It's on your profile. They read it properly. That's the one part they did properly.", mood: concerned, perform: "It's on your profile. They read it properly. [dry] That's the one part they did properly." }
-      - { speaker: viktor, text: "It was a good message.", mood: neutral, perform: "[tired, honest] It was a good message." }
       - { speaker: jane, text: "It was written for you. Mine would've been different.", mood: neutral, perform: "[plainly] It was written for you. Mine would've been different." }
       - { speaker: viktor, text: "What would yours say?", mood: neutral }
       - { speaker: jane, text: "\"Somebody's read your documentation.\"", mood: neutral, perform: "[deadpan, still working] Somebody's read your documentation." }
       - { react: viktor, mood: amused }
       - { cut: viktor }
       - { action: "Viktor breathes out through his nose. It is nearly a laugh.", by: viktor, wait: false }
-      - pause: 1700
+      - pause: 1400
       - { speaker: viktor, text: "Kay told me to ring the practice. Not the number in the message.", mood: deadpan, perform: "[dry] Kay told me to ring the practice. Not the number in the message." }
       - { cut: jane }
       - { speaker: jane, text: "The dentist?", mood: curious, perform: "[puzzled] The dentist?" }
@@ -422,70 +449,95 @@ scenes:
       - { speaker: viktor, text: "It generalises.", mood: deadpan, perform: "[deadpan] It generalises." }
       - { cut: none }
       - { camera: security-door }
-      - pause: 1300
+      - pause: 1000
       - { camera: { size: close, of: [viktor, jane] } }
       - { cut: viktor }
       - { speaker: viktor, text: "I should have knocked. At four minutes past.", mood: neutral, perform: "[quietly] I should have knocked. At four minutes past." }
       - { cut: jane, over: viktor }
-      - { speaker: jane, text: "You'd have had to say why you were here.", mood: fond, perform: "[gently] You'd have had to say why you were here." }
-      - { cut: viktor }
-      - { speaker: viktor, text: "Yes.", mood: neutral }
-      - { cut: jane, over: viktor }
-      - { speaker: jane, text: "You wouldn't. \"I've run something I shouldn't have\" is all I need. The rest is yours.", mood: fond, perform: "[quiet, matter-of-fact] You wouldn't. I've run something I shouldn't have, is all I need. The rest is yours." }
+      - { speaker: jane, text: "You thought you'd have to say why you were here. You wouldn't, to start with. \"I've run something I shouldn't have\" is enough. I'll ask for the rest as I need it.", mood: fond, perform: "[gently, then matter-of-fact] You thought you'd have to say why you were here. You wouldn't, to start with. I've run something I shouldn't have, is enough. I'll ask for the rest as I need it." }
       - { cut: viktor, frame: near }
       - { action: "He looks at her. She has already gone back to her screen.", by: viktor, wait: false }
-      - pause: 1800
-      - { cut: [jane, viktor] }
-      - { speaker: viktor, text: "An exciting opportunity. And now it is a security incident.", mood: deadpan, perform: "[dry, summing up] An exciting opportunity. And now it is a security incident." }
-      - { speaker: jane, text: "It shouldn't have to be both.", mood: fond, perform: "[kindly] It shouldn't have to be both." }
+      - pause: 1500
       - { cut: none }
       - { camera: { size: medium, of: [viktor, jane, clive] } }
       - { hold_mug: jane }
       - { action: "Jane picks up her tea. It has gone cold. She drinks it anyway.", by: jane, wait: false }
-      - pause: 2200
+      - pause: 1800
       - { react: clive, mood: tired }
       - { cut: clive }
       - { speaker: clive, text: "How much were they offering?", mood: tired, perform: "[leaning in, low, can't help himself] How much were they offering?" }
       - { cut: [viktor, clive] }
       - { action: "Viktor looks round the empty office. He leans across and says it very quietly. We don't hear it.", by: viktor, wait: false }
-      - pause: 3000
+      - pause: 2600
       - { cut: clive, frame: near }
       - pause: 2400
       - { speaker: clive, text: "Blinking heck. Are they still recruiting?", mood: sceptical, perform: "[after a long silence, quietly stunned, then entirely serious] Blinking heck. Are they still recruiting?" }
+      - pause: 1500
+
+  # AFTER THE CREDITS. For people who stayed. Nothing is explained
+  - id: complications
+    name: "After the credits"
+    after: true
+    room: kay-desk
+    light: morning
+    cast: { kay: door }
+    objects: { certificate: by-printer, it-shelf: laptop-issued }
+    camera: kay-desk
+    dialogue:
+      - { caption: "Wednesday morning. 09:04.", wait: false }
+      - { sound: open }
+      - { move: kay, to: kay-desk }
+      - { action: "Kay arrives with her handbag and a coffee. Viktor is at his desk, behind a very large, older laptop.", by: kay, wait: false }
+      - pause: 2200
+      - { camera: { size: close, of: [kay] } }
+      - { speaker: kay, text: "Morning, lovely. How did you get on at the dentist?", mood: happy, perform: "[bright, and really wanting to know] Morning, lovely. How did you get on at the dentist?" }
+      - { react: viktor, mood: deadpan }
+      - { cut: viktor, frame: near }
+      - { action: "Viktor looks down at the replacement laptop.", by: viktor, wait: false }
+      - pause: 3400
+      - { speaker: viktor, text: "There were complications.", mood: deadpan, perform: "[after a long pause, level] There were complications." }
+      - pause: 1800
 
 decisions:
   install:
-    ask: "The interviewer says Viktor's video isn't working, and asks him to install a small program to carry on. The panel join in two minutes. What should he do?"
+    ask: "The interviewer says Viktor's video isn't working, and asks him to download and open a small program to carry on. The panel join in two minutes. What should he do?"
     answers:
-      - text: "Install it. It's the interviewer's own software, and there's no time to ask."
+      - text: "Keep it and open it. It's the interviewer's own software, and there's no time to ask."
         feedback: "It's what most people would do with two minutes and a good impression to protect. But the hurry is the method. Nobody running a real interview loses a good candidate over a rearranged call."
         then:
           - { speaker: clive, text: "Four minutes. It's always four minutes.", mood: tired }
-      - text: "Say he can't install anything, offer to carry on in the browser or by phone, and check the company himself before the next call."
+      - text: "Say he can't run anything he's been sent, offer to carry on in the browser or by phone, and check the company himself before the next call."
         correct: true
         feedback: "Yes. It costs one slightly awkward sentence. A real employer will say \"of course\". And if they vanish when you say no, you've found out what the interview was for."
-      - text: "Stop, and install it on his own laptop at home that evening."
-        feedback: "Better for Doe Corp: his work accounts wouldn't be on it. But he'd still be running a stranger's program, with his own email, bank and photographs behind it. Keep a job search on your own things, and still don't install what you're sent."
+      - text: "Stop, and open it on his own laptop at home that evening."
+        feedback: "Better for Doe Corp: his work accounts wouldn't be on it. But a personal device doesn't make an unsafe download safe. He'd still be running a stranger's program, with his own email, bank and photographs behind it."
         then:
           - { speaker: viktor, text: "It is in eleven pieces.", mood: deadpan }
           - { speaker: jane, text: "Then it's had a lucky escape.", mood: amused }
 
+takeaways:
+  - { word: "Verify", text: "Check recruitment approaches through independently sourced company contact details." }
+  - { word: "Pause", text: "Never let interview pressure persuade you to run unfamiliar software. Using a personal device does not make an unsafe download safe." }
+  - { word: "Report", text: "If something goes wrong, contact your security team immediately. You don't need to have all the answers first." }
+
 summary:
-  happened: "A recruiter approached Viktor with a job that suited him exactly. In the interview the video seemed to fail, and he was sent a program to fix it, with a panel a few minutes away. He ran it on his work laptop, and the recruiter vanished. Security saw it start, and IT cut the laptop off four minutes later."
+  happened: "A recruiter approached Viktor with a job that suited him exactly. In the interview the video seemed to fail, and he was sent a program to fix it, with a panel a few minutes away. He downloaded it, opened it on his work laptop, and the recruiter vanished. Security's alert caught it starting. Jane stopped it and cut the laptop off a minute later, and the investigation is still going on."
   matters: "The message was written from what his profile says about him, so it didn't look like a scam. And because he was at an interview, saying what had happened meant admitting where he was. That hesitation is what an attacker is counting on. The company she named was real. Its own website had no such job, and a warning about people pretending to recruit for it."
   do:
-    - "Check an approach yourself: find the company's own website or switchboard, and ask there. Don't use the details in the message."
-    - "Install nothing for an interview on a work device. A real employer can wait while you ask, or use what you already have. Keep your job search on your own things."
-    - "If you've run something you shouldn't have, say so straight away. That sentence is enough. You don't have to explain why first."
+    - "Verify. Check recruitment approaches through independently sourced company contact details."
+    - "Pause. Never let interview pressure persuade you to run unfamiliar software. Using a personal device does not make an unsafe download safe."
+    - "Report. If something goes wrong, contact your security team immediately. You don't need to have all the answers first."
 
 behind:
   intro: "Optional, and a bit more technical. The story is made up, and nothing in it has been tested in my lab."
   terms:
-    - { name: "Social engineering", about: "Getting a person to do something, instead of breaking the technology. Here it's flattery, a clock and a small embarrassment." }
-    - { name: "Pretexting", about: "An invented situation that makes a request seem normal. The interview is the pretext. The program is the request." }
-    - { name: "Open-source research", about: "What anybody can learn from what you've published about yourself. Everything the recruiter knew was on Viktor's profile." }
-    - { name: "Endpoint detection and response", about: "Software on a laptop that reports what programs are doing. It's how Jane knew something had started before anybody told her. It doesn't catch everything, and it didn't stop this one running." }
-    - { name: "Isolation", about: "Cutting a device off from the network while the security tools can still reach it. It stops things getting worse. It doesn't undo what has already happened." }
-    - { name: "What the logs show", about: "Jane says she can't find a sign-in that isn't Viktor, and that nothing left the laptop that she can see. That's what was recorded, which isn't a promise." }
+    - { name: "Social engineering", about: "Getting a person to do something, instead of breaking the technology. Here it's flattery, a clock and a small embarrassment. The interview is the pretext, and everything the recruiter knew was on Viktor's public profile." }
+    - { name: "Downloading and opening", about: "Saving a file and running it are two different things. Pressing Keep put the program in Viktor's downloads. Nothing happened until he opened it, a minute later, and that's the moment the alert records." }
+    - { name: "Detection", about: "Software on the laptop reports what programs are doing. It's how Jane knew something had started before anybody told her. It doesn't catch everything, and it didn't stop this one starting." }
+    - { name: "Containment", about: "Jane stops the program and cuts the laptop off from the network, while her own tools can still reach it. That stops things getting worse. It doesn't undo the minute it had." }
+    - { name: "Investigation", about: "Working out what it reached: the laptop's own record, a copy of the laptop, the sign-in logs, and what Viktor could tell her about the conversation, which no log holds. It goes on for days, and \"nothing found so far\" isn't the same as \"nothing happened\"." }
+    - { name: "Remediation", about: "Closing what might have been opened. Viktor is signed out everywhere and chooses a new password, and the laptop is wiped and rebuilt, not cleaned." }
+    - { name: "Recovery", about: "Getting him back to work safely: a replacement laptop now, his own back once it's rebuilt, and somebody still watching his account." }
+    - { name: "Signed-in sessions", about: "A password manager keeps passwords out of the browser, which helps. But while you're signed in, the browser holds proof of that, and a program running as you may be able to copy it. That's why Jane ends his sessions as well as changing the password. A password manager is worth having, and it doesn't protect against a program you've run yourself." }
   note: "Lanyard, Northmere Search, Halvering Group, Parley and the endpoint screen are invented. Real warnings and real tools are worded differently."
 ---

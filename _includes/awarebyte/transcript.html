@@ -3,7 +3,7 @@
   <summary><span class="ab-fold-t">Transcript</span> <span>Everything said and shown, in words</span></summary>
   <div class="ab-fold-in ab-script">
   {% for s in include.episode.scenes %}
-    <h3>{{ s.name }}</h3>
+    <h3>{{ s.name }}</h3>{% if s.after %}<p class="ab-dir">This scene plays after the closing credits.</p>{% endif %}
     {% include awarebyte/lines.html steps=s.dialogue episode=include.episode %}
   {% endfor %}
   </div>
