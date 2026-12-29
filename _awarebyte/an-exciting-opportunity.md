@@ -7,7 +7,7 @@ title: "An Exciting Opportunity"
 status: draft
 number: 7
 topic: "Fake recruiters"
-duration: 8
+duration: 9              # 8.6 minutes with the recordings, by the site check
 teaser: "Viktor receives an offer that's rather difficult to refuse."   # shown above the player in place of the topic, so the story isn't given away
 description: "Viktor receives an offer that's rather difficult to refuse."
 objective: "Understand how a job interview can be a way in, and why telling Security at once matters more than why you were there."
