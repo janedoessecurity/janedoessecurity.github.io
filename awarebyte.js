@@ -257,7 +257,7 @@
     if (s.type === 'title' && TITLES) { cut(null); where.hidden = true; capt = 0; say(null); showProp(null); left = TITLES.length; stage.look({ size: 'office' }, true); card('opening'); cue('open'); }
     else if (s.type === 'title') { setScene(EP.scenes[0]); stage.look({ size: 'building' }, true); card('title'); left = 3200; }
     else if (s.type === 'credits') { say(null); cut(null); showProp(null); if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); card('credits'); left = EP.set === 'small' ? CLOSING : 4200; if (EP.set === 'small') stage.look({ size: 'office', ms: 3000 }); cue(EP.set === 'small' ? 'close' : 'end'); fire('credits'); }
-    else { card(null); if (s.type === 'scene') { dip(); setScene(s.scene); left = EP.set === 'small' ? 450 : 250; fire('scene', { scene: s.scene.id }); } else if (s.line.decision) { left = Infinity; question(s.line.decision); } else left = act(s.line, EP.scenes[s.n].room); }
+    else { card(null); if (s.type === 'scene') { var on = s.scene.continues && at > 0 && steps[at - 1].n === s.n - 1; if (!on) dip(); setScene(s.scene); left = on ? 0 : EP.set === 'small' ? 450 : 250; /* `continues`: the conversation carries straight on from the scene before, when that is where we came from */ fire('scene', { scene: s.scene.id }); } else if (s.line.decision) { left = Infinity; question(s.line.decision); } else left = act(s.line, EP.scenes[s.n].room); }
     waiting = !PACES[pace][1] && s.type === 'line' && (s.line.speaker || (s.line.action && s.line.wait !== false) || (s.line.caption && s.line.wait !== false) || ((s.line.flack || s.line.authur) && s.line.text)); sync();
   }
   function rebuild(i) {   // put the scene back exactly as it is when step i begins

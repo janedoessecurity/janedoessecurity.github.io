@@ -155,6 +155,8 @@ A draft isn't listed on the site and asks search engines to stay away, but it is
 
 In a scene, `sound: open` and `sound: close` are the series theme (twenty and ten seconds of music), not doors: the player uses them for the opening and the closing, and a scene shouldn't. `sound: alert` is a security tool's two pips. The player has a Music button beside Sound, which silences only the theme. `reassure:` (a list of short lines) is shown prominently under the takeaways.
 
+A scene with `continues: true` carries straight on from the one before: no fade and no pause, only a new chapter on the bar. Give it the same cast, light and camera as the scene before ends with. A close shot can mirror somebody with `flip: [clive]` (or `flip: true` for a single), for two people who were both drawn facing the same way. `security-front` is a mark a step back from the Security door.
+
 A question can ask for advice instead of a right answer. Give the decision `go:` (the button's words, such as "See what Viktor did →"), and optionally `label:`, `context:` and a `heading:` on each answer. Every answer then shows its own feedback and one button that carries on with the story: no second try, and nothing changes in the story. Behind the Byte can have `real:` with a `heading`, `about` and `sources` (each `name`, `title`, `url`, `about`) for outside reports the episode draws on.
 
 **While it loads,** the Watch button says "Opening the office…" and, if that takes more than a couple of seconds, a few other things (`WAITS` in `awarebyte.js`). Nothing waits for them. The office starts loading when somebody points at Watch or tabs to it.

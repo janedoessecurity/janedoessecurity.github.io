@@ -274,3 +274,6 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 /* the reassurance under the takeaways: the calmest and largest thing on the card after the headline */
 .ab-sum-re{margin:22px 0 16px;padding:14px 18px;border-left:4px solid var(--ab-mint);background:rgba(255,255,255,.08);font-size:20px;line-height:1.45;font-weight:600;color:#fff}.ab-sum-re span{display:block}
 @media (max-width:620px){.ab-sum-re{font-size:18px}}
+
+/* a close shot can mirror somebody, so two people who were both drawn facing the same way look at each other */
+.abs-who.is-flip{transform:translateX(-50%) scaleX(-1)}
