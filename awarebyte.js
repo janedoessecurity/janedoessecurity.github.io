@@ -281,7 +281,7 @@
 
   /* ---------------- the question ---------------- */
   function question(id) {
-    var q = EP.decisions[id], box = el('div', 'ab-q'); asked = { id: id, q: q, at: at }; cue('question'); stage.speaker(null); ask.textContent = ''; box.append(el('p', 'ab-ask-k', 'Your turn'), el('h2', '', q.ask)); var h = box.lastChild; h.tabIndex = -1;
+    var q = EP.decisions[id], box = el('div', 'ab-q' + (EP.decisions[id].go ? ' is-advice' : '')); asked = { id: id, q: q, at: at }; cue('question'); stage.speaker(null); ask.textContent = ''; box.append(el('p', 'ab-ask-k', q.label || 'Your turn')); if (q.context) box.append(el('p', 'ab-ask-c', q.context)); box.append(el('h2', '', q.ask)); var h = box.lastChild; h.tabIndex = -1;   // `label` and `context`: a question that asks for advice, and says what is going on first
     var ul = el('div', 'ab-answers'); q.answers.forEach(function (a, i) { ul.append(btn('retro-btn ab-answer', [el('b', '', 'ABCDEF'[i]), el('span', '', a.text)], '', function () { choose(a); })); }); box.append(ul); ask.append(box); ask.hidden = false; talk.hidden = true; sync(); h.focus({ preventScroll: true }); keepInView(); fire('question', { decision: id });
   }
   function choose(a) {
@@ -292,8 +292,10 @@
   function branch() {
     var t = track; if (t.i < t.list.length) { left = act(t.list[t.i++], EP.scenes[steps[t.q.at].n].room); waiting = !PACES[pace][1] && left > 0 && !!text.textContent; sync(); return; }
     track = null; left = Infinity; waiting = null; asked = t.q; var a = t.a, q = t.q, box = el('div', 'ab-q ' + (a.correct ? 'is-right' : 'is-almost')), right = q.q.answers.find(function (x) { return x.correct; }); ask.textContent = ''; stage.speaker(null);
-    var h = el('h2', '', a.correct ? 'That’s the one' : a.almost || 'Not quite'); h.tabIndex = -1; box.append(h, el('p', '', a.feedback)); var row = el('div', 'ab-btns');
-    if (a.correct) row.append(btn('retro-btn ab-go', 'Carry on', '', function () { carryOn(q); }));
+    var h = el('h2', '', a.heading || (a.correct ? 'That’s the one' : a.almost || 'Not quite')); h.tabIndex = -1; box.append(h); String(a.feedback).split(/\n\n+/).forEach(function (para) { box.append(el('p', '', para)); }); var row = el('div', 'ab-btns');
+    // with `go:` the viewer has given advice, and every answer leads on to what the character really did. No second try
+    if (q.q.go) row.append(btn('retro-btn ab-go', q.q.go, '', function () { carryOn(q); }));
+    else if (a.correct) row.append(btn('retro-btn ab-go', 'Carry on', '', function () { carryOn(q); }));
     else row.append(btn('retro-btn ab-go', 'Try another answer', '', function () { asked = null; ask.hidden = true; seek(q.at, true); }), btn('retro-btn', 'Show me the answer', '', function () { asked = q; choose(right); }));
     box.append(row); ask.append(box); ask.hidden = false; talk.hidden = true; sync(); h.focus({ preventScroll: true }); keepInView();
   }

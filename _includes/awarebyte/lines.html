@@ -15,6 +15,6 @@
 {%- elsif l.authur and l.authur != "close" -%}{%- assign sp = site.data.staff.people | where: "id", l.who | first -%}
 <p class="ab-dir">{{ l.alt }}{% if l.text %} {{ l.text }}{% endif %}</p>
 {%- elsif l.decision -%}{%- assign dc = include.episode.decisions[l.decision] -%}
-<p><b>Question:</b> {{ dc.ask }}</p><ul>{% for a in dc.answers %}<li>{{ a.text }} <em>{% if a.correct %}Right answer. {% endif %}{{ a.feedback }}</em></li>{% endfor %}</ul>
+<p><b>{{ dc.label | default: "Question" }}:</b> {% if dc.context %}{{ dc.context }} {% endif %}{{ dc.ask }}</p><ul>{% for a in dc.answers %}<li>{{ a.text }} <em>{% if a.correct %}{% if dc.go %}The best advice. {% else %}Right answer. {% endif %}{% endif %}{% if a.heading %}{{ a.heading }}. {% endif %}{{ a.feedback }}</em></li>{% endfor %}</ul>{% if dc.go %}<p class="ab-dir">Whatever the advice, the story carries on with what he really did.</p>{% endif %}
 {%- endif -%}
 {%- endfor -%}

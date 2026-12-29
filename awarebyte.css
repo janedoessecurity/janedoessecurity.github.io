@@ -267,3 +267,6 @@ a.ab-tv:hover .ab-tv-glass img{filter:brightness(1.06)}a.ab-tv:focus-visible{out
 @media (prefers-reduced-motion:reduce){.ab-start.is-loading .ab-tri{animation:none}}@media (max-width:620px){.ab-start.is-loading{font-size:16px;padding:10px 16px;gap:10px}}
 .ab-sum-k{margin:0 0 8px;font:500 13px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ab-mint)}
 .ab-sum ul.ab-take{padding:0;list-style:none}.ab-take li+li{margin-top:12px}.ab-take b{display:block;margin-bottom:2px;font:700 13px/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ab-mint)}
+
+/* a question that asks for advice: what is going on, above the question, and room between the paragraphs of the answer */
+.ab-player .is-advice .ab-ask-k{letter-spacing:.06em;text-transform:uppercase}.ab-ask .ab-ask-c{margin:0 0 10px;font-size:17px;line-height:1.5}.ab-q h2+p~p{margin-top:10px}

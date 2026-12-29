@@ -9,6 +9,11 @@
     <ul class="ab-links">{% for l in bh.links %}{% assign post = site.posts | where: "url", l.url | first %}
       <li><a href="{{ l.url | relative_url }}">{{ l.title | default: post.title }}</a>{% if l.label %} {% include label.html id=l.label %}{% endif %}<br />{{ l.about }}</li>{% endfor %}
     </ul>{% endif %}
+    {% if bh.real %}<h3>{{ bh.real.heading | default: "Inspired by real incidents" }}</h3>
+    <p>{{ bh.real.about }}</p>
+    <ul class="ab-links">{% for l in bh.real.sources %}
+      <li><a href="{{ l.url }}" rel="noopener noreferrer">{{ l.title }}</a><br /><b>{{ l.name }}.</b> {{ l.about }}</li>{% endfor %}
+    </ul>{% endif %}
     {% if bh.note %}<p class="ab-note">{{ bh.note }}</p>{% endif %}
   </div>
 </details>
