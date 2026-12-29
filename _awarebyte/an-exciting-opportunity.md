@@ -58,7 +58,7 @@ scenes:
       - { speaker: viktor, text: "Well. Somebody has finally noticed.", mood: amused, audio: /awarebyte/voices/an-exciting-opportunity/02-viktor.mp3, ms: 3310 }
       - { react: clive, mood: tired }
       - { cut: [viktor, clive] }
-      - { speaker: clive, text: "Noticed what?", mood: tired, audio: /awarebyte/voices/an-exciting-opportunity/03-clive.mp3, ms: 2490 }
+      - { speaker: clive, text: "Noticed what?", mood: tired, audio: /awarebyte/voices/an-exciting-opportunity/03-clive.mp3, ms: 1160 }
       - { react: viktor, mood: deadpan }
       - pause: 1000
       - { speaker: viktor, text: "The printer. It is out of paper.", mood: deadpan, audio: /awarebyte/voices/an-exciting-opportunity/04-viktor.mp3, ms: 2380 }
@@ -263,7 +263,7 @@ scenes:
       - { speaker: jane, text: "Morning, Clive. Have we got a spare laptop?", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/23-jane.mp3, ms: 2480 }
       - { speaker: clive, text: "Morning. Who for?", mood: tired, audio: /awarebyte/voices/an-exciting-opportunity/24-clive.mp3, ms: 1560 }
       - { speaker: jane, text: "Viktor.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/25-jane.mp3, ms: 650 }
-      - { speaker: clive, text: "What's wrong with his?", mood: sceptical, audio: /awarebyte/voices/an-exciting-opportunity/26-clive.mp3, ms: 2250 }
+      - { speaker: clive, text: "What's wrong with his?", mood: sceptical, audio: /awarebyte/voices/an-exciting-opportunity/26-clive.mp3, ms: 1210 }
       - { cut: jane }
       - { speaker: jane, text: "I've just isolated it.", mood: concerned, audio: /awarebyte/voices/an-exciting-opportunity/27-jane.mp3, ms: 1670 }
       - { cut: clive, frame: near }
