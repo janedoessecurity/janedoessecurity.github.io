@@ -31,7 +31,7 @@ scenes:
     camera: office
     dialogue:
       - { caption: "Tuesday afternoon.", wait: false }
-      - { speaker: alan, text: "Quick huddle tomorrow at two, dream team? In person. Bring energy.", mood: pitch, perform: "[bright, to the whole room] Quick huddle tomorrow at two, dream team? In person. Bring energy." }
+      - { speaker: alan, text: "Quick huddle tomorrow at two, dream team? In person. Bring energy.", mood: pitch, perform: "[bright, to the whole room] Quick huddle tomorrow at two, dream team? In person. Bring energy.", audio: /awarebyte/voices/an-exciting-opportunity/01-alan.mp3, ms: 4290 }
       - { camera: { size: medium, of: [viktor, clive] } }
       - { sound: mail }
       - show: chat
@@ -54,13 +54,13 @@ scenes:
       - { cut: viktor, frame: near }
       - { action: "Nobody is watching. He adjusts his glasses, catches himself in the dark second monitor, and sits up very slightly.", by: viktor, wait: false }
       - pause: 2200
-      - { speaker: viktor, text: "Well. Somebody has finally noticed.", mood: amused, perform: "[quietly, to himself, pleased and hiding it] Well. Somebody has finally noticed." }
+      - { speaker: viktor, text: "Well. Somebody has finally noticed.", mood: amused, perform: "[quietly, to himself, pleased and hiding it] Well. Somebody has finally noticed.", audio: /awarebyte/voices/an-exciting-opportunity/02-viktor.mp3, ms: 3220 }
       - { cut: [viktor, clive] }
-      - { speaker: clive, text: "Noticed what?", mood: tired, perform: "[not looking up, mild] Noticed what?" }
+      - { speaker: clive, text: "Noticed what?", mood: tired, perform: "[not looking up, mild] Noticed what?", audio: /awarebyte/voices/an-exciting-opportunity/03-clive.mp3, ms: 1100 }
       - { react: viktor, mood: deadpan }
       - pause: 1000
-      - { speaker: viktor, text: "The printer. It is out of paper.", mood: deadpan, perform: "[a beat too late, level] The printer. It is out of paper." }
-      - { speaker: clive, text: "I filled it this morning.", mood: sceptical, perform: "[a weary breath] I filled it this morning." }
+      - { speaker: viktor, text: "The printer. It is out of paper.", mood: deadpan, perform: "[a beat too late, level] The printer. It is out of paper.", audio: /awarebyte/voices/an-exciting-opportunity/04-viktor.mp3, ms: 2270 }
+      - { speaker: clive, text: "I filled it this morning.", mood: sceptical, perform: "[a weary breath] I filled it this morning.", audio: /awarebyte/voices/an-exciting-opportunity/05-clive.mp3, ms: 2430 }
       - { cut: none }
       - { camera: { size: close, of: [viktor] } }
       - { sound: key }
@@ -86,42 +86,42 @@ scenes:
     dialogue:
       - { caption: "Ten to five.", wait: false }
       - { camera: { size: close, of: [kay, viktor] } }
-      - { speaker: viktor, text: "I will be late tomorrow. Dentist.", perform: "[brisk, hoping to keep walking] I will be late tomorrow. Dentist." }
+      - { speaker: viktor, text: "I will be late tomorrow. Dentist.", perform: "[brisk, hoping to keep walking] I will be late tomorrow. Dentist.", audio: /awarebyte/voices/an-exciting-opportunity/06-viktor.mp3, ms: 2090 }
       - { cut: kay }
-      - { speaker: kay, text: "Oh, bless. Which one are you with?", mood: curious, perform: "[warm, instantly interested] Oh, bless. Which one are you with?" }
+      - { speaker: kay, text: "Oh, bless. Which one are you with?", mood: curious, perform: "[warm, instantly interested] Oh, bless. Which one are you with?", audio: /awarebyte/voices/an-exciting-opportunity/07-kay.mp3, ms: 2480 }
       - { cut: viktor }
       - pause: 1100
-      - { speaker: viktor, text: "The one on the high street.", perform: "[after a pause] The one on the high street." }
+      - { speaker: viktor, text: "The one on the high street.", perform: "[after a pause] The one on the high street.", audio: /awarebyte/voices/an-exciting-opportunity/08-viktor.mp3, ms: 1730 }
       - { cut: kay }
-      - { speaker: kay, text: "Mr Whitcombe?", mood: happy }
+      - { speaker: kay, text: "Mr Whitcombe?", mood: happy, audio: /awarebyte/voices/an-exciting-opportunity/09-kay.mp3, ms: 740 }
       - { cut: viktor }
-      - { speaker: viktor, text: "Yes." }
+      - { speaker: viktor, text: "Yes.", audio: /awarebyte/voices/an-exciting-opportunity/10-viktor.mp3, ms: 660 }
       - { cut: barbara }
-      - { speaker: barbara, text: "Mr Whitcombe retired in March.", perform: "[not looking up, matter-of-fact] Mr Whitcombe retired in March." }
+      - { speaker: barbara, text: "Mr Whitcombe retired in March.", perform: "[not looking up, matter-of-fact] Mr Whitcombe retired in March.", audio: /awarebyte/voices/an-exciting-opportunity/11-barbara.mp3, ms: 2290 }
       - { react: viktor, mood: deadpan }
       - { cut: viktor, frame: near }
       - { action: "Viktor straightens the visitors' pen on Kay's desk.", by: viktor, wait: false }
       - pause: 1600
-      - { speaker: viktor, text: "His successor.", mood: deadpan, perform: "[evenly] His successor." }
+      - { speaker: viktor, text: "His successor.", mood: deadpan, perform: "[evenly] His successor.", audio: /awarebyte/voices/an-exciting-opportunity/12-viktor.mp3, ms: 1050 }
       - { cut: [viktor, kay] }
-      - { speaker: kay, text: "Ooh, the new one! What's she like?", mood: surprised, perform: "[delighted] Ooh, the new one! What's she like?" }
-      - { speaker: viktor, text: "I have not met her. That is the purpose of the appointment.", mood: deadpan }
+      - { speaker: kay, text: "Ooh, the new one! What's she like?", mood: surprised, perform: "[delighted] Ooh, the new one! What's she like?", audio: /awarebyte/voices/an-exciting-opportunity/13-kay.mp3, ms: 2640 }
+      - { speaker: viktor, text: "I have not met her. That is the purpose of the appointment.", mood: deadpan, audio: /awarebyte/voices/an-exciting-opportunity/14-viktor.mp3, ms: 3390 }
       - { react: kay, mood: mischief }
       - { cut: kay, over: viktor }
-      - { speaker: kay, text: "Did they text you, or did you ring them? Only my neighbour had a text from a dentist. Lovely logo, proper appointment, the lot. Wasn't a dentist at all.", mood: mischief, perform: "[leaning in, confiding] Did they text you, or did you ring them? Only my neighbour had a text from a dentist. Lovely logo, proper appointment, the lot. Wasn't a dentist at all." }
+      - { speaker: kay, text: "Did they text you, or did you ring them? Only my neighbour had a text from a dentist. Lovely logo, proper appointment, the lot. Wasn't a dentist at all.", mood: mischief, perform: "[leaning in, confiding] Did they text you, or did you ring them? Only my neighbour had a text from a dentist. Lovely logo, proper appointment, the lot. Wasn't a dentist at all.", audio: /awarebyte/voices/an-exciting-opportunity/15-kay.mp3, ms: 9180 }
       - { cut: viktor }
-      - { speaker: viktor, text: "It is a dentist, Kay.", mood: neutral, perform: "[patiently] It is a dentist, Kay." }
+      - { speaker: viktor, text: "It is a dentist, Kay.", mood: neutral, perform: "[patiently] It is a dentist, Kay.", audio: /awarebyte/voices/an-exciting-opportunity/16-viktor.mp3, ms: 2040 }
       - { cut: kay, over: viktor }
-      - { speaker: kay, text: "That's what the text said. I'd ring the practice, lovely. The number on their door. Not the one in the message.", mood: concerned, perform: "[kindly, and she means it] That's what the text said. I'd ring the practice, lovely. The number on their door. Not the one in the message." }
+      - { speaker: kay, text: "That's what the text said. I'd ring the practice, lovely. The number on their door. Not the one in the message.", mood: concerned, perform: "[kindly, and she means it] That's what the text said. I'd ring the practice, lovely. The number on their door. Not the one in the message.", audio: /awarebyte/voices/an-exciting-opportunity/17-kay.mp3, ms: 6200 }
       - { cut: viktor }
-      - { speaker: viktor, text: "Thank you. I will bear it in mind.", mood: neutral }
+      - { speaker: viktor, text: "Thank you. I will bear it in mind.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/18-viktor.mp3, ms: 2220 }
       - { cut: none }
       - { camera: kay-desk }
       - { move: viktor, to: way-out, leave: true, wait: false }
       - { sound: close }
       - pause: 1400
       - { camera: { size: close, of: [kay] } }
-      - { speaker: kay, text: "Viktor. Teeth.", mood: happy, perform: "[to herself, writing it down] Viktor. Teeth." }
+      - { speaker: kay, text: "Viktor. Teeth.", mood: happy, perform: "[to herself, writing it down] Viktor. Teeth.", audio: /awarebyte/voices/an-exciting-opportunity/19-kay.mp3, ms: 1800 }
       - show: document
         alt: "Kay's desk diary, open at Wednesday. In her handwriting: Viktor. Teeth. In late."
         title: "Front desk diary"
@@ -156,30 +156,30 @@ scenes:
       - pause: 2200
       - show: none
       - { camera: { size: close, of: [viktor] } }
-      - { speaker: imogen, text: "Viktor. Thank you for making the time. I know it's early.", perform: "[warm, unhurried] Viktor. Thank you for making the time. I know it's early." }
+      - { speaker: imogen, text: "Viktor. Thank you for making the time. I know it's early.", perform: "[warm, unhurried] Viktor. Thank you for making the time. I know it's early.", audio: /awarebyte/voices/an-exciting-opportunity/20-imogen.mp3, ms: 3820 }
       - { cut: viktor }
-      - { speaker: viktor, text: "It is convenient.", perform: "[low, careful not to be overheard] It is convenient." }
+      - { speaker: viktor, text: "It is convenient.", perform: "[low, careful not to be overheard] It is convenient.", audio: /awarebyte/voices/an-exciting-opportunity/21-viktor.mp3, ms: 1730 }
       - { cut: none }
-      - { speaker: imogen, text: "I'll be honest, I don't often get to say this. Nine years in one place, and people are still using what you built. Do you know how rare that is?", perform: "[admiring, sincere] I'll be honest, I don't often get to say this. Nine years in one place, and people are still using what you built. Do you know how rare that is?" }
+      - { speaker: imogen, text: "I'll be honest, I don't often get to say this. Nine years in one place, and people are still using what you built. Do you know how rare that is?", perform: "[admiring, sincere] I'll be honest, I don't often get to say this. Nine years in one place, and people are still using what you built. Do you know how rare that is?", audio: /awarebyte/voices/an-exciting-opportunity/22-imogen.mp3, ms: 9080 }
       - { react: viktor, mood: amused }
       - { cut: viktor }
-      - { speaker: viktor, text: "I have some idea.", mood: amused, perform: "[dry, and very pleased] I have some idea." }
+      - { speaker: viktor, text: "I have some idea.", mood: amused, perform: "[dry, and very pleased] I have some idea.", audio: /awarebyte/voices/an-exciting-opportunity/23-viktor.mp3, ms: 1420 }
       - { action: "One corner of his mouth moves. Nobody is in the room to see it.", by: viktor, wait: false }
       - pause: 1500
       - { cut: none }
-      - { speaker: imogen, text: "Halvering want somebody who builds things that last. Principal level, fully remote. And they've asked me not to waste your time on the salary, so I've put it in the chat." }
+      - { speaker: imogen, text: "Halvering want somebody who builds things that last. Principal level, fully remote. And they've asked me not to waste your time on the salary, so I've put it in the chat.", audio: /awarebyte/voices/an-exciting-opportunity/24-imogen.mp3, ms: 9960 }
       - { sound: mail }
       - { react: viktor, mood: deadpan }
       - { cut: viktor, frame: near }
       - { action: "A message arrives. Viktor reads the figure. One eyebrow goes up, and stays up.", by: viktor, wait: false }
       - pause: 2400
-      - { speaker: viktor, text: "That is optimistic.", mood: deadpan, perform: "[after a pause, controlled] That is optimistic." }
+      - { speaker: viktor, text: "That is optimistic.", mood: deadpan, perform: "[after a pause, controlled] That is optimistic.", audio: /awarebyte/voices/an-exciting-opportunity/25-viktor.mp3, ms: 1530 }
       - { cut: none }
-      - { speaker: imogen, text: "It's approved. Now, the panel join us at five past, and I'm afraid your video isn't reaching us. Sound's fine. The picture's frozen.", perform: "[easily] It's approved. Now, the panel join us at five past, and I'm afraid your video isn't reaching us. Sound's fine. The picture's frozen." }
+      - { speaker: imogen, text: "It's approved. Now, the panel join us at five past, and I'm afraid your video isn't reaching us. Sound's fine. The picture's frozen.", perform: "[easily] It's approved. Now, the panel join us at five past, and I'm afraid your video isn't reaching us. Sound's fine. The picture's frozen.", audio: /awarebyte/voices/an-exciting-opportunity/26-imogen.mp3, ms: 9050 }
       - { cut: viktor }
-      - { speaker: viktor, text: "It is working here.", mood: neutral }
+      - { speaker: viktor, text: "It is working here.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/27-viktor.mp3, ms: 1070 }
       - { cut: none }
-      - { speaker: imogen, text: "It always is, at your end. Halvering insist on the Parley Companion for anything recorded. It takes thirty seconds. I'll put it in the chat.", perform: "[a small laugh] It always is, at your end. Halvering insist on the Parley Companion for anything recorded. It takes thirty seconds. I'll put it in the chat." }
+      - { speaker: imogen, text: "It always is, at your end. Halvering insist on the Parley Companion for anything recorded. It takes thirty seconds. I'll put it in the chat.", perform: "[a small laugh] It always is, at your end. Halvering insist on the Parley Companion for anything recorded. It takes thirty seconds. I'll put it in the chat.", audio: /awarebyte/voices/an-exciting-opportunity/28-imogen.mp3, ms: 9820 }
       - { sound: mail }
       - show: chat
         title: "Parley Rooms: chat"
@@ -190,14 +190,14 @@ scenes:
       - pause: 2400
       - show: none
       - { cut: viktor }
-      - { speaker: viktor, text: "This is a work laptop.", mood: neutral, perform: "[hesitating] This is a work laptop." }
+      - { speaker: viktor, text: "This is a work laptop.", mood: neutral, perform: "[hesitating] This is a work laptop.", audio: /awarebyte/voices/an-exciting-opportunity/29-viktor.mp3, ms: 2080 }
       - { cut: none }
-      - { speaker: imogen, text: "Oh, of course. If you need to ask your IT department's permission, I can find the panel another slot. It may be a few weeks.", perform: "[kindly, as if to somebody junior] Oh, of course. If you need to ask your IT department's permission, I can find the panel another slot. It may be a few weeks." }
+      - { speaker: imogen, text: "Oh, of course. If you need to ask your IT department's permission, I can find the panel another slot. It may be a few weeks.", perform: "[kindly, as if to somebody junior] Oh, of course. If you need to ask your IT department's permission, I can find the panel another slot. It may be a few weeks.", audio: /awarebyte/voices/an-exciting-opportunity/30-imogen.mp3, ms: 7880 }
       - { camera: security-door }
       - { action: "Viktor looks at the Security door, and the light under it. His cursor has stopped over the link. Panel joining in 3 minutes.", by: viktor, wait: false }
       - pause: 2800
       - { camera: { size: closer, of: [viktor] } }
-      - { speaker: imogen, text: "Honestly, most candidates at your level have it already.", perform: "[lightly, in passing] Honestly, most candidates at your level have it already." }
+      - { speaker: imogen, text: "Honestly, most candidates at your level have it already.", perform: "[lightly, in passing] Honestly, most candidates at your level have it already.", audio: /awarebyte/voices/an-exciting-opportunity/31-imogen.mp3, ms: 3270 }
       - { cut: viktor, frame: near }
       - { action: "Viktor adjusts his glasses. The cursor moves.", by: viktor, wait: false }
       - pause: 2000
@@ -220,7 +220,7 @@ scenes:
       - pause: 2200
       - show: none
       - { camera: { size: closer, of: [viktor] } }
-      - { speaker: imogen, text: "Lovely. Just open it, and we'll be with you.", perform: "[pleased, light] Lovely. Just open it, and we'll be with you." }
+      - { speaker: imogen, text: "Lovely. Just open it, and we'll be with you.", perform: "[pleased, light] Lovely. Just open it, and we'll be with you.", audio: /awarebyte/voices/an-exciting-opportunity/32-imogen.mp3, ms: 3030 }
       - { cut: viktor, frame: near }
       - { action: "The file sits there. Viktor looks at it for longer than he needs to. Nobody says anything. Panel joining in 1 minute.", by: viktor, wait: false }
       - pause: 2800
@@ -233,7 +233,7 @@ scenes:
       - pause: 2200
       - show: none
       - { cut: viktor }
-      - { speaker: viktor, text: "It is open.", mood: neutral, perform: "[quick, a little proud] It is open." }
+      - { speaker: viktor, text: "It is open.", mood: neutral, perform: "[quick, a little proud] It is open.", audio: /awarebyte/voices/an-exciting-opportunity/33-viktor.mp3, ms: 740 }
       - pause: 1300
       - show: notice
         alt: "The call window. Imogen Vale has left the room. This room is no longer available."
@@ -243,10 +243,10 @@ scenes:
       - pause: 2400
       - show: none
       - { cut: viktor }
-      - { speaker: viktor, text: "Hello?", mood: neutral, perform: "[after a silence] Hello?" }
+      - { speaker: viktor, text: "Hello?", mood: neutral, perform: "[after a silence] Hello?", audio: /awarebyte/voices/an-exciting-opportunity/34-viktor.mp3, ms: 420 }
       - pause: 1200
       - { cut: viktor, frame: near }
-      - { speaker: viktor, text: "Imogen.", mood: deadpan, perform: "[quieter, already knowing] Imogen." }
+      - { speaker: viktor, text: "Imogen.", mood: deadpan, perform: "[quieter, already knowing] Imogen.", audio: /awarebyte/voices/an-exciting-opportunity/35-viktor.mp3, ms: 620 }
       - pause: 1700
 
   # At the Security door. Nobody sees in. Jane contains it herself
@@ -290,20 +290,20 @@ scenes:
       - { sound: open }
       - { place: clive, to: way-out }
       - { move: clive, to: door }
-      - { speaker: clive, text: "Morning.", mood: tired, perform: "[arriving, flat] Morning." }
+      - { speaker: clive, text: "Morning.", mood: tired, perform: "[arriving, flat] Morning.", audio: /awarebyte/voices/an-exciting-opportunity/36-clive.mp3, ms: 720 }
       - { cut: [clive, jane] }
-      - { speaker: clive, text: "I thought he was at the dentist.", mood: tired, perform: "[puzzled, low] I thought he was at the dentist." }
-      - { speaker: jane, text: "So did I.", mood: neutral, perform: "[quietly, eyes elsewhere] So did I." }
+      - { speaker: clive, text: "I thought he was at the dentist.", mood: tired, perform: "[puzzled, low] I thought he was at the dentist.", audio: /awarebyte/voices/an-exciting-opportunity/37-clive.mp3, ms: 1810 }
+      - { speaker: jane, text: "So did I.", mood: neutral, perform: "[quietly, eyes elsewhere] So did I.", audio: /awarebyte/voices/an-exciting-opportunity/38-jane.mp3, ms: 2420 }
       - { cut: viktor }
       - { sound: key }
       - pause: 900
       - { cut: jane }
-      - { speaker: jane, text: "Clive. I've isolated Viktor's laptop. Can you go and collect it?", mood: concerned, perform: "[calm, low] Clive. I've isolated Viktor's laptop. Can you go and collect it?" }
+      - { speaker: jane, text: "Clive. I've isolated Viktor's laptop. Can you go and collect it?", mood: concerned, perform: "[calm, low] Clive. I've isolated Viktor's laptop. Can you go and collect it?", audio: /awarebyte/voices/an-exciting-opportunity/39-jane.mp3, ms: 4250 }
       - { react: clive, mood: sceptical }
       - { cut: clive }
-      - { speaker: clive, text: "What's he done?", mood: sceptical, perform: "[low] What's he done?" }
+      - { speaker: clive, text: "What's he done?", mood: sceptical, perform: "[low] What's he done?", audio: /awarebyte/voices/an-exciting-opportunity/40-clive.mp3, ms: 910 }
       - { cut: jane }
-      - { speaker: jane, text: "I'd quite like to know that myself.", mood: amused, perform: "[dry, almost to herself] I'd quite like to know that myself." }
+      - { speaker: jane, text: "I'd quite like to know that myself.", mood: amused, perform: "[dry, almost to herself] I'd quite like to know that myself.", audio: /awarebyte/voices/an-exciting-opportunity/41-jane.mp3, ms: 2180 }
       - { cut: none }
       - { camera: technical-desks }
       - { move: clive, to: clive-desk, speed: 1.3 }
@@ -318,10 +318,10 @@ scenes:
       - show: none
       - { react: clive, mood: tired }
       - { cut: [viktor, clive] }
-      - { speaker: viktor, text: "Clive. The Wi-Fi is down.", mood: neutral, perform: "[irritated, not turning round] Clive. The Wi-Fi is down." }
-      - { speaker: clive, text: "Is it.", mood: tired, perform: "[a breath, giving nothing away] Is it." }
-      - { speaker: viktor, text: "It was working a minute ago.", mood: neutral }
-      - { speaker: clive, text: "Never had a problem with it before.", mood: tired, perform: "[perfectly straight] Never had a problem with it before." }
+      - { speaker: viktor, text: "Clive. The Wi-Fi is down.", mood: neutral, perform: "[irritated, not turning round] Clive. The Wi-Fi is down.", audio: /awarebyte/voices/an-exciting-opportunity/42-viktor.mp3, ms: 2560 }
+      - { speaker: clive, text: "Is it.", mood: tired, perform: "[a breath, giving nothing away] Is it.", audio: /awarebyte/voices/an-exciting-opportunity/43-clive.mp3, ms: 1370 }
+      - { speaker: viktor, text: "It was working a minute ago.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/44-viktor.mp3, ms: 1590 }
+      - { speaker: clive, text: "Never had a problem with it before.", mood: tired, perform: "[perfectly straight] Never had a problem with it before.", audio: /awarebyte/voices/an-exciting-opportunity/45-clive.mp3, ms: 1780 }
       - { react: clive, mood: sceptical }
       - { cut: clive }
       - { action: "Viktor glares at the ceiling, where the Wi-Fi lives. Clive looks at Jane.", by: clive, wait: false }
@@ -340,30 +340,30 @@ scenes:
     objects: { certificate: by-printer }
     camera: { size: medium, of: [viktor, jane] }
     dialogue:
-      - { speaker: jane, text: "Morning, Viktor.", perform: "[ordinary, friendly] Morning, Viktor." }
+      - { speaker: jane, text: "Morning, Viktor.", perform: "[ordinary, friendly] Morning, Viktor.", audio: /awarebyte/voices/an-exciting-opportunity/46-jane.mp3, ms: 870 }
       - { cut: viktor }
-      - { speaker: viktor, text: "Jane.", perform: "[guarded] Jane." }
+      - { speaker: viktor, text: "Jane.", perform: "[guarded] Jane.", audio: /awarebyte/voices/an-exciting-opportunity/47-viktor.mp3, ms: 790 }
       - pause: 1200
-      - { speaker: viktor, text: "The dentist was cancelled.", mood: deadpan, perform: "[unprompted, level] The dentist was cancelled." }
+      - { speaker: viktor, text: "The dentist was cancelled.", mood: deadpan, perform: "[unprompted, level] The dentist was cancelled.", audio: /awarebyte/voices/an-exciting-opportunity/48-viktor.mp3, ms: 1460 }
       - { cut: jane, over: viktor }
-      - { speaker: jane, text: "Have you installed anything this morning?", mood: neutral, perform: "[level, no accusation in it] Have you installed anything this morning?" }
+      - { speaker: jane, text: "Have you installed anything this morning?", mood: neutral, perform: "[level, no accusation in it] Have you installed anything this morning?", audio: /awarebyte/voices/an-exciting-opportunity/49-jane.mp3, ms: 2340 }
       - { cut: viktor }
-      - { speaker: viktor, text: "No.", mood: neutral, perform: "[too quickly] No." }
+      - { speaker: viktor, text: "No.", mood: neutral, perform: "[too quickly] No.", audio: /awarebyte/voices/an-exciting-opportunity/50-viktor.mp3, ms: 390 }
       - { cut: jane }
       - pause: 1200
       - { cut: viktor, frame: near }
       - { action: "A long pause. Viktor straightens the duck. Jane waits, which she is very good at.", by: viktor, wait: false }
       - pause: 2400
-      - { speaker: viktor, text: "Define installed.", mood: deadpan, perform: "[after a long pause, level] Define installed." }
+      - { speaker: viktor, text: "Define installed.", mood: deadpan, perform: "[after a long pause, level] Define installed.", audio: /awarebyte/voices/an-exciting-opportunity/51-viktor.mp3, ms: 1610 }
       - { cut: none }
       - { camera: { size: medium, of: [viktor, jane] } }
       - { sound: step }
       - { action: "Jane slowly pulls up a chair.", by: jane, wait: false }
       - pause: 2200
       - { cut: viktor }
-      - { speaker: viktor, text: "Is this conversation confidential?", mood: neutral, perform: "[quietly] Is this conversation confidential?" }
+      - { speaker: viktor, text: "Is this conversation confidential?", mood: neutral, perform: "[quietly] Is this conversation confidential?", audio: /awarebyte/voices/an-exciting-opportunity/52-viktor.mp3, ms: 2080 }
       - { cut: jane }
-      - { speaker: jane, text: "I'm considerably more interested in what's running on your laptop than where you're planning to work.", mood: fond, perform: "[calm, dry, and kind underneath] I'm considerably more interested in what's running on your laptop than where you're planning to work." }
+      - { speaker: jane, text: "I'm considerably more interested in what's running on your laptop than where you're planning to work.", mood: fond, perform: "[calm, dry, and kind underneath] I'm considerably more interested in what's running on your laptop than where you're planning to work.", audio: /awarebyte/voices/an-exciting-opportunity/53-jane.mp3, ms: 5100 }
       - { cut: viktor, frame: near }
       - pause: 1200
       - { react: clive, mood: tired }
@@ -371,35 +371,35 @@ scenes:
       - { action: "Clive has become extremely interested in his own screen.", by: clive, wait: false }
       - pause: 1500
       - { cut: [viktor, jane] }
-      - { speaker: viktor, text: "There was an interview. A recruiter, on Lanyard. The video failed, and she sent a program to repair it. I opened it. Then she left.", mood: neutral, perform: "[plainly, getting it over with] There was an interview. A recruiter, on Lanyard. The video failed, and she sent a program to repair it. I opened it. Then she left." }
-      - { speaker: jane, text: "I can see it arrive at three minutes past, and you open it at four. I can't see the conversation. What did she ask you to do?", mood: curious }
-      - { speaker: viktor, text: "To download it, and to open it. A panel was four minutes away. For some time.", mood: deadpan }
-      - { speaker: jane, text: "Thank you. That's the part I couldn't see.", mood: keen, perform: "[warm, meaning it] Thank you. That's the part I couldn't see." }
+      - { speaker: viktor, text: "There was an interview. A recruiter, on Lanyard. The video failed, and she sent a program to repair it. I opened it. Then she left.", mood: neutral, perform: "[plainly, getting it over with] There was an interview. A recruiter, on Lanyard. The video failed, and she sent a program to repair it. I opened it. Then she left.", audio: /awarebyte/voices/an-exciting-opportunity/54-viktor.mp3, ms: 7920 }
+      - { speaker: jane, text: "I can see it arrive at three minutes past, and you open it at four. I can't see the conversation. What did she ask you to do?", mood: curious, audio: /awarebyte/voices/an-exciting-opportunity/55-jane.mp3, ms: 7660 }
+      - { speaker: viktor, text: "To download it, and to open it. A panel was four minutes away. For some time.", mood: deadpan, audio: /awarebyte/voices/an-exciting-opportunity/56-viktor.mp3, ms: 4800 }
+      - { speaker: jane, text: "Thank you. That's the part I couldn't see.", mood: keen, perform: "[warm, meaning it] Thank you. That's the part I couldn't see.", audio: /awarebyte/voices/an-exciting-opportunity/57-jane.mp3, ms: 2960 }
       - { cut: viktor }
-      - { speaker: viktor, text: "The browser warned me. I knew what it meant.", mood: neutral, perform: "[quieter, cross with himself] The browser warned me. I knew what it meant." }
+      - { speaker: viktor, text: "The browser warned me. I knew what it meant.", mood: neutral, perform: "[quieter, cross with himself] The browser warned me. I knew what it meant.", audio: /awarebyte/voices/an-exciting-opportunity/58-viktor.mp3, ms: 2750 }
       - { cut: jane }
-      - { speaker: jane, text: "I know you did. It wasn't aimed at what you know.", mood: fond, perform: "[gently] I know you did. It wasn't aimed at what you know." }
+      - { speaker: jane, text: "I know you did. It wasn't aimed at what you know.", mood: fond, perform: "[gently] I know you did. It wasn't aimed at what you know.", audio: /awarebyte/voices/an-exciting-opportunity/59-jane.mp3, ms: 3230 }
       - { cut: clive }
-      - { speaker: clive, text: "What did she say? To get you to open it.", mood: tired, perform: "[gently curious] What did she say? To get you to open it." }
+      - { speaker: clive, text: "What did she say? To get you to open it.", mood: tired, perform: "[gently curious] What did she say? To get you to open it.", audio: /awarebyte/voices/an-exciting-opportunity/60-clive.mp3, ms: 2710 }
       - { cut: viktor }
-      - { speaker: viktor, text: "That most candidates at my level already had it.", mood: neutral, perform: "[reluctant] That most candidates at my level already had it." }
+      - { speaker: viktor, text: "That most candidates at my level already had it.", mood: neutral, perform: "[reluctant] That most candidates at my level already had it.", audio: /awarebyte/voices/an-exciting-opportunity/61-viktor.mp3, ms: 3070 }
       - { cut: clive, frame: near }
       - pause: 700
-      - { speaker: clive, text: "That'd do it.", mood: tired, perform: "[a breath out, with sympathy] That'd do it." }
+      - { speaker: clive, text: "That'd do it.", mood: tired, perform: "[a breath out, with sympathy] That'd do it.", audio: /awarebyte/voices/an-exciting-opportunity/62-clive.mp3, ms: 2200 }
       - pause: 1000
       # It lands. No music, nothing hurried
       - { cut: viktor }
-      - { speaker: viktor, text: "Did they get anything?", mood: neutral, perform: "[quietly, the first time he has thought it] Did they get anything?" }
+      - { speaker: viktor, text: "Did they get anything?", mood: neutral, perform: "[quietly, the first time he has thought it] Did they get anything?", audio: /awarebyte/voices/an-exciting-opportunity/63-viktor.mp3, ms: 1600 }
       - { cut: jane, over: viktor }
-      - { speaker: jane, text: "I don't know yet.", mood: concerned, perform: "[honest, steady] I don't know yet." }
+      - { speaker: jane, text: "I don't know yet.", mood: concerned, perform: "[honest, steady] I don't know yet.", audio: /awarebyte/voices/an-exciting-opportunity/64-jane.mp3, ms: 1400 }
       - { cut: viktor }
-      - { speaker: viktor, text: "But you stopped it.", mood: neutral }
+      - { speaker: viktor, text: "But you stopped it.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/65-viktor.mp3, ms: 1150 }
       - { cut: jane, over: viktor }
-      - { speaker: jane, text: "We stopped it running. That's different.", mood: concerned, perform: "[gently, not softening it] We stopped it running. That's different." }
+      - { speaker: jane, text: "We stopped it running. That's different.", mood: concerned, perform: "[gently, not softening it] We stopped it running. That's different.", audio: /awarebyte/voices/an-exciting-opportunity/66-jane.mp3, ms: 2890 }
       - { cut: viktor, frame: near }
       - { action: "Viktor looks at his laptop.", by: viktor, wait: false }
       - pause: 2600
-      - { speaker: viktor, text: "Right.", mood: neutral, perform: "[very quietly] Right." }
+      - { speaker: viktor, text: "Right.", mood: neutral, perform: "[very quietly] Right.", audio: /awarebyte/voices/an-exciting-opportunity/67-viktor.mp3, ms: 680 }
       - pause: 2800
 
   # Containment has happened. Now the investigation, the repairs, and getting him back to work
@@ -417,44 +417,44 @@ scenes:
       - pause: 2000
       - { react: clive, mood: tired }
       - { cut: [clive, viktor] }
-      - { speaker: clive, text: "Jane takes a copy, then I wipe it. Have this. It's the 2019.", mood: tired, perform: "[practical] Jane takes a copy, then I wipe it. Have this. It's the 2019." }
+      - { speaker: clive, text: "Jane takes a copy, then I wipe it. Have this. It's the 2019.", mood: tired, perform: "[practical] Jane takes a copy, then I wipe it. Have this. It's the 2019.", audio: /awarebyte/voices/an-exciting-opportunity/68-clive.mp3, ms: 4840 }
       - { react: viktor, mood: deadpan }
       - pause: 900
-      - { speaker: clive, text: "It was built to last.", mood: sceptical, perform: "[entirely serious] It was built to last." }
+      - { speaker: clive, text: "It was built to last.", mood: sceptical, perform: "[entirely serious] It was built to last.", audio: /awarebyte/voices/an-exciting-opportunity/69-clive.mp3, ms: 1710 }
       - { cut: jane }
-      - { speaker: jane, text: "Right. What we know. The alert caught it starting, at four minutes past. I stopped it and cut the laptop off a minute later.", mood: neutral, perform: "[businesslike, steady] Right. What we know. The alert caught it starting, at four minutes past. I stopped it and cut the laptop off a minute later." }
-      - { speaker: jane, text: "In between, it went through what your browser keeps, and it tried to ring home.", mood: neutral }
+      - { speaker: jane, text: "Right. What we know. The alert caught it starting, at four minutes past. I stopped it and cut the laptop off a minute later.", mood: neutral, perform: "[businesslike, steady] Right. What we know. The alert caught it starting, at four minutes past. I stopped it and cut the laptop off a minute later.", audio: /awarebyte/voices/an-exciting-opportunity/70-jane.mp3, ms: 7570 }
+      - { speaker: jane, text: "In between, it went through what your browser keeps, and it tried to ring home.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/71-jane.mp3, ms: 4300 }
       - { cut: viktor }
-      - { speaker: viktor, text: "There are no passwords in my browser. They are in the password manager.", mood: neutral, perform: "[precise, a little defensive] There are no passwords in my browser. They are in the password manager." }
+      - { speaker: viktor, text: "There are no passwords in my browser. They are in the password manager.", mood: neutral, perform: "[precise, a little defensive] There are no passwords in my browser. They are in the password manager.", audio: /awarebyte/voices/an-exciting-opportunity/72-viktor.mp3, ms: 4070 }
       - { cut: jane, over: viktor }
-      - { speaker: jane, text: "That helps. But you were signed in, and the browser remembers that too. Something running as you can borrow it.", mood: concerned }
-      - { speaker: jane, text: "So I've signed you out of everything, everywhere, and you'll choose a new password. That's done.", mood: neutral }
-      - { speaker: jane, text: "So far, I can't find a sign-in that wasn't you, or anything that looks like files leaving. That's so far. I'll keep looking for a few days.", mood: neutral, perform: "[careful, exact] So far, I can't find a sign-in that wasn't you, or anything that looks like files leaving. That's so far. I'll keep looking for a few days." }
+      - { speaker: jane, text: "That helps. But you were signed in, and the browser remembers that too. Something running as you can borrow it.", mood: concerned, audio: /awarebyte/voices/an-exciting-opportunity/73-jane.mp3, ms: 6510 }
+      - { speaker: jane, text: "So I've signed you out of everything, everywhere, and you'll choose a new password. That's done.", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/74-jane.mp3, ms: 5610 }
+      - { speaker: jane, text: "So far, I can't find a sign-in that wasn't you, or anything that looks like files leaving. That's so far. I'll keep looking for a few days.", mood: neutral, perform: "[careful, exact] So far, I can't find a sign-in that wasn't you, or anything that looks like files leaving. That's so far. I'll keep looking for a few days.", audio: /awarebyte/voices/an-exciting-opportunity/75-jane.mp3, ms: 9230 }
       - { cut: viktor, frame: near }
       - pause: 1100
-      - { speaker: viktor, text: "She knew how long I have been here. She knew about the tools.", mood: neutral, perform: "[quietly, the part that stings] She knew how long I have been here. She knew about the tools." }
+      - { speaker: viktor, text: "She knew how long I have been here. She knew about the tools.", mood: neutral, perform: "[quietly, the part that stings] She knew how long I have been here. She knew about the tools.", audio: /awarebyte/voices/an-exciting-opportunity/76-viktor.mp3, ms: 3800 }
       - { cut: [jane, viktor] }
-      - { speaker: jane, text: "It's on your profile. They read it properly. That's the one part they did properly.", mood: concerned, perform: "It's on your profile. They read it properly. [dry] That's the one part they did properly." }
-      - { speaker: jane, text: "It was written for you. Mine would've been different.", mood: neutral, perform: "[plainly] It was written for you. Mine would've been different." }
-      - { speaker: viktor, text: "What would yours say?", mood: neutral }
-      - { speaker: jane, text: "\"Somebody's read your documentation.\"", mood: neutral, perform: "[deadpan, still working] Somebody's read your documentation." }
+      - { speaker: jane, text: "It's on your profile. They read it properly. That's the one part they did properly.", mood: concerned, perform: "It's on your profile. They read it properly. [dry] That's the one part they did properly.", audio: /awarebyte/voices/an-exciting-opportunity/77-jane.mp3, ms: 5110 }
+      - { speaker: jane, text: "It was written for you. Mine would've been different.", mood: neutral, perform: "[plainly] It was written for you. Mine would've been different.", audio: /awarebyte/voices/an-exciting-opportunity/78-jane.mp3, ms: 2970 }
+      - { speaker: viktor, text: "What would yours say?", mood: neutral, audio: /awarebyte/voices/an-exciting-opportunity/79-viktor.mp3, ms: 1030 }
+      - { speaker: jane, text: "\"Somebody's read your documentation.\"", mood: neutral, perform: "[deadpan, still working] Somebody's read your documentation.", audio: /awarebyte/voices/an-exciting-opportunity/80-jane.mp3, ms: 2430 }
       - { react: viktor, mood: amused }
       - { cut: viktor }
       - { action: "Viktor breathes out through his nose. It is nearly a laugh.", by: viktor, wait: false }
       - pause: 1400
-      - { speaker: viktor, text: "Kay told me to ring the practice. Not the number in the message.", mood: deadpan, perform: "[dry] Kay told me to ring the practice. Not the number in the message." }
+      - { speaker: viktor, text: "Kay told me to ring the practice. Not the number in the message.", mood: deadpan, perform: "[dry] Kay told me to ring the practice. Not the number in the message.", audio: /awarebyte/voices/an-exciting-opportunity/81-viktor.mp3, ms: 3410 }
       - { cut: jane }
-      - { speaker: jane, text: "The dentist?", mood: curious, perform: "[puzzled] The dentist?" }
+      - { speaker: jane, text: "The dentist?", mood: curious, perform: "[puzzled] The dentist?", audio: /awarebyte/voices/an-exciting-opportunity/82-jane.mp3, ms: 1280 }
       - { cut: viktor }
-      - { speaker: viktor, text: "It generalises.", mood: deadpan, perform: "[deadpan] It generalises." }
+      - { speaker: viktor, text: "It generalises.", mood: deadpan, perform: "[deadpan] It generalises.", audio: /awarebyte/voices/an-exciting-opportunity/83-viktor.mp3, ms: 1200 }
       - { cut: none }
       - { camera: security-door }
       - pause: 1000
       - { camera: { size: close, of: [viktor, jane] } }
       - { cut: viktor }
-      - { speaker: viktor, text: "I should have knocked. At four minutes past.", mood: neutral, perform: "[quietly] I should have knocked. At four minutes past." }
+      - { speaker: viktor, text: "I should have knocked. At four minutes past.", mood: neutral, perform: "[quietly] I should have knocked. At four minutes past.", audio: /awarebyte/voices/an-exciting-opportunity/84-viktor.mp3, ms: 2580 }
       - { cut: jane, over: viktor }
-      - { speaker: jane, text: "You thought you'd have to say why you were here. You wouldn't, to start with. \"I've run something I shouldn't have\" is enough. I'll ask for the rest as I need it.", mood: fond, perform: "[gently, then matter-of-fact] You thought you'd have to say why you were here. You wouldn't, to start with. I've run something I shouldn't have, is enough. I'll ask for the rest as I need it." }
+      - { speaker: jane, text: "You thought you'd have to say why you were here. You wouldn't, to start with. \"I've run something I shouldn't have\" is enough. I'll ask for the rest as I need it.", mood: fond, perform: "[gently, then matter-of-fact] You thought you'd have to say why you were here. You wouldn't, to start with. I've run something I shouldn't have, is enough. I'll ask for the rest as I need it.", audio: /awarebyte/voices/an-exciting-opportunity/85-jane.mp3, ms: 8440 }
       - { cut: viktor, frame: near }
       - { action: "He looks at her. She has already gone back to her screen.", by: viktor, wait: false }
       - pause: 1500
@@ -465,13 +465,13 @@ scenes:
       - pause: 1800
       - { react: clive, mood: tired }
       - { cut: clive }
-      - { speaker: clive, text: "How much were they offering?", mood: tired, perform: "[leaning in, low, can't help himself] How much were they offering?" }
+      - { speaker: clive, text: "How much were they offering?", mood: tired, perform: "[leaning in, low, can't help himself] How much were they offering?", audio: /awarebyte/voices/an-exciting-opportunity/86-clive.mp3, ms: 1650 }
       - { cut: [viktor, clive] }
       - { action: "Viktor looks round the empty office. He leans across and says it very quietly. We don't hear it.", by: viktor, wait: false }
       - pause: 2600
       - { cut: clive, frame: near }
       - pause: 2400
-      - { speaker: clive, text: "Blinking heck. Are they still recruiting?", mood: sceptical, perform: "[after a long silence, quietly stunned, then entirely serious] Blinking heck. Are they still recruiting?" }
+      - { speaker: clive, text: "Blinking heck. Are they still recruiting?", mood: sceptical, perform: "[after a long silence, quietly stunned, then entirely serious] Blinking heck. Are they still recruiting?", audio: /awarebyte/voices/an-exciting-opportunity/87-clive.mp3, ms: 3000 }
       - pause: 1500
 
   # AFTER THE CREDITS. For people who stayed. Nothing is explained
@@ -490,12 +490,12 @@ scenes:
       - { action: "Kay arrives with her handbag and a coffee. Viktor is at his desk, behind a very large, older laptop.", by: kay, wait: false }
       - pause: 2200
       - { camera: { size: close, of: [kay] } }
-      - { speaker: kay, text: "Morning, lovely. How did you get on at the dentist?", mood: happy, perform: "[bright, and really wanting to know] Morning, lovely. How did you get on at the dentist?" }
+      - { speaker: kay, text: "Morning, lovely. How did you get on at the dentist?", mood: happy, perform: "[bright, and really wanting to know] Morning, lovely. How did you get on at the dentist?", audio: /awarebyte/voices/an-exciting-opportunity/88-kay.mp3, ms: 3070 }
       - { react: viktor, mood: deadpan }
       - { cut: viktor, frame: near }
       - { action: "Viktor looks down at the replacement laptop.", by: viktor, wait: false }
       - pause: 3400
-      - { speaker: viktor, text: "There were complications.", mood: deadpan, perform: "[after a long pause, level] There were complications." }
+      - { speaker: viktor, text: "There were complications.", mood: deadpan, perform: "[after a long pause, level] There were complications.", audio: /awarebyte/voices/an-exciting-opportunity/89-viktor.mp3, ms: 2970 }
       - pause: 1800
 
 decisions:
@@ -505,15 +505,15 @@ decisions:
       - text: "Keep it and open it. It's the interviewer's own software, and there's no time to ask."
         feedback: "It's what most people would do with two minutes and a good impression to protect. But the hurry is the method. Nobody running a real interview loses a good candidate over a rearranged call."
         then:
-          - { speaker: clive, text: "Four minutes. It's always four minutes.", mood: tired }
+          - { speaker: clive, text: "Four minutes. It's always four minutes.", mood: tired, audio: /awarebyte/voices/an-exciting-opportunity/90-clive.mp3, ms: 3520 }
       - text: "Say he can't run anything he's been sent, offer to carry on in the browser or by phone, and check the company himself before the next call."
         correct: true
         feedback: "Yes. It costs one slightly awkward sentence. A real employer will say \"of course\". And if they vanish when you say no, you've found out what the interview was for."
       - text: "Stop, and open it on his own laptop at home that evening."
         feedback: "Better for Doe Corp: his work accounts wouldn't be on it. But a personal device doesn't make an unsafe download safe. He'd still be running a stranger's program, with his own email, bank and photographs behind it."
         then:
-          - { speaker: viktor, text: "It is in eleven pieces.", mood: deadpan }
-          - { speaker: jane, text: "Then it's had a lucky escape.", mood: amused }
+          - { speaker: viktor, text: "It is in eleven pieces.", mood: deadpan, audio: /awarebyte/voices/an-exciting-opportunity/91-viktor.mp3, ms: 2040 }
+          - { speaker: jane, text: "Then it's had a lucky escape.", mood: amused, audio: /awarebyte/voices/an-exciting-opportunity/92-jane.mp3, ms: 1810 }
 
 takeaways:
   - { word: "Verify", text: "Check recruitment approaches through independently sourced company contact details." }
