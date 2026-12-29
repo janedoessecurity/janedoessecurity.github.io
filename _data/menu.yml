@@ -6,4 +6,5 @@
 - { name: AwareByte, url: /awarebyte/, at: awarebyte }
 - { name: Library, url: /library/, at: library }
 - { name: About, url: /about/, at: about }
-- { name: For business, label: "AwareByte for Business", url: /awarebyte-business/, at: business, apart: true }
+# Hidden from the menu for now. Take the # off the next line to bring it back
+# - { name: For business, label: "AwareByte for Business", url: /awarebyte-business/, at: business, apart: true }
