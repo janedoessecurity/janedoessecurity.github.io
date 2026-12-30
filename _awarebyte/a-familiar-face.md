@@ -71,7 +71,7 @@ scenes:
       - show: none
       - { cut: barbara }
       - pause: 700
-      - { speaker: barbara, text: "That's unusual.", mood: neutral }
+      - { speaker: barbara, text: "That's unusual.", audio: /awarebyte/voices/a-familiar-face/01-barbara.mp3, ms: 1489, mood: neutral }
       - pause: 900
       - { cut: none }
       - { sound: click }
@@ -116,17 +116,17 @@ scenes:
       - { react: alan, mood: happy }
       - { cut: alan, call: { title: "Alan", status: "Video call", self: barbara }, alt: "The video call connects. Alan fills the screen: the navy suit, the red tie, the smile. He looks and sounds exactly as he always does. Barbara's own picture is in the corner." }
       - pause: 1100
-      - { speaker: barbara, text: "Morning, Alan. I've just seen your message.", mood: neutral }
-      - { speaker: alan, text: "Barbara! Thank you for picking up. We've agreed a partnership out here, and it's a really exciting opportunity. It is time-sensitive, though. The payment needs to go today.", mood: pitch }
-      - { speaker: barbara, text: "I can't see anything in the finance system.", mood: concerned }
-      - { speaker: alan, text: "No, you won't. It all came together very quickly. I know it isn't how we'd normally do things.", mood: sheepish }
-      - { speaker: barbara, text: "For a payment of that size, I'll need to check the approval procedure.", mood: neutral }
-      - { speaker: alan, text: "Of course. But it really can't wait, Barbara. I'm in sessions all day, so come back to me on here. It's the quickest way to reach me.", mood: concerned }
+      - { speaker: barbara, text: "Morning, Alan. I've just seen your message.", audio: /awarebyte/voices/a-familiar-face/02-barbara.mp3, ms: 2847, mood: neutral }
+      - { speaker: alan, text: "Barbara! Thank you for picking up. We've agreed a partnership out here, and it's a really exciting opportunity. It is time-sensitive, though. The payment needs to go today.", audio: /awarebyte/voices/a-familiar-face/03-alan.mp3, ms: 10841, mood: pitch }
+      - { speaker: barbara, text: "I can't see anything in the finance system.", audio: /awarebyte/voices/a-familiar-face/04-barbara.mp3, ms: 2847, mood: concerned }
+      - { speaker: alan, text: "No, you won't. It all came together very quickly. I know it isn't how we'd normally do things.", audio: /awarebyte/voices/a-familiar-face/05-alan.mp3, ms: 5878, mood: sheepish }
+      - { speaker: barbara, text: "For a payment of that size, I'll need to check the approval procedure.", audio: /awarebyte/voices/a-familiar-face/06-barbara.mp3, ms: 4127, mood: neutral }
+      - { speaker: alan, text: "Of course. But it really can't wait, Barbara. I'm in sessions all day, so come back to me on here. It's the quickest way to reach me.", audio: /awarebyte/voices/a-familiar-face/07-alan.mp3, ms: 7758, mood: concerned }
       - { cut: barbara }
       - pause: 900
-      - { speaker: barbara, text: "Leave it with me. I'll check what's required and come back to you.", mood: neutral }
+      - { speaker: barbara, text: "Leave it with me. I'll check what's required and come back to you.", audio: /awarebyte/voices/a-familiar-face/08-barbara.mp3, ms: 3605, mood: neutral }
       - { cut: alan, call: { title: "Alan", status: "Video call", self: barbara } }
-      - { speaker: alan, text: "Brilliant. Thanks, Barbara.", mood: happy }
+      - { speaker: alan, text: "Brilliant. Thanks, Barbara.", audio: /awarebyte/voices/a-familiar-face/09-alan.mp3, ms: 1724, mood: happy }
       - pause: 500
       - { sound: click }
       - show: phone
@@ -171,15 +171,15 @@ scenes:
       - { sound: click }
       - { sound: printer }
       - pause: 4400
-      - { speaker: barbara, text: "Oh, for goodness' sake.", mood: frustrated }
+      - { speaker: barbara, text: "Oh, for goodness' sake.", audio: /awarebyte/voices/a-familiar-face/10-barbara.mp3, ms: 2038, mood: frustrated }
       - { move: barbara, to: printer }
       - pause: 900
       - { react: clive, mood: tired }
       - { move: clive, to: printer-queue }
       - { react: barbara, mood: neutral }
       - { cut: [clive, barbara] }
-      - { speaker: clive, text: "What's it doing now?", mood: tired }
-      - { speaker: barbara, text: "Nothing. Which is rather the problem.", mood: neutral }
+      - { speaker: clive, text: "What's it doing now?", audio: /awarebyte/voices/a-familiar-face/11-clive.mp3, ms: 1724, mood: tired }
+      - { speaker: barbara, text: "Nothing. Which is rather the problem.", audio: /awarebyte/voices/a-familiar-face/12-barbara.mp3, ms: 2586, mood: neutral }
       - pause: 2000
       - { cut: none }
       - { camera: { size: medium, room: printer } }
@@ -189,21 +189,21 @@ scenes:
       - { hold_mug: viktor }
       - { move: viktor, to: office-left, wait: false }
       - pause: 1400
-      - { speaker: barbara, text: "Alan's asked me to arrange an urgent payment. I'm trying to check the approval procedure.", mood: neutral }
+      - { speaker: barbara, text: "Alan's asked me to arrange an urgent payment. I'm trying to check the approval procedure.", audio: /awarebyte/voices/a-familiar-face/13-barbara.mp3, ms: 5956, mood: neutral }
       - { move: viktor, to: printer-aisle, wait: false }
-      - { speaker: clive, text: "I thought he was at that conference.", mood: sceptical }
-      - { speaker: barbara, text: "He is. I've just spoken to him on video.", mood: neutral }
+      - { speaker: clive, text: "I thought he was at that conference.", audio: /awarebyte/voices/a-familiar-face/14-clive.mp3, ms: 2116, mood: sceptical }
+      - { speaker: barbara, text: "He is. I've just spoken to him on video.", audio: /awarebyte/voices/a-familiar-face/15-barbara.mp3, ms: 2926, mood: neutral }
       - { move: viktor, to: printer-aisle }
       - pause: 1100
       - { cut: viktor }
-      - { speaker: viktor, text: "How did he contact you?", mood: neutral }
+      - { speaker: viktor, text: "How did he contact you?", audio: /awarebyte/voices/a-familiar-face/16-viktor.mp3, ms: 1646, mood: neutral }
       - { cut: barbara }
-      - { speaker: barbara, text: "WhatsApp.", mood: neutral }
+      - { speaker: barbara, text: "WhatsApp.", audio: /awarebyte/voices/a-familiar-face/17-barbara.mp3, ms: 914, mood: neutral }
       - { cut: viktor, frame: near }
       - pause: 1500
-      - { speaker: viktor, text: "Are you certain it was Alan?", mood: neutral }
+      - { speaker: viktor, text: "Are you certain it was Alan?", audio: /awarebyte/voices/a-familiar-face/18-viktor.mp3, ms: 1802, mood: neutral }
       - { cut: barbara }
-      - { speaker: barbara, text: "Viktor, I've worked with the man for twelve years. I know what he looks like.", mood: disapproving }
+      - { speaker: barbara, text: "Viktor, I've worked with the man for twelve years. I know what he looks like.", audio: /awarebyte/voices/a-familiar-face/19-barbara.mp3, ms: 5251, mood: disapproving }
       - pause: 1200
 
   # The same conversation, without a break. Viktor offers a possibility, not a verdict. Kay knows something nobody else does, because she booked it
@@ -218,25 +218,25 @@ scenes:
       - { hold_mug: viktor }
       - { turn: clive, face: se }
       - { cut: viktor }
-      - { speaker: viktor, text: "I've been reading about something called deepfakes.", mood: neutral }
+      - { speaker: viktor, text: "I've been reading about something called deepfakes.", audio: /awarebyte/voices/a-familiar-face/20-viktor.mp3, ms: 3239, mood: neutral }
       - { cut: barbara }
-      - { speaker: barbara, text: "Deepfakes?", mood: neutral }
+      - { speaker: barbara, text: "Deepfakes?", audio: /awarebyte/voices/a-familiar-face/21-barbara.mp3, ms: 1306, mood: neutral }
       - { cut: viktor }
-      - { speaker: viktor, text: "They can make someone look and sound like somebody else. Even on a video call.", mood: neutral }
+      - { speaker: viktor, text: "They can make someone look and sound like somebody else. Even on a video call.", audio: /awarebyte/voices/a-familiar-face/22-viktor.mp3, ms: 4989, mood: neutral }
       - { cut: barbara }
-      - { speaker: barbara, text: "But it was him.", mood: neutral }
+      - { speaker: barbara, text: "But it was him.", audio: /awarebyte/voices/a-familiar-face/23-barbara.mp3, ms: 1489, mood: neutral }
       - { cut: viktor, frame: near }
       - pause: 900
-      - { speaker: viktor, text: "That's rather the point.", mood: deadpan }
+      - { speaker: viktor, text: "That's rather the point.", audio: /awarebyte/voices/a-familiar-face/24-viktor.mp3, ms: 1802, mood: deadpan }
       - { cut: barbara }
       - pause: 2200
       - { cut: none }
       - { camera: { size: medium, of: [kay, barbara, viktor] } }
       - pause: 700
       - { cut: kay }
-      - { speaker: kay, text: "Sorry, lovely. Did you say you've just spoken to Alan?", mood: curious }
+      - { speaker: kay, text: "Sorry, lovely. Did you say you've just spoken to Alan?", audio: /awarebyte/voices/a-familiar-face/25-kay.mp3, ms: 3161, mood: curious }
       - { cut: barbara }
-      - { speaker: barbara, text: "About ten minutes ago.", mood: neutral }
+      - { speaker: barbara, text: "About ten minutes ago.", audio: /awarebyte/voices/a-familiar-face/26-barbara.mp3, ms: 1567, mood: neutral }
       - { cut: none }
       - { camera: kay-desk }
       - show: notice
@@ -247,20 +247,20 @@ scenes:
       - pause: 4200
       - show: none
       - { cut: kay }
-      - { speaker: kay, text: "That's interesting.", mood: concerned }
+      - { speaker: kay, text: "That's interesting.", audio: /awarebyte/voices/a-familiar-face/27-kay.mp3, ms: 1306, mood: concerned }
       - { cut: barbara }
-      - { speaker: barbara, text: "What is?", mood: neutral }
+      - { speaker: barbara, text: "What is?", audio: /awarebyte/voices/a-familiar-face/28-barbara.mp3, ms: 914, mood: neutral }
       - { cut: kay }
-      - { speaker: kay, text: "He's supposed to be somewhere over the Atlantic.", mood: concerned }
+      - { speaker: kay, text: "He's supposed to be somewhere over the Atlantic.", audio: /awarebyte/voices/a-familiar-face/29-kay.mp3, ms: 2508, mood: concerned }
       - { cut: none }
       - { camera: { size: medium, of: [kay, barbara, viktor, clive] } }
       - pause: 2200
       - { cut: kay }
-      - { speaker: kay, text: "I booked his flights.", mood: neutral }
+      - { speaker: kay, text: "I booked his flights.", audio: /awarebyte/voices/a-familiar-face/30-kay.mp3, ms: 1411, mood: neutral }
       - { react: clive, mood: sceptical }
       - { cut: clive, frame: near }
       - pause: 1000
-      - { speaker: clive, text: "Blinking heck.", mood: sceptical, perform: "[quietly, in real disbelief] Blinking heck." }
+      - { speaker: clive, text: "Blinking heck.", audio: /awarebyte/voices/a-familiar-face/31-clive.mp3, ms: 1567, mood: sceptical, perform: "[quietly, in real disbelief] Blinking heck." }
       - pause: 1800
 
   # Barbara decides. Report first, then ring the number the company already holds. Neither waits for the other
@@ -275,19 +275,19 @@ scenes:
       - { hold_mug: viktor }
       - { turn: clive, face: se }
       - { cut: viktor }
-      - { speaker: viktor, text: "It may still have been him. Aeroplanes have Wi-Fi.", mood: neutral }
+      - { speaker: viktor, text: "It may still have been him. Aeroplanes have Wi-Fi.", audio: /awarebyte/voices/a-familiar-face/32-viktor.mp3, ms: 3709, mood: neutral }
       - { cut: barbara }
-      - { speaker: barbara, text: "Well, nothing's leaving that account until I've established what's going on.", mood: neutral }
+      - { speaker: barbara, text: "Well, nothing's leaving that account until I've established what's going on.", audio: /awarebyte/voices/a-familiar-face/33-barbara.mp3, ms: 4206, mood: neutral }
       - { cut: viktor }
-      - { speaker: viktor, text: "Can you contact him independently?", mood: neutral }
+      - { speaker: viktor, text: "Can you contact him independently?", audio: /awarebyte/voices/a-familiar-face/34-viktor.mp3, ms: 2038, mood: neutral }
       - { cut: barbara }
-      - { speaker: barbara, text: "I've got his number in the company directory.", mood: neutral }
+      - { speaker: barbara, text: "I've got his number in the company directory.", audio: /awarebyte/voices/a-familiar-face/35-barbara.mp3, ms: 2351, mood: neutral }
       - { cut: kay }
-      - { speaker: kay, text: "I'll check his travel arrangements.", mood: neutral }
+      - { speaker: kay, text: "I'll check his travel arrangements.", audio: /awarebyte/voices/a-familiar-face/36-kay.mp3, ms: 1881, mood: neutral }
       - { cut: barbara }
-      - { speaker: barbara, text: "And we need to tell Jane.", mood: neutral }
+      - { speaker: barbara, text: "And we need to tell Jane.", audio: /awarebyte/voices/a-familiar-face/37-barbara.mp3, ms: 2194, mood: neutral }
       - { cut: viktor, frame: near }
-      - { speaker: viktor, text: "Now.", mood: neutral }
+      - { speaker: viktor, text: "Now.", audio: /awarebyte/voices/a-familiar-face/38-viktor.mp3, ms: 758, mood: neutral }
       - pause: 600
       - { cut: none }
       - { camera: { size: wide, room: barbara-desk } }
@@ -312,7 +312,7 @@ scenes:
         heading: "Alan, Managing Director"
         rows: [["Mobile", "The number on file"], ["Calling", "No answer. Voicemail"], ["Payment", "On hold"]]
       - pause: 1200
-      - { speaker: barbara, text: "Alan, it's Barbara. Ring me on the office number as soon as you can, please.", mood: neutral }
+      - { speaker: barbara, text: "Alan, it's Barbara. Ring me on the office number as soon as you can, please.", audio: /awarebyte/voices/a-familiar-face/39-barbara.mp3, ms: 4676, mood: neutral }
       - show: none
       - pause: 600
 
@@ -332,14 +332,14 @@ scenes:
       - { camera: { size: medium, of: [jane, barbara] } }
       - pause: 500
       - { cut: [jane, barbara] }
-      - { speaker: jane, text: "Has any money been transferred?", mood: neutral }
-      - { speaker: barbara, text: "Absolutely not.", mood: neutral }
-      - { speaker: jane, text: "Good. You've done exactly the right thing.", mood: neutral }
+      - { speaker: jane, text: "Has any money been transferred?", audio: /awarebyte/voices/a-familiar-face/40-jane.mp3, ms: 1881, mood: neutral }
+      - { speaker: barbara, text: "Absolutely not.", audio: /awarebyte/voices/a-familiar-face/41-barbara.mp3, ms: 2116, mood: neutral }
+      - { speaker: jane, text: "Good. You've done exactly the right thing.", audio: /awarebyte/voices/a-familiar-face/42-jane.mp3, ms: 2586, mood: neutral }
       - pause: 700
-      - { speaker: barbara, text: "The worrying thing is, Jane, I genuinely thought it was him.", mood: neutral }
+      - { speaker: barbara, text: "The worrying thing is, Jane, I genuinely thought it was him.", audio: /awarebyte/voices/a-familiar-face/43-barbara.mp3, ms: 4362, mood: neutral }
       - { cut: jane, over: barbara }
       - pause: 700
-      - { speaker: jane, text: "You don't need to be able to spot a deepfake, Barbara. That's why we have the procedure.", mood: fond }
+      - { speaker: jane, text: "You don't need to be able to spot a deepfake, Barbara. That's why we have the procedure.", audio: /awarebyte/voices/a-familiar-face/44-jane.mp3, ms: 5068, mood: fond }
       - { cut: barbara }
       - pause: 2200
       - { cut: none }
@@ -351,14 +351,14 @@ scenes:
       - { turn: clive, face: se }
       - { react: clive, mood: happy }
       - { cut: clive }
-      - { speaker: clive, text: "There we are.", mood: happy }
+      - { speaker: clive, text: "There we are.", audio: /awarebyte/voices/a-familiar-face/45-clive.mp3, ms: 1149, mood: happy }
       - { react: barbara, mood: fond }
       - { cut: barbara }
-      - { speaker: barbara, text: "Thank you, Clive.", mood: fond }
+      - { speaker: barbara, text: "Thank you, Clive.", audio: /awarebyte/voices/a-familiar-face/46-barbara.mp3, ms: 1228, mood: fond }
       - { react: clive, mood: sceptical }
       - { cut: clive, frame: near }
       - pause: 800
-      - { speaker: clive, text: "I haven't touched it yet.", mood: sceptical }
+      - { speaker: clive, text: "I haven't touched it yet.", audio: /awarebyte/voices/a-familiar-face/47-clive.mp3, ms: 1724, mood: sceptical }
       - pause: 2000
       - { card: ["Later that afternoon, Alan confirmed through an independently verified channel that he had never requested the payment.", "No money was transferred."], ms: 9000 }
 
