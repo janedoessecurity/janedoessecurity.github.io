@@ -5,7 +5,8 @@
 # `sound: open` and `sound: close` are the THEME, not doors. Don't use them in a scene.
 # Never filmed in Jane's Office: Jane comes out of the Security door and walks over.
 title: "A Familiar Face"
-status: draft
+status: published
+sitemap: true
 number: 8
 topic: "Deepfakes and payment requests"
 duration: 6
@@ -14,9 +15,9 @@ description: "Barbara receives an urgent request from a very familiar face."
 objective: "Understand that a familiar face and voice on a call aren't proof of who is asking, and that an unusual or urgent payment request is checked through a separate, trusted route and the normal approval procedure, then reported, whoever appears to be asking."
 remember: "Seeing isn't always believing."
 support: "Artificial intelligence can be used to impersonate familiar faces and voices."
-image: /awarebyte/doe-corp.webp
-image_alt: "The Doe Corp office."
-reviewed:
+image: /awarebyte/a-familiar-face.webp
+image_alt: "The Doe Corp office on a rainy morning. Barbara is at her desk by the window, near the printer. Viktor, Kay and Clive are at their desks, and the chair at Alan's desk is empty."
+reviewed: 2026-12-30
 cast: [barbara, viktor, kay, clive, jane, alan]
 set: small
 light: rain
