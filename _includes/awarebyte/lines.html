@@ -4,6 +4,8 @@
 <p><b>{{ sp.name | default: guest.name | split: " " | first }}:</b> {{ l.text }}</p>
 {%- elsif l.caption -%}<p class="ab-dir">{{ l.caption }}</p>
 {%- elsif l.action -%}<p class="ab-dir">{{ l.action }}</p>
+{%- elsif l.card -%}<p class="ab-dir">The picture fades to black. {{ l.card | join: " " }}</p>
+{%- elsif l.cut and l.alt -%}<p class="ab-dir">{{ l.alt }}</p>
 {%- elsif l.show == "chat" -%}<p class="ab-dir">Messages on screen. {% for m in l.lines %}{%- assign sp = site.data.staff.people | where: "id", m.from | first -%}{{ sp.name | default: include.episode.guests[m.from].name | split: " " | first }}: &ldquo;{{ m.text }}&rdquo; {% endfor %}</p>
 {%- elsif l.show == "email" -%}<p class="ab-dir">An email from {{ l.from }}: &ldquo;{{ l.subject }}&rdquo;. {{ l.body | join: " " }}</p>
 {%- elsif l.show and l.show != "none" -%}<p class="ab-dir">{{ l.alt }}</p>
@@ -15,6 +17,6 @@
 {%- elsif l.authur and l.authur != "close" -%}{%- assign sp = site.data.staff.people | where: "id", l.who | first -%}
 <p class="ab-dir">{{ l.alt }}{% if l.text %} {{ l.text }}{% endif %}</p>
 {%- elsif l.decision -%}{%- assign dc = include.episode.decisions[l.decision] -%}
-<p><b>{{ dc.label | default: "Question" }}:</b> {% if dc.context %}{{ dc.context }} {% endif %}{{ dc.ask }}</p><ul>{% for a in dc.answers %}<li>{{ a.text }} <em>{% if a.correct %}{% if dc.go %}The best advice. {% else %}Right answer. {% endif %}{% endif %}{% if a.heading %}{{ a.heading }}. {% endif %}{{ a.feedback }}</em></li>{% endfor %}</ul>{% if dc.go %}<p class="ab-dir">Whatever the advice, the story carries on with what he really did.</p>{% endif %}
+<p><b>{{ dc.label | default: "Question" }}:</b> {% if dc.context %}{{ dc.context }} {% endif %}{{ dc.ask }}</p><ul>{% for a in dc.answers %}<li>{{ a.text }} <em>{% if a.correct %}{% if dc.go %}The best advice. {% else %}Right answer. {% endif %}{% endif %}{% if a.heading %}{{ a.heading }}. {% endif %}{{ a.feedback }}</em></li>{% endfor %}</ul>{% if dc.go %}<p class="ab-dir">{{ dc.carries | default: "Whatever the advice, the story carries on with what he really did." }}</p>{% endif %}
 {%- endif -%}
 {%- endfor -%}

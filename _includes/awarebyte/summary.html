@@ -3,6 +3,7 @@
 <div class="ab-sum" id="ab-sum">
   {% if include.episode.teaser %}<p class="ab-sum-k">{{ include.episode.topic }}</p>{% endif %}
   <h2 id="summary-title">{{ include.episode.remember }}</h2>
+  {% if include.episode.support %}<p class="ab-sum-s">{{ include.episode.support }}</p>{% endif %}
   <div class="ab-sum-q">
     <div><h3>What happened?</h3><p>{{ sm.happened }}</p></div>
     <div><h3>Why does it matter?</h3><p>{{ sm.matters }}</p></div>

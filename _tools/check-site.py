@@ -314,7 +314,7 @@ def private_guide(name):
     p = pathlib.Path.home() / "janedoessecurity/awarebyte/guides" / name
     return p.read_text() if p.is_file() else Anything()
 
-SOUNDS = ("sting", "alert", "mail", "click", "key", "question", "mug", "printer", "step", "end", "open", "close", "steps", "kettle", "printing", "jam", "switch")   # made by the small office's sound, in small.html
+SOUNDS = ("sting", "alert", "mail", "click", "key", "question", "mug", "printer", "step", "end", "open", "close", "steps", "kettle", "printing", "jam", "switch", "ping", "ring")   # made by the small office's sound, in small.html
 LIGHTS_SMALL = ("rain", "morning", "day", "afternoon", "sunny", "bright", "golden", "autumn", "spring", "late", "evening", "winter", "christmas", "christmas-dark", "november", "dawn", "incident")
 MOODS = {"neutral", "happy", "amused", "curious", "concerned", "sheepish", "surprised", "tired", "confused", "frustrated", "disbelief", "focused", "disappointed", "relieved", "fond"}; OWN = {"jane": "keen", "alan": "pitch", "viktor": "deadpan", "clive": "sceptical", "barbara": "disapproving", "kay": "mischief"}   # the faces in awarebyte/faces/
 
@@ -375,7 +375,7 @@ def episodes(site):
         def steps(lines, where, pos, deep=False):
             total = 0
             for n, l in enumerate(lines or [], 1):
-                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur", "react", "hold_mug", "cut", "light") if k in l]
+                w = f"{where}, step {n}"; kinds = [k for k in ("speaker", "action", "caption", "pause", "sound", "camera", "show", "turn", "effects", "object", "place", "hide", "move", "decision", "flack", "authur", "react", "hold_mug", "cut", "light", "card") if k in l]
                 if l.get("over") and (l.get("cut") in (None, "none", l["over"]) or not isinstance(l["cut"], str) or not (site / f"awarebyte/shots/{l['over']}-behind.webp").is_file()): wrong.append(f"{at}: {w}: `over:` goes with a close shot of one other person, and needs awarebyte/shots/{l['over']}-behind.webp")
                 if l.get("frame") not in (None, "near"): wrong.append(f"{at}: {w}: `frame:` can only be near")
                 if len(kinds) != 1: wrong.append(f"{at}: {w} should do one thing, and does {' and '.join(kinds) or 'nothing the player knows'}"); continue
@@ -398,6 +398,7 @@ def episodes(site):
                 elif k == "speaker" or k == "action" and l.get("wait") is not False: total += 900 + len(l.get("text") or l.get("action") or "") * 60 + (l.get("hold") or 0)
                 if k == "caption" and l.get("wait") is not False: total += 2600
                 if k == "pause": total += l["pause"]
+                if k == "card": total += l.get("ms") or 3200 + len(" ".join(l["card"] if isinstance(l["card"], list) else [l["card"]])) * 55
                 if k == "light" and l["light"] not in LIGHTS_SMALL: wrong.append(f"{at}: {w}: there's no light called {l['light']}")
                 if k == "sound" and l["sound"] not in SOUNDS: wrong.append(f"{at}: {w}: there's no sound called {l['sound']}. There's {', '.join(SOUNDS)}")
                 if k == "camera": wrong.extend(shot(l["camera"] if isinstance(l["camera"], dict) else l, w))

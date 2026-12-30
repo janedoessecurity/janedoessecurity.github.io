@@ -53,7 +53,12 @@
     },
     // a phone's screen: a notification, a sign-in request or a call. The buttons are pictures of buttons and do nothing
     phone: function (s) {
-      var body = el('div', 'ab-phone-in', [el('b', 'ab-phone-app', s.app), el('p', 'ab-phone-t', s.title)]); list(s.body).forEach(function (p) { body.append(el('p', '', p)); }); if (s.buttons) body.append(fake(s.buttons)); return el('div', 'ab-phone', body);
+      var pic = s.face ? el('img', 'ab-phone-face') : ''; if (pic) { pic.src = BASE + 'awarebyte/faces/' + s.face + '-neutral.webp?' + VER; pic.alt = ''; }   // `face:` the photograph beside a name. It's the picture that person always uses, which is all it proves
+      if (s.lines) {   // `lines:` a conversation on somebody's own phone, in a messaging app. me: whose phone it is
+        var chat = el('div', 'ab-phone-in is-chat', el('p', 'ab-phone-who', [pic, el('b', '', s.title), s.status ? el('span', '', s.status) : '']));
+        list(s.lines).forEach(function (m) { chat.append(el('p', 'ab-bub' + (m.from === s.me ? ' is-me' : ''), m.text)); }); return el('div', 'ab-phone is-chat', chat);
+      }
+      var body = el('div', 'ab-phone-in' + (pic ? ' is-ringing' : ''), [el('b', 'ab-phone-app', s.app), pic, el('p', 'ab-phone-t', s.title)]); list(s.body).forEach(function (p) { body.append(el('p', '', p)); }); if (s.buttons) body.append(fake(s.buttons)); return el('div', 'ab-phone', body);
     },
     // any other window: an announcement, calendar invitation, shared file, update, permission request, warning, AI assistant or password manager
     notice: function (s) {
@@ -200,7 +205,8 @@
     if (l.hold_mug) { if (stage.hold) stage.hold(l.hold_mug, l.empty ? null : 'tea'); return 0; }
     if (l.react) { feel(l.react, l.mood); return 0; }   // somebody says nothing, and you can tell
     if (now && l.speaker) feel(l.speaker, l.mood);
-    if (l.cut) { cut(l.cut === 'none' ? null : l.cut, l); return 0; }
+    if (l.cut) { cut(l.cut === 'none' ? null : l.cut, l); if (l.alt && !now) told.textContent = l.alt; return 0; }   // `call:` puts the close shot on a video call, and `alt:` says so for anybody who can't see it
+    if (l.card) { if (!now) { cut(null); say(null); showProp(null); stage.speaker(null); note(l.card); } return now ? 0 : (l.ms || 3200 + list(l.card).join(' ').length * 55) * speed(); }   // the picture fades to black, and a few plain words say what happened afterwards
     if (l.speaker || l.action) { if (!now) { say(l); fire('line', { line: l }); speak(l); } return now || l.wait === false ? 0 : (l.audio && l.ms && heard ? Math.max(l.ms + GAP, 700) + (l.hold || 0) + (speed() > 1 ? 500 : 0) : lasts(l)); }
     if (l.caption) { if (!now) { say(null); where.textContent = l.caption; where.hidden = false; told.textContent = l.caption; if (l.wait === false) capt = lasts(l); else tail = function () { where.hidden = true; }; } return now || l.wait === false ? 0 : lasts(l); }   // wait: false lets the scene start underneath it
     if (l.flack) return flack(l, now);
@@ -252,13 +258,14 @@
     else if (EP.set === 'small') { var ul0 = el('ul', 'ab-roll'); list(EP.cast).forEach(function (c) { var p = person(c); ul0.append(el('li', '', [el('span', '', p.role), el('b', '', p.name)])); }); if (EP.special) cardBox.classList.add('is-special'); cardBox.append(el('p', 'ab-card-r', [el('span', '', 'Remember'), EP.remember]), ul0, EP.special && EP.special.goodbye ? el('p', 'ab-card-g', EP.special.goodbye) : '', el('p', 'ab-card-s', 'Doe Corp and everyone in it is fictional. Created by Jane Does Security.')); }
     else { var ul = el('ul', 'ab-roll'); list(EP.cast).forEach(function (c) { var p = person(c); ul.append(el('li', '', [el('span', '', p.role), el('b', '', p.name)])); }); cardBox.append(ul, el('p', 'ab-card-s', 'Doe Corp and everyone in it is fictional. Created by Jane Does Security.')); }
   }
+  function note(lines) { cardBox.textContent = ''; cardBox.hidden = false; cardBox.className = 'ab-card is-note'; list(lines).forEach(function (t) { cardBox.append(el('p', 'ab-card-n', t)); }); told.textContent = list(lines).join(' '); }
   function enter(i) {   // start step i, with everything before it already in place
     at = i; tail = null; var s = steps[i]; root.dataset.step = s.type;
     if (s.type === 'title' && TITLES) { cut(null); where.hidden = true; capt = 0; say(null); showProp(null); left = TITLES.length; stage.look({ size: 'office' }, true); card('opening'); cue('open'); }
     else if (s.type === 'title') { setScene(EP.scenes[0]); stage.look({ size: 'building' }, true); card('title'); left = 3200; }
     else if (s.type === 'credits') { say(null); cut(null); showProp(null); if (FLACK) FLACK.reset(); if (AUTHUR) AUTHUR.reset(); card('credits'); left = EP.set === 'small' ? CLOSING : 4200; if (EP.set === 'small') stage.look({ size: 'office', ms: 3000 }); cue(EP.set === 'small' ? 'close' : 'end'); fire('credits'); }
     else { card(null); if (s.type === 'scene') { var on = s.scene.continues && at > 0 && steps[at - 1].n === s.n - 1; if (!on) dip(); setScene(s.scene); left = on ? 0 : EP.set === 'small' ? 450 : 250; /* `continues`: the conversation carries straight on from the scene before, when that is where we came from */ fire('scene', { scene: s.scene.id }); } else if (s.line.decision) { left = Infinity; question(s.line.decision); } else left = act(s.line, EP.scenes[s.n].room); }
-    waiting = !PACES[pace][1] && s.type === 'line' && (s.line.speaker || (s.line.action && s.line.wait !== false) || (s.line.caption && s.line.wait !== false) || ((s.line.flack || s.line.authur) && s.line.text)); sync();
+    waiting = !PACES[pace][1] && s.type === 'line' && (s.line.speaker || (s.line.action && s.line.wait !== false) || (s.line.caption && s.line.wait !== false) || s.line.card || ((s.line.flack || s.line.authur) && s.line.text)); sync();
   }
   function rebuild(i) {   // put the scene back exactly as it is when step i begins
     var n = steps[i].n; if (n === undefined) return; setScene(EP.scenes[n]); for (var j = starts[n] + 1; j < i; j++) act(steps[j].line, EP.scenes[n].room, true); stage.settle(); camera(null, true);
@@ -274,7 +281,7 @@
   function step(d) {   // one line forward, or back to the one before
     if (!stage || asked || done) return; if (track) { finishStep(); return branch(); }
     if (d > 0) { finishStep(); stage.settle(); return advance(); }
-    var i = at - 1, spoken = function (k) { var l = steps[k].line; return steps[k].type === 'title' || (l && (l.speaker || l.caption || l.action || l.decision || ((l.flack || l.authur) && l.text))); }; while (i > 0 && !spoken(i)) i--; seek(i);
+    var i = at - 1, spoken = function (k) { var l = steps[k].line; return steps[k].type === 'title' || (l && (l.speaker || l.caption || l.action || l.decision || l.card || ((l.flack || l.authur) && l.text))); }; while (i > 0 && !spoken(i)) i--; seek(i);
   }
   function advance() { if (at >= steps.length - 1) return ended(true); enter(at + 1); if (left === 0 && !waiting) tick0(); }
   function tick0() { var guard = 0; while (left <= 0 && !waiting && !done && !asked && guard++ < 50) { finishStep(); if (track) branch(); else { if (at >= steps.length - 1) { ended(true); return; } enter(at + 1); } } }

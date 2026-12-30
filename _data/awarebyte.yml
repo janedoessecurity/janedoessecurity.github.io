@@ -266,6 +266,7 @@ small:
     kitchenette: { name: The kitchenette, at: [7.4, 3.9, 12] }
     alan-desk: { name: "Alan's desk", at: [3.6, 3.4, 12] }
     viktor-desk: { name: "Viktor's desk", at: [1.4, 1.6, 12] }
+    barbara-desk: { name: "Barbara's desk", at: [1.0, 3.5, 12] }
     security-door: { name: The Security door, at: [6.2, 0.5, 13] }  # Jane works behind it. Nobody ever sees in, and Jane's Office itself is never filmed
     spare-desk: { name: The spare desk, at: [7.3, 1.4, 12] }
     printer: { name: The printer, at: [0.8, 4.7, 12] }
@@ -297,6 +298,9 @@ small:
     fridge: { at: [8.65, 3.65], face: ne }
     printer: { at: [1.15, 4.7], face: nw }
     printer-queue: { at: [1.15, 5.3], face: nw }
+    printer-side: { at: [1.7, 4.2], face: sw }        # beside whoever is at the printer, turned to them
+    printer-aisle: { at: [2.65, 3.7], face: sw }       # in the gap between the desks, on the way from the kitchenette to Viktor's desk: where somebody passing stops
+    barbara-front: { at: [1.95, 3.4], face: nw }      # across Barbara's desk
     door: { at: [1.9, 5.9], face: ne }
     way-out: { at: [1.7, 6.85], face: sw }            # out of the door and gone. Walk here with leave: true
     parcels: { at: [1.75, 4.95], face: sw }           # where parcels wait, at the end of Kay's desk. His face shows from here
@@ -312,6 +316,7 @@ small:
     kitchenette: { room: kitchenette, size: wide }
     alan-desk: { room: alan-desk, size: medium }
     viktor-desk: { room: viktor-desk, size: medium }
+    barbara-desk: { room: barbara-desk, size: medium }
     security-door: { room: security-door, size: medium }
     printer: { room: printer, size: medium }
     reception: { room: reception, size: medium }
@@ -330,6 +335,7 @@ small:
       states:
         idle: {}
         fault: { light: { at: [0.62, 4.52, 11.5], colour: "rgba(255,176,64,.95)", flash: true } }
+        printing: { light: { at: [0.62, 4.52, 11.5], colour: "rgba(91,224,142,.95)" } }
     telephone:
       name: The telephone on Kay's desk
       states:
