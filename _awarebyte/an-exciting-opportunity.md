@@ -1,12 +1,13 @@
 ---
-# DRAFT, not published. The copy in the blog's _awarebyte/ must stay the same as this one.
+# Published 30 December 2026.
 # Third version, 29 December 2026, from the user's third brief: no dentist, Viktor simply comes in early; the lure is a coding assessment, not a video fault;
 # one timeline (Tuesday afternoon, then Wednesday 07:45 to 08:40); the question asks for advice and the story then shows what Viktor did.
 # Fourth version, 29 December 2026: tightened. Less narration, less explaining from Jane, no salary or old-laptop jokes, no scene after the credits. It ends on Jane's last line.
 # `sound: open` and `sound: close` are the THEME, not doors. Don't use them in a scene.
 # Never filmed in Jane's Office: her scenes are at the Security door, as the user confirmed for this episode.
 title: "An Exciting Opportunity"
-status: draft
+status: published
+sitemap: true
 number: 7
 topic: "Fake recruiters"
 duration: 6
@@ -14,9 +15,9 @@ teaser: "Viktor receives an offer that's rather difficult to refuse."   # shown 
 description: "Viktor receives an offer that's rather difficult to refuse."
 objective: "Understand that a message written just for you isn't proof of who sent it, that a convincing interview doesn't make unfamiliar code safe, and that Security would rather hear early."
 remember: "A personalised message isn't proof of legitimacy."
-image: /awarebyte/doe-corp.webp
-image_alt: "The Doe Corp office."
-reviewed:
+image: /awarebyte/an-exciting-opportunity.webp
+image_alt: "The Doe Corp office early on a rainy morning. Viktor is alone at his desk by the window, and every other desk is empty."
+reviewed: 2026-12-30
 cast: [viktor, jane, clive, kay, barbara, alan]
 set: small
 light: rain
