@@ -20,6 +20,9 @@ SECTIONS = {"The lead story": ("lead", "", 150, 200), "Under the microscope": ("
             "In practice": ("practice", "", 45, 90), "The human factor": ("human", "", 75, 100), "In brief": ("brief", "", 90, 130), "Unpatched": ("opinion", "Opinion", 60, 130),
             "Worth reading": ("reading", "", 25, 80), "The last byte": ("byte", "", 10, 25)}
 MARK = '<svg class="mp-mark" viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 3h33l5 5v33H3zM12 5v12h18V5zM24 7h4v8h-4zM9 22v17h26V22z"/><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 26h14v10H15z"/><path stroke-width="1.5" d="M13 28.500h4M13 33.500h4M27 28.500h4M27 33.500h4M19 24v4M25 24v4M19 34v4M25 34v4"/></g></svg>'
+# The credit under the masthead, on every issue: the words, then the name. Empty the name and it says "Published by Jane Does Security" instead
+BYLINE = ("Written and edited by", "Jane Thompson")
+EPISODE_KIND = "An AwareByte interactive episode"   # the small print under the cartoon's episode link. An issue's own episode_kind: replaces it
 class Stop(Exception): pass
 
 def smart(t):   # straight quotes to curly ones
@@ -83,8 +86,13 @@ def strip(text, it, refs):
             panels.append([f'<img src="{html.escape(name)}" alt="{html.escape(smart(pic[1]))}">' if there else f'<p class="mp-wait" title="{html.escape(smart(pic[1]))}">Drawing to come</p>', ""])
         elif talk and panels: panels[-1][1] += f'<p class="mp-say is-{talk[2]}{" is-short" if len(talk[3]) < 8 else ""}"><span class="mp-sr">{html.escape(talk[1])}: </span>{inline(talk[3], refs)}</p>'
         elif line.startswith("> "): moral = f'<p class="mp-moral">{inline(line[2:], refs)}</p>'
-        elif re.match(r"\[[^\]]+\]\(\S+\)$", line): see = f'<p class="mp-see">{inline(line, refs)}</p>'
+        elif re.match(r"\[[^\]]+\]\(\S+\)$", line): see = f'<p class="mp-see">{inline(line, refs)}</p>'   # the old way: one link, typed in full
         else: raise Stop(f"The human factor strip doesn't know what to do with this line: {line[:60]}")
+    if it.get("episode"):   # episode:, episode_link: and episode_length: at the top of the issue. Each can change without the others
+        to = it.get("episode_link", "")
+        if not re.match(r"(https://|/)", to): raise Stop("episode_link: should start with / or https://, like /awarebyte/an-exciting-opportunity/")
+        small = " \u00b7 ".join(x for x in (it.get("episode_kind") or EPISODE_KIND, it.get("episode_length", "")) if x)
+        see = f'<p class="mp-see"><a href="{html.escape(to)}">Watch <cite>{html.escape(smart(it["episode"]))}</cite>&nbsp;\u2192</a><small>{html.escape(smart(small))}</small></p>'
     last = len(panels) - 1; boxes = "".join(f'<figure class="mp-panel">{art}{said}{"<span class=mp-sign aria-hidden=true>JDS</span>" if n == last else ""}</figure>' for n, (art, said) in enumerate(panels))
     return f'<section class="mp-human mp-strip"><h2 class="mp-label"><span>The human factor</span></h2><div class="mp-panels" style="--panels:{len(panels)}">{boxes}</div>{moral}{see}</section>'
 
@@ -120,11 +128,11 @@ def paper(it, size, byte_below=False, draft=False, lead=3.7, pic=92, pair_side=F
     side = ("".join(pair) if pair_side else "") + "".join(get(n) for n in ("In practice", "In brief", *(() if band else ("The human factor",)), "Unpatched", "Worth reading")) + ("" if byte_below else get("The last byte"))
     it["refs"] = refs; src = "; ".join(f'<span>{n} <a href="#source-{n}">{html.escape(smart(s["who"]))}</a></span>' for n, s in enumerate(it["sources"], 1))
     fix = " ".join(inline(x.strip(), []) for x in re.sub(r"^- ", "", it["sections"].get("Corrections", ""), flags=re.M).split("\n") if x.strip())
-    foot = (f"<b>Sources</b> {src}. " if src else "") + (f"<b>Corrections and clarifications</b> {fix} " if fix else "") + f'<b>Read online</b> <a href="{HOME}{it["month"]}/">janedoessecurity.com{HOME}{it["month"]}</a>. &copy; {it["month"][:4]} Jane Does Security. The opinions are my own.'
+    foot = (f"<b>Sources</b> {src}. " if src else "") + (f"<b>Corrections and clarifications</b> {fix} " if fix else "") + f'<b>Read online</b> <a href="{HOME}{it["month"]}/">janedoessecurity.com{HOME}{it["month"]}</a>. <i>&copy; {it["month"][:4]} Jane Does Security.</i> The opinions are my own.'
     return f'''<article class="mp" style="--size:{size};--lead:{lead};--pic:{pic}" lang="en-GB" aria-label="The Monthly Patch, No. {it["no"]}, {it["date"]}">
 <header class="mp-mast"><p class="mp-info"><span><time datetime="{it["month"]}">{it["day"]}</time></span><span>An independent review of cybersecurity, research and curiosities.</span><span class="mp-no">Issue No. {it["no"]}</span></p>
 <div class="mp-title">{MARK}<h1>The Monthly Patch</h1></div>
-<p class="mp-strap"><span>Published by Jane Does Security</span><span class="mp-review">{html.escape(it["review"])} in Review</span><span>One page. Once a month. Subject to change control.</span></p></header>{'<p class="mp-draft">Draft, not for publication</p>' if draft else ""}
+<p class="mp-strap">{f'<span class="mp-by">{html.escape(BYLINE[0])} <b>{html.escape(BYLINE[1])}</b></span>' if BYLINE[1] else "<span>Published by Jane Does Security</span>"}<span class="mp-review">{html.escape(it["review"])} in Review</span><span>One page. Once a month. Subject to change control.</span></p></header>{'<p class="mp-draft">Draft, not for publication</p>' if draft else ""}
 <div class="mp-page{" is-wide" if not side else ""}"><div class="mp-main">{main}</div><div class="mp-side">{side}</div></div>{band}{close}
 <footer class="mp-foot">{MARK}<p>{foot}</p></footer>
 </article>'''
@@ -206,6 +214,8 @@ def build(f, to, draft=False):
     if it["strip"]:
         for name in it["missing"]: wrong.append(f"The human factor has no drawing yet: {name} isn't in the issue's folder")
         if "\n> " not in "\n" + it["sections"]["The human factor"]: tips.append("The human factor strip has no lesson underneath. Start a line with >")
+        if not it.get("episode") and not re.search(r"^\[[^\]]+\]\(\S+\)$", it["sections"]["The human factor"], re.M): tips.append("The human factor strip has no episode link. Fill in episode:, episode_link: and episode_length: at the top")
+        if it.get("episode") and not it.get("episode_length"): tips.append("episode_length: is empty, so the episode link doesn't say how long it is")
     for k, c in count.items():
         if k == "The human factor" and it["strip"]: continue   # a cartoon isn't measured in words
         lo, hi = SECTIONS[k][2:]

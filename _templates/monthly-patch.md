@@ -6,9 +6,13 @@ dated:                   # the day it comes out, like 2027-02-01. Empty means th
 review:                  # the month it looks back on. Empty means the month before
 published:               # filled in when you publish
 status: draft
+episode: "TODO"          # the AwareByte episode the cartoon comes from: its title, shown as "Watch <title> →" under the cartoon
+episode_link: /awarebyte/TODO/    # where that link goes
+episode_length: TODO minutes      # how long it runs, like 6 minutes. It's `duration:` in the episode's own file
 ---
 <!-- The Monthly Patch. One A4 page, 300 to 400 words, about two minutes to read.
      Four features every month: Under the microscope, In brief, The human factor and The last byte.
+     The masthead, the strapline and "Written and edited by" are the same every month and aren't in this file.
      Notes like this one never reach the page, or the public copy of this file.
      [1] points to a source in the list at the end. A CVE number links to its record by itself.
      Start a paragraph with "My view:" to keep opinion apart from fact. -->
@@ -33,7 +37,7 @@ My view: TODO
 <!-- The cartoon: three panels with the AwareByte cast, from one episode. Save one drawing for each panel in this folder.
      Each drawing leaves its top third empty, because the speech bubbles are type and sit there.
      Under each picture: Name (left) or Name (right), the side of the panel the speaker is on, then what they say.
-     The line starting with > is the lesson, and the link on its own line is the episode. -->
+     The line starting with > is the lesson. The episode link under it comes from episode:, episode_link: and episode_length: at the top. -->
 ![TODO: what the first panel shows](human-factor-1.webp)
 TODO (left): TODO
 
@@ -44,8 +48,6 @@ TODO (right): TODO
 TODO (left): TODO
 
 > TODO: the lesson, in one sentence.
-
-[Watch the AwareByte episode: TODO →](/awarebyte/TODO/)
 
 ## The last byte
 <!-- One dry line, 10 to 25 words. No explanation. -->

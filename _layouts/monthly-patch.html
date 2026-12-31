@@ -15,7 +15,10 @@ layout: default
     <button type="button" class="retro-btn" id="mp-print" hidden>Print</button>
     <a class="retro-btn retro-btn-main" href="{{ page.pdf | relative_url }}" download>Download PDF</a>
   </nav>
-  {{ content }}
-  <p class="mp-follow mp-notes"><a href="{{ '/library/the-monthly-patch/feed.xml' | relative_url }}">Follow new issues by RSS</a>.</p>
+  {%- comment -%} The tool hands over the paper, then the sources underneath. The notice about following it goes between the two. {%- endcomment -%}
+  {%- assign parts = content | split: '<div class="mp-notes">' -%}
+  {{ parts[0] }}
+  {% include monthly-patch-follow.html %}
+  {% if parts.size > 1 %}<div class="mp-notes">{{ parts[1] }}{% endif %}
 </div>
 <script>(function () { var b = document.getElementById('mp-print'); b.hidden = false; b.addEventListener('click', function () { window.print(); }); })();</script>

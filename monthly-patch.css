@@ -25,6 +25,8 @@
 .mp .mp-title h1{color:#FBF7EC;font:700 calc(var(--pt)*46.5)/1 'Patch Caslon',Georgia,serif;letter-spacing:-.012em;text-transform:uppercase;white-space:nowrap;padding-top:calc(var(--pt)*2)}
 .mp-mark{flex:none;display:block;width:calc(var(--pt)*35);height:calc(var(--pt)*35)}
 .mp .mp-strap{display:flex;justify-content:space-between;gap:calc(var(--pt)*10);margin-top:calc(var(--pt)*5);padding-bottom:calc(var(--pt)*5);border-bottom:calc(var(--pt)*2.2) solid var(--ink);font-size:calc(var(--pt)*8.4);line-height:1.3}
+/* who wrote it: the first thing in the line under the title, the way a small paper credits its editor */
+.mp-strap .mp-by b{font-weight:600}
 
 /* ---- the page: two columns for the news, one for the rest ---- */
 .mp-page{position:relative;flex:1;display:grid;grid-template-columns:2fr 1fr;gap:calc(var(--pt)*18);margin-top:calc(var(--pt)*1.6);padding-top:calc(var(--pt)*9);border-top:calc(var(--pt)*.6) solid var(--ink)}
@@ -60,7 +62,7 @@
 
 /* ---- The Human Factor: a three-panel cartoon across the foot of the page. The drawings are pictures; the bubbles, the lesson and the link are type.
    A drawing leaves its top third empty for the bubbles. Each panel is its own container, so a bubble is the same size against its drawing on paper and on a phone ---- */
-.mp-strip{margin-top:calc(var(--pt)*10);padding-top:calc(var(--pt)*7);border-top:calc(var(--pt)*1.4) solid var(--ink)}
+.mp-strip{margin-top:calc(var(--pt)*8);padding-top:calc(var(--pt)*7);border-top:calc(var(--pt)*1.4) solid var(--ink)}
 .mp-panels{display:grid;grid-template-columns:repeat(var(--panels,3),1fr);gap:calc(var(--pt)*9)}
 .mp .mp-panel{position:relative;container-type:inline-size;aspect-ratio:4/3;border:calc(var(--pt)*.8) solid var(--ink);border-radius:.6% 1.4% .9% 1.7%/1.6% .8% 1.9% .7%;overflow:hidden}
 .mp-panel img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;border:0;border-radius:0;mix-blend-mode:multiply}
@@ -70,18 +72,20 @@
 .mp-say.is-left::after{left:24%}.mp-say.is-right::after{right:24%;transform:scaleX(-1) skewX(-14deg)}
 .mp .mp-wait{position:absolute;inset:auto 0 12cqw;text-align:center;font-style:italic;font-size:5cqw;color:var(--ink-2)}
 .mp-sign{position:absolute;right:2.6cqw;bottom:1.6cqw;font:400 4.4cqw/1 'Patch Hand',cursive;letter-spacing:.04em;transform:rotate(-4deg)}
-.mp .mp-moral{margin-top:calc(var(--pt)*6);font-style:italic;font-size:calc(var(--pt)*10.4);line-height:1.25;text-align:center}
-.mp .mp-see{margin-top:calc(var(--pt)*2);font-size:calc(var(--pt)*8);line-height:1.3;text-align:center;color:var(--ink-2)}
+.mp .mp-moral{margin-top:calc(var(--pt)*5);font-style:italic;font-size:calc(var(--pt)*10.4);line-height:1.25;text-align:center}
+.mp .mp-see{margin-top:calc(var(--pt)*2.2);font-size:calc(var(--pt)*9);line-height:1.25;text-align:center;color:var(--ink)}
+.mp .mp-see a{font-weight:600;text-decoration-color:var(--red);text-decoration-thickness:.07em;text-underline-offset:.2em}.mp-see cite{font-style:italic}
+.mp .mp-see small{display:block;margin-top:.1em;font-size:calc(var(--pt)*7.4);line-height:1.25;font-weight:400;letter-spacing:.01em;color:var(--ink-2)}
 .mp-strap .mp-review{font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-size:.92em}
 /* The last byte as one line: the editor's parting remark, between two fine rules across the foot of the page */
-.mp-close{margin-top:calc(var(--pt)*9);padding:calc(var(--pt)*6) 0 calc(var(--pt)*7);border-block:calc(var(--pt)*.6) solid var(--ink);text-align:center}
+.mp-close{margin-top:calc(var(--pt)*7.5);padding:calc(var(--pt)*6) 0 calc(var(--pt)*7);border-block:calc(var(--pt)*.6) solid var(--ink);text-align:center}
 .mp .mp-close .mp-label{justify-content:center;margin-bottom:.25em}.mp .mp-close .mp-line{font-size:calc(var(--pt)*12.5);line-height:1.25}
 .mp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* the foot of the page: sources, any corrections, and who to blame */
-.mp-foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--pt)*9);align-items:center;margin-top:calc(var(--pt)*10)!important;padding-top:calc(var(--pt)*6)!important;border-top:calc(var(--pt)*2.2) solid var(--ink)!important;font-size:calc(var(--pt)*7.6)!important;line-height:1.38!important;color:var(--ink-2)!important}
+.mp-foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--pt)*9);align-items:center;margin-top:calc(var(--pt)*8)!important;padding-top:calc(var(--pt)*6)!important;border-top:calc(var(--pt)*2.2) solid var(--ink)!important;font-size:calc(var(--pt)*7.6)!important;line-height:1.38!important;color:var(--ink-2)!important}
 .mp-foot .mp-mark{width:calc(var(--pt)*25);height:calc(var(--pt)*25);color:var(--ink)}
-.mp-foot b{color:var(--ink)}.mp-foot i{white-space:nowrap}
+.mp-foot b{color:var(--ink)}.mp .mp-foot i{font-style:normal;white-space:nowrap}
 .mp .mp-draft{padding:.35em 0;text-align:center;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:calc(var(--pt)*7.6);color:var(--red)}
 
 /* ---- the launch announcement, before there's an issue ---- */
@@ -102,7 +106,7 @@
 .mp{--pt:1.2px;width:auto;min-height:0;padding:20px 22px 24px;font-size:17px;line-height:1.55}
 .mp .mp-info{grid-template-columns:1fr auto;font-size:14px;gap:2px 12px}.mp-info span:nth-child(2){grid-row:2;grid-column:1/-1;font-size:15px;text-align:left}.mp-info span:last-child{text-align:right}
 .mp-title{height:auto;gap:2.2cqw;padding:clamp(10px,3cqw,20px) 2cqw}.mp .mp-title h1{font-size:7.3cqw;padding-top:.04em}.mp-title .mp-mark{width:6.2cqw;height:6.2cqw}
-.mp .mp-strap{flex-wrap:wrap;gap:0 16px;font-size:14px}
+.mp .mp-strap{flex-wrap:wrap;gap:0 16px;font-size:14px}.mp-strap span{text-wrap:balance}
 .mp-page{display:block;padding-top:18px}.mp-main,.mp-side{display:block}.mp-side::before,.mp-pair::before{content:none}
 .mp-pair{display:block;border:0;padding:0}
 .mp-main>*+*,.mp-pair>*,.mp-side>*,.mp-side>*+*,.mp-main>.mp-byte{margin-top:26px;padding-top:16px;border-top:1px solid var(--ink)}
@@ -111,7 +115,7 @@
 .mp-lead .mp-head{font-size:clamp(34px,9.6cqw,52px);line-height:1.02}.mp-lead .mp-stand{font-size:1.15em}.mp-lead .mp-text,.mp-pair.is-one .mp-text{columns:auto}
 .mp-text p{max-width:64ch;hyphens:manual;-webkit-hyphens:manual}.mp :is(.mp-brief,.mp-reading) li{padding:12px 0}
 .mp .mp-byte img{max-height:240px}.mp-main>.mp-byte figure{display:flex}.mp-main>.mp-byte .mp-label{position:static}.mp .mp-main>.mp-byte figcaption{text-align:center}
-.mp-strip{margin-top:26px;padding-top:16px;border-top:1px solid var(--ink)}.mp-close{margin-top:26px;padding:14px 0 16px}.mp .mp-close .mp-line{font-size:20px}.mp-strap .mp-review{flex-basis:100%;order:3}.mp-panels{grid-template-columns:minmax(0,1fr);gap:14px;max-width:460px;margin:0 auto}.mp .mp-moral{margin-top:16px;font-size:19px}.mp .mp-see{margin-top:6px;font-size:15px}
+.mp-strip{margin-top:26px;padding-top:16px;border-top:1px solid var(--ink)}.mp-close{margin-top:26px;padding:14px 0 16px}.mp .mp-close .mp-line{font-size:20px}.mp-strap .mp-review{flex-basis:100%;order:3}.mp-panels{grid-template-columns:minmax(0,1fr);gap:14px;max-width:460px;margin:0 auto}.mp .mp-moral{margin-top:16px;font-size:19px}.mp .mp-see{margin-top:10px;font-size:17px}.mp .mp-see small{margin-top:3px;font-size:14px}.mp .mp-see a{display:inline-block;padding:4px 0}
 .mp-foot{align-items:start;font-size:14px!important;gap:12px;margin-top:26px!important;padding-top:14px!important}.mp-foot .mp-mark{width:34px;height:34px}
 .mp-ref a{padding:.5em .3em}
 .mp .mp-dateline{margin-top:2px;padding:8px 0;font-size:14px;letter-spacing:.08em}.mp .mp-splash{padding:20px 0 18px;font-size:clamp(38px,12.2cqw,84px)}
@@ -136,7 +140,7 @@
 @page{size:A4 portrait;margin:0}
 @media print{
 html,body{margin:0!important;padding:0!important;background:#fff!important}
-.mp-tools,.mp-notes,.mp-screen{display:none!important}
+.mp-tools,.mp-notes,.mp-screen,.mp-follow,.mp-independent{display:none!important}
 .mp-room,.mp-desk,.container:has(.mp),#main:has(.mp){display:block;max-width:none!important;margin:0!important;padding:0!important;container-type:normal!important}
 .mp{--pt:1pt;height:841.5pt;min-height:0;overflow:hidden;background:#fff!important;box-shadow:none!important;break-inside:avoid;break-after:avoid}
 .mp .mp-title{background:#9D2424!important}.mp .mp-title :is(h1,svg){color:#FBF7EC!important}.mp .mp-title *{color:#FBF7EC!important}
@@ -146,5 +150,11 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
 }
 /* Under the web edition only: the one mention of the business, set apart and labelled */
 .mp-business{margin-top:34px;padding:14px 0 0;border-top:3px double var(--ink,#1D1626)}.mp-notes .mp-business h2{margin-top:0}.mp-declare{font-style:italic;font-size:.92em}
-.mp-follow{margin-top:28px;font-size:16px}.mp-follow a{text-decoration:underline;text-underline-offset:3px}
+/* Following it: a small notice under the paper, and never on the printed page. The ways to follow are a list, so an email edition can join RSS as a second item one day */
+.mp-follow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 28px;max-width:1000px;margin:34px auto 0;padding:15px 0 16px;border-block:1px solid var(--border,#CBC1AE);font-family:'Patch Serif',Georgia,'Times New Roman',serif;color:var(--text,#211D22)}
+.mp-follow h2{margin:0;font:700 23px/1.15 'Patch Caslon',Georgia,serif;letter-spacing:0;color:inherit}
+.mp-follow p{margin:2px 0 0;font-size:16px;font-style:italic;line-height:1.4;color:var(--text-secondary,#4A434C)}
+.mp-follow ul{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0;padding:0;list-style:none}.mp-follow li{margin:0;padding:0}.mp-follow li::before{content:none}
+.mp-follow a{display:inline-block;padding:6px 0;font-size:17px;font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:var(--accent,#664A99);text-decoration-thickness:1px;text-underline-offset:4px}.mp-follow a:hover{color:var(--accent,#664A99)}
+.mp-independent{max-width:1000px;margin:14px auto 0;font-size:16px;color:var(--text-secondary,#4A434C)}
 .mp .mp-practice ul{margin-left:1.05em}

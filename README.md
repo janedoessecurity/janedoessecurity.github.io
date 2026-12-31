@@ -301,7 +301,7 @@ Every issue has the same four features, and 300 to 400 words in all:
 
 1. **Start it:** `python3 _tools/monthly-patch.py new YYYY-MM`. The draft is one Markdown file in the private drafts repo, copied from `_templates/monthly-patch.md`. Notes in the file say what goes where.
 2. **Write it:** replace every TODO. Number a source under Sources, then cite it with `[1]`. Start your own opinion with `My view:`, so it's kept apart from the facts. The masthead's date and "in Review" month come from the issue's month; `dated:` and `review:` change them.
-3. **Draw it:** save one drawing for each panel beside the draft, as `human-factor-1.webp` and so on. Each is 4:3, on white or ivory, with its top third left empty for the speech bubbles. The bubbles, the lesson and the episode link are typed in the draft, so the words can change without a new drawing. A panel without its drawing says "Drawing to come", and the issue can't be published.
+3. **Draw it:** save one drawing for each panel beside the draft, as `human-factor-1.webp` and so on. Each is 4:3, on white or ivory, with its top third left empty for the speech bubbles. The bubbles and the lesson are typed in the draft, so the words can change without a new drawing. The link under the cartoon comes from three settings at the top of the draft: `episode:` (its title), `episode_link:` (where it goes) and `episode_length:` (like `6 minutes`). A panel without its drawing says "Drawing to come", and the issue can't be published.
 4. **See it:** `python3 _tools/monthly-patch.py preview YYYY-MM` shows the page and the PDF, and updates when you save. It opens on a phone on the same network too. It picks the largest type that fits, and says roughly how many words to cut if it doesn't.
 5. **Publish it:** `python3 _tools/monthly-patch.py publish YYYY-MM`. It refuses if anything is unfinished, unsourced, undrawn or cut off. Then commit it and [put it live](#put-it-live). The Library, the archive, previous and next, and the copy on the office's side table update themselves.
 
@@ -309,7 +309,9 @@ Every issue has the same four features, and 300 to 400 words in all:
 
 **The odd extra:** From the workbench, Unpatched, In practice and Worth reading still work when a month earns one. Add the heading, and the preview says whether it fits.
 
-**Following it:** `/library/the-monthly-patch/feed.xml` is a feed of the issues alone. It fills itself in.
+**Following it:** `/library/the-monthly-patch/feed.xml` is a feed of the issues alone. It fills itself in. The notice under every issue is `_includes/monthly-patch-follow.html`; an email edition would be a second item in its list.
+
+**The credit:** "Written and edited by" under the masthead is `BYLINE` at the top of `_tools/monthly-patch.py`, so every issue carries it. Publish an issue again to give it a changed credit.
 
 **The business:** AwareByte for Business is mentioned in one place only, a `## From this research` section in the issue file. It's shown under the web edition with a note that it's my own business, and never on the page or in the PDF. Leave it out unless it has really made something from that month's research. The cartoon's link goes to the episode, not to the business.
 

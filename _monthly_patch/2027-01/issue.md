@@ -6,6 +6,9 @@ dated: 2027-01-01        # the day it comes out. The masthead says Friday, 1 Jan
 review:                  # the month it looks back on. Empty means the month before: December 2026
 published: 2026-12-31
 status: published
+episode: "An Exciting Opportunity"          # the AwareByte episode the cartoon comes from
+episode_link: /awarebyte/an-exciting-opportunity/
+episode_length: 6 minutes
 ---
 
 ## Under the microscope
@@ -37,8 +40,6 @@ Jane (left): How much of it is on your LinkedIn profile?
 Viktor (right): Ah.
 
 > A personalised message isn't proof of legitimacy.
-
-[Watch the AwareByte episode: An Exciting Opportunity →](/awarebyte/an-exciting-opportunity/)
 
 ## The last byte
 Somewhere, a security policy is being updated to prohibit something that was already prohibited.
