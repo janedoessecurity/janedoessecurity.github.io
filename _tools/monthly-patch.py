@@ -11,13 +11,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://janedoessecurity.com"; HOME = "/library/the-monthly-patch/"
 DRAFTS = next((p for p in (ROOT / "_drafts", ROOT.parent / "blog-drafts") if p.is_dir()), ROOT / "_drafts") / "the-monthly-patch"
 SOURCES, PAGES = ROOT / "_monthly_patch", ROOT / "library/the-monthly-patch"   # Jekyll leaves the first one alone
-SIZES = [10.2, 10, 9.8, 9.6, 9.4, 9.2, 9]   # points. Below the last one it isn't comfortable to read on paper, so the words have to go instead
+SIZES = [11, 10.6, 10.2, 10, 9.8, 9.6, 9.4, 9.2, 9]   # points. Below the last one it isn't comfortable to read on paper, so the words have to go instead
 LEADS, PICS = [5.2, 4.9, 4.6, 4.3, 4, 3.7, 3.4], [110, 92, 78, 64, 54]   # how big the lead headline and the cartoon can be, to fill the page
 MONTHS = "January February March April May June July August September October November December".split()
 # the heading in the file: (class, the label's small print, fewest words, most words)
-SECTIONS = {"The lead story": ("lead", "", 150, 200), "Under the microscope": ("scope", "", 100, 150), "From the workbench": ("bench", "", 100, 150),
-            "In practice": ("practice", "", 45, 90), "The human factor": ("human", "", 75, 100), "In brief": ("brief", "", 45, 130), "Unpatched": ("opinion", "Opinion", 60, 130),
-            "Worth reading": ("reading", "", 25, 80), "The last byte": ("byte", "", 0, 40)}
+# Every month: Under the microscope (the main article), In brief, The human factor (the cartoon) and The last byte. The others are for the odd month that earns one
+SECTIONS = {"The lead story": ("lead", "", 150, 200), "Under the microscope": ("scope", "", 150, 200), "From the workbench": ("bench", "", 100, 150),
+            "In practice": ("practice", "", 45, 90), "The human factor": ("human", "", 75, 100), "In brief": ("brief", "", 90, 130), "Unpatched": ("opinion", "Opinion", 60, 130),
+            "Worth reading": ("reading", "", 25, 80), "The last byte": ("byte", "", 10, 25)}
 MARK = '<svg class="mp-mark" viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 3h33l5 5v33H3zM12 5v12h18V5zM24 7h4v8h-4zM9 22v17h26V22z"/><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 26h14v10H15z"/><path stroke-width="1.5" d="M13 28.500h4M13 33.500h4M27 28.500h4M27 33.500h4M19 24v4M25 24v4M19 34v4M25 34v4"/></g></svg>'
 class Stop(Exception): pass
 
@@ -51,6 +52,10 @@ def read(f):
     if not m: raise Stop(f"{f.name} should start with its settings, between two lines of ---")
     it = {k: re.sub(r"(^|\s{2,})#.*", "", v).strip().strip("\"'") for k, v in re.findall(r"^(\w+):[ \t]*(.*)$", m[1], re.M)}
     it["month"] = f.parent.name; y, mo = it["month"].split("-"); it["date"] = f"{MONTHS[int(mo) - 1]} {y}"
+    try: day = datetime.date.fromisoformat(it["dated"]) if it.get("dated") else datetime.date(int(y), int(mo), 1)   # dated: is the day it comes out. Left empty, it's the first of the month
+    except ValueError: raise Stop("dated: should look like 2027-01-01")
+    it["day"] = f"{day:%A}, {day.day} {MONTHS[day.month - 1]} {day.year}"; back = day.replace(day=1) - datetime.timedelta(days=1)
+    it["review"] = it.get("review") or f"{MONTHS[back.month - 1]} {back.year}"   # review: is the month it looks back on. Left empty, it's the month before
     if not it.get("issue", "").isdigit(): raise Stop("issue: should be a number")
     it["no"] = f"{int(it['issue']):03d}"; body = re.sub(r"<!--.*?-->", "", m[2], flags=re.S); it["raw"] = text; it["body"] = body
     parts = re.split(r"^## +(.+?) *$", body, flags=re.M); it["sections"] = {}
@@ -58,21 +63,40 @@ def read(f):
     for name, words_ in zip(parts[1::2], parts[2::2]):
         if name.lower() not in known: raise Stop(f'"## {name}" isn\'t one of the sections. They are: {", ".join(known.values())}')
         if words_.strip(): it["sections"][known[name.lower()]] = words_.strip()
-    it["sources"] = []
+    it["dir"] = f.parent; it["strip"] = "![" in it["sections"].get("The human factor", ""); it["pics"] = []; it["missing"] = []; it["sources"] = []
     for line in re.findall(r"^\d+\. +(.+)$", it["sections"].get("Sources", ""), re.M):
         s = re.match(r"(.+?): \[(.+?)\]\((\S+?)\)(?:, *(.+))?$", line)
         if not s: raise Stop(f"A source should look like this: 1. Publisher: [Title](https://address), 5 January 2027\nThis one doesn't: {line}")
         it["sources"].append(dict(who=s[1], title=s[2], url=s[3], when=s[4] or ""))
     return it
 
-def article(name, text, it, refs):
-    kind, small, *_ = SECTIONS[name]; say = functools.partial(inline, refs=refs); out = [f'<h2 class="mp-label"><span>{name}</span>{f"<small>{small}</small>" if small else ""}</h2>']; stand = ""
+def strip(text, it, refs):
+    """The human factor as a three-panel cartoon. A picture starts a panel, `Name (left): words` is a speech bubble on that side of it,
+    a line starting with > is the lesson underneath, and a link alone on a line is where to see more. The words are type, so they can change without a new drawing."""
+    panels, moral, see = [], "", ""
+    for line in (l.strip() for l in text.split("\n") if l.strip()):
+        pic = re.match(r"!\[(.+)\]\((\S+)\)$", line); talk = re.match(r"([A-Z][\w ]*?) *\((left|right)\): *(.+)$", line)
+        if pic:
+            name = pic[2]
+            if "/" in name: raise Stop(f"The picture {name} should be in the same folder as the issue")
+            there = (it["dir"] / name).is_file(); (it["pics"] if there else it["missing"]).append(name) if name not in it["pics"] + it["missing"] else None
+            panels.append([f'<img src="{html.escape(name)}" alt="{html.escape(smart(pic[1]))}">' if there else f'<p class="mp-wait" title="{html.escape(smart(pic[1]))}">Drawing to come</p>', ""])
+        elif talk and panels: panels[-1][1] += f'<p class="mp-say is-{talk[2]}{" is-short" if len(talk[3]) < 8 else ""}"><span class="mp-sr">{html.escape(talk[1])}: </span>{inline(talk[3], refs)}</p>'
+        elif line.startswith("> "): moral = f'<p class="mp-moral">{inline(line[2:], refs)}</p>'
+        elif re.match(r"\[[^\]]+\]\(\S+\)$", line): see = f'<p class="mp-see">{inline(line, refs)}</p>'
+        else: raise Stop(f"The human factor strip doesn't know what to do with this line: {line[:60]}")
+    last = len(panels) - 1; boxes = "".join(f'<figure class="mp-panel">{art}{said}{"<span class=mp-sign aria-hidden=true>JDS</span>" if n == last else ""}</figure>' for n, (art, said) in enumerate(panels))
+    return f'<section class="mp-human mp-strip"><h2 class="mp-label"><span>The human factor</span></h2><div class="mp-panels" style="--panels:{len(panels)}">{boxes}</div>{moral}{see}</section>'
+
+def article(name, text, it, refs, kind=None):
+    if name == "The human factor" and it.get("strip"): return strip(text, it, refs)
+    small = SECTIONS[name][1]; kind = kind or SECTIONS[name][0]; say = functools.partial(inline, refs=refs); out = [f'<h2 class="mp-label"><span>{name}</span>{f"<small>{small}</small>" if small else ""}</h2>']; stand = ""
     blocks = [b.strip() for b in re.split(r"\n\s*\n", re.sub(r"^(### .+)$", r"\1\n", text, flags=re.M)) if b.strip()]
     if blocks and blocks[0].startswith("### "): out.append(f'<h3 class="mp-head">{say(blocks.pop(0)[4:])}</h3>')
     if blocks and blocks[0].startswith("> "): out.append(f'<p class="mp-stand">{say(re.sub(r"^> ?", "", blocks.pop(0), flags=re.M).replace(chr(10), " "))}</p>')
     if kind == "byte":
         pic = next((m for b in blocks if (m := re.match(r"!\[(.+)\]\((\S+)\)$", b))), None); line = " ".join(b for b in blocks if not b.startswith("!["))
-        if pic: out.append(f'<figure><img src="{html.escape(pic[2])}" alt="{html.escape(smart(pic[1]))}">{f"<figcaption>{say(line)}</figcaption>" if line else ""}</figure>'); it["pic"] = pic[2]
+        if pic: out.append(f'<figure><img src="{html.escape(pic[2])}" alt="{html.escape(smart(pic[1]))}">{f"<figcaption>{say(line)}</figcaption>" if line else ""}</figure>'); it["pic"] = pic[2]; it["pics"].append(pic[2]) if pic[2] not in it["pics"] else None
         elif line: out.append(f'<p class="mp-line">{say(line)}</p>')
     else:
         inner = []
@@ -84,20 +108,24 @@ def article(name, text, it, refs):
         out.append(f'<div class="mp-text">{"".join(inner)}</div>')
     return f'<section class="mp-{kind}">{"".join(out)}</section>'
 
-def paper(it, size, byte_below=False, draft=False, lead=3.7, pic=92):
+def paper(it, size, byte_below=False, draft=False, lead=3.7, pic=92, pair_side=False):
     """The newspaper, as HTML. Any section can be missing."""
-    refs = []; made = {n: article(n, it["sections"][n], it, refs) for n in SECTIONS if n in it["sections"]}; get = lambda n: made.get(n, "")
-    pair = [get("Under the microscope"), get("From the workbench")]; pair = [p for p in pair if p]
-    main = get("The lead story") + (f'<div class="mp-pair{" is-one" if len(pair) == 1 else ""}">{"".join(pair)}</div>' if pair else "") + (get("The last byte") if byte_below else "")
-    side = "".join(get(n) for n in ("In practice", "In brief", "The human factor", "Unpatched", "Worth reading")) + ("" if byte_below else get("The last byte"))
+    top = "The lead story" if "The lead story" in it["sections"] else "Under the microscope"   # the main article. Most months that's Under the microscope
+    refs = []; made = {n: article(n, it["sections"][n], it, refs, "lead" if n == top else None) for n in SECTIONS if n in it["sections"]}; get = lambda n: made.get(n, "")
+    close = get("The last byte") if "![" not in it["sections"].get("The last byte", "![") else ""   # a last byte that's only a line closes the page, right across it
+    if close: made["The last byte"] = ""; close = close.replace('class="mp-byte"', 'class="mp-byte mp-close"')
+    pair = [get(n) for n in ("Under the microscope", "From the workbench") if n != top]; pair = [p for p in pair if p]
+    main = get(top) + (f'<div class="mp-pair{" is-one" if len(pair) == 1 else ""}">{"".join(pair)}</div>' if pair and not pair_side else "") + (get("The last byte") if byte_below else "")
+    band = get("The human factor") if it.get("strip") else ""   # a cartoon strip runs across the foot of the page, where a comic belongs
+    side = ("".join(pair) if pair_side else "") + "".join(get(n) for n in ("In practice", "In brief", *(() if band else ("The human factor",)), "Unpatched", "Worth reading")) + ("" if byte_below else get("The last byte"))
     it["refs"] = refs; src = "; ".join(f'<span>{n} <a href="#source-{n}">{html.escape(smart(s["who"]))}</a></span>' for n, s in enumerate(it["sources"], 1))
     fix = " ".join(inline(x.strip(), []) for x in re.sub(r"^- ", "", it["sections"].get("Corrections", ""), flags=re.M).split("\n") if x.strip())
     foot = (f"<b>Sources</b> {src}. " if src else "") + (f"<b>Corrections and clarifications</b> {fix} " if fix else "") + f'<b>Read online</b> <a href="{HOME}{it["month"]}/">janedoessecurity.com{HOME}{it["month"]}</a>. &copy; {it["month"][:4]} Jane Does Security. The opinions are my own.'
     return f'''<article class="mp" style="--size:{size};--lead:{lead};--pic:{pic}" lang="en-GB" aria-label="The Monthly Patch, No. {it["no"]}, {it["date"]}">
-<header class="mp-mast"><p class="mp-info"><span class="mp-no">No. {it["no"]}</span><span>An independent review of cybersecurity, research and curiosities.</span><span><time datetime="{it["month"]}">{it["date"]}</time></span></p>
+<header class="mp-mast"><p class="mp-info"><span><time datetime="{it["month"]}">{it["day"]}</time></span><span>An independent review of cybersecurity, research and curiosities.</span><span class="mp-no">Issue No. {it["no"]}</span></p>
 <div class="mp-title">{MARK}<h1>The Monthly Patch</h1></div>
-<p class="mp-strap"><span>Published by Jane Does Security</span><span>Published monthly. Subject to change control.</span></p></header>{'<p class="mp-draft">Draft, not for publication</p>' if draft else ""}
-<div class="mp-page{" is-wide" if not side else ""}"><div class="mp-main">{main}</div><div class="mp-side">{side}</div></div>
+<p class="mp-strap"><span>Published by Jane Does Security</span><span class="mp-review">{html.escape(it["review"])} in Review</span><span>One page. Once a month. Subject to change control.</span></p></header>{'<p class="mp-draft">Draft, not for publication</p>' if draft else ""}
+<div class="mp-page{" is-wide" if not side else ""}"><div class="mp-main">{main}</div><div class="mp-side">{side}</div></div>{band}{close}
 <footer class="mp-foot">{MARK}<p>{foot}</p></footer>
 </article>'''
 
@@ -123,9 +151,9 @@ def chrome(*args, seconds=60):
 
 # How tall is everything at each size, on a real A4 sheet? `over` is how far the fuller side runs past the foot of the page. Clipped looks for a word or a picture that sticks out sideways
 FIT = """<style>.mp{--pt:1.3333px!important;box-shadow:none!important}.mp-desk{width:793.7px;max-width:none}body{margin:0}</style><script>addEventListener('load',async()=>{await document.fonts.ready;const out=[];
-for(const a of document.querySelectorAll('.mp')){const m=a.querySelector('.mp-main'),s=a.querySelector('.mp-side'),tall=c=>{const k=[...c.children];return k.reduce((t,e)=>t+e.getBoundingClientRect().height,0)+Math.max(0,k.length-1)*13.33};a.style.minHeight='0';a.querySelector('.mp-page').style.alignItems='start';
+let w=-1;for(const a of document.querySelectorAll('.mp')){w++;const m=a.querySelector('.mp-main'),s=a.querySelector('.mp-side'),tall=c=>{const k=[...c.children];return k.reduce((t,e)=>t+e.getBoundingClientRect().height,0)+Math.max(0,k.length-1)*13.33};a.style.minHeight='0';a.querySelector('.mp-page').style.alignItems='start';
 const set=(k,v)=>a.style.setProperty(k,v),below=!!m.querySelector('.mp-byte');for(const z of SIZES){set('--size',z);const p=a.querySelector('.mp-page').getBoundingClientRect(),r=a.getBoundingClientRect(),room=1122.5-(r.height-p.height)-Math.max(0,p.height-Math.max(tall(m),tall(s)));
-for(const pic of PICS){set('--pic',pic);const side=tall(s);for(const lead of LEADS){set('--lead',lead);out.push({z,below,pic,lead,room,main:tall(m),side,clipped:[...a.querySelectorAll('p,h1,h2,h3,li,img')].filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline'||e.getBoundingClientRect().right>r.right-40).map(e=>(e.textContent||e.alt).slice(0,40))})}}set('--pic',PICS[0]);set('--lead',LEADS[0])}}
+for(const pic of PICS){set('--pic',pic);const side=tall(s);for(const lead of LEADS){set('--lead',lead);out.push({z,w,below,pic,lead,room,main:tall(m),side,clipped:[...a.querySelectorAll('p,h1,h2,h3,li,img')].filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline'||e.getBoundingClientRect().right>r.right-40).map(e=>(e.textContent||e.alt).slice(0,40))})}}set('--pic',PICS[0]);set('--lead',LEADS[0])}}
 document.body.innerHTML='<pre id=fit>'+JSON.stringify(out).replace(/</g,'&lt;')+'</pre>'})</script>"""
 
 def build(f, to, draft=False):
@@ -135,10 +163,12 @@ def build(f, to, draft=False):
     for x in (PAGES / "fonts").glob("*.woff2"): shutil.copy(x, fonts)
     (to / "sheet.css").write_text(css.replace("@container (max-width:859px)", "@container (max-width:1px)"))   # always the printed layout, however narrow the window
     sheet = lambda *a: alone(*a).replace('href="monthly-patch.css"', 'href="sheet.css"')
-    ways = [paper(it, 9.6, b, draft) for b in ((False, True) if "The last byte" in it["sections"] else (False,))]
-    if it.get("pic"):
-        p = f.parent / it["pic"]
-        if "/" in it["pic"] or not p.is_file(): raise Stop(f"The picture {it['pic']} should be in the same folder as {f.name}")
+    # the ways the page can be arranged. With a cartoon across the foot, the microscope and the workbench may move to the narrow column to make room
+    plans = [(b, s) for s in ((False, True) if it["strip"] else (False,)) for b in ((False, True) if "![" in it["sections"].get("The last byte", "") else (False,))]
+    ways = [paper(it, 9.6, b, draft, pair_side=s) for b, s in plans]
+    for name in it["pics"]:
+        p = f.parent / name
+        if "/" in name or not p.is_file(): raise Stop(f"The picture {name} should be in the same folder as {f.name}")
         shutil.copy(p, to)
     (to / "fit.html").write_text(sheet("".join(f'<div class="mp-desk">{w}</div>' for w in ways), FIT.replace("SIZES", json.dumps(SIZES)).replace("LEADS", json.dumps(LEADS)).replace("PICS", json.dumps(PICS))))
     m = re.search(r'<pre id="fit">(.*?)</pre>', chrome("--virtual-time-budget=8000", "--window-size=1000,2400", "--dump-dom", f"file://{to}/fit.html"), re.S)
@@ -147,11 +177,11 @@ def build(f, to, draft=False):
     fits = [t for t in tries if t["over"] <= 0]
     # fill both sides as evenly as possible, in the biggest type that does it
     empty = lambda t: (t["room"] - t["main"]) + (t["room"] - t["side"]) + max(0, t["room"] - min(t["main"], t["side"]) - 40)
-    best = min(fits, key=lambda t: empty(t) + (SIZES[0] - t["size"]) * 60 + abs(t["lead"] - 4) * 4 + max(0, 78 - t["pic"])) if fits else min(tries, key=lambda t: (max(0, t["main"] - t["room"]) + max(0, t["side"] - t["room"]), -t["size"]))
+    best = min(fits, key=lambda t: empty(t) + (SIZES[0] - t["size"]) * 60 + abs(t["lead"] - 4) * 4 + max(0, 78 - t["pic"]) + plans[t["w"]][1] * 30) if fits else min(tries, key=lambda t: (max(0, t["main"] - t["room"]) + max(0, t["side"] - t["room"]), -t["size"]))
     count = {k: words(re.sub(r"^[#>]+ ?", "", v, flags=re.M)) for k, v in it["sections"].items() if k in SECTIONS}; it["words"] = sum(count.values())
     line = best["size"] * 1.25 * 1.3333; side_words = lambda px, cols: max(5, round(px / line * 7.2 * cols / 5) * 5)
     if not fits:
-        for where, tall, cols in (("the two wide columns (lead story, microscope, workbench)", best["main"], 2), ("the narrow column (in practice, in brief, human factor, unpatched, worth reading)", best["side"], 1)):
+        for where, tall, cols in (("the main article", best["main"], 2), ("the narrow column (in practice, in brief, unpatched, worth reading)" if it["strip"] else "the narrow column (in practice, in brief, human factor, unpatched, worth reading)", best["side"], 1)):
             if tall > best["room"]: wrong.append(f"Too long for one page. Cut about {side_words(tall - best['room'], cols)} words from {where}")
     else:
         for where, tall, cols in (("the two wide columns", best["main"], 2), ("the narrow column", best["side"], 1)):
@@ -161,7 +191,8 @@ def build(f, to, draft=False):
     if todo: wrong.append(f"{todo} TODO{'s' if todo > 1 else ''} still to replace")
     for k in ("title", "description"):
         if not it.get(k): wrong.append(f"{k}: is empty")
-    if "The lead story" not in count: wrong.append("There's no lead story")
+    if not {"The lead story", "Under the microscope"} & set(count): wrong.append("There's no main article. It goes under ## Under the microscope")
+    if it["words"] > 460: tips.append(f"It's {it['words']} words. The paper is meant to be 300 to 400, a two-minute read")
     for n_ in sorted(set(it["refs"])):
         if n_ < 1 or n_ > len(it["sources"]): wrong.append(f"[{n_}] is in the text, but there's no source {n_}")
     for n_ in range(1, len(it["sources"]) + 1):
@@ -172,12 +203,16 @@ def build(f, to, draft=False):
         if not re.search(r"\[\d", i): wrong.append(f'An "In brief" item has no source: {i[:50]}')
     for i in re.findall(r"^- +(.+(?:\n(?!- ).+)*)", it["sections"].get("Worth reading", ""), re.M):
         if "](" not in i: wrong.append(f'A "Worth reading" item has no link: {i[:50]}')
+    if it["strip"]:
+        for name in it["missing"]: wrong.append(f"The human factor has no drawing yet: {name} isn't in the issue's folder")
+        if "\n> " not in "\n" + it["sections"]["The human factor"]: tips.append("The human factor strip has no lesson underneath. Start a line with >")
     for k, c in count.items():
+        if k == "The human factor" and it["strip"]: continue   # a cartoon isn't measured in words
         lo, hi = SECTIONS[k][2:]
         if c > hi * 1.15 or c < lo * .8: tips.append(f"{k} is {c} words. The usual length is {lo} to {hi}")
-    if re.search(r"\bDoe Corp\b", it["body"]): tips.append("It mentions Doe Corp. The Monthly Patch is separate from the fictional company")
+    if re.search(r"\bDoe Corp\b", it["body"]): tips.append("It mentions Doe Corp. Only the Human Factor cartoon borrows the AwareByte cast; the rest of the paper is separate from the fictional company")
     if re.search(r"\u2014", it["body"]): tips.append("There's an em dash in it")
-    body = paper(it, best["size"], best["below"], draft, best["lead"], best["pic"]); it.update(paper=body, size=best["size"], notes=notes(it))
+    body = paper(it, best["size"], best["below"], draft, best["lead"], best["pic"], plans[best["w"]][1]); it.update(paper=body, size=best["size"], notes=notes(it))
     # the PDF: links go to the real addresses, and a source number goes straight to its source
     def real(m):
         n = int(m[1]); return f'href="{html.escape(it["sources"][n - 1]["url"])}"' if n <= len(it["sources"]) else m[0]
@@ -194,7 +229,7 @@ def build(f, to, draft=False):
     return it, wrong, tips, count
 
 def report(it, wrong, tips, count):
-    out = [f"No. {it['no']}, {it['date']}: {it['words']} words, set in {it['size']} point type", "  " + ", ".join(f"{k.lower()} {v}" for k, v in count.items())]
+    out = [f"No. {it['no']}, {it['date']}: {it['words']} words, about {max(1, round(it['words'] / 200))} minute{'s' if it['words'] >= 300 else ''} to read, set in {it['size']} point type", "  " + ", ".join(f"{k.lower()} {v}" for k, v in count.items())]
     return "\n".join(out + [f"  FIX   {w}" for w in wrong] + [f"  Note  {t}" for t in tips] + ([] if wrong else ["  Ready to publish"]))
 
 def find(month):
@@ -218,8 +253,9 @@ def publish(month):
     when = it.get("published") or str(datetime.date.today()); text = re.sub(r"^status:.*$", "status: published", it["raw"], count=1, flags=re.M); text = re.sub(r"^published:.*$", f"published: {when}", text, count=1, flags=re.M)
     text = re.sub(r"\n?<!--.*?-->", "", text, flags=re.S)   # notes to yourself stay private
     pdf = f"the-monthly-patch-{month}.pdf"; (keep / "issue.md").write_text(text)
-    for name in [pdf, "cover.webp", *([it["pic"]] if it.get("pic") else [])]: shutil.copy(work / name, page)
-    if it.get("pic") and f.parent != keep: shutil.copy(f.parent / it["pic"], keep)
+    for name in [pdf, "cover.webp", *it["pics"]]: shutil.copy(work / name, page)
+    if f.parent != keep:
+        for name in it["pics"]: shutil.copy(f.parent / name, keep)
     q = lambda s: json.dumps(s, ensure_ascii=False)
     (page / "index.html").write_text(f'''---
 # Made by _tools/monthly-patch.py from _monthly_patch/{month}/issue.md. Change that file and publish again, not this one

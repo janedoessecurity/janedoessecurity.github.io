@@ -288,16 +288,30 @@ There are no subject filters yet: 20 books don't need them. Every book already h
 
 ## Publish The Monthly Patch
 
-A one-page newspaper in the Library, at `/library/the-monthly-patch/`. It's independent: nothing from the fictional Doe Corp goes in it, nothing about work, and nobody pays to be in it. Real findings from the lab belong in "From the workbench". Until the first issue is published, that page, the Library and the office's copy all show the launch announcement in `_includes/monthly-patch-launch.html`.
+A one-page newspaper in the Library, at `/library/the-monthly-patch/`. One page, once a month, about two minutes to read. It's independent: nothing about work, and nobody pays to be in it. Until the first issue is published, that page, the Library and the office's copy all show the launch announcement in `_includes/monthly-patch-launch.html`.
+
+Every issue has the same four features, and 300 to 400 words in all:
+
+| Feature | What it is |
+|---|---|
+| Under the microscope | the main article, 150 to 200 words, with its sources |
+| In brief | three items of 30 to 40 words, each with a source |
+| The human factor | a three-panel cartoon with the AwareByte cast, one lesson, and a link to its episode |
+| The last byte | one dry line, 10 to 25 words |
 
 1. **Start it:** `python3 _tools/monthly-patch.py new YYYY-MM`. The draft is one Markdown file in the private drafts repo, copied from `_templates/monthly-patch.md`. Notes in the file say what goes where.
-2. **Write it:** 600 to 800 words. The template has more sections than fit on a page: keep the lead story, choose four or five of the others and delete the rest. They are the lead story, Under the microscope, From the workbench, In practice (what a practitioner should do about it), The human factor, In brief, Unpatched (opinion), Worth reading and The last byte. Number a source under Sources, then cite it with `[1]`. Start your own opinion with `My view:`, so it's kept apart from the facts.
-3. **See it:** `python3 _tools/monthly-patch.py preview YYYY-MM` shows the page and the PDF, and updates when you save. It opens on a phone on the same network too. It picks the largest type that fits, and says roughly how many words to cut if it doesn't.
-4. **Publish it:** `python3 _tools/monthly-patch.py publish YYYY-MM`. It refuses if anything is unfinished, unsourced or cut off. Then commit it and [put it live](#put-it-live). The Library, the archive, previous and next, and the copy on the office's side table update themselves.
+2. **Write it:** replace every TODO. Number a source under Sources, then cite it with `[1]`. Start your own opinion with `My view:`, so it's kept apart from the facts. The masthead's date and "in Review" month come from the issue's month; `dated:` and `review:` change them.
+3. **Draw it:** save one drawing for each panel beside the draft, as `human-factor-1.webp` and so on. Each is 4:3, on white or ivory, with its top third left empty for the speech bubbles. The bubbles, the lesson and the episode link are typed in the draft, so the words can change without a new drawing. A panel without its drawing says "Drawing to come", and the issue can't be published.
+4. **See it:** `python3 _tools/monthly-patch.py preview YYYY-MM` shows the page and the PDF, and updates when you save. It opens on a phone on the same network too. It picks the largest type that fits, and says roughly how many words to cut if it doesn't.
+5. **Publish it:** `python3 _tools/monthly-patch.py publish YYYY-MM`. It refuses if anything is unfinished, unsourced, undrawn or cut off. Then commit it and [put it live](#put-it-live). The Library, the archive, previous and next, and the copy on the office's side table update themselves.
+
+**The cast:** the Human Factor cartoon is the one place the AwareByte characters appear. The articles stay real: no Doe Corp incidents, and nothing invented.
+
+**The odd extra:** From the workbench, Unpatched, In practice and Worth reading still work when a month earns one. Add the heading, and the preview says whether it fits.
 
 **Following it:** `/library/the-monthly-patch/feed.xml` is a feed of the issues alone. It fills itself in.
 
-**The business:** AwareByte is mentioned in one place only, a `## From this research` section in the issue file. It's shown under the web edition with a note that it's my own business, and never on the page or in the PDF. Leave it out unless AwareByte has really made something from that month's research.
+**The business:** AwareByte for Business is mentioned in one place only, a `## From this research` section in the issue file. It's shown under the web edition with a note that it's my own business, and never on the page or in the PDF. Leave it out unless it has really made something from that month's research. The cartoon's link goes to the episode, not to the business.
 
 **Corrections:** edit `_monthly_patch/YYYY-MM/issue.md`, add a dated line under Corrections, and publish that month again. The page and PDF are made from the same file, so never edit them directly.
 
