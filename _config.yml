@@ -18,6 +18,12 @@ preview_image_alt: "Doe Corp lab diagram: a UniFi gateway and switch feeding fiv
 include:
   - .well-known
 
+# Working notes for whoever maintains the site. They're in the repo, and not pages of the site
+exclude:
+  - README.md
+  - PROJECT.md
+  - COPYRIGHT.md
+
 # Post settings
 excerpt_separator: <!--more-->
 permalink: /:title/
@@ -32,6 +38,13 @@ footer-links:
 # set awarebyte_base to "" and awarebyte_parent to https://janedoessecurity.com. Nothing else has the address in it
 awarebyte_base: /awarebyte-business
 awarebyte_parent: ""
+# Two separate switches for the business side. Neither removes anything: its pages are always there at awarebyte_base.
+# show_business_links: whether the public site mentions or links to it at all: the notice on the front page, the footer,
+#   the line under the AwareByte series, "From this research" under an article and under The Monthly Patch.
+# business_noindex: whether its own pages ask search engines to stay away (noindex, nofollow on every one of them).
+# To launch: set show_business_links to true, and business_noindex to false when it should be found by search.
+show_business_links: false
+business_noindex: true
 
 plugins:
   - jekyll-feed

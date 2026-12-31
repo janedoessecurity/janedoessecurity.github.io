@@ -23,7 +23,7 @@
   <ol>{% for r in page.references %}<li><a href="{{ r.url }}">{{ r.title }}</a>{% if r.by %}, {{ r.by }}{% endif %}</li>{% endfor %}</ol>
 </section>
 {%- endif %}
-{%- if page.awarebyte %}
+{%- if page.awarebyte and site.show_business_links %}
 <aside class="post-extra post-business" aria-labelledby="from-research">
   <h2 id="from-research">From this research</h2>
   <p>{{ page.awarebyte }} <a href="{{ site.awarebyte_base }}/">AwareByte for Business</a> turns research like this into awareness material for workplaces. It&rsquo;s in development.</p>

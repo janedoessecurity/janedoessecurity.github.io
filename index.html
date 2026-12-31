@@ -110,7 +110,7 @@ front: true
 </section>
 {% endif %}
 
-<div class="front-end">
+<div class="front-end{% unless site.show_business_links %} is-alone{% endunless %}">
   <section class="editor" aria-labelledby="intro-title">
     <figure class="intro-portrait">
       <div class="ip">
@@ -129,14 +129,14 @@ front: true
     </div>
   </section>
 
-  <aside class="notice" aria-labelledby="notice-title">
+  {% if site.show_business_links %}<aside class="notice" aria-labelledby="notice-title">
     <p class="notice-top">A notice from the business side</p>
     <a class="notice-logo" id="notice-title" href="{{ site.awarebyte_base }}/" aria-label="AwareByte for Business">{% include awarebyte-business/logo.html %}</a>
     <p class="notice-line">Security awareness. Without the friction.</p>
     <p>{{ home.business.about }}</p>
     <p>{{ home.business.now }} {{ home.business.next }}</p>
     <p class="notice-go"><a href="{{ site.awarebyte_base }}/">AwareByte for Business</a></p>
-  </aside>
+  </aside>{% endif %}
 </div>
 <script>
   // Easter egg: try to sudo

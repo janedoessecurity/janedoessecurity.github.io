@@ -313,7 +313,7 @@ Every issue has the same four features, and 300 to 400 words in all:
 
 **The credit:** "Written and edited by" under the masthead is `BYLINE` at the top of `_tools/monthly-patch.py`, so every issue carries it. Publish an issue again to give it a changed credit.
 
-**The business:** AwareByte for Business is mentioned in one place only, a `## From this research` section in the issue file. It's shown under the web edition with a note that it's my own business, and never on the page or in the PDF. Leave it out unless it has really made something from that month's research. The cartoon's link goes to the episode, not to the business.
+**The business:** AwareByte for Business is mentioned in one place only, a `## From this research` section in the issue file, and only while `show_business_links` is on in `_config.yml`. It's shown under the web edition with a note that it's my own business, and never on the page or in the PDF. Leave it out unless it has really made something from that month's research. The cartoon's link goes to the episode, not to the business.
 
 **Corrections:** edit `_monthly_patch/YYYY-MM/issue.md`, add a dated line under Corrections, and publish that month again. The page and PDF are made from the same file, so never edit them directly.
 
@@ -451,7 +451,8 @@ The commercial site is `awarebyte-business/`, with its own layout, styles, font 
 - **The Studio demo** is `awarebyte-business/studio/customise/index.html`, drawn by `awarebyte-business/customise.js`. Each scene is HTML sized in container units: words go in `.fr-in` and pictures in `.fr-side`, which never share space. Add a scene to `SCENES`, and a setting to `DEFAULTS`, the form and a scene. The cast pictures in `awarebyte-business/studio/cast/` are copies, so the folder still moves by itself. The catalogue is `awarebyte-business/studio-data.js`: `flagship: true` marks the one template with a demo, and the rest show as planned.
 - **Say what exists.** A filled dot (`status is-here`) is something that works today. An empty one (`status`) is planned. No prices, customers or figures until they're real.
 - **Early access** is an email link with three questions in it (`#shape` on the landing page). Nothing is collected on the site.
-- **It's hidden from search** for now, in `robots.txt` and by `noindex` in `_layouts/awarebyte-business.html`. Both have to change before launch.
+- **It's kept apart from the public site** by two switches in `_config.yml`. `show_business_links: false` takes every mention of it off the public site: the notice on the front page, the footer, the line under the AwareByte series, and "From this research" under an article or The Monthly Patch. `business_noindex: true` puts `noindex, nofollow` on each of its pages, from `_layouts/awarebyte-business.html`. Its pages are always there at their own address, and each sets `sitemap: false`. There's no line for it in `robots.txt` on purpose: a crawler has to read a page to see `noindex`, and a line there would name the address.
+- **To launch it:** set `show_business_links: true`. When it should be found by search as well, set `business_noindex: false` and take `sitemap: false` off its pages.
 - **To move it to its own domain:** copy the folder, `_layouts/awarebyte-business.html` and `_includes/awarebyte-business/`. Then set `awarebyte_base: ""` and `awarebyte_parent: "https://janedoessecurity.com"` in `_config.yml`.
 - The logos and the stand pictures are made by scripts in the private studio, in its awarebyte-brand folder.
 

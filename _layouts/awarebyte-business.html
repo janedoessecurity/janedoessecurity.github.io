@@ -5,8 +5,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#211833">
+  {% unless site.business_noindex == false %}<meta name="robots" content="noindex, nofollow">
+  {% endunless %}  <meta name="theme-color" content="#211833">
   <title>{{ page.ab_title | default: "awarebyte." }}</title>
   <meta name="description" content="{{ page.description | default: 'Security awareness, without the friction. Research-led resources and relevant training, in development.' }}">
   <meta property="og:title" content="{{ page.ab_title | default: 'awarebyte.' }}">

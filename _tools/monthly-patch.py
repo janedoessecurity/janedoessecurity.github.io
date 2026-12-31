@@ -22,6 +22,8 @@ SECTIONS = {"The lead story": ("lead", "", 150, 200), "Under the microscope": ("
 MARK = '<svg class="mp-mark" viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 3h33l5 5v33H3zM12 5v12h18V5zM24 7h4v8h-4zM9 22v17h26V22z"/><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 26h14v10H15z"/><path stroke-width="1.5" d="M13 28.500h4M13 33.500h4M27 28.500h4M27 33.500h4M19 24v4M25 24v4M19 34v4M25 34v4"/></g></svg>'
 # The credit under the masthead, on every issue: the words, then the name. Empty the name and it says "Published by Jane Does Security" instead
 BYLINE = ("Written and edited by", "Jane Thompson")
+# Whether the public site mentions the business at all. It's show_business_links: in _config.yml, the one switch for the whole site
+SHOW_BUSINESS = bool(re.search(r"^show_business_links:\s*true\b", (ROOT / "_config.yml").read_text(), re.M))
 EPISODE_KIND = "An AwareByte interactive episode"   # the small print under the cartoon's episode link. An issue's own episode_kind: replaces it
 class Stop(Exception): pass
 
@@ -143,7 +145,7 @@ def notes(it):
     if it["sources"]: out += '<h2 id="sources">Sources</h2>\n<ol>' + "".join(f'<li id="source-{n}">{html.escape(smart(s["who"]))}: <a href="{html.escape(s["url"])}">{html.escape(smart(s["title"]))}</a>{", " + html.escape(s["when"]) if s["when"] else ""}</li>' for n, s in enumerate(it["sources"], 1)) + "</ol>\n"
     if "Related" in it["sections"]: out += "<h2>More from the lab</h2>\n<ul>" + "".join(f"<li>{inline(x, [])}</li>" for x in re.findall(r"^- +(.+)$", it["sections"]["Related"], re.M)) + "</ul>\n"
     # the one place the business is mentioned: under the web edition, labelled, and never on the printed page
-    if "From this research" in it["sections"]: out += '<aside class="mp-business"><h2>From this research</h2>\n' + "".join(f"<p>{inline(re.sub(chr(10), ' ', b), [])}</p>" for b in re.split(r"\n\s*\n", it["sections"]["From this research"]) if b.strip()) + '<p class="mp-declare">AwareByte for Business is my own commercial work. The Monthly Patch is written independently of it, and nothing here is paid for.</p></aside>\n'
+    if "From this research" in it["sections"] and SHOW_BUSINESS: out += '<aside class="mp-business"><h2>From this research</h2>\n' + "".join(f"<p>{inline(re.sub(chr(10), ' ', b), [])}</p>" for b in re.split(r"\n\s*\n", it["sections"]["From this research"]) if b.strip()) + '<p class="mp-declare">AwareByte for Business is my own commercial work. The Monthly Patch is written independently of it, and nothing here is paid for.</p></aside>\n'
     if "Corrections" in it["sections"]: out += "<h2>Corrections and clarifications</h2>\n<ul>" + "".join(f"<li>{inline(x, [])}</li>" for x in re.findall(r"^- +(.+)$", it["sections"]["Corrections"], re.M)) + "</ul>\n"
     return f'<div class="mp-notes">{out}</div>' if out else ""
 
@@ -222,6 +224,7 @@ def build(f, to, draft=False):
         if c > hi * 1.15 or c < lo * .8: tips.append(f"{k} is {c} words. The usual length is {lo} to {hi}")
     if re.search(r"\bDoe Corp\b", it["body"]): tips.append("It mentions Doe Corp. Only the Human Factor cartoon borrows the AwareByte cast; the rest of the paper is separate from the fictional company")
     if re.search(r"\u2014", it["body"]): tips.append("There's an em dash in it")
+    if "From this research" in it["sections"] and not SHOW_BUSINESS: tips.append("From this research won't be shown: show_business_links is off in _config.yml")
     body = paper(it, best["size"], best["below"], draft, best["lead"], best["pic"], plans[best["w"]][1]); it.update(paper=body, size=best["size"], notes=notes(it))
     # the PDF: links go to the real addresses, and a source number goes straight to its source
     def real(m):

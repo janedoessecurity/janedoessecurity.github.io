@@ -48,7 +48,6 @@
     {% if page.front %}<header class="nameplate">
       <div class="container container-wide">
         <div class="masthead nameplate-top">
-          <p>Latest story <time datetime="{{ site.posts.first.date | date_to_xmlschema }}">{{ site.posts.first.date | date: "%-d %B %Y" }}</time></p>
           {{ tools }}
         </div>
         <div class="nameplate-main">
@@ -84,7 +83,7 @@
       <div class="container container-wide">
         <footer class="site-footer">
           {% include volumes-in-use.html %}
-          <div class="family">
+          <div class="family{% unless site.show_business_links %} is-three{% endunless %}">
             <div class="family-first">
               <p class="family-name"><a href="{{ '/' | relative_url }}">Jane <i>Does</i> Security</a></p>
               <p>{{ site.strapline }} Written by a practising security engineer, and independent of any employer.</p>
@@ -92,7 +91,7 @@
             <div><h2><a href="{{ '/library/the-monthly-patch/' | relative_url }}">The Monthly Patch</a></h2><p>The newspaper. One page a month, with opinions.</p></div>
             <div><h2><a href="{{ '/lab/' | relative_url }}">Doe Corp</a></h2><p>The fictional company in a real rack, where things get tested.</p></div>
             <div><h2><a href="{{ '/awarebyte/' | relative_url }}">AwareByte</a></h2><p>The office sitcom with a security lesson in it.</p></div>
-            <div><h2><a href="{{ site.awarebyte_base }}/">AwareByte for Business</a></h2><p>Human security for workplaces. In development.</p></div>
+            {% if site.show_business_links %}<div><h2><a href="{{ site.awarebyte_base }}/">AwareByte for Business</a></h2><p>Human security for workplaces. In development.</p></div>{% endif %}
           </div>
           <div class="footer-main">
             <nav class="footer-col" aria-label="Read">

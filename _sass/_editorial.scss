@@ -20,7 +20,7 @@
 .nameplate-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   p { margin: 0; font: 400 15px/1.4 $serif; color: $textSecondary; }
 }
@@ -232,6 +232,8 @@
   padding-top: 28px;
   border-top: 3px solid $text;
   @media (max-width: 960px) { grid-template-columns: minmax(0, 1fr); margin-top: 52px; }
+  &.is-alone { grid-template-columns: minmax(0, 1fr); }   // nothing beside the introduction: it takes the measure of a column of reading, not the whole width
+  &.is-alone .editor { max-width: 860px; }
 }
 .editor {
   display: grid;
@@ -384,6 +386,10 @@ footer.site-footer {
   border-bottom: 1px solid rgba(242, 236, 224, 0.28);
   > div { padding: 0 20px; border-left: 1px solid rgba(242, 236, 224, 0.28); }
   > .family-first { padding-left: 0; border-left: 0; }
+  &.is-three { grid-template-columns: 1.7fr repeat(3, 1fr);   // the paper, the company and the series
+    @media (max-width: 960px) { grid-template-columns: repeat(3, 1fr); > div:nth-child(even) { padding-left: 20px; border-left: 1px solid rgba(242, 236, 224, 0.28); } > div:nth-child(2) { padding-left: 0; border-left: 0; } }
+    @media (max-width: 520px) { grid-template-columns: minmax(0, 1fr); > div:nth-child(n) { padding: 0; border: 0; } }
+  }
   p { margin: 0; font: 400 16.5px/1.42 $serif; color: #D3CAC9; }
   h2 { margin: 0 0 6px; font: 600 20px/1.15 $serif; letter-spacing: -0.01em; }
   .family-name { margin-bottom: 8px; font: 700 33px/1 $serif; letter-spacing: -0.03em; a { color: #F2ECE0; } i { font-weight: 600; color: #CDBFE3; } }

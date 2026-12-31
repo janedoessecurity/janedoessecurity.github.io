@@ -53,5 +53,5 @@
     <p>The stories are fiction, and the office is too. For anyone who wants the technical side, each episode can link to related work from <a href="{{ '/lab/' | relative_url }}" style="text-decoration:underline;text-underline-offset:3px">my homelab</a>, where I build, attack and defend a small company&rsquo;s network for real.</p>
   </section>
 
-  <footer class="ab-made"><p>Created by <a href="{{ '/about/' | relative_url }}">Jane Does Security</a>.</p><p>Doe Corp and everyone who works there is fictional.</p><p class="ab-aside"><a href="{{ '/awarebyte-business/' | relative_url }}" rel="nofollow">AwareByte for Business: human security for workplaces, in development</a></p></footer>
+  <footer class="ab-made"><p>Created by <a href="{{ '/about/' | relative_url }}">Jane Does Security</a>.</p><p>Doe Corp and everyone who works there is fictional.</p>{% if site.show_business_links %}<p class="ab-aside"><a href="{{ '/awarebyte-business/' | relative_url }}" rel="nofollow">AwareByte for Business: human security for workplaces, in development</a></p>{% endif %}</footer>
 </article>

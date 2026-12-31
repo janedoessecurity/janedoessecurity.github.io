@@ -65,4 +65,4 @@ TODO
 <!-- For the odd month that earns one, these still work. Add the heading and the page makes room, or says what to cut:
      ## From the workbench (100 to 150 words on something you really did in the lab), ## Unpatched (60 to 130 words of opinion),
      ## In practice, ## Worth reading, ## Related (your own articles, listed under the web edition), and
-     ## From this research (only when AwareByte for Business has really made something from the month's research; web edition only). -->
+     ## From this research (web edition only, and only shown while show_business_links is on in _config.yml). -->
