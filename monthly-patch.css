@@ -157,4 +157,5 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
 .mp-follow ul{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0;padding:0;list-style:none}.mp-follow li{margin:0;padding:0}.mp-follow li::before{content:none}
 .mp-follow a{display:inline-block;padding:6px 0;font-size:17px;font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:var(--accent,#664A99);text-decoration-thickness:1px;text-underline-offset:4px}.mp-follow a:hover{color:var(--accent,#664A99)}
 .mp-independent{max-width:1000px;margin:14px auto 0;font-size:16px;color:var(--text-secondary,#4A434C)}
+.page>.mp-follow,.page>.mp-independent{max-width:none}
 .mp .mp-practice ul{margin-left:1.05em}
