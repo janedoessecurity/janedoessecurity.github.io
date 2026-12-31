@@ -59,7 +59,7 @@ def read(f):
     it["month"] = f.parent.name; y, mo = it["month"].split("-"); it["date"] = f"{MONTHS[int(mo) - 1]} {y}"
     try: day = datetime.date.fromisoformat(it["dated"]) if it.get("dated") else datetime.date(int(y), int(mo), 1)   # dated: is the day it comes out. Left empty, it's the first of the month
     except ValueError: raise Stop("dated: should look like 2027-01-01")
-    it["day"] = f"{day:%A}, {day.day} {MONTHS[day.month - 1]} {day.year}"; back = day.replace(day=1) - datetime.timedelta(days=1)
+    it["day"] = f"{day:%A}, {day.day} {MONTHS[day.month - 1]} {day.year}"; it["iso"] = day.isoformat(); back = day.replace(day=1) - datetime.timedelta(days=1)
     it["review"] = it.get("review") or f"{MONTHS[back.month - 1]} {back.year}"   # review: is the month it looks back on. Left empty, it's the month before
     if not it.get("issue", "").isdigit(): raise Stop("issue: should be a number")
     it["no"] = f"{int(it['issue']):03d}"; body = re.sub(r"<!--.*?-->", "", m[2], flags=re.S); it["raw"] = text; it["body"] = body
@@ -132,7 +132,7 @@ def paper(it, size, byte_below=False, draft=False, lead=3.7, pic=92, pair_side=F
     fix = " ".join(inline(x.strip(), []) for x in re.sub(r"^- ", "", it["sections"].get("Corrections", ""), flags=re.M).split("\n") if x.strip())
     foot = (f"<b>Sources</b> {src}. " if src else "") + (f"<b>Corrections and clarifications</b> {fix} " if fix else "") + f'<b>Read online</b> <a href="{HOME}{it["month"]}/">janedoessecurity.com{HOME}{it["month"]}</a>. <i>&copy; {it["month"][:4]} Jane Does Security.</i> The opinions are my own.'
     return f'''<article class="mp" style="--size:{size};--lead:{lead};--pic:{pic}" lang="en-GB" aria-label="The Monthly Patch, No. {it["no"]}, {it["date"]}">
-<header class="mp-mast"><p class="mp-info"><span><time datetime="{it["month"]}">{it["day"]}</time></span><span>An independent review of cybersecurity, research and curiosities.</span><span class="mp-no">Issue No. {it["no"]}</span></p>
+<header class="mp-mast"><p class="mp-info"><span><time datetime="{it["iso"]}">{it["day"]}</time></span><span>An independent review of cybersecurity, research and curiosities.</span><span class="mp-no">Issue No. {it["no"]}</span></p>
 <div class="mp-title">{MARK}<h1>The Monthly Patch</h1></div>
 <p class="mp-strap">{f'<span class="mp-by">{html.escape(BYLINE[0])} <b>{html.escape(BYLINE[1])}</b></span>' if BYLINE[1] else "<span>Published by Jane Does Security</span>"}<span class="mp-review">{html.escape(it["review"])} in Review</span><span>One page. Once a month. Subject to change control.</span></p></header>{'<p class="mp-draft">Draft, not for publication</p>' if draft else ""}
 <div class="mp-page{" is-wide" if not side else ""}"><div class="mp-main">{main}</div><div class="mp-side">{side}</div></div>{band}{close}

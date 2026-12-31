@@ -2,8 +2,8 @@
 issue: 1
 title: "The job interview that opened the door"            # what this issue is remembered for, a few words. Shown under its cover
 description: "How a fake job interview on a personal computer led into 1Password, three short stories from December 2026, and the first Human Factor cartoon."      # one sentence, for search engines and links
-dated: 2027-01-01        # the day it comes out. The masthead says Friday, 1 January 2027
-review:                  # the month it looks back on. Empty means the month before: December 2026
+dated: 2026-12-31        # the day it came out. The masthead says Thursday, 31 December 2026
+review: December 2026    # the month it looks back on. Said here, because it came out on the last day of that month
 published: 2026-12-31
 status: published
 episode: "An Exciting Opportunity"          # the AwareByte episode the cartoon comes from
